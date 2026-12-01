@@ -6,7 +6,7 @@ const arguments_ = process.argv.slice(2);
 const summaryOnly = arguments_.includes('--summary');
 const [base, head = 'HEAD'] = arguments_.filter((argument) => argument !== '--summary');
 if (!base) {
-  process.stderr.write('Usage: pnpm release:classify <base-ref> [head-ref] [--summary]\n');
+  process.stderr.write('Usage: bun run release:classify <base-ref> [head-ref] [--summary]\n');
   process.exit(2);
 }
 

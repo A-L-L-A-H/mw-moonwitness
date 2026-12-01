@@ -185,7 +185,7 @@ test('promotion workflow refreshes one managed report from event SHA and preserv
   );
   assert.match(workflow, /checks: read/u);
   assert.match(workflow, /commits\/\$EXPECTED_SHA\/check-runs/u);
-  assert.match(workflow, /node scripts\/render-promotion-report\.mjs/u);
+  assert.match(workflow, /bun scripts\/render-promotion-report\.mjs/u);
   assert.match(
     workflow,
     /gh pr edit "\$PR_NUMBER" --repo "\$GH_REPO" --body-file "\$report_file"/u

@@ -19,12 +19,11 @@ if (packageManifest.name !== packageName || packageManifest.scripts?.build !== '
   throw new Error(`Package ${packageName} must exist and expose the tsc build script.`);
 }
 
-const packageManager = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
-const result = spawnSync(
-  packageManager,
-  ['--filter', packageName, 'exec', 'tsc', '--pretty', 'false'],
-  { cwd: repositoryRoot, encoding: 'utf8', shell: process.platform === 'win32' }
-);
+const packageManager = 'bun';
+const result = spawnSync(packageManager, ['--filter', packageName, 'build'], {
+  cwd: repositoryRoot,
+  encoding: 'utf8',
+});
 const output = `${result.stdout ?? ''}\n${result.stderr ?? ''}`;
 
 if (result.status === 0) {

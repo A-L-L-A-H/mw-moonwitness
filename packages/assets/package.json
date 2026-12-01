@@ -5,9 +5,9 @@
   "type": "module",
   "license": "ISC",
   "scripts": {
-    "brand:prepare": "node scripts/prepare-brand-master.mjs",
-    "fonts:prepare": "node scripts/prepare-fonts.mjs",
-    "artwork:prepare": "node scripts/prepare-artwork.mjs"
+    "brand:prepare": "bun scripts/prepare-brand-master.mjs",
+    "fonts:prepare": "bun scripts/prepare-fonts.mjs",
+    "artwork:prepare": "bun scripts/prepare-artwork.mjs"
   },
   "files": [
     "brand",

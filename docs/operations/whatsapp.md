@@ -12,7 +12,7 @@ those actions. The account endpoint returns capabilities so Board only shows per
 
 ## Local development
 
-Start PostgreSQL with `docker compose up -d`, then run `pnpm dev`. This starts API, Board, and the
+Start PostgreSQL with `docker compose up -d`, then run `bun run dev`. This starts API, Board, and the
 PostgreSQL outbox worker together. The development stack already
 points `WHATSAPP_GATEWAY_URL` at the hosted gateway; override it in `.env` together with
 `WHATSAPP_GATEWAY_USERNAME` and `WHATSAPP_GATEWAY_PASSWORD` when the address or credentials
@@ -188,7 +188,7 @@ Read-only probes using the primary checkout's configured credentials returned HT
 `/health`, `/app/info`, `/devices`, and `/devices/moonwitness-company-1/status`. GoWA reports
 `v9.6.0`, one device, and `is_connected=true`/`is_logged_in=true`. The device webhook endpoint
 returns HTTP 200 but has no callback URL or subscribed events. The local API reports the account as
-connected and `webhook_configured=false`. An unauthenticated `pnpm whatsapp:verify:deployment`
+connected and `webhook_configured=false`. An unauthenticated `bun run whatsapp:verify:deployment`
 probe against `https://api.moonwitness.biz.id` later the same day classified the origin as
 `moonwitness-api` with status `ready`: `/livez` and `/readyz` returned 200 (69 models),
 `/whatsapp/readyz` returned 200 `reachable`, `/whatsapp/account` and `/whatsapp/conversations`
@@ -210,7 +210,7 @@ routing gap. Allow `POST` to `/whatsapp/gowa/webhook/<device id>` and let reques
 application. Verify the published origin before changing WhatsApp configuration:
 
 ```powershell
-pnpm whatsapp:verify:deployment -- --base-url https://your-api-origin
+bun run whatsapp:verify:deployment -- --base-url https://your-api-origin
 ```
 
 The probe sends no credentials. It classifies the origin first, so a different application or a
@@ -325,7 +325,7 @@ coordinated GoWA callback update and is not yet automated.
   `GET /whatsapp/readyz` endpoint from the API host. A 503 means the gateway check failed; the
   endpoint intentionally does not reveal credentials or the precise upstream error. From the
   repository checkout, run the live contract test with the deployment environment loaded:
-  `$env:GOWA_CONTRACT_TEST='1'; pnpm --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`.
+  `$env:GOWA_CONTRACT_TEST='1'; bun --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`.
   It checks authenticated `/health` and the expected `/app/info` version. If it fails, confirm
   `WHATSAPP_GATEWAY_URL`, `WHATSAPP_GATEWAY_USERNAME`, `WHATSAPP_GATEWAY_PASSWORD`, and
   `WHATSAPP_GATEWAY_EXPECTED_VERSION` are present and identical in both API and outbox-worker
@@ -383,10 +383,10 @@ Rule definitions are not active until loaded and notification routing is tested 
 
 ## Verification
 
-- `pnpm test:whatsapp` runs API route tests with a mocked GoWA service and file-signature tests.
-- `pnpm whatsapp:verify:deployment -- --base-url <origin>` probes a published origin without credentials
+- `bun run test:whatsapp` runs API route tests with a mocked GoWA service and file-signature tests.
+- `bun run whatsapp:verify:deployment -- --base-url <origin>` probes a published origin without credentials
   and fails until the API root, the WhatsApp models, and the signed callback route are all reachable.
-- `pnpm --filter @moonwitness/api build` and `pnpm --filter @moonwitness/board typecheck`
+- `bun --filter @moonwitness/api build` and `bun --filter @moonwitness/board typecheck`
   check the API connector and Board UI.
 - Check the deployed API's configured GoWA authentication, health, and expected version without
   putting credentials on the command line:
@@ -394,8 +394,8 @@ Rule definitions are not active until loaded and notification routing is tested 
   - POSIX shell: `curl --fail --silent --show-error "$API_ORIGIN/whatsapp/readyz"`
 - For a direct contract test in a checkout whose `.env` is already loaded, the test output never
   prints credential values:
-  - PowerShell: `$env:GOWA_CONTRACT_TEST='1'; pnpm --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
-  - POSIX shell: `GOWA_CONTRACT_TEST=1 pnpm --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
+  - PowerShell: `$env:GOWA_CONTRACT_TEST='1'; bun --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
+  - POSIX shell: `GOWA_CONTRACT_TEST=1 bun --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
 
 The current `/chats` response does not expose an authoritative unread count. With the webhook
 enabled, new message events enter the cache immediately and unread state is derived from cached

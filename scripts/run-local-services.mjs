@@ -26,10 +26,10 @@ function stopAll(code = 0) {
 }
 
 for (const [packageName, script] of selected) {
-  const command = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
+  const command = 'bun';
   const child = spawn(command, ['--filter', packageName, script], {
     stdio: 'inherit',
-    shell: process.platform === 'win32',
+    shell: false,
     windowsHide: true,
   });
   processes.push(child);

@@ -144,10 +144,10 @@ test('issue sync workflow bounds changed-task and backlog writes to an exact dev
   );
   assert.match(applyJob, /"\$\(git rev-parse refs\/remotes\/origin\/dev\)" != "\$SOURCE_SHA"/u);
   // The five-task bound is enforced by the tested selector, and the workflow may only apply its batch.
-  assert.match(applyJob, /node scripts\/roadmap\/issue-sync-continuation\.mjs prepare/u);
+  assert.match(applyJob, /bun scripts\/roadmap\/issue-sync-continuation\.mjs prepare/u);
   assert.match(applyJob, /TASK_IDS="\$\(jq -r '\.applyTaskIds/u);
   assert.doesNotMatch(applyJob, /--apply --task-ids "\$SELECTION_TASK_IDS"/u);
-  assert.match(applyJob, /node scripts\/roadmap\/issue-sync-continuation\.mjs dispatch/u);
+  assert.match(applyJob, /bun scripts\/roadmap\/issue-sync-continuation\.mjs dispatch/u);
   assert.match(
     applyJob,
     /BATCH_CONTINUATION_COUNT: \$\{\{ inputs\.batch_continuation_count \|\| 0 \}\}/u

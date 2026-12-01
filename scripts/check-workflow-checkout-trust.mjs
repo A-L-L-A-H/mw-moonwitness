@@ -288,7 +288,7 @@ export function inspectTrustedCheckoutPolicies({
       findings.push('Release preparation must only run from dev.');
     if (!releasePrepare.includes('test "$EXPECTED_SOURCE_SHA" = "$ACTUAL_SOURCE_SHA"'))
       findings.push('Release preparation must reject an input SHA different from the event SHA.');
-    if (!releasePrepare.includes('node scripts/push-expected-ref.mjs origin HEAD refs/heads/dev'))
+    if (!releasePrepare.includes('bun scripts/push-expected-ref.mjs origin HEAD refs/heads/dev'))
       findings.push('Release preparation must publish with an expected-dev-SHA guard.');
   }
 
@@ -297,7 +297,7 @@ export function inspectTrustedCheckoutPolicies({
       findings.push('Dependency candidate workflow must only run from dev.');
     if (
       !dependencyCandidate.includes(
-        'node scripts/push-expected-ref.mjs origin "$EXPECTED_CANDIDATE_SHA" refs/heads/dev "$EXPECTED_SOURCE_SHA"'
+        'bun scripts/push-expected-ref.mjs origin "$EXPECTED_CANDIDATE_SHA" refs/heads/dev "$EXPECTED_SOURCE_SHA"'
       )
     )
       findings.push('Dependency candidate publication must use the expected source SHA guard.');
@@ -320,7 +320,7 @@ export function inspectTrustedCheckoutPolicies({
       findings.push('Release dry-run must only run from dev.');
     if (!releasePlan.includes('permissions:\n  contents: read'))
       findings.push('Release dry-run workflow must remain read-only.');
-    if (!releasePlan.includes('pnpm release:dry-run'))
+    if (!releasePlan.includes('bun run release:dry-run'))
       findings.push('Release dry-run workflow must use the shared release planner.');
     if (!releasePlan.includes('actions/upload-artifact@'))
       findings.push('Release dry-run workflow must retain a reviewable plan artifact.');
@@ -456,7 +456,7 @@ export function inspectTrustedCheckoutPolicies({
         !step.includes(
           'test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"'
         ) ||
-        !step.includes('node scripts/create-release-tag.mjs "$TAG" "$SOURCE_SHA"')
+        !step.includes('bun scripts/create-release-tag.mjs "$TAG" "$SOURCE_SHA"')
       )
         findings.push(
           `Release orchestration must create the ${name} only after revalidating the exact current main source.`
@@ -571,7 +571,7 @@ export function inspectTrustedCheckoutPolicies({
       !promote.includes('checks: read') ||
       !report?.includes('commits/$EXPECTED_SHA/check-runs?per_page=100') ||
       !report?.includes('promotion-current-body.md') ||
-      !report?.includes('node scripts/render-promotion-report.mjs') ||
+      !report?.includes('bun scripts/render-promotion-report.mjs') ||
       !report?.includes('gh pr edit "$PR_NUMBER" --repo "$GH_REPO" --body-file "$report_file"')
     ) {
       findings.push(
@@ -683,7 +683,7 @@ export function inspectTrustedCheckoutPolicies({
       );
     if (
       !reportStep?.includes('commits/$EXPECTED_SHA/check-runs?per_page=100') ||
-      !reportStep.includes('node scripts/render-promotion-report.mjs') ||
+      !reportStep.includes('bun scripts/render-promotion-report.mjs') ||
       !reportStep.includes(
         'gh pr edit "$PR_NUMBER" --repo "$GH_REPO" --body-file "$report_file"'
       ) ||
@@ -796,7 +796,7 @@ export function inspectTrustedCheckoutPolicies({
     const planJob = issueSyncJobs.find((job) => job.name === 'plan');
     const applyJob = issueSyncJobs.find((job) => job.name === 'apply');
     const resumeCalls = issueSync.match(
-      /node scripts\/roadmap\/resume-stale-issue-sync\.mjs/gu
+      /bun scripts\/roadmap\/resume-stale-issue-sync\.mjs/gu
     )?.length;
     if (
       !planJob?.source.includes('      actions: read') ||

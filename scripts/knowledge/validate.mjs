@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 
-const usage = 'Usage: node scripts/knowledge/validate.mjs <dataset-directory> [--json]';
+const usage = 'Usage: bun scripts/knowledge/validate.mjs <dataset-directory> [--json]';
 const validatorUrl = new URL('../../packages/knowledge/dist/src/index.js', import.meta.url);
 
 function issue(file, keyword, message, issuePath = '/') {
@@ -482,7 +482,7 @@ export async function main(args) {
     result = await validateKnowledgeDataset(positional[0]);
   } catch (error) {
     process.stderr.write(
-      `Could not load the compiled knowledge validator. Run \`pnpm --filter @moonwitness/knowledge build\` first.\n${error instanceof Error ? error.message : String(error)}\n`
+      `Could not load the compiled knowledge validator. Run \`bun --filter @moonwitness/knowledge build\` first.\n${error instanceof Error ? error.message : String(error)}\n`
     );
     return 2;
   }

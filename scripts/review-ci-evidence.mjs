@@ -85,7 +85,7 @@ async function main(args) {
     return;
   }
   throw new Error(
-    'Usage: node scripts/review-ci-evidence.mjs select <head-sha> <pr-number> <runs.json> | verify <head-sha> <pr-number> <run-id> <runs.json> <jobs.json>'
+    'Usage: bun scripts/review-ci-evidence.mjs select <head-sha> <pr-number> <runs.json> | verify <head-sha> <pr-number> <run-id> <runs.json> <jobs.json>'
   );
 }
 

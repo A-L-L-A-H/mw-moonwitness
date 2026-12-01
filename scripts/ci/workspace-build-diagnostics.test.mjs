@@ -39,7 +39,7 @@ test('workspace build failure summary retains only allowlisted package, location
   assert.equal(renderWorkspaceBuildFailure('', 0).exitCode, 1);
 });
 
-test('workspace build diagnostics report the pnpm failed package without command content', () => {
+test('workspace build diagnostics report the bun run failed package without command content', () => {
   assert.equal(
     findFailedWorkspacePackage(
       'ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL @moonwitness/orm-request@1.0.0 build: `tsc`\nExit status 1'

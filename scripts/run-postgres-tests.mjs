@@ -19,7 +19,7 @@ if (!connectionString) {
 const packageManager = resolvePackageManager();
 if (!packageManager) {
   stderr.write(
-    'Run test:integration through pnpm so the package manager can be resolved safely.\n'
+    'Run test:integration through bun run so the package manager can be resolved safely.\n'
   );
   exit(2);
 }

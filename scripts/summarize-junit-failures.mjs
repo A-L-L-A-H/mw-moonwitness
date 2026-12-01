@@ -74,7 +74,7 @@ function annotate(message) {
 async function main() {
   const reportDirectory = process.argv[2];
   if (!reportDirectory) {
-    process.stderr.write('Usage: node summarize-junit-failures.mjs <junit-directory>\n');
+    process.stderr.write('Usage: bun summarize-junit-failures.mjs <junit-directory>\n');
     process.exitCode = 2;
     return;
   }

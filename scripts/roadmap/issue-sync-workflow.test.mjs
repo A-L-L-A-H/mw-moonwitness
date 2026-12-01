@@ -38,7 +38,7 @@ test('the batch is planned from the full selection before any remote state is re
   assert.match(applyStep, /SELECTION_TASK_IDS="\$BACKFILL_TASK_IDS"/u);
   assert.match(applyStep, /SELECTION_TASK_IDS="\$TASK_IDS"/u);
   assert.match(applyStep, /export ISSUE_SYNC_TASK_IDS="\$SELECTION_TASK_IDS"/u);
-  assert.match(applyStep, /node scripts\/roadmap\/issue-sync-continuation\.mjs prepare/u);
+  assert.match(applyStep, /bun scripts\/roadmap\/issue-sync-continuation\.mjs prepare/u);
   assert.match(applyStep, /TASK_IDS="\$\(jq -r '\.applyTaskIds \| join\(","\)' "\$batch_file"\)"/u);
   assert.ok(
     applyStep.indexOf('issue-sync-continuation.mjs prepare') <
@@ -62,7 +62,7 @@ test('every stale short-circuit resumes only the bounded batch, never the oversi
 });
 
 test('the continuation dispatch happens only after the bounded batch was applied', () => {
-  assert.match(applyStep, /node scripts\/roadmap\/issue-sync-continuation\.mjs dispatch/u);
+  assert.match(applyStep, /bun scripts\/roadmap\/issue-sync-continuation\.mjs dispatch/u);
   assert.ok(
     applyStep.indexOf('sync-issues.mjs --quiet --apply') <
       applyStep.indexOf('issue-sync-continuation.mjs dispatch')

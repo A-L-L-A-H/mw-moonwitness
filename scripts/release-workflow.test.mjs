@@ -60,13 +60,13 @@ test('release tags require exact main ancestry and successful ci-gate for the sa
 
 test('tag releases reuse exact-SHA main CI while dry runs keep full local verification', () => {
   const verificationSteps = [
-    'pnpm lint',
-    'pnpm format:check',
-    'pnpm typecheck',
-    'pnpm docs:check:built',
-    'pnpm --filter @moonwitness/board lint',
-    'pnpm test:unit:built',
-    'pnpm test:integration:built',
+    'bun run lint',
+    'bun run format:check',
+    'bun run typecheck',
+    'bun run docs:check:built',
+    'bun --filter @moonwitness/board lint',
+    'bun run test:unit:built',
+    'bun run test:integration:built',
   ];
   const reusableCiCondition =
     "github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)";
@@ -95,7 +95,7 @@ test('the verified and scanned API and Board images are smoke-tested and handed 
   assert.match(verify, /org\.opencontainers\.image\.revision=\$GITHUB_SHA/u);
   assert.match(verify, /org\.opencontainers\.image\.version=\$RELEASE_VERSION/u);
   assert.match(verify, /SMOKE_USE_PREBUILT_IMAGES: 'true'/u);
-  assert.match(smokeScript, /exec node "\$\(dirname "\$0"\)\/smoke-containers\.mjs"/u);
+  assert.match(smokeScript, /exec bun "\$\(dirname "\$0"\)\/smoke-containers\.mjs"/u);
   assert.doesNotMatch(smokeScript, /docker compose|DATABASE_URL|JWT_SECRET/u);
   assert.match(verify, /docker save --output release-images\.tar/u);
   assert.match(verify, /docker image inspect moonwitness-api:production --format '\{\{\.Id\}\}'/u);
@@ -122,7 +122,7 @@ test('the verified and scanned API and Board images are smoke-tested and handed 
     publish,
   ]) {
     const identityValidation = consumerJob.indexOf(
-      'run: node scripts/verify-release-artifact-identity.mjs'
+      'run: bun scripts/verify-release-artifact-identity.mjs'
     );
     const artifactDownload = consumerJob.indexOf('uses: actions/download-artifact@');
     assert.ok(identityValidation >= 0 && identityValidation < artifactDownload);
@@ -139,10 +139,10 @@ test('the verified and scanned API and Board images are smoke-tested and handed 
   assert.match(publish, /\.apiImageId' release-image-manifest\.json/u);
   assert.match(publish, /\.boardImageId' release-image-manifest\.json/u);
   assert.match(publish, /docker load --input release-images\.tar/u);
-  assert.equal((publish.match(/node scripts\/publish-release-image\.mjs/gu) ?? []).length, 2);
+  assert.equal((publish.match(/bun scripts\/publish-release-image\.mjs/gu) ?? []).length, 2);
   assert.match(publish, /test "\$revision" = "\$GITHUB_SHA"/u);
   assert.match(publish, /test "\$version" = "\$RELEASE_VERSION"/u);
-  assert.equal((publish.match(/node scripts\/publish-release-image\.mjs/gu) ?? []).length, 2);
+  assert.equal((publish.match(/bun scripts\/publish-release-image\.mjs/gu) ?? []).length, 2);
   assert.equal(
     (
       publish.match(
@@ -192,7 +192,7 @@ test('critical candidates fail verification and latest only advances for a newer
   assert.equal((verify.match(/exit-code: '1'/gu) ?? []).length, 2);
   assert.match(publish, /Plan stable latest promotion against published GitHub releases/u);
   assert.match(publish, /gh api --paginate .*releases\?per_page=100/u);
-  assert.match(publish, /node scripts\/release-latest-policy\.mjs "\$CANDIDATE_TAG"/u);
+  assert.match(publish, /bun scripts\/release-latest-policy\.mjs "\$CANDIDATE_TAG"/u);
   assert.match(publish, /if: \$\{\{ !contains\(github\.ref_name, '-'\) \}\}/u);
   assert.match(
     publish,
@@ -208,7 +208,7 @@ test('critical candidates fail verification and latest only advances for a newer
     publish.indexOf('Complete the same verified GitHub Release idempotently') <
       publish.indexOf('Advance stable API latest')
   );
-  assert.match(publish, /run: node scripts\/complete-github-release\.mjs/u);
+  assert.match(publish, /run: bun scripts\/complete-github-release\.mjs/u);
   assert.match(releaseLifecycleRunner, /'--draft',\s*'--latest=false'/u);
   assert.match(releaseLifecycleRunner, /--prerelease/u);
   assert.match(releaseLifecycleRunner, /release', 'verify-asset'/u);
@@ -240,7 +240,7 @@ test('publish revalidates the source tag after verification before any image wri
   );
   assert.match(publish, /test "\$remote_tag_sha" = "\$EXPECTED_SOURCE_SHA"/u);
   const tagGuard = publish.indexOf('Require the source tag to remain on the verified SHA');
-  const firstRegistryWrite = publish.indexOf('node scripts/publish-release-image.mjs');
+  const firstRegistryWrite = publish.indexOf('bun scripts/publish-release-image.mjs');
   assert.ok(tagGuard >= 0 && tagGuard < firstRegistryWrite);
   assert.match(imagePublisher, /refusing to overwrite it/u);
   assert.match(imagePublisher, /manifest unknown/iu);
@@ -253,7 +253,7 @@ test('release fault recovery preserves no-op plans and explicitly models hostile
   assert.match(imagePublisher, /if \(!missingImageManifest\(error\)\) throw error/u);
   assert.match(publish, /remote_tag_sha/u);
   assert.match(publish, /sha256sum --check release-artifacts\.sha256/u);
-  assert.match(publish, /node scripts\/complete-github-release\.mjs/u);
+  assert.match(publish, /bun scripts\/complete-github-release\.mjs/u);
   assert.match(releaseLifecycle, /getReleaseByTag\(tag\)/u);
   assert.match(releaseLifecycle, /Unable to verify draft release creation/u);
   assert.match(releaseLifecycle, /Unable to verify published release/u);

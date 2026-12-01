@@ -9,7 +9,7 @@ real message delivery were not performed as part of that change.
 
 ## Integration checks
 
-`pnpm test:whatsapp` exercises authenticated Board API routes with a mocked GoWA server. The
+`bun run test:whatsapp` exercises authenticated Board API routes with a mocked GoWA server. The
 tests cover company scoping, stable per-company device IDs, QR/status mapping, chat/message
 mapping, message sends and provider errors. They do not open a WhatsApp session or deliver
 messages to a real contact.
@@ -19,8 +19,8 @@ Board refreshes the latest 100 conversations every five seconds and loads the la
 when a conversation is opened. It derives that conversation's preview from the fetched history;
 unread badges are not authoritative in this integration.
 
-Run `pnpm --filter @moonwitness/api build` and
-`pnpm --filter @moonwitness/board typecheck` for static checks. A real pairing requires the
+Run `bun --filter @moonwitness/api build` and
+`bun --filter @moonwitness/board typecheck` for static checks. A real pairing requires the
 company administrator to scan the QR displayed in Board. Real sends must use an explicitly
 approved test recipient.
 

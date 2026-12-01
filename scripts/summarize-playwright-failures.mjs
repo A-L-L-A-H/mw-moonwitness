@@ -55,7 +55,7 @@ function writeAnnotation(message) {
 async function main() {
   const reportPath = process.argv[2];
   if (!reportPath) {
-    process.stderr.write('Usage: node summarize-playwright-failures.mjs <junit-report.xml>\n');
+    process.stderr.write('Usage: bun summarize-playwright-failures.mjs <junit-report.xml>\n');
     process.exitCode = 2;
     return;
   }

@@ -2,4 +2,4 @@
 set -eu
 
 echo "Running the Board shared UI gate before push..."
-pnpm board:ui:check
+bun run board:ui:check

@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-exec node "$(dirname "$0")/smoke-containers.mjs"
+exec bun "$(dirname "$0")/smoke-containers.mjs"

@@ -11,8 +11,8 @@ import {
 } from './verification-diagnostics.mjs';
 
 const execFileAsync = promisify(execFile);
-const packageManager = platform === 'win32' ? (env.ComSpec ?? 'cmd.exe') : 'pnpm';
-const packageManagerPrefix = platform === 'win32' ? ['/d', '/s', '/c', 'pnpm'] : [];
+const packageManager = 'bun';
+const packageManagerPrefix = [];
 const packageRoot = resolve(import.meta.dirname, '..');
 const tempRoot = await mkdtemp(join(tmpdir(), 'moonwitness-ui-package-'));
 let verificationPhase = 'create package archive';
@@ -28,7 +28,7 @@ try {
   );
   verificationPhase = 'validate package archive';
   const archiveName = packed.stdout.match(/moonwitness-ui-[\w.-]+\.tgz/u)?.[0];
-  assert.ok(archiveName, 'pnpm pack should report the generated archive');
+  assert.ok(archiveName, 'bun pm pack should report the generated archive');
 
   const consumerRoot = join(tempRoot, 'consumer');
   await mkdir(consumerRoot);

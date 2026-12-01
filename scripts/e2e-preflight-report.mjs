@@ -8,7 +8,7 @@ const preflightStages = new Set([
   'reset-superadmin-password',
   'seed-knowledge-search-fixture',
   'start-playwright',
-  'pnpm-invocation',
+  'bun run-invocation',
 ]);
 
 const safeBuildDiagnosticPath =

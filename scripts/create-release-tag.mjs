@@ -87,7 +87,7 @@ export function createReleaseTag(tag, sha, { remote = 'origin', cwd = process.cw
 
 function main() {
   const [tag, sha, remote] = process.argv.slice(2);
-  if (!tag || !sha) throw new Error('Usage: node create-release-tag.mjs <tag> <sha> [remote]');
+  if (!tag || !sha) throw new Error('Usage: bun create-release-tag.mjs <tag> <sha> [remote]');
   const result = createReleaseTag(tag, sha, remote ? { remote } : undefined);
   process.stdout.write(`${JSON.stringify(result)}\n`);
 }

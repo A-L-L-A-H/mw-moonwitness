@@ -245,7 +245,7 @@ async function main() {
     !repo
   )
     throw new Error(
-      'Usage: node scripts/render-promotion-report.mjs <base-sha> <head-sha> <risk-json> <checks-json> <release-json> <existing-body> <output> [owner/repo]'
+      'Usage: bun scripts/render-promotion-report.mjs <base-sha> <head-sha> <risk-json> <checks-json> <release-json> <existing-body> <output> [owner/repo]'
     );
   const range = `${baseSha}..${headSha}`;
   const commits = git(['log', '--format=%s', range]).split(/\r?\n/u).filter(Boolean);

@@ -5,7 +5,7 @@ import { classifyPromotionRisk } from './promotion-risk.mjs';
 const [base, head, ...options] = process.argv.slice(2);
 if (!base || !head) {
   process.stderr.write(
-    'Usage: node scripts/check-promotion-risk.mjs <base-ref> <head-ref> [--summary]\n'
+    'Usage: bun scripts/check-promotion-risk.mjs <base-ref> <head-ref> [--summary]\n'
   );
   process.exit(2);
 }

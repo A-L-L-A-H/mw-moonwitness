@@ -13,7 +13,7 @@ test('excludes executable generators, workflow, manifests, assets, and applicati
     'scripts/docs/build-guide.mjs',
     '.github/workflows/pages.yml',
     'package.json',
-    'pnpm-lock.yaml',
+    'bun.lock',
     'apps/docs/src/app.tsx',
     'packages/assets/src/logo.svg',
     'docs/guide/reference/schema.json',

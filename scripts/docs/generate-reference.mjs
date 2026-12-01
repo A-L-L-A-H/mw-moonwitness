@@ -105,7 +105,7 @@ export function assertGeneratedOutputsCurrent(actual, expected) {
   const stalePaths = findStaleGeneratedPaths(actual, expected);
   if (stalePaths.length > 0) {
     throw new Error(
-      `Generated references are stale; run pnpm docs:generate:\n${stalePaths.map((file) => `- ${file}`).join('\n')}`
+      `Generated references are stale; run bun run docs:generate:\n${stalePaths.map((file) => `- ${file}`).join('\n')}`
     );
   }
 }
@@ -471,7 +471,7 @@ function renderPlatformMarkdown(metadata) {
     '',
     '## Root commands',
     '',
-    ...Object.keys(metadata.scripts.root ?? {}).map((name) => `- \`pnpm ${name}\``),
+    ...Object.keys(metadata.scripts.root ?? {}).map((name) => `- \`bun run ${name}\``),
     '',
   ].join('\n');
 }

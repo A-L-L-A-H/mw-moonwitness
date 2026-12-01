@@ -19,7 +19,7 @@ const pages = `
         with:
           ref: ${expressionStart}{ github.sha }}
           persist-credentials: false
-      - run: pnpm install
+      - run: bun install
     if [[ "$DISPATCH_REF" != "refs/heads/dev" ]]; then exit 1; fi
     if [[ "$DISPATCH_REF" != "refs/heads/main" ]]; then exit 1; fi
     [[ "$SOURCE_REF" =~ ^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$ ]]
@@ -52,11 +52,11 @@ const release = `
 const releasePrepare = `
     if: github.ref == 'refs/heads/dev'
     test "$EXPECTED_SOURCE_SHA" = "$ACTUAL_SOURCE_SHA"
-    node scripts/push-expected-ref.mjs origin HEAD refs/heads/dev "$EXPECTED_SOURCE_SHA"
+    bun scripts/push-expected-ref.mjs origin HEAD refs/heads/dev "$EXPECTED_SOURCE_SHA"
 `;
 const dependencyCandidate = `
     if: github.ref == 'refs/heads/dev'
-    node scripts/push-expected-ref.mjs origin "$EXPECTED_CANDIDATE_SHA" refs/heads/dev "$EXPECTED_SOURCE_SHA"
+    bun scripts/push-expected-ref.mjs origin "$EXPECTED_CANDIDATE_SHA" refs/heads/dev "$EXPECTED_SOURCE_SHA"
     gh workflow run promote.yml --repo "$GITHUB_REPOSITORY" --ref dev
     gh workflow run ci.yml --repo "$GH_REPO" --ref dev
 `;
@@ -64,7 +64,7 @@ const releasePlan = `
     if: github.ref == 'refs/heads/dev'
 permissions:
   contents: read
-      - run: pnpm release:dry-run -- --output report.json
+      - run: bun run release:dry-run -- --output report.json
       - uses: actions/upload-artifact@0123456789012345678901234567890123456789
 `;
 const promote = `
@@ -83,7 +83,7 @@ const promote = `
         if: steps.stale.outputs.stale != 'true'
           gh api "repos/$GH_REPO/commits/$EXPECTED_SHA/check-runs?per_page=100" > checks.json
           gh pr view "$PR_NUMBER" --json body > promotion-current-body.md
-          node scripts/render-promotion-report.mjs base head risk.json checks.json release.json promotion-current-body.md report.md
+          bun scripts/render-promotion-report.mjs base head risk.json checks.json release.json promotion-current-body.md report.md
           gh pr edit "$PR_NUMBER" --repo "$GH_REPO" --body-file "$report_file"
       - name: Classify risk from commits and changed paths
         if: steps.stale.outputs.stale != 'true'
@@ -106,11 +106,11 @@ const versionedPages = `${pages}
     DOCS_ARCHIVE_PATH: versioned-docs/docs-site-${expressionStart}{ needs.build.outputs.selected_ref }}.tar.gz
     if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*) ]]; then exit 1; fi
     git fetch --no-tags origin "refs/tags/$TAG:refs/tags/$TAG"
-    node scripts/docs/reconcile-versioned-docs-asset.mjs
+    bun scripts/docs/reconcile-versioned-docs-asset.mjs
   compose-site:
     if: needs.compose-site.result == 'success'
-    run: node scripts/docs/versioned-site.mjs compose
-    run: node scripts/docs/versioned-site.mjs plan --releases release-inventory.json --limit 5
+    run: bun scripts/docs/versioned-site.mjs compose
+    run: bun scripts/docs/versioned-site.mjs plan --releases release-inventory.json --limit 5
 `;
 function policies(overrides = {}) {
   return inspectTrustedCheckoutPolicies({
@@ -336,7 +336,7 @@ test('roadmap issue resume dispatch is bounded and Actions write stays apply-sco
   );
 
   const missingResume = issueSync.replace(
-    'LATEST_DEV_SHA="$latest_dev_sha" node scripts/roadmap/resume-stale-issue-sync.mjs',
+    'LATEST_DEV_SHA="$latest_dev_sha" bun scripts/roadmap/resume-stale-issue-sync.mjs',
     'echo stale'
   );
   assert.ok(

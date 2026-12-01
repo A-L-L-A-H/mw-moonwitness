@@ -88,11 +88,11 @@ test('checked-in support ledger covers every declared platform runtime', async (
       'utf8'
     )
   );
-  const reviews = evaluateRuntimeSupportReviews(ledger, '2026-10-14T00:00:00.000Z');
+  const reviews = evaluateRuntimeSupportReviews(ledger, '2026-12-01T00:00:00.000Z');
 
   assert.deepEqual(
     reviews.map(({ id }) => id),
-    ['node', 'pnpm', 'postgresql', 'playwright', 'ubuntu-runner']
+    ['bun', 'nextjs', 'postgresql', 'playwright', 'ubuntu-runner']
   );
   assert.ok(reviews.every(({ owner, source, reviewStatus }) => owner && source && reviewStatus));
   assert.equal(reviews.find(({ id }) => id === 'ubuntu-runner')?.reviewBy, '2026-11-13');
@@ -245,7 +245,6 @@ test('audit summarizes paginated inventory and compares a prior baseline', () =>
         workflowRuns: { count: 5 },
       },
     },
-    nodeSchedule: { v22: { end: '2027-04-30' } },
     supportReviewPolicy,
   });
 
@@ -260,7 +259,7 @@ test('audit summarizes paginated inventory and compares a prior baseline', () =>
   });
   assert.equal(report.trends.artifactBytesDelta, 224);
   assert.equal(report.trends.workflowRunCountDelta, -2);
-  assert.equal(report.runtimeSupport.node.status, 'supported-on-audit-date');
+  assert.equal(report.runtimeSupport.bun.version, '1.4.5');
   assert.deepEqual(
     report.runtimeSupport.reviews.map(({ component, reviewStatus }) => ({
       component,
@@ -643,7 +642,6 @@ test('artifact byte totals stay unknown when returned rows omit size metadata', 
     workflowRuns: [],
     packages: { status: 'available', count: 0 },
     billing: { status: 'available', minutes_used: 0 },
-    nodeSchedule: { v22: { end: '2027-04-30' } },
     supportReviewPolicy,
   });
 
@@ -750,26 +748,8 @@ test('summary distinguishes partial inventories from zero and unavailable cleanu
   assert.doesNotMatch(incompleteSizes, /null bytes/u);
 });
 
-test('scheduled audit reports partial coverage but recovers incidents only after a complete report', async () => {
+test('no scheduled platform audit is configured in this checkout', async () => {
   const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const workflow = await readFile(
-    path.join(repositoryRoot, '.github/workflows/platform-audit.yml'),
-    'utf8'
-  );
-  assert.match(workflow, /outputs:\s+status:\s+\$\{\{\s*steps\.generate\.outputs\.status\s*\}\}/u);
-  assert.match(workflow, /echo "status=\$status" >> "\$GITHUB_OUTPUT"/u);
-  assert.match(workflow, /steps\.generate\.outputs\.status != 'complete'/u);
-  assert.ok(
-    workflow.indexOf('name: Upload audit baseline') <
-      workflow.indexOf('name: Require complete coverage for a successful audit'),
-    'partial reports must be retained before the audit fails closed'
-  );
-  assert.match(
-    workflow,
-    /needs\.audit\.result == 'failure' \|\| needs\.audit\.outputs\.status == 'partial'/u
-  );
-  assert.match(
-    workflow,
-    /needs\.audit\.result == 'success' && needs\.audit\.outputs\.status == 'complete'/u
-  );
+  const workflows = await readdir(path.join(repositoryRoot, '.github/workflows'));
+  assert.equal(workflows.includes('platform-audit.yml'), false);
 });

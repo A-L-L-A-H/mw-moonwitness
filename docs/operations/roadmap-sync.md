@@ -6,12 +6,12 @@ This runbook covers the read-only roadmap issue audit and bounded manual recover
 
 The `Roadmap issue sync` workflow defines push, daily schedule, and manual plan triggers and runs `scripts/roadmap/audit-issues.mjs` before lifecycle collection and the issue plan. Push-triggered hosted runs have been observed. The workflow is also present on the default branch (`roadmap-issue-plan.yml`, blob `687d4707e6ef9d3f46dead451cf809fcd1eb3e39` on `main`) with `schedule: - cron: '13 9 * * *'`, so scheduled runs are eligible from `main`; the `main` copy trails `dev` until the promotion PR merges. Run conclusions and per-step conclusions for this workflow are readable without authentication, so a scheduled or push outcome can be classified from the public Actions API; only log bodies and uploaded artifacts need `actions: read`. The plan job has `issues: read`; it removes the temporary report when it exits. The summary reports counts for missing, duplicate, orphan, stale-source, stale-milestone, broken generated-link, malformed-block, metadata drift, and lifecycle state drift. The report deliberately excludes issue bodies, comments, assignees, and human notes.
 
-For a local run, use a read-only token for private repositories. Public repositories can use anonymous reads. Pass the script flags directly; with pnpm a `--` separator is forwarded as a literal argument and the audit rejects it as an unknown option:
+For a local run, use a read-only token for private repositories. Public repositories can use anonymous reads. Pass the script flags directly; with bun run a `--` separator is forwarded as a literal argument and the audit rejects it as an unknown option:
 
 ```powershell
 $env:GITHUB_REPOSITORY = 'owner/repository'
 $env:GITHUB_REPOSITORY_ID = '123456789'
-pnpm roadmap:issues:audit --quiet
+bun run roadmap:issues:audit --quiet
 ```
 
 For a private repository, provide `GITHUB_TOKEN` through the caller's existing secure shell/workflow credential setup with read-only Issues access; this example does not overwrite or clear existing credentials. The full JSON report can be written inside the checkout with `--output .roadmap-issue-audit.json`; that path is ignored by Git. Keep the file private if issue IDs or internal repository metadata are sensitive. The command reads all open and closed issues, milestones, and labels with bounded GET retries. It never calls an issue write endpoint. A permission, response-shape, or rate-limit error is a failed audit, not a clean report.
@@ -37,8 +37,8 @@ Orphan triage is an explicit recommendation; the auditor does not add a label or
 First validate the source index and inspect a read-only plan at the exact checkout SHA:
 
 ```powershell
-pnpm automation:check:roadmap
-pnpm roadmap:issues:plan --quiet --task-ids M11.01,M11.02
+bun run automation:check:roadmap
+bun run roadmap:issues:plan --quiet --task-ids M11.01,M11.02
 ```
 
 Use the Actions workflow for writes so the token remains scoped to `issues: write`. Apply is available only on `dev`, requires `apply=true` and explicit Task IDs, and is limited to five tasks per run:

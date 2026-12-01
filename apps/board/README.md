@@ -7,13 +7,13 @@
 From the repository root:
 
 ```sh
-pnpm install
-pnpm dev:board
+bun run install
+bun run dev:board
 ```
 
 The web app runs at `http://localhost:5173`. The API is a separate workspace app and must also be running for sign-in and Board data. Configure `DATABASE_URL` and start PostgreSQL/API using the repository [quickstart](../../docs/guide/tutorials/quickstart.md); the API does not create a missing PostgreSQL database for you.
 
-To run both apps together, use `pnpm dev`. Set `NEXT_PUBLIC_API_URL` only when the API is hosted on a different origin; in the normal local and production setup, Next.js forwards API requests to the configured API target.
+To run both apps together, use `bun run dev`. Set `NEXT_PUBLIC_API_URL` only when the API is hosted on a different origin; in the normal local and production setup, Next.js forwards API requests to the configured API target.
 
 ## Routes
 
@@ -37,7 +37,7 @@ Use `@moonwitness/assets` for canonical brand marks, SVG icons, illustrations, f
 Run the shared-UI gate at any time:
 
 ```sh
-pnpm board:ui:check
+bun run board:ui:check
 ```
 
 The same check runs before push and in quality CI. It reports the file and line, a shared replacement, and the command to rerun when it finds native controls or an internal `@moonwitness/ui/dist` import.
@@ -45,10 +45,10 @@ The same check runs before push and in quality CI. It reports the file and line,
 ## Build and deployment
 
 ```sh
-pnpm --filter @moonwitness/board typecheck
-pnpm --filter @moonwitness/board build
-pnpm --filter @moonwitness/board start
-pnpm board:budget
+bun --filter @moonwitness/board typecheck
+bun --filter @moonwitness/board build
+bun --filter @moonwitness/board start
+bun run board:budget
 ```
 
 The production image runs the standalone Next.js Node server on port `8080`. It forwards `/api`, `/auth`, `/jsonrpc`, `/health`, `/livez`, `/readyz`, `/metrics`, `/notifications`, and `/workflows` to the API service. Set `NEXT_PUBLIC_SITE_URL` to the canonical public origin before building the production image; the build uses it for homepage metadata, sitemap, and robots output.

@@ -186,7 +186,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       info: {
         title: 'Fastify Objection Knex - Enterprise ORM API',
         description:
-          'High-performance Node.js REST and JSON-RPC API built with @moonwitness/orm and Fastify.',
+          'High-performance Bun REST and JSON-RPC API built with @moonwitness/orm and Fastify.',
         version: '1.0.0',
       },
       servers: [{ url: 'http://localhost:3000', description: 'Local development' }],

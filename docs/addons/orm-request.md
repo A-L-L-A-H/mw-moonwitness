@@ -16,4 +16,4 @@ Three in-app notification templates cover submitted/approved/rejected states. Th
 
 The API installs this addon with the runtime addon set. Its manifest depends on `base`, `jobs`, `notification`, and `workflow`; addon dependency sorting determines install order. The Board uses the generated model view and menu metadata. The generic API exposes ordinary model CRUD and `/workflows/instances` for approval actions/history; no special request endpoint is required.
 
-Run `pnpm --filter @moonwitness/orm-request test` for the isolated addon contract, or `pnpm test:addon-conformance` for workspace-wide manifest, seed, and reinstall checks. The sample rows are safe demonstration data and can be edited without being overwritten on restart.
+Run `bun --filter @moonwitness/orm-request test` for the isolated addon contract, or `bun run test:addon-conformance` for workspace-wide manifest, seed, and reinstall checks. The sample rows are safe demonstration data and can be edited without being overwritten on restart.

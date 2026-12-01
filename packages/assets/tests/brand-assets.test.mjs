@@ -314,9 +314,9 @@ test('package exports only framework-independent static assets', async () => {
   }
 });
 
-test('pnpm package tarball contains every public manifest asset and export target', async () => {
+test('bun run package tarball contains every public manifest asset and export target', async () => {
   const packed = JSON.parse(
-    execSync('pnpm pack --dry-run --json', { cwd: packageRoot, encoding: 'utf8' })
+    execSync('bun pm pack --dry-run --json', { cwd: packageRoot, encoding: 'utf8' })
   );
   const packedPaths = new Set(packed.files.map(({ path }) => path));
   const packageJson = JSON.parse(await readFile(resolve(packageRoot, 'package.json'), 'utf8'));

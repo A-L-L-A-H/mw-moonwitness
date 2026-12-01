@@ -35,7 +35,7 @@ export function findBoardUiViolations(source, file = 'apps/board/src/fixture.tsx
       report(
         node.tagName,
         `raw JSX <${node.tagName.text}> is not allowed`,
-        `use ${replacements[node.tagName.text]}; then run pnpm board:ui:check`
+        `use ${replacements[node.tagName.text]}; then run bun run board:ui:check`
       );
     }
     if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
@@ -48,7 +48,7 @@ export function findBoardUiViolations(source, file = 'apps/board/src/fixture.tsx
         report(
           specifier,
           'internal @moonwitness/ui dist import is not allowed',
-          'use the public @moonwitness/ui subpath; then run pnpm board:ui:check'
+          'use the public @moonwitness/ui subpath; then run bun run board:ui:check'
         );
       }
     }
@@ -66,7 +66,7 @@ export function findBoardUiViolations(source, file = 'apps/board/src/fixture.tsx
         report(
           argument,
           'internal @moonwitness/ui dist import is not allowed',
-          'use the public @moonwitness/ui subpath; then run pnpm board:ui:check'
+          'use the public @moonwitness/ui subpath; then run bun run board:ui:check'
         );
       }
     }
@@ -100,7 +100,7 @@ async function main() {
     console.error(`Board shared UI check failed with ${violations.length} violation(s):`);
     for (const violation of violations) console.error(`  ${violation}`);
     console.error(
-      'Fix: replace native controls with shared UI components and import only public package subpaths. Recheck with `pnpm board:ui:check`.'
+      'Fix: replace native controls with shared UI components and import only public package subpaths. Recheck with `bun run board:ui:check`.'
     );
     process.exitCode = 1;
     return;

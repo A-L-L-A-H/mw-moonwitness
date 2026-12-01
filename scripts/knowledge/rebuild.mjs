@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 import { lstat, mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
@@ -12,7 +12,7 @@ import {
 } from '../../packages/corpus/dist/index.js';
 
 const usage =
-  'Usage: node scripts/knowledge/rebuild.mjs --root <local-source-root> --output <empty-output-directory>';
+  'Usage: bun scripts/knowledge/rebuild.mjs --root <local-source-root> --output <empty-output-directory>';
 const sourceDefinitions = [
   {
     kind: 'quran-passage',

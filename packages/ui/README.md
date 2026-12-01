@@ -101,8 +101,8 @@ Use real product copy and data on production pages. Dashboard percentage trends 
 
 ## Checks
 
-- `pnpm board:ui:check` enforces shared native controls and public package paths across Home and Board. It catches structural rules, not subjective visual quality.
-- `pnpm test:ui`, `pnpm test:assets`, and the existing UI Catalog screenshot tests check reusable behavior and generated sources.
+- `bun run board:ui:check` enforces shared native controls and public package paths across Home and Board. It catches structural rules, not subjective visual quality.
+- `bun run test:ui`, `bun run test:assets`, and the existing UI Catalog screenshot tests check reusable behavior and generated sources.
 - Visual acceptance uses reviewed screenshots and responsive specimens. The same deterministically rendered catalog examples are the visual regression surface.
 
 See [`TOKENS.md`](./TOKENS.md) for semantic token values, theme behavior, typography, and contrast targets. See repository [`todo-ui.md`](../../todo-ui.md) for the phased execution checklist and its current evidence.

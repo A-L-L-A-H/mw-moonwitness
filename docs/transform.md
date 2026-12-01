@@ -153,7 +153,7 @@ Setelah kontrol dasar berpindah, rapikan shell dan pola Board berdasarkan refere
 
 ## 7. Gate aturan UI yang sederhana
 
-Gunakan satu command manual dan otomatis: **`pnpm board:ui:check`**.
+Gunakan satu command manual dan otomatis: **`bun run board:ui:check`**.
 
 Selama migrasi, checker melaporkan kontrol lama dan mencegah penambahan baru. Jangan menjadikan baseline count sebagai aturan permanen—perhitungan jumlah per file saat ini bisa melewatkan pertukaran kontrol di file yang sama.
 
@@ -200,7 +200,7 @@ Penerimaan diuji per fase:
 6. Ganti Docker/runtime/CI/E2E serta Same-origin API proxy.
 7. Terapkan visual system ke homepage dan Board.
 8. Migrasikan kontrol lama dan tabel ke package UI.
-9. Perketat `pnpm board:ui:check`, buang baseline/alat sementara, dan jalankan verifikasi penuh.
+9. Perketat `bun run board:ui:check`, buang baseline/alat sementara, dan jalankan verifikasi penuh.
 
 ## Asumsi yang dikunci
 

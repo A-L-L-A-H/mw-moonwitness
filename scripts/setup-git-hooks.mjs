@@ -5,7 +5,7 @@ const result = spawnSync('git', ['config', 'core.hooksPath', '.githooks'], {
 });
 if (result.status !== 0) {
   console.error(
-    'Could not configure Git to use the repository pre-push hook. Run `pnpm hooks:install` from the repository root.'
+    'Could not configure Git to use the repository pre-push hook. Run `bun run hooks:install` from the repository root.'
   );
   process.exit(result.status ?? 1);
 }

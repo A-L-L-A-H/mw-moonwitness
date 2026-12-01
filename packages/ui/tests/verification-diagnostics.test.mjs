@@ -23,7 +23,7 @@ test('does not include unsafe error text or allow annotation injection', () => {
   assert.throws(() => renderPackageVerificationAnnotation('untrusted phase', 1), /Unknown/u);
 });
 
-test('extracts only a pnpm error identifier from package-manager stderr', () => {
+test('extracts only a bun run error identifier from package-manager stderr', () => {
   assert.equal(
     extractPackageVerificationErrorCode({
       code: 1,
@@ -35,7 +35,7 @@ test('extracts only a pnpm error identifier from package-manager stderr', () => 
   assert.equal(extractPackageVerificationErrorCode('untrusted error'), undefined);
 });
 
-test('extracts safe pnpm identifiers written to stdout without exposing adjacent content', () => {
+test('extracts safe bun run identifiers written to stdout without exposing adjacent content', () => {
   assert.equal(
     extractPackageVerificationErrorCode({
       code: 1,

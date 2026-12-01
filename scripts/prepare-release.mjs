@@ -277,20 +277,20 @@ async function main(args) {
   if (apply && preparation.files.length) {
     for (const file of preparation.files)
       await writeFile(path.join(repositoryRoot, file.path), file.contents, 'utf8');
-    execFileSync('pnpm', ['install', '--frozen-lockfile'], {
+    execFileSync('bun', ['install', '--frozen-lockfile'], {
       cwd: repositoryRoot,
       stdio: 'inherit',
     });
-    execFileSync('pnpm', ['docs:generate'], { cwd: repositoryRoot, stdio: 'inherit' });
-    execFileSync('pnpm', ['release:check', `v${preparation.version}`], {
+    execFileSync('bun', ['run', 'docs:generate'], { cwd: repositoryRoot, stdio: 'inherit' });
+    execFileSync('bun', ['run', 'release:check', `v${preparation.version}`], {
       cwd: repositoryRoot,
       stdio: 'inherit',
     });
-    execFileSync('pnpm', ['docs:check'], { cwd: repositoryRoot, stdio: 'inherit' });
+    execFileSync('bun', ['run', 'docs:check'], { cwd: repositoryRoot, stdio: 'inherit' });
     execFileSync(
-      'pnpm',
+      'bun',
       [
-        'exec',
+        'x',
         'prettier',
         '--write',
         'package.json',
@@ -301,12 +301,12 @@ async function main(args) {
       ],
       { cwd: repositoryRoot, stdio: 'inherit' }
     );
-    execFileSync('pnpm', ['release:check', `v${preparation.version}`], {
+    execFileSync('bun', ['run', 'release:check', `v${preparation.version}`], {
       cwd: repositoryRoot,
       stdio: 'inherit',
     });
-    execFileSync('pnpm', ['docs:check'], { cwd: repositoryRoot, stdio: 'inherit' });
-    execFileSync('pnpm', ['format:check'], { cwd: repositoryRoot, stdio: 'inherit' });
+    execFileSync('bun', ['run', 'docs:check'], { cwd: repositoryRoot, stdio: 'inherit' });
+    execFileSync('bun', ['run', 'format:check'], { cwd: repositoryRoot, stdio: 'inherit' });
     preparation.writesPerformed = true;
     preparation.generatedDocs = true;
   }

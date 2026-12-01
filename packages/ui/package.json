@@ -5,9 +5,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "engines": {
-    "node": ">=20"
-  },
   "type": "module",
   "license": "ISC",
   "sideEffects": [
@@ -164,8 +161,8 @@
     "./styles/tokens.css": "./src/styles/tokens.css"
   },
   "scripts": {
-    "build": "node scripts/generate-icons.mjs && tsc",
-    "test": "pnpm build && node --test tests/*.test.mjs"
+    "build": "bun scripts/generate-icons.mjs && tsc",
+    "test": "bun run build && bun test tests/*.test.mjs"
   },
   "peerDependencies": {
     "cmdk": ">=1.1.1",

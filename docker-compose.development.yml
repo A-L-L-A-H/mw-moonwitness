@@ -4,7 +4,7 @@ services:
     build:
       context: .
       target: build
-    command: ['pnpm', '--filter', '@moonwitness/api', 'dev']
+    command: ['bun', '--filter', '@moonwitness/api', 'dev']
     environment:
       NODE_ENV: development
       API_HOST: 0.0.0.0
@@ -38,7 +38,7 @@ services:
       test:
         [
           CMD,
-          node,
+          bun,
           -e,
           "fetch('http://127.0.0.1:3000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
         ]
@@ -50,7 +50,7 @@ services:
     build:
       context: .
       target: build
-    command: ['pnpm', '--filter', '@moonwitness/board', 'dev']
+    command: ['bun', '--filter', '@moonwitness/board', 'dev']
     environment:
       BOARD_API_TARGET: http://api:3000
     ports: ['127.0.0.1:5173:5173']
@@ -60,7 +60,7 @@ services:
     build:
       context: .
       target: build
-    command: ['pnpm', '--filter', '@moonwitness/api', 'jobs:outbox']
+    command: ['bun', '--filter', '@moonwitness/api', 'jobs:outbox']
     environment:
       NODE_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/moonwitness_db
@@ -89,7 +89,7 @@ services:
     build:
       context: .
       target: build
-    command: ['pnpm', '--filter', '@moonwitness/api', 'jobs:worker']
+    command: ['bun', '--filter', '@moonwitness/api', 'jobs:worker']
     environment:
       NODE_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/moonwitness_db
@@ -114,7 +114,7 @@ services:
     build:
       context: .
       target: build
-    command: ['pnpm', '--filter', '@moonwitness/api', 'jobs:scheduler']
+    command: ['bun', '--filter', '@moonwitness/api', 'jobs:scheduler']
     environment:
       NODE_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/moonwitness_db

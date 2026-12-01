@@ -8,7 +8,7 @@ import { resolvePackageManager } from './package-manager.mjs';
 const repositoryRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const packageManager = resolvePackageManager();
 if (!packageManager) {
-  stderr.write('Run the visual browser matrix through pnpm.\n');
+  stderr.write('Run the visual browser matrix through bun run.\n');
   exit(2);
 }
 

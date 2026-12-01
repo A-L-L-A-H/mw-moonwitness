@@ -83,7 +83,7 @@ services:
 
   jobs-worker:
     image: moonwitness-api:prd
-    command: ['node', 'dist/commands/jobs-worker.js']
+    command: ['bun', 'dist/commands/jobs-worker.js']
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
@@ -93,7 +93,7 @@ services:
 
   jobs-scheduler:
     image: moonwitness-api:prd
-    command: ['node', 'dist/commands/jobs-scheduler.js']
+    command: ['bun', 'dist/commands/jobs-scheduler.js']
     restart: unless-stopped
     init: true
     stop_grace_period: 30s
@@ -103,7 +103,7 @@ services:
 
   outbox-worker:
     image: moonwitness-api:prd
-    command: ['node', 'dist/commands/outbox-worker.js']
+    command: ['bun', 'dist/commands/outbox-worker.js']
     restart: unless-stopped
     init: true
     stop_grace_period: 2m

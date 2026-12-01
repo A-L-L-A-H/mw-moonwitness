@@ -2,8 +2,8 @@
 
 **Pembaca:** pengembang package addon. **Prasyarat:** pahami TypeScript, `@moonwitness/orm`, dan
 [kontrak kompatibilitas](../../engineering/compatibility.md). **Verifikasi:** jalankan
-`pnpm --filter @moonwitness/orm test`, `pnpm --filter @moonwitness/orm-base test`, dan
-`pnpm test:addon-conformance`; hasilnya harus exit code 0.
+`bun --filter @moonwitness/orm test`, `bun --filter @moonwitness/orm-base test`, dan
+`bun run test:addon-conformance`; hasilnya harus exit code 0.
 
 ## Deklarasikan model dan manifest
 
@@ -12,7 +12,7 @@ public export package. Gunakan nama model stabil seperti `sales.order`, stable e
 relasi metadata, views dan menus sesuai kebutuhan. Manifest version harus `major.minor.patch` dan
 dependencies harus menyebut addon yang dipakai. Contoh executable yang sama dengan yang di-install
 oleh tes tersedia di [manifest addon contoh](../../../packages/orm/examples/sales/manifest.ts); verifikasi dengan
-`pnpm docs:examples:check`.
+`bun run docs:examples:check`.
 
 Contoh ini hanya deklarasi; addon baru belum terpasang di aplikasi. Untuk addon yang membutuhkan
 contoh record, tambahkan seed lengkap untuk model non-runtime dan pakai helper `seed(Order, id, ...)`.
@@ -38,7 +38,7 @@ Jangan import file `src`/`dist` internal dari package lain; hanya root exports y
 4. Tambahkan README addon yang menjelaskan audience, dependency, install, tests, dan perubahan versi.
 5. Perbarui model reference hasil generator ketika M6.02 tersedia.
 
-Suite `pnpm test:addon-conformance` menginstall semua manifest runtime dalam database sementara,
+Suite `bun run test:addon-conformance` menginstall semua manifest runtime dalam database sementara,
 memeriksa public exports, dependency closure, views/menu, external ID unik dan namespaced, lalu
 mengulang install untuk membuktikan idempotensi serta pelestarian edit. Addon provider-only boleh
 memiliki `models: []`; jangan menambah record demo palsu hanya agar lolos pemeriksaan. API negative

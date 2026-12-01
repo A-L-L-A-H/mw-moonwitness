@@ -127,7 +127,7 @@ async function main() {
   const format = formatIndex >= 0 ? args[formatIndex + 1] : 'markdown';
   if (args.includes('--help')) {
     process.stdout.write(
-      'Usage: pnpm roadmap:progress [--lifecycle-snapshot <file>] [--format markdown|json] [--output <file>]\n'
+      'Usage: bun run roadmap:progress [--lifecycle-snapshot <file>] [--format markdown|json] [--output <file>]\n'
     );
     return;
   }

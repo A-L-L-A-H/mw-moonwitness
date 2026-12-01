@@ -1,12 +1,11 @@
-FROM node:22-bookworm-slim AS build
+FROM oven/bun:1.4.5-debian AS build
 
+USER root
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends python3 make g++ \
-    && rm -rf /var/lib/apt/lists/* \
-    && corepack enable \
-    && corepack prepare pnpm@11 --activate
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /workspace
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json bun.lock bunfig.toml ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/docs/package.json ./apps/docs/package.json
 COPY apps/board/package.json ./apps/board/package.json
@@ -32,16 +31,13 @@ COPY packages/research/package.json ./packages/research/package.json
 COPY packages/types/package.json ./packages/types/package.json
 COPY packages/ui/package.json ./packages/ui/package.json
 COPY packages/orm-workflow/package.json ./packages/orm-workflow/package.json
-RUN --mount=type=cache,id=moonwitness-pnpm-store,target=/root/.local/share/pnpm/store/v11 \
-    pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=moonwitness-bun-install-cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile
 COPY . .
-RUN pnpm build
+RUN bun run build
 
-FROM build AS api-deploy
-RUN pnpm --filter @moonwitness/api deploy --prod --legacy /deploy/api \
-    && node scripts/prepare-api-runtime-assets.mjs /deploy/api
-
-FROM node:22-bookworm-slim AS runtime
+FROM oven/bun:1.4.5-debian AS runtime
+USER root
 ENV NODE_ENV=production \
     API_HOST=0.0.0.0 \
     API_PORT=3000 \
@@ -50,36 +46,36 @@ ENV NODE_ENV=production \
 RUN apt-get update \
     && apt-get upgrade --yes \
     && apt-get install --yes --no-install-recommends ffmpeg \
-    && rm -rf /var/lib/apt/lists/*
-WORKDIR /app
-COPY --from=api-deploy --chown=node:node /deploy/api ./
-RUN mkdir -p /var/lib/moonwitness/attachments && chown node:node /var/lib/moonwitness/attachments
-COPY --from=build --chown=node:node /workspace/corpus ./corpus
-ENV MOONWITNESS_CORPUS_ROOT=/app/corpus
-USER node
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /var/lib/moonwitness/attachments \
+    && chown bun:bun /var/lib/moonwitness/attachments
+WORKDIR /workspace
+COPY --from=build --chown=bun:bun /workspace /workspace
+ENV MOONWITNESS_CORPUS_ROOT=/workspace/corpus
+USER bun
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:3000/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
-CMD ["node", "dist/server.js"]
+  CMD bun -e "fetch('http://127.0.0.1:3000/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+CMD ["bun", "apps/api/dist/server.js"]
 
 FROM build AS board-build
 ARG NEXT_PUBLIC_SITE_URL
 ENV BOARD_API_TARGET=http://api:3000 \
     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
-RUN pnpm --filter @moonwitness/board build \
-    && pnpm board:budget
+RUN bun --filter @moonwitness/board build \
+    && bun run board:budget
 
-FROM node:22-bookworm-slim AS board-runtime
+FROM oven/bun:1.4.5-debian AS board-runtime
+USER root
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=8080
 WORKDIR /app
-COPY --from=board-build --chown=node:node /workspace/apps/board/.next/standalone ./
-COPY --from=board-build --chown=node:node /workspace/apps/board/.next/static ./apps/board/.next/static
-COPY --from=board-build --chown=node:node /workspace/apps/board/public ./apps/board/public
-USER node
+COPY --from=board-build --chown=bun:bun /workspace/apps/board/.next/standalone ./
+COPY --from=board-build --chown=bun:bun /workspace/apps/board/.next/static ./apps/board/.next/static
+COPY --from=board-build --chown=bun:bun /workspace/apps/board/public ./apps/board/public
+USER bun
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:8080/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
-CMD ["node", "apps/board/server.js"]
-
+  CMD bun -e "fetch('http://127.0.0.1:8080/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+CMD ["bun", "apps/board/server.js"]
 
 FROM runtime AS api

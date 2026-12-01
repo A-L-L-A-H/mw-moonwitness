@@ -71,6 +71,6 @@ test('missing, duplicate, reversed, or inline markers fail without returning a r
 test('generated workspace summary is deterministic and lists scripts without command values', () => {
   const rendered = renderReadmeReference(metadata);
   assert.equal(rendered, renderReadmeReference(metadata));
-  assert.match(rendered, /`pnpm build`, `pnpm verify`/u);
+  assert.match(rendered, /`bun run build`, `bun run verify`/u);
   assert.equal(rendered.includes('private-command-value'), false);
 });

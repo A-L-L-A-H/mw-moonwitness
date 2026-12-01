@@ -9,7 +9,7 @@ test('collects external immutable refs with their version comments and ignores l
         path: '.github/workflows/ci.yml',
         content: [
           '      - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa # v7.0.1',
-          '      - uses: ./.github/actions/setup-pnpm',
+          '      - uses: ./.github/actions/setup-bun',
           '      - uses: actions/upload-artifact@v6',
         ].join('\n'),
       },

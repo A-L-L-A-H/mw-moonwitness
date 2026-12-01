@@ -298,7 +298,6 @@ export function buildPlatformAudit(input) {
     packages,
     billing,
     previous,
-    nodeSchedule,
     supportReviewPolicy,
     workflowArtifactRetention,
   } = input;
@@ -340,13 +339,10 @@ export function buildPlatformAudit(input) {
     const conclusion = run.conclusion ?? run.status ?? 'unknown';
     conclusions[conclusion] = (conclusions[conclusion] ?? 0) + 1;
   }
-  const nodeMajor = 'v22';
-  const nodeSupport = nodeSchedule?.[nodeMajor];
   const workflowPermissionStatus =
     workflowPermissions?.status ?? (workflowPermissions ? 'available' : 'unknown');
   const actionPermissionStatus =
     actionPermissions?.status ?? (actionPermissions ? 'available' : 'unknown');
-  const nodeEnd = nodeSupport?.end ? Date.parse(`${nodeSupport.end}T00:00:00Z`) : NaN;
   const cleanup =
     artifactInventory.status === 'available'
       ? { status: 'available', ...planArtifactCleanup(artifactRows, generatedAt) }
@@ -395,7 +391,7 @@ export function buildPlatformAudit(input) {
       retentionPolicy.status === 'compliant' &&
       packages?.status === 'available' &&
       billing?.status === 'available' &&
-      nodeSupport?.end
+      supportReviews.every((review) => review.reviewStatus === 'current')
         ? 'complete'
         : 'partial',
     generatedAt,
@@ -471,16 +467,10 @@ export function buildPlatformAudit(input) {
       },
     },
     runtimeSupport: {
-      node: {
-        major: 22,
-        scheduleSource: 'https://github.com/nodejs/Release/blob/main/schedule.json',
-        endOfLife: nodeSupport?.end ?? null,
-        status:
-          Number.isFinite(nodeEnd) && nodeEnd > generatedTime
-            ? 'supported-on-audit-date'
-            : nodeSupport?.end
-              ? 'end-of-life-on-or-before-audit-date'
-              : 'unknown',
+      bun: {
+        version: '1.4.5',
+        reviewStatus:
+          supportReviews.find((review) => review.id === 'bun')?.reviewStatus ?? 'unknown',
       },
       otherRuntimePolicy:
         'See docs/engineering/support-policy.md; compare each upstream schedule during monthly review.',
@@ -563,7 +553,7 @@ export function buildPlatformAudit(input) {
             `Runtime support review ${review.component} is ${review.reviewStatus}; owner: ${review.owner}; due: ${review.reviewBy}; source: ${review.source}.`
         ),
       'This command is read-only; cleanupPlan never performs deletion.',
-      'Only Node.js end-of-life is checked automatically; other runtime policy rows require maintainer review against upstream sources.',
+      'Runtime support is based on dated maintainer reviews against upstream sources.',
     ],
   };
 }
@@ -717,14 +707,6 @@ function findRateLimitReason(...sources) {
     ?.reason;
 }
 
-async function fetchNodeSchedule() {
-  const response = await globalThis.fetch(
-    'https://raw.githubusercontent.com/nodejs/Release/main/schedule.json'
-  );
-  if (!response.ok) throw new Error(`Node release schedule returned HTTP ${response.status}.`);
-  return response.json();
-}
-
 function argumentValue(name) {
   const index = process.argv.indexOf(name);
   return index >= 0 ? process.argv[index + 1] : undefined;
@@ -803,7 +785,6 @@ async function main() {
       : { status: 'unknown', reason: 'Repository owner type is unavailable.' };
     billing = await readOptionalApi(`repos/${repo}/actions/billing/usage`);
   }
-  const nodeSchedule = await fetchNodeSchedule().catch(() => null);
   const previousPath = argumentValue('--previous');
   const outputPath = argumentValue('--output');
   const previous = previousPath
@@ -823,14 +804,9 @@ async function main() {
     packages,
     billing,
     previous,
-    nodeSchedule,
     supportReviewPolicy,
     workflowArtifactRetention,
   });
-  if (nodeSchedule === null) {
-    audit.runtimeSupport.node.status = 'unknown';
-    audit.limitations.push('Official Node.js release schedule could not be fetched.');
-  }
   const output = `${JSON.stringify(audit, null, 2)}\n`;
   if (outputPath) await writeFile(path.resolve(outputPath), output, 'utf8');
   process.stdout.write(output);

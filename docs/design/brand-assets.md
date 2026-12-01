@@ -13,8 +13,8 @@ Use relative links to that directory from documentation pages: this preserves
 the repository-name base path on GitHub Pages without hardcoded root URLs.
 
 Regenerate after changing package assets or tokens with
-`pnpm assets:export:docs`; CI runs `pnpm assets:check:docs` to reject missing,
-stale, untracked, or modified exports. `pnpm assets:generate` also refreshes the
+`bun run assets:export:docs`; CI runs `bun run assets:check:docs` to reject missing,
+stale, untracked, or modified exports. `bun run assets:generate` also refreshes the
 static export after regenerating brand sources.
 
 ![MoonWitness brand banner](../assets/moonwitness/brand/readme-banner.svg)

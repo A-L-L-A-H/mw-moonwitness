@@ -18,7 +18,7 @@ const reportDirectory = path.join(root, 'test-results', 'junit');
 const packageManager = resolvePackageManager();
 if (!packageManager) {
   process.stderr.write(
-    'Run test:unit:ci through pnpm so the package manager can be resolved safely.\n'
+    'Run test:unit:ci through bun run so the package manager can be resolved safely.\n'
   );
   process.exit(2);
 }
@@ -89,7 +89,7 @@ function run(args, label) {
 run(['run', 'test:unit-runner-policy'], 'Unit runner CI ownership policy');
 run(['build'], 'Build');
 run(['run', 'test:whatsapp'], 'WhatsApp integration');
-run(['exec', 'node', '--test', 'scripts/roadmap/addon-conformance.test.mjs'], 'Addon conformance');
+run(['test', 'scripts/roadmap/addon-conformance.test.mjs'], 'Addon conformance');
 for (const check of unitRunnerChecks) {
   run(check.args, check.name);
 }

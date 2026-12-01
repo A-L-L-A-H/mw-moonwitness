@@ -74,7 +74,7 @@ export function renderReadmeReference(metadata) {
     }),
     '',
     `Root commands: ${Object.keys(metadata.scripts.root)
-      .map((name) => `\`pnpm ${cell(name)}\``)
+      .map((name) => `\`bun run ${cell(name)}\``)
       .join(', ')}.`,
     '',
     'Generated model, field, relation, access, environment-name, and endpoint references are in the [developer guide](docs/guide/index.md).',
@@ -96,7 +96,7 @@ export async function updateReadme({ check = false } = {}) {
   const next = replaceGeneratedReadmeBlock(readme, generatedBlock);
   if (check) {
     if (next !== readme)
-      throw new Error('README generated workspace block is stale; run pnpm readme:generate');
+      throw new Error('README generated workspace block is stale; run bun run readme:generate');
   } else {
     await writeFile(readmePath, next);
   }

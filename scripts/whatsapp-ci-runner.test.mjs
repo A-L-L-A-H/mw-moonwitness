@@ -15,14 +15,12 @@ describe('WhatsApp release gate integration', () => {
     assert.doesNotMatch(runner, /@moonwitness\/whatsapp/u);
     assert.match(rootPackage.scripts['test:whatsapp'], /tests\/whatsapp\.config\.test\.ts/u);
     assert.match(rootPackage.scripts['test:whatsapp'], /tests\/whatsapp\.routes\.test\.ts/u);
-    assert.match(rootPackage.scripts['test:unit:built'], /pnpm test:whatsapp/u);
+    assert.match(rootPackage.scripts['test:unit:built'], /bun run test:whatsapp/u);
     assert.ok(
-      rootPackage.scripts['test:unit:built'].indexOf('pnpm test:whatsapp') <
-        rootPackage.scripts['test:unit:built'].indexOf(
-          'pnpm --filter @moonwitness/api exec vitest run'
-        ),
+      rootPackage.scripts['test:unit:built'].indexOf('bun run test:whatsapp') <
+        rootPackage.scripts['test:unit:built'].indexOf('bun --filter @moonwitness/api test --'),
       'the WhatsApp suite must run before the broader API suite can fail early'
     );
-    assert.match(releaseWorkflow, /run: pnpm test:unit:built/u);
+    assert.match(releaseWorkflow, /run: bun run test:unit:built/u);
   });
 });

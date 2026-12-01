@@ -24,9 +24,9 @@ outbox rows in one database transaction. If the transaction fails, the new file 
 delete removes metadata transactionally and then removes the corresponding file; archive keeps the
 file so an authorized restore remains possible. Database and filesystem cannot share one atomic
 transaction: if deletion fails after the database commit, the orphaned object appears in the
-reconciliation report. Run `pnpm attachments:reconcile` for a read-only report. To delete candidates,
+reconciliation report. Run `bun run attachments:reconcile` for a read-only report. To delete candidates,
 provide an explicit age grace period, for example
-`pnpm attachments:reconcile -- --apply --older-than=2026-09-01T00:00:00.000Z`. Cleanup is bounded to
+`bun run attachments:reconcile -- --apply --older-than=2026-09-01T00:00:00.000Z`. Cleanup is bounded to
 1,000 stale, unreferenced UUID objects per run by default and can be tuned with `--limit=1..10000`.
 Apply mode rejects a future cutoff so a clock/date mistake cannot classify fresh uploads as stale.
 The directory is streamed rather than loaded into memory; fresh objects and objects referenced by

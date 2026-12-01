@@ -67,12 +67,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/setup-pnpm
+      - uses: ./.github/actions/setup-bun
         with:
-          node-version: '22'
-          pnpm-version: '11.17.0'
+          bun-version: '1.4.5'
+          bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
-        run: pnpm install --frozen-lockfile --no-runtime
+        run: bun install --frozen-lockfile
       - name: Verify workspace release version
         id: version
         env:
@@ -80,22 +80,59 @@ jobs:
         run: |
           version="$RELEASE_VERSION"
           if [[ "$version" != v* ]]; then version="v$version"; fi
-          pnpm release:check "$version"
+          bun run release:check "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Require the exact source commit to be verified by main CI
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --force origin refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main
+          for attempt in $(seq 1 60); do
+            runs="$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?branch=main&head_sha=$SOURCE_SHA&event=push&per_page=100")"
+            run="$(jq --arg sha "$SOURCE_SHA" '[.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main" and .event == "push")] | sort_by(.created_at, .run_attempt) | last // empty' <<< "$runs")"
+            if [[ -n "$run" ]]; then
+              run_id="$(jq -r '.id' <<< "$run")"
+              run_attempt="$(jq -r '.run_attempt' <<< "$run")"
+              if [[ "$(jq -r '.status' <<< "$run")" == "completed" ]]; then
+                if [[ "$(jq -r '.conclusion // ""' <<< "$run")" != "success" ]]; then
+                  echo "The newest main push CI run for $SOURCE_SHA did not succeed." >&2
+                  exit 1
+                fi
+                jobs="$(gh api "repos/$GH_REPO/actions/runs/$run_id/attempts/$run_attempt/jobs?per_page=100")"
+                if [[ "$(jq '[.jobs[] | select(.name == "ci-gate" and .conclusion == "success")] | length' <<< "$jobs")" != "1" ]]; then
+                  echo "The exact main push CI run has no successful ci-gate for $SOURCE_SHA." >&2
+                  exit 1
+                fi
+                echo "Verified exact main ci-gate for source SHA $SOURCE_SHA (run $run_id)."
+                exit 0
+              fi
+            fi
+            echo "Waiting for exact main ci-gate on $SOURCE_SHA (attempt $attempt/60)."
+            sleep 15
+          done
+          echo "Timed out waiting for a successful main ci-gate on $SOURCE_SHA." >&2
+          exit 1
+      # Tag releases already require the successful exact-SHA main ci-gate above.
+      # Keep full local verification for workflow_dispatch dry runs and branch refs.
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm lint
+        run: bun run lint
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm format:check
+        run: bun run format:check
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm typecheck
+        run: bun run typecheck
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm docs:check:built
+        run: bun run docs:check:built
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm --filter @moonwitness/board lint
+        run: bun --filter @moonwitness/board lint
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm test:unit:built
+        run: bun run test:unit:built
       - if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
-        run: pnpm test:integration:built
+        run: bun run test:integration:built
       - name: Build the release images once with immutable source metadata
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
@@ -233,7 +270,7 @@ jobs:
           EXPECTED_ARTIFACT_NAME: release-images-${{ github.sha }}
           EXPECTED_SOURCE_SHA: ${{ github.sha }}
           EXPECTED_RUN_ID: ${{ github.run_id }}
-        run: node scripts/verify-release-artifact-identity.mjs
+        run: bun scripts/verify-release-artifact-identity.mjs
       - name: Download the verified release bundle
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
@@ -277,7 +314,7 @@ jobs:
           EXPECTED_ARTIFACT_NAME: release-images-${{ github.sha }}
           EXPECTED_SOURCE_SHA: ${{ github.sha }}
           EXPECTED_RUN_ID: ${{ github.run_id }}
-        run: node scripts/verify-release-artifact-identity.mjs
+        run: bun scripts/verify-release-artifact-identity.mjs
       - name: Download the images produced and verified by the release gate
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
@@ -341,7 +378,7 @@ jobs:
         run: |
           set -euo pipefail
           stable_tags="$(gh api --paginate "repos/$GH_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')"
-          plan="$(printf '%s\n' "$stable_tags" | node scripts/release-latest-policy.mjs "$CANDIDATE_TAG")"
+          plan="$(printf '%s\n' "$stable_tags" | bun scripts/release-latest-policy.mjs "$CANDIDATE_TAG")"
           advance="$(jq -r '.advance' <<< "$plan")"
           reason="$(jq -r '.reason' <<< "$plan")"
           latest="$(jq -r '.latest // ""' <<< "$plan")"
@@ -361,7 +398,7 @@ jobs:
           RELEASE_VERSION: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          result="$(node scripts/publish-release-image.mjs)"
+          result="$(bun scripts/publish-release-image.mjs)"
           action="$(jq -r '.action' <<< "$result")"
           digest="$(jq -r '.digest' <<< "$result")"
           test -n "$digest"
@@ -377,7 +414,7 @@ jobs:
           RELEASE_VERSION: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          result="$(node scripts/publish-release-image.mjs)"
+          result="$(bun scripts/publish-release-image.mjs)"
           action="$(jq -r '.action' <<< "$result")"
           digest="$(jq -r '.digest' <<< "$result")"
           test -n "$digest"
@@ -428,7 +465,7 @@ jobs:
           GH_REPOSITORY: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
           UPDATE_LATEST: ${{ steps.latest_policy.outputs.advance || 'false' }}
-        run: node scripts/complete-github-release.mjs
+        run: bun scripts/complete-github-release.mjs
       - name: Advance stable API latest after release completion
         if: steps.latest_policy.outputs.advance == 'true'
         env:

@@ -30,7 +30,7 @@ describe('unit runner release ownership', () => {
     const jobNames = [...jobsBlock.matchAll(/^ {2}([a-z][\w-]+):\r?$/gmu)].map(([_, name]) => name);
     assert.deepEqual(jobNames, ['verify', 'attest-artifact', 'publish']);
     assert.match(workflow, /^name: Release\r?$/mu);
-    assert.match(jobsBlock, /run: pnpm test:unit:built/u);
+    assert.match(jobsBlock, /run: bun run test:unit:built/u);
     const unitBuilt = rootPackage.scripts['test:unit:built'];
     for (const { args } of unitRunnerChecks) {
       assert.ok(
@@ -43,7 +43,7 @@ describe('unit runner release ownership', () => {
   it('keeps the asset scripts split the way the checks expect', () => {
     assert.match(
       rootPackage.scripts['test:assets'],
-      /test:assets:source && pnpm assets:check:docs/u
+      /test:assets:source && bun run assets:check:docs/u
     );
     assert.match(rootPackage.scripts['test:assets:source'], /export-doc-assets\.test\.mjs/u);
   });

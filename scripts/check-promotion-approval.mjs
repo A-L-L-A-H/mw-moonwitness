@@ -5,7 +5,7 @@ import { codeownerLogins, hasFreshApproval } from './promotion-approval.mjs';
 const [headSha, reviewsPath] = process.argv.slice(2);
 if (!headSha || !reviewsPath) {
   process.stderr.write(
-    'Usage: node scripts/check-promotion-approval.mjs <head-sha> <reviews-json-file>\n'
+    'Usage: bun scripts/check-promotion-approval.mjs <head-sha> <reviews-json-file>\n'
   );
   process.exit(2);
 }

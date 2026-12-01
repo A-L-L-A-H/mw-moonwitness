@@ -142,7 +142,7 @@ async function main() {
   const [repository, workflow, tag, directory = 'release-images'] = process.argv.slice(2);
   if (!repository || !workflow || !tag)
     throw new Error(
-      'Usage: node scripts/verify-release-attestations.mjs <owner/repo> <owner/repo/.github/workflows/release.yml> <tag> [artifact-directory]'
+      'Usage: bun scripts/verify-release-attestations.mjs <owner/repo> <owner/repo/.github/workflows/release.yml> <tag> [artifact-directory]'
     );
   const plan = buildVerificationPlan({ repository, workflow, tag, directory });
   const manifest = JSON.parse(

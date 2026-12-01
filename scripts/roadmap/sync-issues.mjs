@@ -756,7 +756,7 @@ async function main() {
     throw new Error('--lifecycle-snapshot requires a repository-relative JSON file path.');
   if (process.argv.includes('--help')) {
     process.stdout.write(
-      'Usage: node scripts/roadmap/sync-issues.mjs [--quiet] [--output <path>] [--task-ids <id,id>] [--lifecycle-snapshot <path>] [--apply]\n' +
+      'Usage: bun scripts/roadmap/sync-issues.mjs [--quiet] [--output <path>] [--task-ids <id,id>] [--lifecycle-snapshot <path>] [--apply]\n' +
         `Apply requires an explicit selection of at most ${maximumApplyBatchSize} roadmap tasks. Lifecycle close transitions require a fresh exact-SHA snapshot.\n`
     );
     return;

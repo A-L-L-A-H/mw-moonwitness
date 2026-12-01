@@ -63,7 +63,7 @@ Simpan file deploy lokal sebagai `.env.production` (file tersebut diabaikan Git)
 
 ```powershell
 Copy-Item .env.production.example .env.production
-pnpm attachments:production-preflight
+bun run attachments:production-preflight
 docker compose --env-file .env.production -f docker-compose.yml -f docker-compose.production.yml config --quiet
 ```
 
@@ -96,8 +96,8 @@ Pemilik memutuskan legacy boleh ditinggalkan, sehingga **jangan jalankan migrato
 
 ```powershell
 $env:ATTACHMENT_STORAGE_DRIVER = 's3'
-pnpm attachments:migrate-to-s3
-pnpm attachments:migrate-to-s3 -- --limit=1000 --offset=0
+bun run attachments:migrate-to-s3
+bun run attachments:migrate-to-s3 -- --limit=1000 --offset=0
 ```
 
 Dry-run memverifikasi sumber dan objek tujuan menggunakan byte serta SHA-256. Status `ready_to_copy` berarti objek belum ada di tujuan dan dapat disalin. Status `already_verified` berarti tujuan sudah cocok. `source_missing`, `source_mismatch`, `destination_conflict`, atau `failed` harus diselesaikan sebelum cutover.
@@ -105,7 +105,7 @@ Dry-run memverifikasi sumber dan objek tujuan menggunakan byte serta SHA-256. St
 Setelah meninjau dry-run, hentikan sementara unggah, hard-delete, dan pengambilan media WhatsApp atau gunakan maintenance mode yang memberi jaminan setara. Jalankan batch apply, lanjutkan dengan `--offset` yang dilaporkan sebagai `nextOffset`, dan ulangi sampai semua referensi selesai:
 
 ```powershell
-pnpm attachments:migrate-to-s3 -- --apply --limit=1000 --offset=0
+bun run attachments:migrate-to-s3 -- --apply --limit=1000 --offset=0
 ```
 
 Perintah aman diulang: objek tujuan yang checksum-nya cocok dilaporkan `already_verified`; konten yang berbeda tidak ditimpa diam-diam. Simpan JSON output sebagai laporan cutover. Jika API berjalan dalam container, jalankan migrasi di container/job yang sama-sama memasang volume sumber lokal; path host yang tidak dipasang ke container tidak cukup.
@@ -119,14 +119,14 @@ Volume lokal pada overlay production sengaja read-only selama S3 aktif. Rollback
 Rekonsiliasi default bersifat read-only. Referensi kedua domain—lampiran umum dan pesan WhatsApp—dilindungi sebelum objek orphan dipertimbangkan.
 
 ```powershell
-pnpm attachments:reconcile
-pnpm attachments:reconcile -- --older-than=2026-10-01T00:00:00.000Z --limit=1000
+bun run attachments:reconcile
+bun run attachments:reconcile -- --older-than=2026-10-01T00:00:00.000Z --limit=1000
 ```
 
 Tinjau `missing`, `corrupt`, `unsupportedReferences`, `orphaned`, dan `scanTruncated`. `unsupportedReferences` mencatat key legacy/non-UUID yang sengaja tidak diperiksa pada object store aktif; cocokkan daftar itu dengan kebijakan retensi legacy. Jangan menjalankan penghapusan sampai semua pemilik key tercakup, grace period orphan disetujui, dan hasil dry-run diperiksa. `--apply` memerlukan cutoff eksplisit:
 
 ```powershell
-pnpm attachments:reconcile -- --apply --older-than=2026-10-01T00:00:00.000Z --limit=1000
+bun run attachments:reconcile -- --apply --older-than=2026-10-01T00:00:00.000Z --limit=1000
 ```
 
 > Cutoff adalah batas umur objek untuk cleanup; pertimbangkan request unggah yang tertunda dan perubahan referensi database sebelum menggunakannya.

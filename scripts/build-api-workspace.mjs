@@ -9,7 +9,7 @@ const repositoryRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const packageManager = resolvePackageManager();
 
 if (!packageManager) {
-  stderr.write('Run the workspace E2E suite through pnpm to build API dependencies.\n');
+  stderr.write('Run the workspace E2E suite through bun run to build API dependencies.\n');
   exit(2);
 }
 

@@ -283,7 +283,7 @@ async function main() {
   const outputPath = outputIndex >= 0 ? args[outputIndex + 1] : undefined;
   if (args.includes('--help')) {
     process.stdout.write(
-      'Usage: node scripts/roadmap/audit-issues.mjs [--quiet] [--output <repository-relative-file>]\n'
+      'Usage: bun scripts/roadmap/audit-issues.mjs [--quiet] [--output <repository-relative-file>]\n'
     );
     return;
   }

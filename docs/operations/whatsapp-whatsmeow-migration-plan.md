@@ -6,7 +6,7 @@ Replace the TypeScript Baileys transport in `apps/whatsapp` with a Go service us
 
 ## Architecture decisions
 
-- Keep the service boundary and HTTP health endpoint at `apps/whatsapp`; implement the process in Go so existing root `pnpm dev`, `pnpm start`, and Compose commands still start it.
+- Keep the service boundary and HTTP health endpoint at `apps/whatsapp`; implement the process in Go so existing root `bun run dev`, `bun run start`, and Compose commands still start it.
 - Keep the API as the only Board-facing/authenticated boundary. Continue using internal HTTP for account control, QR/status, inbound events, delivery receipts, and outbox claims/results.
 - Use whatsmeow's PostgreSQL SQL store for device identity and Signal/session material. Add an explicit account-to-device mapping and a single-process lease so two workers cannot own one linked device.
 - Existing Baileys auth material cannot be imported as a whatsmeow device. Keep it untouched until the new device is paired and verified; then offer a deliberate cleanup path. A new QR scan is expected.
@@ -75,7 +75,7 @@ Replace the TypeScript Baileys transport in `apps/whatsapp` with a Go service us
 
 ### 5. Workspace, Docker, and operations
 
-- [x] Keep root `pnpm dev`, `pnpm start`, and `pnpm start:built` launching API, Board, and WhatsApp together.
+- [x] Keep root `bun run dev`, `bun run start`, and `bun run start:built` launching API, Board, and WhatsApp together.
 - [x] Update workspace build/test scripts to build/test Go while retaining the package filter name expected by scripts.
 - [x] Build the non-root WhatsApp runtime image; inspect it reports `node` as runtime user and exposes port 3100 with its health command.
 - [x] Update development/production Compose, environment examples, and Docker build contexts.
@@ -90,7 +90,7 @@ Replace the TypeScript Baileys transport in `apps/whatsapp` with a Go service us
 - [x] Run Go race detector in Linux against the vendored module set.
 - [x] Complete the targeted Board WhatsApp E2E run against isolated `moonwitness_e2e` PostgreSQL (2/2 passed).
 - [x] Build `whatsapp-runtime` Docker target after vendoring Go modules so builder does not need Go proxy TLS access.
-- [x] Run `pnpm dev`; API, Board, and WhatsApp health checks passed and the fresh whatsmeow QR is visible on the authenticated Board page.
+- [x] Run `bun run dev`; API, Board, and WhatsApp health checks passed and the fresh whatsmeow QR is visible on the authenticated Board page.
 - [ ] Scan a fresh whatsmeow QR. The already-paired whatsmeow session was verified to survive service restart without another QR, but a fresh QR scan has not been repeated in this turn.
 - [x] Verify live text and image send only to the previously authorized test destination; inbound processing remains covered by mock tests because a second sender is unavailable.
 - [x] Verify Board inbox, status progression, retry, and company-scope paths with mocked browser flows and authenticated API route tests.
@@ -113,16 +113,16 @@ Replace the TypeScript Baileys transport in `apps/whatsapp` with a Go service us
 - A text message was queued from Board, initially exposed a worker payload-format mismatch, and was delivered after the worker learned to accept both object and JSON-string outbox payloads.
 - Fixed a startup migration loop: plaintext backfill now reads raw PostgreSQL bytes so encrypted ciphertext is skipped instead of being decrypted and re-encrypted on every startup.
 - Sent a small PNG through Board to the previously authorized test number. The outbox reached `sent`, and the Board media endpoint returned the image for rendering after the conversation refreshed.
-- Restarted the API, Board, and WhatsApp service through root `pnpm dev`; API `/readyz`, WhatsApp `/health`, the connected account, inbox, and sent text/image were verified afterward.
+- Restarted the API, Board, and WhatsApp service through root `bun run dev`; API `/readyz`, WhatsApp `/health`, the connected account, inbox, and sent text/image were verified afterward.
 - Remaining cutover gates: scan a fresh pairing QR, verify provider and backup encryption from operator/provider evidence, and retain Baileys data until those gates pass.
 
 ### Follow-up validation (2026-10-24)
 
-- Found and fixed the root `pnpm dev` launcher defect: the WhatsApp `run` action had been invoking `go ./cmd/whatsapp` instead of `go run ./cmd/whatsapp`.
+- Found and fixed the root `bun run dev` launcher defect: the WhatsApp `run` action had been invoking `go ./cmd/whatsapp` instead of `go run ./cmd/whatsapp`.
 - Local PostgreSQL's lib/pq connection default attempted SSL against a local server without TLS. Development now defaults SSL off only for known local PostgreSQL hosts when no `sslmode` was explicitly set; remote/production URLs and explicit SSL modes are unchanged.
-- Root `pnpm dev` now builds the UI package before launching the apps, avoiding stale `packages/ui/dist` exports on a clean checkout.
+- Root `bun run dev` now builds the UI package before launching the apps, avoiding stale `packages/ui/dist` exports on a clean checkout.
 - Go tests, `go vet`, WhatsApp API route tests (13), and the targeted Board login E2E (1) passed after the fixes.
-- A real `pnpm dev` startup exposed healthy API `/readyz`, Board (HTTP 200 after the UI build), and WhatsApp `/health`. The test WhatsApp account was placed into QR state through the authenticated API; manual QR scan and post-pair verification still require the user.
+- A real `bun run dev` startup exposed healthy API `/readyz`, Board (HTTP 200 after the UI build), and WhatsApp `/health`. The test WhatsApp account was placed into QR state through the authenticated API; manual QR scan and post-pair verification still require the user.
 - Signed in to the local Board as superadmin using the configured development password; the WhatsApp page displayed the new QR. The scan and post-pair checks remain a user handoff step.
 
 ## Completion criteria

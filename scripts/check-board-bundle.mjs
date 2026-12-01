@@ -13,7 +13,7 @@ export function parseNextClientManifest(source) {
   const match = source.match(/globalThis\.__RSC_MANIFEST\["[^"]+"\]\s*=\s*(\{[\s\S]*\});\s*$/u);
   if (!match)
     throw new Error(
-      'Next.js App Router client-reference manifest could not be read. Run `pnpm --filter @moonwitness/board build` first.'
+      'Next.js App Router client-reference manifest could not be read. Run `bun --filter @moonwitness/board build` first.'
     );
   const parsed = JSON.parse(match[1]);
   if (!parsed.entryJSFiles || !parsed.entryCSSFiles)

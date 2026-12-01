@@ -87,22 +87,19 @@ async function runPreflight(stage, command, args, commandEnv = env) {
 
 const packageManager = resolvePackageManager();
 if (!packageManager) {
-  stderr.write('Run test:e2e through pnpm so the package manager can be resolved safely.\n');
-  await writeE2EPreflightFailure(junitDirectory, 'pnpm-invocation', 2);
+  stderr.write('Run test:e2e through bun run so the package manager can be resolved safely.\n');
+  await writeE2EPreflightFailure(junitDirectory, 'bun run-invocation', 2);
   exit(2);
 }
 
-await runPreflight('flaky-policy', 'node', ['scripts/check-flaky-policy.mjs']);
+await runPreflight('flaky-policy', 'bun', ['scripts/check-flaky-policy.mjs']);
 // The Board web server serves apps/board/public, which is not checked in; without this
 // copy every /illustrations, /brand and /sounds request in the browser lane returns 404.
-await runPreflight('board-public-assets', 'node', ['scripts/copy-board-public-assets.mjs']);
+await runPreflight('board-public-assets', 'bun', ['scripts/copy-board-public-assets.mjs']);
 if (built) {
   stderr.write('Using the existing workspace build for Board E2E.\n');
 } else {
-  await runPreflight('build-api', 'node', [
-    'scripts/ci/build-workspace.mjs',
-    '@moonwitness/api...',
-  ]);
+  await runPreflight('build-api', 'bun', ['scripts/ci/build-workspace.mjs', '@moonwitness/api...']);
   await runPreflight(
     'build-ui',
     packageManager.command,
@@ -115,13 +112,7 @@ const e2ePassword = env.MW_E2E_SUPERADMIN_PASSWORD ?? 'e2e-only-password';
 await runPreflight(
   'reset-superadmin-password',
   packageManager.command,
-  [
-    ...packageManager.prefixArgs,
-    '--filter',
-    '@moonwitness/api',
-    'run',
-    'reset:superadmin-password',
-  ],
+  [...packageManager.prefixArgs, '--filter', '@moonwitness/api', 'reset:superadmin-password'],
   {
     ...env,
     DATABASE_URL: env.POSTGRES_TEST_URL,
@@ -138,7 +129,6 @@ await runPreflight(
     ...packageManager.prefixArgs,
     '--filter',
     '@moonwitness/api',
-    'exec',
     'tsx',
     'src/commands/seed-knowledge-e2e.ts',
   ],
@@ -154,7 +144,7 @@ const result = spawnSync(
   packageManager.command,
   [
     ...packageManager.prefixArgs,
-    'exec',
+    'x',
     'playwright',
     'test',
     '--config',

@@ -9,7 +9,7 @@ import test from 'node:test';
 import { prepareApiRuntimeAssets } from './prepare-api-runtime-assets.mjs';
 
 const dockerfile = readFileSync('Dockerfile', 'utf8');
-const installIndex = dockerfile.indexOf('pnpm install --frozen-lockfile');
+const installIndex = dockerfile.indexOf('bun install --frozen-lockfile');
 const copiedWorkspaceManifests = new Set(
   [...dockerfile.matchAll(/^COPY ((?:apps|packages)\/[^\s]+\/package\.json) /gmu)].map(
     ([, manifestPath]) => manifestPath.replaceAll('\\', '/')
@@ -37,14 +37,14 @@ test('production build copies every workspace manifest before frozen install', (
 test('native SQLite dependency build installs its compiler toolchain only in the build stage', () => {
   const buildStage = dockerfile.slice(
     0,
-    dockerfile.indexOf('\nFROM node:22-bookworm-slim AS runtime')
+    dockerfile.indexOf('\nFROM oven/bun:1.4.5-debian AS runtime')
   );
   assert.match(buildStage, /apt-get install --yes --no-install-recommends python3 make g\+\+/u);
   assert.match(buildStage, /rm -rf \/var\/lib\/apt\/lists\/\*/u);
   // The runtime image installs ffmpeg on purpose for video posters; the guarantee is that the
   // compiler toolchain used to build native SQLite stays in the build stage.
   const runtimeStages = dockerfile.slice(
-    dockerfile.indexOf('\nFROM node:22-bookworm-slim AS runtime')
+    dockerfile.indexOf('\nFROM oven/bun:1.4.5-debian AS runtime')
   );
   assert.doesNotMatch(runtimeStages, /apt-get install[^\n]*\bpython3\b/u);
   assert.doesNotMatch(runtimeStages, /apt-get install[^\n]*\bg\+\+\b/u);
@@ -53,7 +53,7 @@ test('native SQLite dependency build installs its compiler toolchain only in the
 
 test('runtime image applies current Debian security updates and removes apt indexes', () => {
   const runtimeStage = dockerfile.slice(
-    dockerfile.indexOf('\nFROM node:22-bookworm-slim AS runtime'),
+    dockerfile.indexOf('\nFROM oven/bun:1.4.5-debian AS runtime'),
     dockerfile.indexOf('\nFROM build AS board-build')
   );
 
@@ -61,36 +61,26 @@ test('runtime image applies current Debian security updates and removes apt inde
   assert.match(runtimeStage, /rm -rf \/var\/lib\/apt\/lists\/\*/u);
 });
 
-test('production image uses legacy deployment for the non-injected workspace layout', () => {
-  assert.match(dockerfile, /pnpm --filter @moonwitness\/api deploy --prod --legacy \/deploy\/api/u);
+test('production runtime uses the pinned Bun image and starts the built API directly', () => {
+  assert.match(dockerfile, /FROM oven\/bun:1\.4\.5-debian AS runtime/u);
+  assert.match(dockerfile, /CMD \["bun", "apps\/api\/dist\/server\.js"\]/u);
 });
 
 test('API runtime includes offline corpus data and exposes its explicit root', () => {
   const runtimeStage = dockerfile.slice(
-    dockerfile.indexOf('\nFROM node:22-bookworm-slim AS runtime'),
+    dockerfile.indexOf('\nFROM oven/bun:1.4.5-debian AS runtime'),
     dockerfile.indexOf('\nFROM build AS board-build')
   );
 
-  assert.match(runtimeStage, /COPY --from=build --chown=node:node \/workspace\/corpus \.\/corpus/u);
-  assert.match(runtimeStage, /MOONWITNESS_CORPUS_ROOT=\/app\/corpus/u);
+  assert.match(runtimeStage, /COPY --from=build --chown=bun:bun \/workspace \/workspace/u);
+  assert.match(runtimeStage, /MOONWITNESS_CORPUS_ROOT=\/workspace\/corpus/u);
 });
 
-test('API deployment has an isolated stage so it cannot mutate the Board build workspace', () => {
-  const buildStage = dockerfile.slice(0, dockerfile.indexOf('\nFROM build AS api-deploy'));
-  const apiDeployStage = dockerfile.slice(
-    dockerfile.indexOf('\nFROM build AS api-deploy'),
-    dockerfile.indexOf('\nFROM node:22-bookworm-slim AS runtime')
-  );
+test('Board build uses the pinned Bun image and a separate runtime stage', () => {
   const boardBuildStage = dockerfile.slice(dockerfile.indexOf('\nFROM build AS board-build'));
-
-  assert.doesNotMatch(buildStage, /pnpm --filter @moonwitness\/api deploy/u);
-  assert.match(
-    apiDeployStage,
-    /FROM build AS api-deploy[\s\S]*pnpm --filter @moonwitness\/api deploy/u
-  );
-  assert.match(dockerfile, /COPY --from=api-deploy --chown=node:node \/deploy\/api/u);
   assert.match(boardBuildStage, /FROM build AS board-build/u);
-  assert.match(apiDeployStage, /node scripts\/prepare-api-runtime-assets\.mjs \/deploy\/api/u);
+  assert.match(boardBuildStage, /bun --filter @moonwitness\/board build/u);
+  assert.match(boardBuildStage, /FROM oven\/bun:1\.4\.5-debian AS board-runtime/u);
 });
 
 test('API deployment stages only the external JSON assets referenced by packaged workspace modules', async () => {
@@ -104,7 +94,7 @@ test('API deployment stages only the external JSON assets referenced by packaged
   const deployedPackageStore = path.join(
     deployRoot,
     'node_modules',
-    '.pnpm',
+    '.bun',
     '@moonwitness+research@file+packages+research',
     'node_modules',
     '@moonwitness',

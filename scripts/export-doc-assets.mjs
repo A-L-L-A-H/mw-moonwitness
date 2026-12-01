@@ -237,7 +237,7 @@ export async function exportDocAssets({ check = false } = {}) {
   }
   if (check && differences.length) {
     throw new Error(
-      `Static docs assets are stale: ${differences.join(', ')}. Run pnpm assets:export:docs.`
+      `Static docs assets are stale: ${differences.join(', ')}. Run bun run assets:export:docs.`
     );
   }
   return { assetCount: artifacts.size - 2, changedCount: differences.length };

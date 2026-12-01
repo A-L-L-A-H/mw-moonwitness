@@ -96,7 +96,7 @@ export async function runIssueSyncContinuation({
 async function main() {
   const [phase] = process.argv.slice(2);
   if (!['prepare', 'dispatch'].includes(phase))
-    throw new Error('Usage: node issue-sync-continuation.mjs <prepare|dispatch>');
+    throw new Error('Usage: bun issue-sync-continuation.mjs <prepare|dispatch>');
 
   const result = await runIssueSyncContinuation({
     phase,

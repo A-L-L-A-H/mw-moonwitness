@@ -2,7 +2,7 @@
 
 **Pembaca:** pemakai HTTP API atau SDK. **Prasyarat:** API lokal hidup dan pengguna memiliki sesi
 yang berwenang. **Verifikasi:** buka `http://localhost:3000/docs` untuk OpenAPI/Swagger UI, atau
-jalankan `pnpm --filter @moonwitness/api test`; suite API lokal saat ini melaporkan 85 tes lulus.
+jalankan `bun --filter @moonwitness/api test`; suite API lokal saat ini melaporkan 85 tes lulus.
 
 ## Endpoint penemuan
 
