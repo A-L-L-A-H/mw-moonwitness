@@ -26,6 +26,7 @@
         "@fastify/sensible": "^6.0.6",
         "@fastify/swagger": "^9.9.1",
         "@fastify/swagger-ui": "^6.1.1",
+        "@moonwitness/ai-routing": "workspace:*",
         "@moonwitness/auth": "workspace:*",
         "@moonwitness/corpus": "workspace:*",
         "@moonwitness/jobs": "workspace:*",
@@ -33,6 +34,7 @@
         "@moonwitness/local-ai": "workspace:*",
         "@moonwitness/logger": "workspace:*",
         "@moonwitness/orm": "workspace:*",
+        "@moonwitness/orm-ai-routing": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
         "@moonwitness/orm-integration": "workspace:*",
         "@moonwitness/orm-knowledge": "workspace:*",
@@ -277,6 +279,25 @@
         "@vitest/coverage-v8": "5.0.3",
         "typescript": "~5.7.3",
         "vitest": "^5.0.3",
+      },
+    },
+    "packages/orm-ai-routing": {
+      "name": "@moonwitness/orm-ai-routing",
+      "version": "0.1.0",
+      "dependencies": {
+        "@moonwitness/ai-routing": "workspace:*",
+        "@moonwitness/orm": "workspace:*",
+        "@moonwitness/orm-base": "workspace:*",
+        "@moonwitness/types": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/better-sqlite3": "^9.6.0",
+        "@vitest/coverage-v8": "5.0.3",
+        "better-sqlite3": "^13.0.3",
+        "knex": "^3.3.0",
+        "objection": "^3.1.5",
+        "typescript": "~5.7.3",
+        "vitest": "5.0.3",
       },
     },
     "packages/orm-base": {
@@ -707,6 +728,8 @@
     "@moonwitness/logger": ["@moonwitness/logger@workspace:packages/logger"],
 
     "@moonwitness/orm": ["@moonwitness/orm@workspace:packages/orm"],
+
+    "@moonwitness/orm-ai-routing": ["@moonwitness/orm-ai-routing@workspace:packages/orm-ai-routing"],
 
     "@moonwitness/orm-base": ["@moonwitness/orm-base@workspace:packages/orm-base"],
 

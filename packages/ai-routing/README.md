@@ -24,6 +24,19 @@ is rejected, and every request is issued with `redirect: 'error'` and an
 provider; it is never selected implicitly, and an empty `allowedHosts` is a
 configuration error rather than an open door.
 
+An allowlisted endpoint must also use the protocol default port and stay on the
+root path. Naming a host approves an *origin*, not every endpoint that origin
+happens to expose, so `https://api.example.test:8443/x` and
+`https://api.example.test/evil` are both rejected even when the host matches.
+
+## Persistence
+
+This package holds no schema and no credentials. The provider catalog, the
+`secret_ref` indirection, and the superadmin review flow live in
+`@moonwitness/orm-ai-routing`; see [ADR 0005](../../docs/decisions/0005-ai-provider-catalog-and-egress.md)
+for why prompts may leave the machine only through two independent, reviewed
+gates.
+
 ## Configuration
 
 ```ts
