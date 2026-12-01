@@ -14,7 +14,7 @@ test('CI concurrency isolates target branch and event and cancels stale runs', (
 
 test('the authoritative CI gate uses pinned Bun and a frozen install', () => {
   assert.match(workflow, /^name: CI$/mu);
-  assert.match(workflow, /^  ci-gate:\n    name: ci-gate$/mu);
+  assert.match(workflow, /^ {2}ci-gate:\n {4}name: ci-gate$/mu);
   assert.match(workflow, /branches: \[dev, main\]/u);
   assert.match(workflow, /uses: \.\/\.github\/actions\/setup-bun/u);
   assert.match(workflow, /bun-version: '1\.4\.5'/u);

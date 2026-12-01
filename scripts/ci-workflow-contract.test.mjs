@@ -12,9 +12,9 @@ const release = readFileSync('.github/workflows/release.yml', 'utf8');
 
 test('CI publishes the exact name and gate required by Pages and release automation', () => {
   assert.match(ci, /^name: CI$/mu);
-  assert.match(ci, /^  ci-gate:\n    name: ci-gate$/mu);
+  assert.match(ci, /^ {2}ci-gate:\n {4}name: ci-gate$/mu);
   assert.match(ci, /branches: \[dev, main\]/u);
-  assert.match(orchestrator, /workflow_run:\n    workflows:\n      - CI/u);
+  assert.match(orchestrator, /workflow_run:\n {4}workflows:\n {6}- CI/u);
   assert.match(pages, /repos\/\$GH_REPO\/actions\/workflows\/ci\.yml\/runs/u);
   assert.match(orchestrator, /repos\/\$GH_REPO\/actions\/workflows\/ci\.yml\/runs/u);
   assert.match(release, /repos\/\$GH_REPO\/actions\/workflows\/ci\.yml\/runs/u);
