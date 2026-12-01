@@ -52,7 +52,6 @@ jobs:
       - uses: ./.github/actions/setup-bun
         with:
           bun-version: '1.4.5'
-          bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
       - name: Verify checkout and prepare release files

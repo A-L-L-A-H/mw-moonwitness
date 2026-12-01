@@ -77,15 +77,15 @@ apps/api/src/routes/
 
 ### M8 Series - Security & Maintenance
 
-| Issue | Title                        | Status | Work Status | Priority |
-| ----- | ---------------------------- | ------ | ----------- | -------- |
-| #31   | M8.03 - Security Scanning    | ✅ CLOSED | complete | **P0** ← DONE |
-| #32   | M8.11 - Security Runbook     | Open   | in_progress | **P0**   |
-| #43   | M8.10 - Platform Audit       | Open   | planned     | High     |
-| #47   | M8.06 - Dependency Candidate | Open   | blocked     | Medium   |
-| #54   | M8.07 - Patch/Minor Policy   | Open   | blocked     | Medium   |
-| #67   | M8.05 - Dep Update Planner   | Open   | planned     | Medium   |
-| #100  | M8.08 - Scheduled Regression | Open   | blocked     | High     |
+| Issue | Title                        | Status    | Work Status | Priority      |
+| ----- | ---------------------------- | --------- | ----------- | ------------- |
+| #31   | M8.03 - Security Scanning    | ✅ CLOSED | complete    | **P0** ← DONE |
+| #32   | M8.11 - Security Runbook     | Open      | in_progress | **P0**        |
+| #43   | M8.10 - Platform Audit       | Open      | planned     | High          |
+| #47   | M8.06 - Dependency Candidate | Open      | blocked     | Medium        |
+| #54   | M8.07 - Patch/Minor Policy   | Open      | blocked     | Medium        |
+| #67   | M8.05 - Dep Update Planner   | Open      | planned     | Medium        |
+| #100  | M8.08 - Scheduled Regression | Open      | blocked     | High          |
 
 ### M9 Series - Addons
 
