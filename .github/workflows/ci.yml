@@ -56,5 +56,9 @@ jobs:
         run: bun run format:check
       - name: Build every workspace and typecheck Board
         run: bun run typecheck
+      - name: Configure sudo for network isolation tests
+        run: |
+          echo 'Defaults secure_path="${PATH}"' | sudo tee /etc/sudoers.d/preserve-path
+          echo 'runner ALL=(ALL) NOPASSWD: /usr/bin/unshare' | sudo tee /etc/sudoers.d/unshare
       - name: Run unit tests
         run: bun run test:unit:ci
