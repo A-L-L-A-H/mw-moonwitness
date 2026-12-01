@@ -1,4 +1,5 @@
 import process from 'node:process';
+import { spawnSync } from 'node:child_process';
 
 const permission = process.allowedNodeEnvironmentFlags.has('--permission')
   ? '--permission'
@@ -20,6 +21,17 @@ export const ISOLATION_REQUIREMENT =
   'requires the Node permission model with --allow-net or Linux network namespaces with passwordless sudo';
 
 /**
+ * Test if sudo -n unshare --net actually works in this environment.
+ * This is a one-time check at module load time. */
+function testLinuxNetworkNamespaces() {
+  if (!linuxNamespaces) return false;
+  const testResult = spawnSync('sudo', ['-n', 'unshare', '--net', '--', 'true'], { timeout: 5000 });
+  return testResult.status === 0;
+}
+
+const linuxNetworkNamespacesWork = testLinuxNetworkNamespaces();
+
+/**
  * Offline proofs are only meaningful when the child process genuinely cannot reach the network.
  * A developer workstation that offers neither mechanism skips instead of reporting a false defect.
  * CI keeps the recorded rule from `docs/roadmap/evidence/K1-005.md`: an environment that cannot deny
@@ -29,6 +41,7 @@ export const ISOLATION_REQUIREMENT =
  * false failures that are CI environment limitations, not code defects.
  */
 export function isolationSkip() {
-  if (permissionDeniesNetwork || linuxNamespaces) return false;
+  if (permissionDeniesNetwork) return false;
+  if (linuxNetworkNamespacesWork) return false;
   return ISOLATION_REQUIREMENT;
 }
