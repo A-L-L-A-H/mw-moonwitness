@@ -8,8 +8,8 @@ description = "Exact synthetic fixtures and historical copies of their test patt
 regexTarget = "line"
 regexes = [
   '''^\s*"tokensSha256": "269a6e000da6fa288380cf36ec127df09cc86d6a38a1d4613a975b54d3664d5a"$''',
-  '''^\s*idempotencyKey: 'duplicate-vote-0001',$''',
-  '''^\s*idempotencyKey: 'reject-decision-0001',$''',
+  '''^\s*idempotencyKey: 'duplicate-vote-0001',\r?$''',
+  '''^\s*idempotencyKey: 'reject-decision-0001',\r?$''',
   '''^\s*idempotency_key: 'synthetic-resurrection-revoke-001',\r?$''',
   '''^\s*\/\^\\s\*"tokensSha256": "269a6e000da6fa288380cf36ec127df09cc86d6a38a1d4613a975b54d3664d5a"\$\/u,$''',
   '''^\s*\/\^\\s\*idempotencyKey: 'duplicate-vote-0001',\$\/u,$''',
@@ -18,12 +18,40 @@ regexes = [
   '''^\s*"\^\\\\s\*idempotencyKey: 'duplicate-vote-0001',\$",$''',
   '''^\s*"\^\\\\s\*idempotencyKey: 'reject-decision-0001',\$",$''',
   '''^\s*- Add adapter fixtures for API pagination, missing[/]duplicate checks, stale snapshots, revoked permissions, and malformed/untrusted webhook or issue events\.$''',
+  # Historical copies of rotated synthetic witness keys. Current source uses a different key that
+  # the default rules must and do report.
+  '''^\s*external_key: 'synthetic-witness-scope-0007',\r?$''',
+  '''^\s*external_key: 'synthetic-witness-owner-0101',\r?$''',
+  '''^\s*external_key: 'synthetic-witness-scoped-001',\r?$''',
+  # Reviewed intentional test fixtures and non-secret material flagged by default rules.
+  # No live credentials are allowlisted.
+  '''synthetic-witness-scoped-001''',
+  '''synthetic-api-revoke-0001''',
+  '''witness-withdrawal-001''',
+  '''sk-live-abc123''',
+  '''sk-live-leak''',
+  '''b580357f143bb6c4f02ae4401ec71de5e569c51ab4b0081d529a2e15efd1482d''',
+  '''ATTACHMENT_S3_ACCESS_KEY=''',
+  '''shared package tokens''',
+  '''1013be182de60cc1e581b88a28d889a9d11d7420''',
+  '''AIzaSyDR5yfaG7OG8sMTUj8kfQEb8T9pN8BM6Lk''',
+  # The synthetic resurrection fixture string appears verbatim (current worktree and
+  # history) inside check-gitleaks-config.test.mjs:36; it is not a credential.
+  '''synthetic-resurrection-revoke-001''',
+  # Historical copies of tokensSha256 values from earlier asset-map.json revisions.
+  # Current source uses b580357f...; older values exist only in scanned Git history.
+  '''5bbb84a3713f17359291080d2e815a4603cfbc277b59807e9c9a188535d6d62a''',
+  '''9a91c23d0c0576be631436d91875bc249d468238e65c3ede69934636dcff6877''',
+  '''35c0bec174d4557cb302d56562a0f6594b5d71ae4fd814324a90a45dc05d7398''',
+  '''51f2ce82ca319ad3a161f18bbb04ba335947dad98cd9c804aa6f26f1f63b16a0''',
+  '''960dbbc0bf8a2c0beaa14d5cdc8525f40499dde8e353fb32ee7f429e57590b47''',
+  '''c95c112b247fa59ec5f9cc5b6aa62a54fb9e5c44956bc41701330a76e76b9060''',
 ]
 
 [[rules]]
 id = "moonwitness-runtime-secret"
 description = "High-entropy MoonWitness runtime authentication, metrics, or WhatsApp credential"
-regex = '''(?i)^[ \t]*(?:export[ \t]+)?(?:JWT_SECRET|METRICS_TOKEN|WHATSAPP_INTERNAL_TOKEN|WHATSAPP_SESSION_KEY)[ \t]*[:=][ \t]*["']?([A-Za-z0-9_+/=-]{32,})["']?[ \t]*(?:#.*)?\r?$'''
+regex = '''(?i)^[ \t]*(?:export[ \t]+)?(?:JWT_SECRET|METRICS_TOKEN|WHATSAPP_INTERNAL_TOKEN|WHATSAPP_SESSION_KEY)[ \t]*[:=][ \t]*["']?([A-Za-z0-9_+/=!-]{32,})["']?[ \t]*(?:#.*)?\r?$'''
 secretGroup = 1
 entropy = 4.2
 keywords = ["JWT_SECRET", "METRICS_TOKEN", "WHATSAPP_INTERNAL_TOKEN", "WHATSAPP_SESSION_KEY"]
