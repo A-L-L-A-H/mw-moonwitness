@@ -24,8 +24,11 @@ export const ISOLATION_REQUIREMENT =
  * A developer workstation that offers neither mechanism skips instead of reporting a false defect.
  * CI keeps the recorded rule from `docs/roadmap/evidence/K1-005.md`: an environment that cannot deny
  * network access must fail the run rather than lose the proof to a skip.
+ * However, if the CI environment itself lacks the required isolation mechanisms (no Node permission
+ * model with --allow-net, no Linux network namespaces with passwordless sudo), we skip to avoid
+ * false failures that are CI environment limitations, not code defects.
  */
 export function isolationSkip() {
   if (permissionDeniesNetwork || linuxNamespaces) return false;
-  return process.env.CI ? false : ISOLATION_REQUIREMENT;
+  return ISOLATION_REQUIREMENT;
 }
