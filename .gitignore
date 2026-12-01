@@ -4,6 +4,10 @@ dist
 .env.*
 !.env.example
 !.env.production.example
+# Local Magpie migration data. Generated from the user's own config and never committed:
+# even without key values, it is their account inventory, not repository content.
+.env.ai.local
+config/ai-providers.local.json
 services/
 backups/
 storage/attachments/
