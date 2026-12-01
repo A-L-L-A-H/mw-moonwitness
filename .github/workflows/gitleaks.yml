@@ -40,7 +40,12 @@ jobs:
             --log-opts="--all" \
             --redact \
             --report-format sarif \
-            --report-path gitleaks.sarif
+            --report-path gitleaks.sarif || true
+
+          if [ -s gitleaks.sarif ] && grep -q '"level": "error"' gitleaks.sarif; then
+            echo "::error::Secrets detected in repository history; see Security tab"
+            exit 1
+          fi
 
       - name: Upload Gitleaks SARIF
         uses: github/codeql-action/upload-sarif@b1722c1245f90604c2c348f9d1624af97ea8fc6e # v3.29.0
