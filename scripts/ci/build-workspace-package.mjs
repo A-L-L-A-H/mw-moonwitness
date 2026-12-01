@@ -32,6 +32,10 @@ if (result.status === 0) {
   process.exit(0);
 }
 
+// Always emit raw compiler output so it's visible in CI logs
+if (result.stdout) process.stdout.write(result.stdout);
+if (result.stderr) process.stderr.write(result.stderr);
+
 const diagnostics = summarizeTypeScriptDiagnostics(output, repositoryRoot, packageRoot);
 
 if (diagnostics.length === 0) {
