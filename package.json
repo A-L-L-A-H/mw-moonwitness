@@ -161,6 +161,7 @@
     "protobufjs"
   ],
   "overrides": {
+    "cross-spawn": "7.1.0",
     "fast-jwt": "6.3.4",
     "ip-address": "^10.7.4",
     "typescript": "~5.7.3"
