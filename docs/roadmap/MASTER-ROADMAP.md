@@ -89,11 +89,11 @@ apps/api/src/routes/
 
 ### M9 Series - Addons
 
-| Issue | Title                     | Status | Work Status | Priority           |
-| ----- | ------------------------- | ------ | ----------- | ------------------ |
+| Issue | Title                     | Status    | Work Status | Priority      |
+| ----- | ------------------------- | --------- | ----------- | ------------- |
 | #99   | M9.07 - Addon Conformance | ✅ CLOSED | complete    | **P0** ← DONE |
-| #48   | M9.06 - Addon Example     | Open   | blocked     | Medium             |
-| #38   | M9.08 - Package Audit     | Open   | blocked     | Low                |
+| #48   | M9.06 - Addon Example     | Open      | blocked     | Medium        |
+| #38   | M9.08 - Package Audit     | Open      | blocked     | Low           |
 
 ### M10 Series - Acceptance
 
