@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `8172dce18b3fe119e1c95b28fc5ef196c2dd9e82a8ab8ec052923e92f04f5058`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `4244faf6170d3f9a3338781a5420832659577b1d288604109f21c7855fbea63c`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |

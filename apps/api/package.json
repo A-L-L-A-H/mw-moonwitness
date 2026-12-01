@@ -49,6 +49,7 @@
     "@moonwitness/logger": "workspace:*",
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-ai-routing": "workspace:*",
+    "@moonwitness/orm-ai-usage": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
     "@moonwitness/orm-integration": "workspace:*",
     "@moonwitness/orm-knowledge": "workspace:*",

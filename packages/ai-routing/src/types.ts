@@ -7,6 +7,14 @@ export type RoutingStrategy = 'priority' | 'round_robin' | 'cheapest';
 export type UnavailableReason = 'timeout' | 'provider_unreachable' | 'invalid_response';
 
 /**
+ * Telemetry reasons are wider than the public result. `budget_exhausted` and `breaker_open`
+ * short-circuit before a request reaches a provider, but an operator needs to distinguish them
+ * from a provider that failed on the wire. `LocalAiResult` deliberately keeps its three-value
+ * contract — changing it would change every 503 a caller already handles.
+ */
+export type RouteOutcomeReason = UnavailableReason | 'budget_exhausted' | 'breaker_open';
+
+/**
  * How a provider expects to be called. `moonwitness` is the local runtime's own contract;
  * `openai` is the chat-completions shape every hosted provider speaks.
  */
@@ -57,8 +65,13 @@ export interface RouteEvent {
   readonly providerId: string;
   readonly attempt: number;
   readonly outcome: 'generated' | 'failed';
-  readonly reason?: UnavailableReason;
+  readonly reason?: RouteOutcomeReason;
   readonly durationMs: number;
+  /**
+   * SHA-256 of the prompt. The telemetry callback is installed when a runtime is built, long
+   * before any prompt exists, so this is the only race-free way for it to identify a request.
+   */
+  readonly requestDigest: string;
 }
 
 export interface ProviderStats {

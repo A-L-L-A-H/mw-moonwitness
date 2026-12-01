@@ -32,6 +32,7 @@ import { aiProviderRoutes } from './routes/ai-provider.routes.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
 import { readAiRoutingConfig } from './config/ai-routing.js';
+import { createUsageRecorder } from '@moonwitness/orm-ai-usage';
 import { ensureResearchReviewWorkflow } from './research-review-workflow.js';
 import { config, localAiConfig, aiRoutingConfig, aiRoutingMode } from './config/env.js';
 import { checkWhatsAppGatewayVersion } from './whatsapp/version-guard.js';
@@ -230,6 +231,20 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     ...(options.aiRoutingEnvironment === undefined
       ? {}
       : { environment: options.aiRoutingEnvironment }),
+    // Usage is telemetry, not a request dependency: a write failure is logged and dropped by
+    // the recorder. The factory receives the same rows the runtime used, so model_key and
+    // cost_unit describe the provider that actually served the attempt.
+    usage: (companyId, rows) =>
+      createUsageRecorder(app.db, {
+        companyId,
+        modelFor: (providerId) => rows.find((row) => row.code === providerId)?.model ?? undefined,
+        costFor: (providerId) => rows.find((row) => row.code === providerId)?.cost_per_request ?? 0,
+        onError: (error) =>
+          app.log.warn(
+            { companyId, error: error instanceof Error ? error.message : 'unknown' },
+            'AI usage event could not be recorded'
+          ),
+      }),
   });
 
   // Error handling

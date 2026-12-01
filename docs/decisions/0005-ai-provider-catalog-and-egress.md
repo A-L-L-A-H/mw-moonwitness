@@ -100,6 +100,25 @@ as `response_limit`, not `max_tokens`, because a column whose name contains
 `token` is exactly what the guard exists to reject, and weakening the guard to
 admit it would have cost more than renaming the column.
 
+### Usage ledger (added 2026-12-01)
+
+`@moonwitness/orm-ai-usage` adds one append-only model, `ai.usage_event`. It
+records six outcomes, not the three in `LocalAiResult`: `budget_exhausted` and
+`breaker_open` short-circuit before any socket opens, and a tenant must not be
+indistinguishable from one with no traffic. The public result keeps its
+three-value contract — telemetry widened, the caller-visible 503 did not.
+
+The ledger stores a SHA-256 prompt digest, never the prompt and never a keyed
+MAC (there is no key in this package that would survive an export). `onRoute`
+is installed before a prompt exists, so the digest travels on `RouteEvent`
+rather than through a closure shared across concurrent requests. Writes are
+queued by `createUsageRecorder` and failures are swallowed: losing a telemetry
+row must not fail a request that already reached a provider.
+
+Append-only is enforced by triggers in both SQLite and PostgreSQL, shared with
+the knowledge add-on through `installAppendOnlyTriggers` in `@moonwitness/orm`.
+A model hook would not survive a migration or a direct SQL session.
+
 ## Consequences
 
 - The default deployment still sends nothing anywhere. Enabling a remote provider

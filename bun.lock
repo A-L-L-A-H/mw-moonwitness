@@ -35,6 +35,7 @@
         "@moonwitness/logger": "workspace:*",
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-ai-routing": "workspace:*",
+        "@moonwitness/orm-ai-usage": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
         "@moonwitness/orm-integration": "workspace:*",
         "@moonwitness/orm-knowledge": "workspace:*",
@@ -289,6 +290,24 @@
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
         "@moonwitness/types": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/better-sqlite3": "^9.6.0",
+        "@vitest/coverage-v8": "5.0.3",
+        "better-sqlite3": "^13.0.3",
+        "knex": "^3.3.0",
+        "objection": "^3.1.5",
+        "typescript": "~5.7.3",
+        "vitest": "5.0.3",
+      },
+    },
+    "packages/orm-ai-usage": {
+      "name": "@moonwitness/orm-ai-usage",
+      "version": "0.1.0",
+      "dependencies": {
+        "@moonwitness/ai-routing": "workspace:*",
+        "@moonwitness/orm": "workspace:*",
+        "@moonwitness/orm-base": "workspace:*",
       },
       "devDependencies": {
         "@types/better-sqlite3": "^9.6.0",
@@ -730,6 +749,8 @@
     "@moonwitness/orm": ["@moonwitness/orm@workspace:packages/orm"],
 
     "@moonwitness/orm-ai-routing": ["@moonwitness/orm-ai-routing@workspace:packages/orm-ai-routing"],
+
+    "@moonwitness/orm-ai-usage": ["@moonwitness/orm-ai-usage@workspace:packages/orm-ai-usage"],
 
     "@moonwitness/orm-base": ["@moonwitness/orm-base@workspace:packages/orm-base"],
 

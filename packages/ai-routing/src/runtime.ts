@@ -1,5 +1,6 @@
 import { createBreaker, createLedger } from './ledger.js';
 import { assertAllowedEndpoint, toEndpoint } from './policy.js';
+import { promptDigest } from './digest.js';
 import { dialectExtract, dialectRequest, dialectRequestUrl, DIALECTS } from './wire.js';
 import {
   DEFAULT_MAX_ATTEMPTS,
@@ -181,7 +182,8 @@ export function createRoutedRuntime(
     cost: number,
     failure: UnavailableReason | undefined,
     attempt: number,
-    startedAt: number
+    startedAt: number,
+    requestDigest: string
   ): void {
     const stats = providerState(provider.id);
     stats.requests += 1;
@@ -193,6 +195,7 @@ export function createRoutedRuntime(
         attempt,
         outcome: 'generated',
         durationMs: now() - startedAt,
+        requestDigest,
       });
       return;
     }
@@ -204,6 +207,7 @@ export function createRoutedRuntime(
       outcome: 'failed',
       reason: failure,
       durationMs: now() - startedAt,
+      requestDigest,
     });
   }
 
@@ -218,8 +222,23 @@ export function createRoutedRuntime(
         throw new TypeError(`prompt must contain 1-${MAX_PROMPT_LENGTH} characters`);
       }
 
+      const requestDigest = promptDigest(request.prompt);
       const available = providers.filter((provider) => breaker.allow(provider.id));
-      if (available.length === 0) return { status: 'unavailable', reason: 'provider_unreachable' };
+      if (available.length === 0) {
+        // Distinguish "every circuit is open" from "a provider failed on the wire". They look
+        // the same to a caller, but an operator needs to know that waiting is the only remedy.
+        for (const provider of providers) {
+          emit({
+            providerId: provider.id,
+            attempt: 0,
+            outcome: 'failed',
+            reason: 'breaker_open',
+            durationMs: 0,
+            requestDigest,
+          });
+        }
+        return { status: 'unavailable', reason: 'provider_unreachable' };
+      }
 
       const ordered = orderProviders(available, config.strategy, cursor);
       cursor += 1;
@@ -233,6 +252,14 @@ export function createRoutedRuntime(
         const cost = provider.costPerRequest ?? 0;
         if (!ledger.tryConsume(provider.id, cost)) {
           lastReason = 'provider_unreachable';
+          emit({
+            providerId: provider.id,
+            attempt: index + 1,
+            outcome: 'failed',
+            reason: 'budget_exhausted',
+            durationMs: 0,
+            requestDigest,
+          });
           break;
         }
 
@@ -278,10 +305,10 @@ export function createRoutedRuntime(
         }
 
         if ('text' in outcome) {
-          settle(provider, cost, undefined, index + 1, startedAt);
+          settle(provider, cost, undefined, index + 1, startedAt, requestDigest);
           return { status: 'generated', text: outcome.text };
         }
-        settle(provider, cost, outcome.failure, index + 1, startedAt);
+        settle(provider, cost, outcome.failure, index + 1, startedAt, requestDigest);
         lastReason = outcome.failure;
       }
 

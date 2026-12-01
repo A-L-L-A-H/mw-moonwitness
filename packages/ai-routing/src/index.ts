@@ -40,6 +40,7 @@ export {
   type RequestPayload,
 } from './wire.js';
 export { createBreaker, createLedger, type Breaker, type Ledger } from './ledger.js';
+export { promptDigest } from './digest.js';
 export {
   createRoutedRuntime,
   DEFAULT_DIALECT,

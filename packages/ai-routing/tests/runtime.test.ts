@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   createRoutedRuntime,
+  promptDigest,
   type AiRoutingConfig,
   type ProviderConfig,
   type RouteEvent,
@@ -227,6 +228,67 @@ describe('routed runtime', () => {
     expect(events).toHaveLength(2);
     expect(events[0]).toMatchObject({ providerId: 'primary', outcome: 'failed', attempt: 1 });
     expect(events[1]).toMatchObject({ providerId: 'secondary', outcome: 'generated', attempt: 2 });
+  });
+
+  it('reports a budget short-circuit as budget_exhausted, not as a provider fault', async () => {
+    const events: RouteEvent[] = [];
+    const { calls, fetchImpl } = recordFetch({ '9107': () => ok('ok') });
+    const runtime = createRoutedRuntime(
+      config({
+        providers: [provider('only', 9107)],
+        budget: { maxRequests: 1 },
+        onRoute: (event) => events.push(event),
+      }),
+      { fetch: fetchImpl }
+    );
+
+    await runtime.generate({ prompt: 'satu' });
+    events.length = 0;
+    await expect(runtime.generate({ prompt: 'dua' })).resolves.toEqual({
+      status: 'unavailable',
+      reason: 'provider_unreachable',
+    });
+    // No socket was opened, so without this event the usage ledger would show nothing at all.
+    expect(calls).toHaveLength(1);
+    expect(events).toEqual([
+      {
+        providerId: 'only',
+        attempt: 1,
+        outcome: 'failed',
+        reason: 'budget_exhausted',
+        durationMs: 0,
+        requestDigest: promptDigest('dua'),
+      },
+    ]);
+  });
+
+  it('reports an open circuit as breaker_open for every affected provider', async () => {
+    const events: RouteEvent[] = [];
+    const { fetchImpl } = recordFetch({ '9101': () => failing(502) });
+    let clock = 0;
+    const runtime = createRoutedRuntime(
+      config({
+        providers: [provider('primary', 9101)],
+        breaker: { failureThreshold: 1, cooldownMs: 5_000 },
+        onRoute: (event) => events.push(event),
+      }),
+      { fetch: fetchImpl, now: () => clock }
+    );
+
+    await runtime.generate({ prompt: 'satu' });
+    clock = 1;
+    events.length = 0;
+    await runtime.generate({ prompt: 'dua' });
+    expect(events).toEqual([
+      {
+        providerId: 'primary',
+        attempt: 0,
+        outcome: 'failed',
+        reason: 'breaker_open',
+        durationMs: 0,
+        requestDigest: promptDigest('dua'),
+      },
+    ]);
   });
 
   // Regression: a throwing onRoute used to reject generate() after the provider had already

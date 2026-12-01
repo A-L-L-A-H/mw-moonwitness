@@ -1,4 +1,4 @@
-import { defineAddon, ref, seed, type Addon } from '@moonwitness/orm';
+import { defineAddon, installAppendOnlyTriggers, ref, seed, type Addon } from '@moonwitness/orm';
 import { AccessGroup, GroupMembership, ModelAccess } from '@moonwitness/orm-base';
 import {
   ResearchActiveRelease,
@@ -29,6 +29,24 @@ const syntheticDigest = 'a'.repeat(64);
 const syntheticPrivacyProjectionJson =
   '{"excerpt":"Synthetic privacy projection only; no witness data."}';
 
+// The messages are part of the observable contract: tests and operators match on them.
+// Keeping them in one map removes the old if/else ladder that had to be updated in two places
+// (PostgreSQL and SQLite) and had drifted between the two backends.
+const APPEND_ONLY_MESSAGES: Readonly<Record<string, string>> = {
+  knowledge_concept_profile_versions: 'Knowledge concept profiles are append-only',
+  knowledge_concept_profile_review_decisions: 'Concept profile review decisions are append-only',
+  knowledge_textual_alignment_candidate_versions:
+    'Knowledge textual alignment candidates are append-only',
+  knowledge_textual_alignment_candidate_review_decisions:
+    'Textual alignment candidate review decisions are append-only',
+  knowledge_research_suggestion_versions: 'Knowledge research suggestions are append-only',
+  knowledge_research_suggestion_review_decisions:
+    'Research suggestion review decisions are append-only',
+  knowledge_story_versions: 'Knowledge story versions and pages are append-only',
+  knowledge_story_page_versions: 'Knowledge story versions and pages are append-only',
+  knowledge_story_episode_versions: 'Knowledge story episodes are append-only',
+};
+
 const installAppendOnlyGuards: NonNullable<Addon['setup']> = async (trx) => {
   const tables = [
     'knowledge_story_versions',
@@ -49,81 +67,14 @@ const installAppendOnlyGuards: NonNullable<Addon['setup']> = async (trx) => {
     'knowledge_research_actor_identities',
     'knowledge_privacy_revocations',
   ] as const;
-  const client = String(trx.client.config.client);
-
-  if (client === 'pg') {
-    await trx.raw(`
-      CREATE OR REPLACE FUNCTION moonwitness_reject_knowledge_witness_mutation()
-      RETURNS trigger AS $$
-      BEGIN
-      IF TG_TABLE_NAME = 'knowledge_concept_profile_versions' THEN
-        RAISE EXCEPTION 'Knowledge concept profiles are append-only';
-      END IF;
-      IF TG_TABLE_NAME = 'knowledge_concept_profile_review_decisions' THEN
-        RAISE EXCEPTION 'Concept profile review decisions are append-only';
-      END IF;
-      IF TG_TABLE_NAME = 'knowledge_textual_alignment_candidate_versions' THEN
-        RAISE EXCEPTION 'Knowledge textual alignment candidates are append-only';
-      END IF;
-      IF TG_TABLE_NAME = 'knowledge_textual_alignment_candidate_review_decisions' THEN
-        RAISE EXCEPTION 'Textual alignment candidate review decisions are append-only';
-      END IF;
-      IF TG_TABLE_NAME = 'knowledge_research_suggestion_versions' THEN
-        RAISE EXCEPTION 'Knowledge research suggestions are append-only';
-      END IF;
-      IF TG_TABLE_NAME = 'knowledge_research_suggestion_review_decisions' THEN
-        RAISE EXCEPTION 'Research suggestion review decisions are append-only';
-      END IF;
-      IF TG_TABLE_NAME IN ('knowledge_story_versions', 'knowledge_story_page_versions') THEN
-        RAISE EXCEPTION 'Knowledge story versions and pages are append-only';
-      END IF;
-      IF TG_TABLE_NAME = 'knowledge_story_episode_versions' THEN
-        RAISE EXCEPTION 'Knowledge story episodes are append-only';
-      END IF;
-      RAISE EXCEPTION 'Knowledge witness records are append-only';
-      END;
-      $$ LANGUAGE plpgsql
-    `);
-    for (const table of tables) {
-      const trigger = `${table}_append_only`;
-      await trx.raw('DROP TRIGGER IF EXISTS ?? ON ??', [trigger, table]);
-      await trx.raw(
-        'CREATE TRIGGER ?? BEFORE UPDATE OR DELETE ON ?? FOR EACH ROW EXECUTE FUNCTION moonwitness_reject_knowledge_witness_mutation()',
-        [trigger, table]
-      );
-    }
-    return;
-  }
-
-  if (client === 'better-sqlite3' || client === 'sqlite3') {
-    for (const table of tables) {
-      const errorMessage =
-        table === 'knowledge_concept_profile_versions'
-          ? 'Knowledge concept profiles are append-only'
-          : table === 'knowledge_concept_profile_review_decisions'
-            ? 'Concept profile review decisions are append-only'
-            : table === 'knowledge_textual_alignment_candidate_versions'
-              ? 'Knowledge textual alignment candidates are append-only'
-              : table === 'knowledge_textual_alignment_candidate_review_decisions'
-                ? 'Textual alignment candidate review decisions are append-only'
-                : table === 'knowledge_research_suggestion_versions'
-                  ? 'Knowledge research suggestions are append-only'
-                  : table === 'knowledge_research_suggestion_review_decisions'
-                    ? 'Research suggestion review decisions are append-only'
-                    : table === 'knowledge_story_versions' ||
-                        table === 'knowledge_story_page_versions'
-                      ? 'Knowledge story versions and pages are append-only'
-                      : table === 'knowledge_story_episode_versions'
-                        ? 'Knowledge story episodes are append-only'
-                        : 'Knowledge witness records are append-only';
-      await trx.raw(
-        `CREATE TRIGGER IF NOT EXISTS ${table}_reject_update BEFORE UPDATE ON ${table} BEGIN SELECT RAISE(ABORT, '${errorMessage}'); END`
-      );
-      await trx.raw(
-        `CREATE TRIGGER IF NOT EXISTS ${table}_reject_delete BEFORE DELETE ON ${table} BEGIN SELECT RAISE(ABORT, '${errorMessage}'); END`
-      );
-    }
-  }
+  await installAppendOnlyTriggers(
+    trx,
+    'moonwitness_reject_knowledge_witness_mutation',
+    tables.map((table) => ({
+      table,
+      message: APPEND_ONLY_MESSAGES[table] ?? 'Knowledge witness records are append-only',
+    }))
+  );
 };
 
 export const manifest = defineAddon({

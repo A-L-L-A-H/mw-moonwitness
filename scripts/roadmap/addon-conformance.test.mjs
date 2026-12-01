@@ -15,6 +15,7 @@ import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
 import * as integration from '../../packages/orm-integration/dist/index.js';
 import * as aiRouting from '../../packages/orm-ai-routing/dist/index.js';
+import * as aiUsage from '../../packages/orm-ai-usage/dist/index.js';
 import * as witness from '../../packages/orm-knowledge/dist/index.js';
 import * as whatsapp from '../../apps/api/dist/whatsapp/models.js';
 import { whatsappManifest } from '../../apps/api/dist/whatsapp/manifest.js';
@@ -34,6 +35,7 @@ const addonPackages = [
   { directory: 'orm-request', module: request, manifest: request.manifest },
   { directory: 'orm-integration', module: integration, manifest: integration.manifest },
   { directory: 'orm-ai-routing', module: aiRouting, manifest: aiRouting.manifest },
+  { directory: 'orm-ai-usage', module: aiUsage, manifest: aiUsage.manifest },
   { directory: 'orm-knowledge', module: witness, manifest: witness.manifest },
   { directory: 'apps/api/src/whatsapp', module: whatsapp, manifest: whatsappManifest },
 ];
@@ -228,9 +230,7 @@ describe('workspace addon conformance', () => {
         attemptedValue: 'Maintainer edit to an append-only example',
       },
     ];
-    const dataAddons = addonPackages.filter(
-      ({ manifest }) => (manifest.data?.length ?? 0) > 0
-    );
+    const dataAddons = addonPackages.filter(({ manifest }) => (manifest.data?.length ?? 0) > 0);
     assert.ok(dataAddons.length > 0, 'at least one addon must seed data');
     const sampledAddonNames = [
       ...new Set([...editedSeeds, ...immutableSeeds].map(({ id }) => seedPrefix(id))),

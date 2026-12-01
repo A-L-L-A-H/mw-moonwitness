@@ -90,6 +90,15 @@ export interface AiRuntimeOptions {
    * environment, and so the resolver is never given more scope than it needs.
    */
   readonly environment?: Readonly<Record<string, string | undefined>>;
+  /**
+   * Creates the usage recorder for one tenant. Returning null skips persistence — the global
+   * scope has no company row, and a deployment without the usage add-on still routes normally.
+   * Called once per scope at rebuild time so queued writes share one ordered chain.
+   */
+  readonly usage?: (
+    companyId: number,
+    rows: readonly AiProviderRow[]
+  ) => { readonly record: (event: RouteEvent) => void } | null;
   readonly logger?: Pick<FastifyBaseLogger, 'warn' | 'error'>;
   readonly now?: () => number;
   readonly fetch?: typeof fetch;
@@ -219,10 +228,19 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
       runtimes.delete(companyId);
       return;
     }
+    // A failed usage write must not change the request outcome. The recorder swallows its own
+    // insert errors, and the runtime already isolates reporter exceptions.
+    const recorder = companyId === null ? null : (options.usage?.(companyId, rows) ?? null);
     runtimes.set(
       companyId,
       createRoutedRuntime(
-        { ...config, onRoute: (event) => report(event, companyId) },
+        {
+          ...config,
+          onRoute: (event) => {
+            report(event, companyId);
+            recorder?.record(event);
+          },
+        },
         {
           ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
           ...(options.now === undefined ? {} : { now: options.now }),

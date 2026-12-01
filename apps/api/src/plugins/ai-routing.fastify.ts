@@ -27,6 +27,8 @@ export interface AiRoutingPluginOptions {
    * a provider outage rather than a wiring mistake.
    */
   readonly environment?: AiRuntimeOptions['environment'];
+  /** Opt-in usage persistence. `app.ts` supplies it from the installed usage add-on. */
+  readonly usage?: AiRuntimeOptions['usage'];
   readonly fetch?: typeof fetch;
   readonly now?: () => number;
 }
@@ -45,6 +47,7 @@ const aiRoutingPlugin: FastifyPluginAsync<AiRoutingPluginOptions> = async (fasti
       options.providers === undefined ? createCatalogProviderQuery(fastify.db) : options.providers,
     logger: fastify.log,
     ...(options.environment === undefined ? {} : { environment: options.environment }),
+    ...(options.usage === undefined ? {} : { usage: options.usage }),
     ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
     ...(options.now === undefined ? {} : { now: options.now }),
   });

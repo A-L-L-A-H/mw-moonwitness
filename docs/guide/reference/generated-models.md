@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `8172dce18b3fe119e1c95b28fc5ef196c2dd9e82a8ab8ec052923e92f04f5058`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `4244faf6170d3f9a3338781a5420832659577b1d288604109f21c7855fbea63c`. Seed values and field defaults are intentionally omitted.
 
 ## Addon `ai-routing`
 
@@ -40,6 +40,27 @@ Models: 1; declared views: 1; menu entries: 1; seed rows: 2.
 | Group reference         | Model         | Read | Create | Write | Delete |
 | ----------------------- | ------------- | ---- | ------ | ----- | ------ |
 | `base.group_superadmin` | `ai.provider` | Yes  | Yes    | Yes   | Yes    |
+
+## Addon `ai-usage`
+
+Version: `0.1.0`; dependencies: `base`.
+
+Models: 1; declared views: 0; menu entries: 0; seed rows: 0.
+
+| Model            | Table             | Field            | Kind      | Required | Optional | Default    | Relation       |
+| ---------------- | ----------------- | ---------------- | --------- | -------- | -------- | ---------- | -------------- |
+| `ai.usage_event` | `ai_usage_events` | `company`        | belongsTo | Yes      | No       | No         | `base.company` |
+| `ai.usage_event` | `ai_usage_events` | `cost_unit`      | integer   | No       | Yes      | [redacted] | —              |
+| `ai.usage_event` | `ai_usage_events` | `duration_ms`    | integer   | Yes      | No       | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `model_key`      | string    | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `outcome`        | enum      | Yes      | No       | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `provider_slug`  | string    | Yes      | No       | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `request_digest` | string    | No       | Yes      | No         | —              |
+
+### Menus and seed coverage
+
+| Menu model | Label | Group | Sequence | Visibility |
+| ---------- | ----- | ----- | -------: | ---------- |
 
 ## Addon `auth`
 

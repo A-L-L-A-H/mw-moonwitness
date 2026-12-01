@@ -124,6 +124,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-ai-usage",
+      "version": "0.1.0",
+      "directory": "packages/orm-ai-usage",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-base",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-base",
@@ -280,6 +286,10 @@
       "test": "vitest run"
     },
     "@moonwitness/orm-ai-routing": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@moonwitness/orm-ai-usage": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
@@ -1025,6 +1035,104 @@
           "unlink": true
         }
       ]
+    },
+    {
+      "name": "ai-usage",
+      "version": "0.1.0",
+      "depends": ["base"],
+      "models": [
+        {
+          "name": "ai.usage_event",
+          "table": "ai_usage_events",
+          "fields": [
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "cost_unit",
+              "kind": "integer",
+              "column": "cost_unit",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "duration_ms",
+              "kind": "integer",
+              "column": "duration_ms",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "model_key",
+              "kind": "string",
+              "column": "model_key",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "outcome",
+              "kind": "enum",
+              "column": "outcome",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "values": [
+                "breaker_open",
+                "budget_exhausted",
+                "generated",
+                "invalid_response",
+                "provider_unreachable",
+                "timeout"
+              ]
+            },
+            {
+              "name": "provider_slug",
+              "kind": "string",
+              "column": "provider_slug",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "request_digest",
+              "kind": "string",
+              "column": "request_digest",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": []
+        }
+      ],
+      "menus": [],
+      "views": [],
+      "seeds": {},
+      "accessRules": []
     },
     {
       "name": "auth",
@@ -8893,5 +9001,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "8172dce18b3fe119e1c95b28fc5ef196c2dd9e82a8ab8ec052923e92f04f5058"
+  "generatedFromSha256": "4244faf6170d3f9a3338781a5420832659577b1d288604109f21c7855fbea63c"
 }

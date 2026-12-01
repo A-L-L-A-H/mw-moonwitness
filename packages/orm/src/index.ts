@@ -6,4 +6,5 @@ export * from './base.model.js';
 export * from './model-definition.js';
 export * from './addon.js';
 export * from './view.js';
+export * from './append-only.js';
 export { hashPassword, verifyPassword } from './password.js';
