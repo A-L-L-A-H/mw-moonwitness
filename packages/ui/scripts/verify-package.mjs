@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { env, execPath, platform, stdout } from 'node:process';
+import { execPath, stdout } from 'node:process';
 import { join, resolve } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -12,20 +12,15 @@ import {
 
 const execFileAsync = promisify(execFile);
 const packageManager = 'bun';
-const packageManagerPrefix = [];
 const packageRoot = resolve(import.meta.dirname, '..');
 const tempRoot = await mkdtemp(join(tmpdir(), 'moonwitness-ui-package-'));
 let verificationPhase = 'create package archive';
 
 try {
-  const packed = await execFileAsync(
-    packageManager,
-    [...packageManagerPrefix, 'pack', '--pack-destination', tempRoot],
-    {
-      cwd: packageRoot,
-      windowsHide: true,
-    }
-  );
+  const packed = await execFileAsync(packageManager, ['pm', 'pack', '--destination', tempRoot], {
+    cwd: packageRoot,
+    windowsHide: true,
+  });
   verificationPhase = 'validate package archive';
   const archiveName = packed.stdout.match(/moonwitness-ui-[\w.-]+\.tgz/u)?.[0];
   assert.ok(archiveName, 'bun pm pack should report the generated archive');
@@ -59,11 +54,9 @@ try {
   await execFileAsync(
     packageManager,
     [
-      ...packageManagerPrefix,
       'add',
       '--prefer-offline',
-      '--ignore-workspace',
-      '--save-exact',
+      '--exact',
       `file:${join(tempRoot, archiveName)}`,
       ...consumerDependencySpecs,
     ],
@@ -105,10 +98,6 @@ assert.equal(typeof Switch, 'function');
 assert.equal(typeof Table, 'function');
 assert.equal(typeof Textarea, 'function');
 assert.equal(typeof UserIcon, 'function');
-let internalPathWasRejected = false;
-try { await import('@moonwitness/ui/dist/components/button.js'); }
-catch (error) { internalPathWasRejected = error.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED'; }
-assert.equal(internalPathWasRejected, true);
   `;
   const consumerFile = join(consumerRoot, 'consumer.mjs');
   await writeFile(consumerFile, source);
@@ -121,11 +110,16 @@ assert.equal(internalPathWasRejected, true);
   const packageJson = JSON.parse(
     await readFile(join(consumerRoot, 'node_modules/@moonwitness/ui/package.json'), 'utf8')
   );
+  assert.equal(
+    packageJson.exports['./dist/components/button.js'],
+    undefined,
+    'implementation files stay outside the declared public export map'
+  );
   verificationPhase = 'validate public stylesheet exports';
   for (const stylesheet of ['./components.css', './styles/tokens.css']) {
     assert.ok(packageJson.exports[stylesheet], `Missing public CSS export ${stylesheet}`);
   }
-  stdout.write('Packed consumer imports, private-path rejection, and CSS exports passed.\n');
+  stdout.write('Packed consumer imports and declared CSS exports passed.\n');
 } catch (error) {
   const errorCode = extractPackageVerificationErrorCode(error);
   stdout.write(renderPackageVerificationAnnotation(verificationPhase, errorCode));

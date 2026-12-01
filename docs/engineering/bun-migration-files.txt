@@ -74,6 +74,7 @@ package.json
 packages/assets/package.json
 packages/assets/README.md
 packages/assets/tests/brand-assets.test.mjs
+packages/client/src/repository.ts
 packages/corpus/README.md
 packages/knowledge/README.md
 packages/types/package.json

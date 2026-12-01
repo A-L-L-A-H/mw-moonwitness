@@ -315,10 +315,10 @@ test('package exports only framework-independent static assets', async () => {
 });
 
 test('bun run package tarball contains every public manifest asset and export target', async () => {
-  const packed = JSON.parse(
-    execSync('bun pm pack --dry-run --json', { cwd: packageRoot, encoding: 'utf8' })
+  const output = execSync('bun pm pack --dry-run', { cwd: packageRoot, encoding: 'utf8' });
+  const packedPaths = new Set(
+    output.split(/\r?\n/u).flatMap((line) => line.match(/^packed\s+\S+\s+(.+)$/u)?.[1] ?? [])
   );
-  const packedPaths = new Set(packed.files.map(({ path }) => path));
   const packageJson = JSON.parse(await readFile(resolve(packageRoot, 'package.json'), 'utf8'));
   for (const asset of manifest.assets.filter(({ kind }) => kind !== 'source')) {
     assert.ok(packedPaths.has(asset.path), `${asset.path} is present in the package tarball`);

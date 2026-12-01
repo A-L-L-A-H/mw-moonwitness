@@ -8,6 +8,7 @@ const workflow = await readFile(
   new URL('../.github/workflows/release.yml', import.meta.url),
   'utf8'
 );
+const unitRunner = await readFile(new URL('./run-unit-tests.mjs', import.meta.url), 'utf8');
 const rootPackage = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
 describe('unit runner release ownership', () => {
@@ -46,5 +47,18 @@ describe('unit runner release ownership', () => {
       /test:assets:source && bun run assets:check:docs/u
     );
     assert.match(rootPackage.scripts['test:assets:source'], /export-doc-assets\.test\.mjs/u);
+  });
+
+  it('runs CI scripts, binaries, and files through Bun entry points', () => {
+    assert.match(unitRunner, /run\(\['run', 'build'\], 'Build'\)/u);
+    assert.match(unitRunner, /const args = \['run', 'vitest', 'run'\]/u);
+    assert.match(unitRunner, /'run',\s*'tsc',/u);
+    assert.match(unitRunner, /directory: 'apps\/api'/u);
+    assert.match(unitRunner, /suite\.directory \?\? path\.join\('packages', suite\.name\)/u);
+    assert.match(
+      unitRunner,
+      /run\(\['scripts\/check-coverage\.mjs'\], 'Critical branch coverage'\)/u
+    );
+    assert.doesNotMatch(unitRunner, /'exec',\s*'node'/u);
   });
 });
