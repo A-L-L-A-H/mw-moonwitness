@@ -166,7 +166,7 @@ function generatedBlock(task, sourceSha, options) {
       ? `${options.repositoryUrl}/blob/${sourceSha}/${task.evidence}`
       : undefined;
   const details = options.cardDetailsByTask.get(task.id);
-  const lifecycle = options.lifecycleByTask?.get(task.id);
+  const lifecycle = options.lifecycle;
   return [
     beginMarker,
     `Task: ${task.id}`,
@@ -176,12 +176,12 @@ function generatedBlock(task, sourceSha, options) {
     ...(evidenceUrl ? [`Evidence: [${task.evidence}](${evidenceUrl})`] : []),
     ...(!evidenceUrl ? ['Evidence: not recorded yet'] : []),
     `Dependencies: ${dependencies}`,
-    ...(lifecycle
+    ...(lifecycle?.workStatus && lifecycle?.deliveryStage
       ? [
           `Work status: ${lifecycle.workStatus}`,
           `Delivery stage: ${lifecycle.deliveryStage}`,
-          ...(lifecycle.blockers.length
-            ? [`Lifecycle blockers: ${lifecycle.blockers.join('; ')}`]
+          ...(lifecycleBlockersText(lifecycle.blockers)
+            ? [`Lifecycle blockers: ${lifecycleBlockersText(lifecycle.blockers)}`]
             : []),
           ...(lifecycle.verifiedOnDevSha
             ? [`Verified dev SHA: ${lifecycle.verifiedOnDevSha}`]
@@ -204,9 +204,44 @@ function generatedBlock(task, sourceSha, options) {
   ].join('\n');
 }
 
+const carriedLifecycleLinePatterns = {
+  workStatus: /^Work status: (\S+)$/mu,
+  deliveryStage: /^Delivery stage: (\S+)$/mu,
+  blockers: /^Lifecycle blockers: (.*)$/mu,
+  verifiedOnDevSha: /^Verified dev SHA: ([a-f0-9]{40})$/mu,
+  releaseVersion: /^Release version: (\S+)$/mu,
+  needsTriage: /^Issue state: closed manually; maintainer triage required\.$/mu,
+};
+
+// Projected blockers arrive as a list, carried ones as the rendered line text.
+function lifecycleBlockersText(blockers) {
+  return Array.isArray(blockers) ? blockers.join('; ') : (blockers ?? '');
+}
+
+function carriedLifecycle(block) {
+  const read = (key) =>
+    carriedLifecycleLinePatterns[key].exec(block)?.[key === 'needsTriage' ? 0 : 1];
+  return {
+    workStatus: read('workStatus'),
+    deliveryStage: read('deliveryStage'),
+    blockers: read('blockers')?.trim() || undefined,
+    verifiedOnDevSha: read('verifiedOnDevSha'),
+    releaseVersion: read('releaseVersion'),
+    needsTriage: read('needsTriage') !== undefined,
+  };
+}
+
 /**
  * Pure deterministic planner. It never writes files or calls a remote API.
- * @param {{ tasks: Array<{id: string, title: string, milestone: string, dependsOn: string[], detailFile: string, output: string, evidence?: string, labels?: string[], priority?: string, assignee?: string}>, issues: RemoteIssue[], repositoryId: string, sourceSha: string, repositoryUrl?: string, cardDetailsByTask?: Map<string, {steps: string, acceptance: string}>, lifecycleByTask?: Map<string, {workStatus: string, deliveryStage: string, blockers: string[], verifiedOnDevSha?: string, releaseVersion?: string, needsTriage: boolean, shouldClose: boolean}> }} input
+ * Lifecycle lines are rendered only from the `lifecycleByTask` projection of a
+ * snapshot that the snapshot itself attests is no more than five minutes old;
+ * without it every other managed line is replanned and any lifecycle lines the
+ * existing block already carries are kept verbatim. That keeps a plan without
+ * the snapshot from silently erasing a lifecycle projection (and a later plan
+ * with it from restoring it). `lifecycleSnapshotGeneratedAt` is accepted only so
+ * a plan object can state the snapshot it was built from; the freshness gate runs
+ * in `applyIssuePlan` immediately before the first write.
+ * @param {{ tasks: Array<{id: string, title: string, milestone: string, dependsOn: string[], detailFile: string, output: string, evidence?: string, labels?: string[], priority?: string, assignee?: string}>, issues: RemoteIssue[], repositoryId: string, sourceSha: string, repositoryUrl?: string, cardDetailsByTask?: Map<string, {steps: string, acceptance: string}>, lifecycleByTask?: Map<string, {workStatus: string, deliveryStage: string, blockers: string[], verifiedOnDevSha?: string, releaseVersion?: string, needsTriage: boolean, shouldClose: boolean}>, lifecycleSnapshotGeneratedAt?: string | number | Date }} input
  * @returns {{ repositoryId: string, sourceSha: string, inputHash: string, operations: IssueOperation[] }}
  */
 export function planIssueSync({
@@ -217,6 +252,8 @@ export function planIssueSync({
   repositoryUrl,
   cardDetailsByTask = new Map(),
   lifecycleByTask,
+  // Accepted for plan provenance only; unused in planning, see the planner docstring.
+  _lifecycleSnapshotGeneratedAt,
 }) {
   if (!/^[1-9][0-9]*$/u.test(repositoryId))
     throw new Error('repositoryId must be a numeric GitHub repository ID.');
@@ -243,10 +280,44 @@ export function planIssueSync({
       matches.length === 1 ? [[taskId, matches[0].number]] : []
     )
   );
-  const renderOptions = { repositoryUrl, cardDetailsByTask, issueNumbersByTask, lifecycleByTask };
+  const renderOptions = { repositoryUrl, cardDetailsByTask, issueNumbersByTask };
+  const lifecycleLines = (lifecycle) =>
+    JSON.stringify({
+      workStatus: lifecycle.workStatus,
+      deliveryStage: lifecycle.deliveryStage,
+      blockers: lifecycleBlockersText(lifecycle.blockers) || null,
+      verifiedOnDevSha: lifecycle.verifiedOnDevSha ?? null,
+      releaseVersion: lifecycle.releaseVersion ?? null,
+      needsTriage: lifecycle.needsTriage === true,
+    });
   const operations = tasks.map((task) => {
     const matches = byTask.get(task.id) ?? [];
-    const block = generatedBlock(task, sourceSha, renderOptions);
+    let currentBlock;
+    if (matches.length === 1) {
+      try {
+        currentBlock = readManagedBlock(matches[0].body);
+      } catch (error) {
+        return {
+          taskId: task.id,
+          operation: 'conflict',
+          issueNumber: matches[0].number,
+          reason: error.message,
+          title: `[${task.id}] ${task.title}`,
+          body: '',
+        };
+      }
+    }
+    const projected = lifecycleByTask?.get(task.id);
+    const carried = currentBlock === undefined ? undefined : carriedLifecycle(currentBlock);
+    const lifecycleProjected =
+      projected !== undefined &&
+      projected !== null &&
+      lifecycleLines(projected) !==
+        lifecycleLines(carried ?? { blockers: null, needsTriage: false });
+    const block = generatedBlock(task, sourceSha, {
+      ...renderOptions,
+      lifecycle: projected ?? carried,
+    });
     if (matches.length > 1)
       return {
         taskId: task.id,
@@ -281,12 +352,11 @@ export function planIssueSync({
         managedLabels: [...new Set(managedLabels)].sort(),
         managedAssignees,
         milestoneTitle: task.milestone,
+        ...(lifecycleProjected ? { lifecycleProjected: true } : {}),
       };
     const issue = matches[0];
     let body;
-    let currentBlock;
     try {
-      currentBlock = readManagedBlock(issue.body);
       body = replaceManagedBlock(issue.body, block);
     } catch (error) {
       return {
@@ -345,6 +415,7 @@ export function planIssueSync({
       expectedMilestoneTitle: issue.milestone?.title,
       expectedIssueState: issue.state,
       ...(closeIssue ? { closeIssue: true } : {}),
+      ...(lifecycleProjected ? { lifecycleProjected: true } : {}),
     };
   });
   const inputHash = sha256(
@@ -667,6 +738,7 @@ export async function applyIssuePlan({
       repositoryUrl,
       cardDetailsByTask,
       lifecycleByTask,
+      lifecycleSnapshotGeneratedAt,
     });
   let fresh = replan(await client.listAll());
   if (fresh.inputHash !== plan.inputHash) {
@@ -677,14 +749,20 @@ export async function applyIssuePlan({
       );
     fresh = confirmed;
   }
+  // Report lifecycle writes only when a snapshot supplied them this run and it is
+  // still valid now, and only for operations that carry a projected change. With
+  // no snapshot, lifecycle lines only ride along unchanged.
+  if (fresh.operations.some((operation) => operation.lifecycleProjected === true)) {
+    if (!lifecycleByTask || !lifecycleSnapshotGeneratedAt)
+      throw new Error('A projected lifecycle write requires a fresh lifecycle snapshot.');
+    assertLifecycleSnapshotFresh(lifecycleSnapshotGeneratedAt);
+  }
   const conflict = fresh.operations.find((operation) => operation.operation === 'conflict');
   if (conflict) throw new Error(`Cannot apply ${conflict.taskId}: ${conflict.reason}`);
   const hasWrites = fresh.operations.some(
     (operation) => operation.operation === 'create' || operation.operation === 'update'
   );
   if (!hasWrites) return [];
-  if (lifecycleByTask && lifecycleSnapshotGeneratedAt)
-    assertLifecycleSnapshotFresh(lifecycleSnapshotGeneratedAt);
   client.assertWritable?.();
   await assertSourceCurrent?.();
   const milestoneNumbers = client.ensureMetadata ? await client.ensureMetadata(tasks) : new Map();
@@ -707,6 +785,7 @@ export async function applyIssuePlan({
           sourceSha,
           repositoryUrl,
           cardDetailsByTask,
+          lifecycleByTask,
         });
         const found = retryPlan.operations[0];
         if (found.operation === 'update' || found.operation === 'noop')

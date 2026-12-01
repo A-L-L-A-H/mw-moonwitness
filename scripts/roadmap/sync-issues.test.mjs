@@ -1110,6 +1110,147 @@ test('issue descriptions link dependencies to existing issues and create labels/
   });
 });
 
+test('planner keeps the lifecycle lines already in the block when no snapshot projection is supplied', () => {
+  const projected = planIssueSync({
+    tasks: [task],
+    issues: [],
+    repositoryId,
+    sourceSha,
+    lifecycleByTask: new Map([
+      [
+        task.id,
+        {
+          workStatus: 'blocked',
+          deliveryStage: 'accepted',
+          blockers: ['owner approval', 'release window'],
+          verifiedOnDevSha: 'c'.repeat(40),
+          needsTriage: true,
+          shouldClose: false,
+        },
+      ],
+    ]),
+  }).operations[0];
+  const remoteIssue = {
+    number: 72,
+    title: projected.title,
+    body: projected.body,
+    state: 'open',
+    labels: projected.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  };
+  assert.ok(remoteIssue.body.includes('Lifecycle blockers: owner approval; release window\n'));
+  const carried = plan([remoteIssue]).operations[0];
+  assert.equal(carried.operation, 'noop');
+  for (const line of [
+    'Work status: blocked',
+    'Delivery stage: accepted',
+    'Lifecycle blockers: owner approval; release window',
+    `Verified dev SHA: ${'c'.repeat(40)}`,
+    'Issue state: closed manually; maintainer triage required.',
+  ])
+    assert.ok(carried.body.includes(`${line}\n`), line);
+  const laterSource = 'd'.repeat(40);
+  const replanned = planIssueSync({
+    tasks: [task],
+    issues: [remoteIssue],
+    repositoryId,
+    sourceSha: laterSource,
+  }).operations[0];
+  assert.equal(replanned.operation, 'update');
+  assert.match(replanned.body, new RegExp(`Source SHA: ${laterSource}`, 'u'));
+  for (const line of [
+    'Work status: blocked',
+    'Delivery stage: accepted',
+    'Lifecycle blockers: owner approval; release window',
+    `Verified dev SHA: ${'c'.repeat(40)}`,
+    'Issue state: closed manually; maintainer triage required.',
+  ])
+    assert.ok(replanned.body.includes(`${line}\n`), line);
+  const written = {
+    ...remoteIssue,
+    body: replanned.body,
+  };
+  assert.equal(
+    planIssueSync({ tasks: [task], issues: [written], repositoryId, sourceSha: laterSource })
+      .operations[0].operation,
+    'noop'
+  );
+  const reprojected = planIssueSync({
+    tasks: [task],
+    issues: [written],
+    repositoryId,
+    sourceSha: laterSource,
+    lifecycleByTask: new Map([
+      [
+        task.id,
+        {
+          workStatus: 'complete',
+          deliveryStage: 'verified-dev',
+          blockers: [],
+          needsTriage: false,
+          shouldClose: false,
+        },
+      ],
+    ]),
+  }).operations[0];
+  assert.match(reprojected.body, /Work status: complete/u);
+  assert.doesNotMatch(reprojected.body, /Lifecycle blockers:/u);
+});
+
+test('apply refuses lifecycle writes from a snapshot older than five minutes', async () => {
+  const initial = plan().operations[0];
+  const remoteIssue = {
+    number: 73,
+    title: initial.title,
+    body: initial.body,
+    state: 'open',
+    labels: initial.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  };
+  const lifecycleByTask = new Map([
+    [
+      task.id,
+      {
+        workStatus: 'complete',
+        deliveryStage: 'verified-dev',
+        blockers: [],
+        needsTriage: false,
+        shouldClose: false,
+      },
+    ],
+  ]);
+  const stale = new Date(Date.now() - 10 * 60_000).toISOString();
+  const desired = planIssueSync({
+    tasks: [task],
+    issues: [remoteIssue],
+    repositoryId,
+    sourceSha,
+    lifecycleByTask,
+    lifecycleSnapshotGeneratedAt: stale,
+  });
+  const writes = [];
+  const client = {
+    listAll: async () => [remoteIssue],
+    getIssue: async () => remoteIssue,
+    assertWritable() {},
+    ensureMetadata: async () => new Map([['M11', 11]]),
+    update: async (operation) => writes.push(operation),
+  };
+  await assert.rejects(
+    applyIssuePlan({
+      plan: desired,
+      client,
+      tasks: [task],
+      repositoryId,
+      sourceSha,
+      lifecycleByTask,
+      lifecycleSnapshotGeneratedAt: stale,
+    }),
+    /five minutes/u
+  );
+  assert.equal(writes.length, 0);
+});
+
 test('planner projects lifecycle evidence deterministically and flags manual close without closing it', () => {
   const lifecycle = {
     workStatus: 'complete',
@@ -1201,11 +1342,64 @@ test('lifecycle apply closes only an existing issue with a verified close candid
     repositoryId,
     sourceSha,
     lifecycleByTask,
+    lifecycleSnapshotGeneratedAt: new Date().toISOString(),
   });
   assert.equal(result.length, 1);
   assert.equal(writes.length, 1);
   assert.equal(writes[0].closeIssue, true);
   assert.match(writes[0].body, /Work status: complete/u);
+});
+
+test('apply refuses projected lifecycle lines without a fresh snapshot', async () => {
+  const initial = plan().operations[0];
+  const remoteIssue = {
+    number: 74,
+    title: initial.title,
+    body: initial.body,
+    state: 'open',
+    labels: initial.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  };
+  const lifecycleByTask = new Map([
+    [
+      task.id,
+      {
+        workStatus: 'complete',
+        deliveryStage: 'verified-dev',
+        blockers: [],
+        needsTriage: false,
+        shouldClose: false,
+      },
+    ],
+  ]);
+  const desired = planIssueSync({
+    tasks: [task],
+    issues: [remoteIssue],
+    repositoryId,
+    sourceSha,
+    lifecycleByTask,
+  });
+  assert.equal(desired.operations[0].lifecycleProjected, true);
+  const writes = [];
+  const client = {
+    listAll: async () => [remoteIssue],
+    getIssue: async () => remoteIssue,
+    assertWritable() {},
+    ensureMetadata: async () => new Map([['M11', 11]]),
+    update: async (operation) => writes.push(operation),
+  };
+  await assert.rejects(
+    applyIssuePlan({
+      plan: desired,
+      client,
+      tasks: [task],
+      repositoryId,
+      sourceSha,
+      lifecycleByTask,
+    }),
+    /fresh lifecycle snapshot/u
+  );
+  assert.equal(writes.length, 0);
 });
 
 test('lifecycle apply aborts if an issue was manually closed after planning', async () => {

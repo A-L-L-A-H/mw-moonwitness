@@ -101,6 +101,9 @@ function generatedLinkProblems(issue, task, repositoryUrl) {
  * Compare the projection the sync wrote into the managed block against the live
  * issue state and the source status of the task. Delivery evidence only exists
  * inside that block, so a stale block can never invent a closure claim here.
+ * `taskStates` is the master-roadmap state, which outranks a card `status`
+ * field; callers that read tasks.json status must normalise it the same way
+ * before using a diff to decide a closure is justified.
  */
 function lifecycleStateDrift(block, state, sourceStatus) {
   if (!sourceStatus) return null;
