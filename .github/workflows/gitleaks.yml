@@ -1,0 +1,43 @@
+name: Gitleaks
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+  schedule:
+    - cron: '0 4 * * 1' # weekly Monday 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitleaks-${{ github.event.pull_request.base.ref || github.ref_name }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Scan repository history for secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITLEAKS_ENABLE_COMMENTS: 'false'
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'true'
+        with:
+          args: '--config=.gitleaks.toml --log-opts="--all --full-history --diff-filter=tuxdb" --redact=100 --report-format=sarif --report-path=gitleaks.sarif'
+
+      - name: Upload Gitleaks SARIF
+        uses: github/codeql-action/upload-sarif@1b549b9259bda1b5ccd1d7916c556f8e15c0e7e1 # v3.29.0
+        if: always()
+        with:
+          sarif_file: gitleaks.sarif
+          category: gitleaks
