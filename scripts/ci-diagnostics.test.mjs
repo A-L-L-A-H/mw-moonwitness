@@ -9,6 +9,7 @@ const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
 const pagesWorkflow = readFileSync('.github/workflows/pages.yml', 'utf8');
 const unitRunner = readFileSync('scripts/run-unit-tests.mjs', 'utf8');
 const e2eRunner = readFileSync('scripts/run-e2e.mjs', 'utf8');
+const workspaceBuildRunner = readFileSync('scripts/ci/build-workspace.mjs', 'utf8');
 const rootPackage = JSON.parse(readFileSync('package.json', 'utf8'));
 
 test('authoritative CI runs Bun unit verification and requires PostgreSQL integration tests', () => {
@@ -83,6 +84,8 @@ test('root workspace builds use the diagnostic wrapper and its tests run in CI',
     rootPackage.scripts.build,
     'bun --filter @moonwitness/client build && bun scripts/ci/build-workspace.mjs'
   );
+  assert.match(workspaceBuildRunner, /\['run', '--filter', '\*', '--if-present', 'build'\]/u);
+  assert.doesNotMatch(workspaceBuildRunner, /--sequential/u);
   assert.match(e2eRunner, /runPreflight\('build-api', 'bun'/u);
   assert.match(e2eRunner, /runPreflight\('flaky-policy', 'bun'/u);
   assert.match(e2eRunner, /'@moonwitness\/api\.\.\.'/u);

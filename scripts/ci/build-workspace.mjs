@@ -22,7 +22,7 @@ if (buildFilter && buildFilter !== '@moonwitness/api...') {
 
 const buildArgs = buildFilter
   ? ['--filter', buildFilter, 'build']
-  : ['run', '--sequential', '--filter', '*', '--if-present', 'build'];
+  : ['run', '--filter', '*', '--if-present', 'build'];
 const result = spawnSync(packageManager.command, [...packageManager.prefixArgs, ...buildArgs], {
   encoding: 'utf8',
   maxBuffer: 10 * 1024 * 1024,
