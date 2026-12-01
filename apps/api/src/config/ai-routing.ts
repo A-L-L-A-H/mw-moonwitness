@@ -18,10 +18,6 @@ export interface AiRoutingEnvConfig {
   readonly strategy: RoutingStrategy;
   readonly timeoutMs: number;
   readonly maxAttempts: number;
-  /** `/v1/generate`, the only path `@moonwitness/ai-routing` will call. */
-  readonly agentPath: string;
-  /** Bearer token resolved from `AI_ROUTING_AUTH_TOKEN_ENV`; never logged. */
-  readonly authToken?: string;
 }
 
 const STRATEGIES: readonly RoutingStrategy[] = ['priority', 'round_robin', 'cheapest'];
@@ -97,18 +93,6 @@ export function readAiRoutingConfig(
   );
   if (maxAttempts < 1) throw new Error('AI_ROUTING_MAX_ATTEMPTS must be a positive integer');
 
-  // A token is only ever read through an indirection: the environment holds the variable *name*,
-  // so the secret itself never appears in this object's enumerable JSON or in a startup log.
-  const tokenVariable = environment.AI_ROUTING_AUTH_TOKEN_ENV;
-  let authToken: string | undefined;
-  if (tokenVariable !== undefined && tokenVariable.trim() !== '') {
-    if (!/^[A-Z][A-Z0-9_]{2,80}$/u.test(tokenVariable)) {
-      throw new Error('AI_ROUTING_AUTH_TOKEN_ENV must name an environment variable');
-    }
-    const token = environment[tokenVariable];
-    if (token !== undefined && token.trim() !== '') authToken = token;
-  }
-
   return {
     source: sourceValue,
     egress,
@@ -116,8 +100,6 @@ export function readAiRoutingConfig(
     strategy: strategyValue as RoutingStrategy,
     timeoutMs,
     maxAttempts,
-    agentPath: '/v1/generate',
-    ...(authToken === undefined ? {} : { authToken }),
   };
 }
 

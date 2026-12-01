@@ -14,7 +14,6 @@ describe('AI routing environment', () => {
       strategy: 'priority',
       timeoutMs: 15_000,
       maxAttempts: 3,
-      agentPath: '/v1/generate',
     });
   });
 
@@ -43,7 +42,11 @@ describe('AI routing environment', () => {
   });
 
   it('rejects an allowlist entry that could never match a parsed URL host', () => {
-    for (const value of ['https://api.example.test', 'api.example.test:8443', 'api.example.test/']) {
+    for (const value of [
+      'https://api.example.test',
+      'api.example.test:8443',
+      'api.example.test/',
+    ]) {
       expect(() =>
         readAiRoutingConfig({ AI_ROUTING_EGRESS: 'allowlist', AI_ROUTING_ALLOWED_HOSTS: value })
       ).toThrow(/bare lowercase host names/u);
@@ -52,9 +55,7 @@ describe('AI routing environment', () => {
 
   it('rejects an out-of-range timeout and a non-positive attempt count', () => {
     expect(() => readAiRoutingConfig({ AI_ROUTING_TIMEOUT_MS: '99' })).toThrow(/from 100 to/u);
-    expect(() => readAiRoutingConfig({ AI_ROUTING_TIMEOUT_MS: '120001' })).toThrow(
-      /from 100 to/u
-    );
+    expect(() => readAiRoutingConfig({ AI_ROUTING_TIMEOUT_MS: '120001' })).toThrow(/from 100 to/u);
     expect(() => readAiRoutingConfig({ AI_ROUTING_TIMEOUT_MS: '1500.5' })).toThrow(
       /must be an integer/u
     );
@@ -72,27 +73,15 @@ describe('AI routing environment', () => {
     );
   });
 
-  it('resolves a bearer token indirectly so the secret never appears in the config object', () => {
+  // Credentials are per-provider now: each catalog row names its own variable in `secret_ref`, so a
+  // single global token cannot serve two providers and no longer exists. Asserting the removal keeps
+  // an operator from setting a variable that parses fine and then silently authenticates nothing.
+  it('exposes no global bearer token, because each provider resolves its own secret', () => {
     const config = readAiRoutingConfig({
       AI_ROUTING_AUTH_TOKEN_ENV: 'MW_AI_TOKEN',
       MW_AI_TOKEN: 'super-secret-value',
     });
-    expect(config.authToken).toBe('super-secret-value');
-    expect(JSON.stringify({ ...config, authToken: undefined })).not.toContain('super-secret');
-  });
-
-  it('leaves the token unset when the named variable is absent or empty', () => {
-    expect(readAiRoutingConfig({ AI_ROUTING_AUTH_TOKEN_ENV: 'MW_AI_TOKEN' })).not.toHaveProperty(
-      'authToken'
-    );
-    expect(
-      readAiRoutingConfig({ AI_ROUTING_AUTH_TOKEN_ENV: 'MW_AI_TOKEN', MW_AI_TOKEN: '  ' })
-    ).not.toHaveProperty('authToken');
-  });
-
-  it('rejects a token indirection that is not a variable name', () => {
-    expect(() => readAiRoutingConfig({ AI_ROUTING_AUTH_TOKEN_ENV: 'sk-live-abc123' })).toThrow(
-      /must name an environment variable/u
-    );
+    expect(config).not.toHaveProperty('authToken');
+    expect(JSON.stringify(config)).not.toContain('super-secret');
   });
 });

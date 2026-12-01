@@ -12,9 +12,18 @@ function toRow(record: Record<string, unknown>): AiProviderRow {
     endpoint_host: String(record.endpoint_host),
     endpoint_port: Number(record.endpoint_port),
     endpoint_path: String(record.endpoint_path),
+    dialect: record.dialect === 'moonwitness' ? 'moonwitness' : 'openai',
     model: record.model === null || record.model === undefined ? null : String(record.model),
+    response_limit:
+      record.response_limit === null || record.response_limit === undefined
+        ? null
+        : Number(record.response_limit),
     priority: Number(record.priority),
     cost_per_request: Number(record.cost_per_request),
+    secret_ref:
+      record.secret_ref === null || record.secret_ref === undefined
+        ? null
+        : String(record.secret_ref),
     enabled: record.enabled === true || record.enabled === 1,
   };
 }
@@ -43,7 +52,8 @@ export function createCatalogProviderQuery(db: Knex): AiProviderQuery {
           .where({ active: true })
           .select('company_id', ...AI_PROVIDER_COLUMNS)
       ).map(toRow);
-      if (companyId === null) return globalRows.sort((left, right) => left.priority - right.priority);
+      if (companyId === null)
+        return globalRows.sort((left, right) => left.priority - right.priority);
       const companyRows: AiProviderRow[] = (
         await db(TABLE)
           .where({ company_id: companyId })

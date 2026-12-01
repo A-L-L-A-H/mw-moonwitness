@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f8f220`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `8172dce18b3fe119e1c95b28fc5ef196c2dd9e82a8ab8ec052923e92f04f5058`. Seed values and field defaults are intentionally omitted.
 
 ## Addon `ai-routing`
 
@@ -13,6 +13,7 @@ Models: 1; declared views: 1; menu entries: 1; seed rows: 2.
 | `ai.provider` | `ai_providers` | `code`             | string    | Yes      | No       | No         | —              |
 | `ai.provider` | `ai_providers` | `company`          | belongsTo | No       | Yes      | No         | `base.company` |
 | `ai.provider` | `ai_providers` | `cost_per_request` | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `dialect`          | enum      | No       | Yes      | [redacted] | —              |
 | `ai.provider` | `ai_providers` | `enabled`          | boolean   | No       | Yes      | [redacted] | —              |
 | `ai.provider` | `ai_providers` | `endpoint_host`    | string    | Yes      | No       | No         | —              |
 | `ai.provider` | `ai_providers` | `endpoint_path`    | string    | No       | Yes      | [redacted] | —              |
@@ -20,6 +21,7 @@ Models: 1; declared views: 1; menu entries: 1; seed rows: 2.
 | `ai.provider` | `ai_providers` | `label`            | string    | Yes      | No       | No         | —              |
 | `ai.provider` | `ai_providers` | `model`            | string    | No       | Yes      | No         | —              |
 | `ai.provider` | `ai_providers` | `priority`         | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `response_limit`   | integer   | No       | Yes      | No         | —              |
 | `ai.provider` | `ai_providers` | `retention`        | enum      | No       | Yes      | [redacted] | —              |
 | `ai.provider` | `ai_providers` | `review_notes`     | text      | No       | Yes      | No         | —              |
 | `ai.provider` | `ai_providers` | `secret_ref`       | string    | No       | Yes      | No         | —              |

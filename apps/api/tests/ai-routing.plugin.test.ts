@@ -12,6 +12,9 @@ function row(overrides: Partial<AiProviderRow> = {}): AiProviderRow {
     endpoint_host: '127.0.0.1',
     endpoint_port: 11434,
     endpoint_path: '/',
+    // Pinned rather than inherited: the default dialect is `openai`, and a test that silently
+    // followed the default would stop checking the local runner's shape without failing.
+    dialect: 'moonwitness',
     model: null,
     priority: 100,
     cost_per_request: 0,
@@ -131,6 +134,81 @@ describe('routed runtime lifecycle', () => {
         cost: 0,
       },
     ]);
+  });
+
+  it('resolves each row secret_ref from the environment and sends it on the wire', async () => {
+    const fetchImpl = vi.fn(async () => answer());
+    const runtime = createRoutedAiRuntime({
+      config: config(),
+      mode: 'routed',
+      providers: {
+        rows: async () => [
+          row({
+            code: 'remote_one',
+            dialect: 'openai',
+            secret_ref: 'MW_AI_SECRET_ONE',
+            enabled: true,
+          }),
+        ],
+      },
+      environment: { MW_AI_SECRET_ONE: 'sk-one' },
+      fetch: fetchImpl,
+    });
+    await runtime.generate({ prompt: 'x' });
+
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [URL, RequestInit];
+    expect((init.headers as Record<string, string>).authorization).toBe('Bearer sk-one');
+    // The default dialect reaches the chat-completions path, not the local generate path.
+    expect(String((fetchImpl.mock.calls[0] as unknown as [URL])[0])).toBe(
+      'http://127.0.0.1:11434/v1/chat/completions'
+    );
+  });
+
+  it('never places the resolved key in status, stats, or logs', async () => {
+    const record = vi.fn();
+    const runtime = createRoutedAiRuntime({
+      config: config(),
+      mode: 'routed',
+      providers: {
+        rows: async () => [
+          row({ code: 'remote_one', dialect: 'openai', secret_ref: 'MW_AI_SECRET_ONE' }),
+        ],
+      },
+      environment: { MW_AI_SECRET_ONE: 'sk-must-not-leak' },
+      // A failing provider forces the warn path to run with the row in scope.
+      fetch: vi.fn(async () => new Response('nope', { status: 500 })),
+      logger: { warn: record, error: record },
+    });
+    await runtime.generate({ prompt: 'x' });
+    expect(record).toHaveBeenCalled();
+    expect(JSON.stringify(record.mock.calls)).not.toContain('sk-must-not-leak');
+    expect(JSON.stringify(runtime.status())).not.toContain('sk-must-not-leak');
+    expect(JSON.stringify(runtime.stats())).not.toContain('sk-must-not-leak');
+  });
+
+  it('warns with the variable name, not a value, when a named secret is unset', async () => {
+    const record = vi.fn();
+    const runtime = createRoutedAiRuntime({
+      config: config(),
+      mode: 'routed',
+      providers: {
+        rows: async () => [
+          row({ code: 'remote_one', dialect: 'openai', secret_ref: 'MW_AI_SECRET_MISSING' }),
+        ],
+      },
+      environment: {},
+      fetch: vi.fn(async () => answer()),
+      logger: { warn: record, error: record },
+    });
+    await runtime.generate({ prompt: 'x' });
+    const warning = record.mock.calls.find(([, message]) =>
+      String(message).includes('credential variable')
+    );
+    expect(warning).toBeDefined();
+    expect(warning?.[0]).toMatchObject({
+      provider: 'remote_one',
+      variable: 'MW_AI_SECRET_MISSING',
+    });
   });
 
   it('disables routing instead of throwing when the catalog fails egress validation', async () => {

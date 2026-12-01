@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f8f220`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `8172dce18b3fe119e1c95b28fc5ef196c2dd9e82a8ab8ec052923e92f04f5058`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -41,7 +41,6 @@ Source fingerprint: `af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f
 | `ACCESS_TOKEN_TTL_SECONDS`          | secret         | Yes                       | Yes                      |
 | `AI_MODE`                           | string         | Yes                       | No                       |
 | `AI_ROUTING_ALLOWED_HOSTS`          | string         | Yes                       | No                       |
-| `AI_ROUTING_AUTH_TOKEN_ENV`         | secret         | Yes                       | Yes                      |
 | `AI_ROUTING_EGRESS`                 | string         | Yes                       | No                       |
 | `AI_ROUTING_MAX_ATTEMPTS`           | integer        | Yes                       | No                       |
 | `AI_ROUTING_MODE`                   | string         | Yes                       | No                       |

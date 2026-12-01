@@ -485,12 +485,6 @@
       "valueType": "string"
     },
     {
-      "name": "AI_ROUTING_AUTH_TOKEN_ENV",
-      "configuredInExample": true,
-      "secret": true,
-      "valueType": "secret"
-    },
-    {
       "name": "AI_ROUTING_EGRESS",
       "configuredInExample": true,
       "secret": false,
@@ -876,6 +870,18 @@
               "default": "[redacted]"
             },
             {
+              "name": "dialect",
+              "kind": "enum",
+              "column": "dialect",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["moonwitness", "openai"]
+            },
+            {
               "name": "enabled",
               "kind": "boolean",
               "column": "enabled",
@@ -948,6 +954,16 @@
               "optional": true,
               "hasDefault": true,
               "default": "[redacted]"
+            },
+            {
+              "name": "response_limit",
+              "kind": "integer",
+              "column": "response_limit",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
             },
             {
               "name": "retention",
@@ -8877,5 +8893,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f8f220"
+  "generatedFromSha256": "8172dce18b3fe119e1c95b28fc5ef196c2dd9e82a8ab8ec052923e92f04f5058"
 }

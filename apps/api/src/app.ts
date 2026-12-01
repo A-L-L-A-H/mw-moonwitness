@@ -58,7 +58,6 @@ import { createAttachmentStorage } from './storage/attachment-storage.js';
 import { createAttachmentScanner, type AttachmentScanner } from './whatsapp/clamav-scanner.js';
 import type { createVideoPoster } from './whatsapp/media-thumbnail.js';
 
-
 declare module 'fastify' {
   interface FastifyInstance {
     localAi: LocalAiRuntime;
@@ -92,6 +91,13 @@ export interface BuildAppOptions {
   aiRoutingProviders?: AiProviderQuery | null;
   /** Overrides the outbound fetch used by the routed AI runtime for isolated tests. */
   aiRoutingFetch?: typeof fetch;
+  /**
+   * Overrides the environment each provider's `secret_ref` is resolved against.
+   *
+   * Defaults to `process.env` in production. Injected so a test can prove a stored `secret_ref`
+   * reaches the provider as a bearer token without mutating the real process environment.
+   */
+  aiRoutingEnvironment?: Readonly<Record<string, string | undefined>>;
   /** @deprecated Use attachmentStorage; retained for existing test/app callers. */
   attachmentStorageDirectory?: string;
 }
@@ -220,13 +226,15 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     config: routedAiConfig,
     mode: aiRoutingMode,
     ...(options.aiRoutingFetch === undefined ? {} : { fetch: options.aiRoutingFetch }),
-    ...(options.aiRoutingProviders === undefined
+    ...(options.aiRoutingProviders === undefined ? {} : { providers: options.aiRoutingProviders }),
+    ...(options.aiRoutingEnvironment === undefined
       ? {}
-      : { providers: options.aiRoutingProviders }),
+      : { environment: options.aiRoutingEnvironment }),
   });
 
   // Error handling
-  app.setErrorHandler((error, request, reply) => {    const isWhatsAppRoute = request.routeOptions.url?.startsWith('/whatsapp/') === true;
+  app.setErrorHandler((error, request, reply) => {
+    const isWhatsAppRoute = request.routeOptions.url?.startsWith('/whatsapp/') === true;
     const code = databaseErrorCode(error);
     if (code) {
       // Driver errors can contain SQL bindings, including password hashes.

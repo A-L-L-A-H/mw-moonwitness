@@ -306,6 +306,68 @@ describe('AI provider management routes', () => {
     expect(response.json().data.secret_ref).toBe('MW_AI_SECRET_LOCAL_RUNNER');
   });
 
+  it('accepts both dialects and rejects an unknown one', async () => {
+    const openaiStyle = await app.inject({
+      method: 'POST',
+      url: '/api/ai/providers',
+      headers: admin,
+      payload: loopback({ code: 'local_openai', dialect: 'openai' }),
+    });
+    expect(openaiStyle.statusCode).toBe(201);
+    expect(openaiStyle.json().data.dialect).toBe('openai');
+
+    const native = await app.inject({
+      method: 'POST',
+      url: '/api/ai/providers',
+      headers: admin,
+      payload: loopback({ code: 'local_native', dialect: 'moonwitness' }),
+    });
+    expect(native.statusCode).toBe(201);
+    expect(native.json().data.dialect).toBe('moonwitness');
+
+    const typo = await app.inject({
+      method: 'POST',
+      url: '/api/ai/providers',
+      headers: admin,
+      payload: loopback({ code: 'local_typo', dialect: 'opena' }),
+    });
+    expect(typo.statusCode).toBe(400);
+    expect(typo.json().error).toMatch(/dialect must be openai or moonwitness/u);
+  });
+
+  it('stores an optional response_limit and defaults it to null', async () => {
+    const withLimit = await app.inject({
+      method: 'POST',
+      url: '/api/ai/providers',
+      headers: admin,
+      payload: loopback({ code: 'local_limited', response_limit: 512 }),
+    });
+    expect(withLimit.statusCode).toBe(201);
+    expect(withLimit.json().data.response_limit).toBe(512);
+
+    const without = await app.inject({
+      method: 'POST',
+      url: '/api/ai/providers',
+      headers: admin,
+      payload: loopback({ code: 'local_unlimited' }),
+    });
+    expect(without.json().data.response_limit).toBeNull();
+
+    const invalid = await app.inject({
+      method: 'POST',
+      url: '/api/ai/providers',
+      headers: admin,
+      payload: loopback({ code: 'local_zero', response_limit: 0 }),
+    });
+    expect(invalid.statusCode).toBe(400);
+    expect(invalid.json().error).toMatch(/between 1 and 1000000/u);
+  });
+
+  it('defaults the dialect for a row created before the column existed', async () => {
+    const list = await app.inject({ method: 'GET', url: '/api/ai/providers', headers: admin });
+    expect(list.json().data.items[0]).toMatchObject({ dialect: 'openai' });
+  });
+
   it('rejects endpoint paths carrying a query, fragment, or traversal segment', async () => {
     const cases = ['/v1/generate?key=1', '/v1/generate#frag', '/v1/../admin', '/./x'];
     for (const endpoint_path of cases) {

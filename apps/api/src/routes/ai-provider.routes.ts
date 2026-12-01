@@ -2,7 +2,11 @@ import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import type { Knex } from 'knex';
 import { isRecord } from '@moonwitness/types';
 import { assertAllowedEndpoint } from '@moonwitness/ai-routing';
-import { parseProviderEndpoint, providerConfigFromRow, type AiProviderRow } from '@moonwitness/orm-ai-routing';
+import {
+  parseProviderEndpoint,
+  providerConfigFromRow,
+  type AiProviderRow,
+} from '@moonwitness/orm-ai-routing';
 import type { AiRoutingEnvConfig } from '../config/ai-routing.js';
 import { noStore } from '../http/headers.js';
 
@@ -29,7 +33,9 @@ const WRITABLE_KEYS = [
   'endpoint_host',
   'endpoint_port',
   'endpoint_path',
+  'dialect',
   'model',
+  'response_limit',
   'priority',
   'cost_per_request',
   'secret_ref',
@@ -82,7 +88,9 @@ function present(row: Record<string, unknown>): Record<string, unknown> {
     endpoint_port: catalogRow.endpoint_port,
     endpoint_path: catalogRow.endpoint_path,
     endpoint,
+    dialect: row.dialect === 'moonwitness' ? 'moonwitness' : 'openai',
     model: catalogRow.model,
+    response_limit: row.response_limit === null ? null : Number(row.response_limit),
     priority: catalogRow.priority,
     cost_per_request: catalogRow.cost_per_request,
     secret_ref: row.secret_ref === null ? null : String(row.secret_ref),
@@ -127,7 +135,8 @@ function readString(
   }
   if (typeof raw !== 'string') return { error: `${key} must be a string` };
   const value = raw.trim();
-  if (value.length === 0) return options.optional ? { value: undefined } : { error: `${key} is required` };
+  if (value.length === 0)
+    return options.optional ? { value: undefined } : { error: `${key} is required` };
   if (value.length > options.maxLength) {
     return { error: `${key} must be at most ${options.maxLength} characters` };
   }
@@ -213,6 +222,18 @@ function parseProvider(
     return { values: {}, error: 'endpoint_path must not contain . or .. segments' };
   }
 
+  const dialect = body.dialect ?? 'openai';
+  if (dialect !== 'openai' && dialect !== 'moonwitness') {
+    return { values: {}, error: 'dialect must be openai or moonwitness' };
+  }
+
+  const responseLimit = readInteger(body, 'response_limit', {
+    optional: true,
+    min: 1,
+    max: 1_000_000,
+  });
+  if (responseLimit.error) return { values: {}, error: responseLimit.error };
+
   const priority = readInteger(body, 'priority', { optional: true, min: 0, max: 10_000 });
   if (priority.error) return { values: {}, error: priority.error };
   const cost = readInteger(body, 'cost_per_request', {
@@ -239,7 +260,8 @@ function parseProvider(
 
   let enabled = false;
   if (body.enabled !== undefined) {
-    if (typeof body.enabled !== 'boolean') return { values: {}, error: 'enabled must be a boolean' };
+    if (typeof body.enabled !== 'boolean')
+      return { values: {}, error: 'enabled must be a boolean' };
     enabled = body.enabled;
   }
 
@@ -280,7 +302,8 @@ function parseProvider(
     if (options.egress === 'loopback') {
       return {
         values: {},
-        error: 'AI_ROUTING_EGRESS is loopback: only http on localhost, 127.0.0.1, or ::1 is allowed',
+        error:
+          'AI_ROUTING_EGRESS is loopback: only http on localhost, 127.0.0.1, or ::1 is allowed',
       };
     }
     const detail = error instanceof Error ? error.message : '';
@@ -309,7 +332,9 @@ function parseProvider(
       endpoint_host: candidate.endpoint_host,
       endpoint_port: candidate.endpoint_port,
       endpoint_path: candidate.endpoint_path,
+      dialect,
       model: model.value ?? null,
+      response_limit: responseLimit.value ?? null,
       priority: candidate.priority,
       cost_per_request: candidate.cost_per_request,
       secret_ref: secretRef.value ?? null,
@@ -405,23 +430,27 @@ export const aiProviderRoutes: FastifyPluginAsync<AiProviderRoutesOptions> = asy
       };
       const { values, error } = parseProvider(merged, options);
       if (error !== undefined) return invalid(reply, error);
-      const updated = await table().where({ id: (current as { id: number }).id }).update(values);
+      const updated = await table()
+        .where({ id: (current as { id: number }).id })
+        .update(values);
       if (!updated) return reply.code(404).send({ success: false, error: 'Provider not found' });
       await fastify.ai.refresh();
-      const [row] = await table().where({ id: (current as { id: number }).id }).select('*');
-      return reply.send({ success: true, data: present((row ?? values) as Record<string, unknown>) });
+      const [row] = await table()
+        .where({ id: (current as { id: number }).id })
+        .select('*');
+      return reply.send({
+        success: true,
+        data: present((row ?? values) as Record<string, unknown>),
+      });
     }
   );
 
-  fastify.delete<{ Params: ProviderParams }>(
-    '/api/ai/providers/:code',
-    async (request, reply) => {
-      noStore(reply);
-      if (!requireSuperadmin(request, reply)) return reply;
-      const deleted = await table().where({ code: request.params.code }).del();
-      if (!deleted) return reply.code(404).send({ success: false, error: 'Provider not found' });
-      await fastify.ai.refresh();
-      return reply.send({ success: true, data: { deleted } });
-    }
-  );
+  fastify.delete<{ Params: ProviderParams }>('/api/ai/providers/:code', async (request, reply) => {
+    noStore(reply);
+    if (!requireSuperadmin(request, reply)) return reply;
+    const deleted = await table().where({ code: request.params.code }).del();
+    if (!deleted) return reply.code(404).send({ success: false, error: 'Provider not found' });
+    await fastify.ai.refresh();
+    return reply.send({ success: true, data: { deleted } });
+  });
 };

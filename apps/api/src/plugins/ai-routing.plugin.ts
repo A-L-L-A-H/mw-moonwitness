@@ -16,6 +16,14 @@ import {
 import type { AiRoutingEnvConfig } from '../config/ai-routing.js';
 
 /** The columns the runtime needs; the plugin never reads anything else from the table. */
+/**
+ * The columns the catalog reads.
+ *
+ * This list is the one place a column must be added to reach the runtime, and forgetting to do
+ * so fails silently: the field is simply absent from the row, so a provider configured with a
+ * `secret_ref` goes out unauthenticated and a `moonwitness` provider is called with the OpenAI
+ * shape. Both read like provider faults, not wiring faults. Keep it in step with the model.
+ */
 export const AI_PROVIDER_COLUMNS = [
   'code',
   'label',
@@ -24,9 +32,12 @@ export const AI_PROVIDER_COLUMNS = [
   'endpoint_host',
   'endpoint_port',
   'endpoint_path',
+  'dialect',
   'model',
+  'response_limit',
   'priority',
   'cost_per_request',
+  'secret_ref',
   'enabled',
 ] as const;
 
@@ -72,6 +83,13 @@ export interface AiRuntimeOptions {
   readonly mode: 'disabled' | 'routed';
   /** Null when routing is disabled: the catalog is then never queried. */
   readonly providers: AiProviderQuery | null;
+  /**
+   * Environment used to resolve each row's `secret_ref`. Defaults to `process.env`.
+   *
+   * Injected so a test can prove a key reaches the header without touching the real process
+   * environment, and so the resolver is never given more scope than it needs.
+   */
+  readonly environment?: Readonly<Record<string, string | undefined>>;
   readonly logger?: Pick<FastifyBaseLogger, 'warn' | 'error'>;
   readonly now?: () => number;
   readonly fetch?: typeof fetch;
@@ -85,7 +103,10 @@ export interface AiRuntimeOptions {
  * provider row has not made an error, they have turned routing off.
  */
 export function buildRoutingConfig(
-  options: Pick<AiRuntimeOptions, 'config'>,
+  options: Pick<AiRuntimeOptions, 'config'> & {
+    /** Resolves a `secret_ref` name to its value; defaults to no credentials at all. */
+    readonly resolveSecret?: (name: string) => string | undefined;
+  },
   rows: readonly AiProviderRow[]
 ): AiRoutingConfig | null {
   const enabled = rows.filter((row) => row.enabled);
@@ -97,13 +118,21 @@ export function buildRoutingConfig(
       'a provider with third_party retention is enabled while AI_ROUTING_EGRESS is loopback'
     );
   }
-  const providers: ProviderConfig[] = enabled.map(providerConfigFromRow);
+  const providers: ProviderConfig[] = enabled.map((row) => {
+    const name = row.secret_ref ?? undefined;
+    const secret =
+      name === undefined || name.length === 0
+        ? undefined
+        : (() => {
+            const value = options.resolveSecret?.(name);
+            return value === undefined ? undefined : { apiKey: value };
+          })();
+    return providerConfigFromRow(row, secret);
+  });
   return {
     mode: 'routed',
     egress: options.config.egress,
-    ...(options.config.egress === 'allowlist'
-      ? { allowedHosts: options.config.allowedHosts }
-      : {}),
+    ...(options.config.egress === 'allowlist' ? { allowedHosts: options.config.allowedHosts } : {}),
     providers,
     strategy: options.config.strategy,
     maxAttempts: options.config.maxAttempts,
@@ -120,9 +149,34 @@ export function buildRoutingConfig(
  */
 export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntime {
   const runtimes = new Map<number | null, RoutedRuntime>();
+  const environment = options.environment ?? process.env;
   let rejectedConfigurations = 0;
   let lastError: string | undefined;
   const disabledResult: RoutedResult = { status: 'disabled' };
+
+  function resolveSecret(name: string): string | undefined {
+    const value = environment[name];
+    return value === undefined || value.trim().length === 0 ? undefined : value;
+  }
+
+  /**
+   * A row that names a variable the process does not define would send an unauthenticated
+   * request and come back as an opaque 401, which reads like an outage. Naming the variable —
+   * never a value — turns that into an actionable warning.
+   */
+  function warnMissingSecrets(companyId: number | null, rows: readonly AiProviderRow[]): void {
+    for (const row of rows) {
+      if (!row.enabled) continue;
+      const name = row.secret_ref ?? undefined;
+      if (name === undefined || name.length === 0) continue;
+      if (resolveSecret(name) === undefined) {
+        options.logger?.warn(
+          { companyId, provider: row.code, variable: name },
+          'AI provider names a credential variable that is not set; requests will be unauthenticated'
+        );
+      }
+    }
+  }
 
   function report(event: RouteEvent, companyId: number | null): void {
     // Routing detail is out of band: the response must not reveal which provider served a prompt.
@@ -150,7 +204,8 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
     }
     let config: AiRoutingConfig | null;
     try {
-      config = buildRoutingConfig(options, rows);
+      warnMissingSecrets(companyId, rows);
+      config = buildRoutingConfig({ ...options, resolveSecret }, rows);
     } catch (error) {
       // A misconfigured catalog disables routing rather than crashing the API: deterministic
       // workflows must keep working with AI unavailable.

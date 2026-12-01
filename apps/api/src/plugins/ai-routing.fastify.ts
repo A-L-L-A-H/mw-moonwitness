@@ -19,6 +19,14 @@ export interface AiRoutingPluginOptions {
   readonly mode: 'disabled' | 'routed';
   /** Overrides the catalog query for isolated tests. */
   readonly providers?: AiRuntimeOptions['providers'];
+  /**
+   * Environment each provider's `secret_ref` is resolved against; defaults to `process.env`.
+   *
+   * This seam has to be declared here and forwarded below. Omitting it does not fail loudly —
+   * the option is simply dropped and every request goes out unauthenticated, which looks like
+   * a provider outage rather than a wiring mistake.
+   */
+  readonly environment?: AiRuntimeOptions['environment'];
   readonly fetch?: typeof fetch;
   readonly now?: () => number;
 }
@@ -36,6 +44,7 @@ const aiRoutingPlugin: FastifyPluginAsync<AiRoutingPluginOptions> = async (fasti
     providers:
       options.providers === undefined ? createCatalogProviderQuery(fastify.db) : options.providers,
     logger: fastify.log,
+    ...(options.environment === undefined ? {} : { environment: options.environment }),
     ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
     ...(options.now === undefined ? {} : { now: options.now }),
   });

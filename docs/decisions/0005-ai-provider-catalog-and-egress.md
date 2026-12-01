@@ -11,15 +11,15 @@
 ADR 0004 item 4 requires that any runtime AI be "disabled by default, local-only,
 incapable of hidden remote fallback". That clause answered the question it was
 written for — a single development assistant talking to one loopback endpoint —
-but it does not answer the question a catalog poses: *once there is more than one
+but it does not answer the question a catalog poses: _once there is more than one
 provider, which ones may receive a prompt, who decides, and how does the system
-prove the decision was respected?*
+prove the decision was respected?_
 
 Four questions had no recorded answer, and implementing them ad hoc would have
 put the answer in code comments instead of in a reviewable decision:
 
 - **K1** — may a prompt ever leave the machine?
-- **K2** — is `163.61.134.104:3001` (`mygwinet`) one of *our* machines?
+- **K2** — is `163.61.134.104:3001` (`mygwinet`) one of _our_ machines?
 - **K3** — is the provider list global, per company, or both?
 - **K4** — who is allowed to add or review a provider?
 
@@ -32,12 +32,12 @@ the addon/upgrade path for any schema, no credential in a database column, and
 1. **K1 — prompts may leave the machine, but never by default.** The egress mode
    is `AI_ROUTING_EGRESS`, defaulting to `loopback`, which permits only `http` to
    `localhost`, `127.0.0.1`, or `::1`. Reaching any other host requires the
-   operator to set `AI_ROUTING_EGRESS=allowlist` *and* name the host in
+   operator to set `AI_ROUTING_EGRESS=allowlist` _and_ name the host in
    `AI_ROUTING_ALLOWED_HOSTS`. Two independent gaps must therefore be crossed,
    which is what makes "hidden remote fallback" impossible rather than merely
    discouraged: there is no configuration in which a remote host is reachable
    because someone forgot to turn something off. This supersedes ADR 0004 item 4
-   only in the narrow sense that remote is now *expressible*; it remains
+   only in the narrow sense that remote is now _expressible_; it remains
    unreachable until an operator says so, in two places, in writing, in a file
    that is reviewed.
 2. **K2 — `163.61.134.104:3001` is not treated as a local endpoint.** A public IP
@@ -51,14 +51,14 @@ the addon/upgrade path for any schema, no credential in a database column, and
 3. **K3 — the catalog is global, with a per-company override.** One table,
    `ai_providers`, owns every row. A row with `company_id IS NULL` is a global
    provider; a row with a `company_id` overrides the global row of the same
-   `code` *for that company only*. The merge rule lives in one function
+   `code` _for that company only_. The merge rule lives in one function
    (`mergeCatalogRows`) so "which providers apply here" has exactly one answer in
    the codebase. A per-company-only table was rejected because it would duplicate
    the same provider once per tenant and let them drift; a global-only table was
    rejected because a tenant cannot then be given a different endpoint without
    editing the deployment for everyone.
 4. **K4 — only `superadmin` may add, edit, review, or delete a provider.** The
-   catalog decides where *every* prompt in the deployment may go, so it is not a
+   catalog decides where _every_ prompt in the deployment may go, so it is not a
    tenant setting: a company that could add a provider could redirect another
    company's prompts to a host it controls. The route layer enforces the role and
    returns `403` for anything else.
@@ -66,17 +66,39 @@ the addon/upgrade path for any schema, no credential in a database column, and
 Two supporting decisions make the four above hold under pressure:
 
 - **The database cannot hold a credential.** The row stores `secret_ref`, which is
-  an *environment variable name* matching `MW_AI_SECRET_*`, never a key. The
+  an _environment variable name_ matching `MW_AI_SECRET_*`, never a key. The
   endpoint is reconstructed from three columns (`endpoint_host`,
   `endpoint_port`, `endpoint_path`) rather than stored as a URL, so there is
   nowhere for userinfo, a query string, or a fragment to hide. A test asserts
   that no column name in the model matches a credential-shaped pattern.
 - **Write-time validation is duplicated on purpose.** The routes run the same
-  `parseProviderEndpoint` and `assertAllowedEndpoint` the runtime runs, *including
-  for a disabled row*, because an operator staging a review should learn about a
+  `parseProviderEndpoint` and `assertAllowedEndpoint` the runtime runs, _including
+  for a disabled row_, because an operator staging a review should learn about a
   mistake immediately rather than weeks later when they enable the row and
   routing silently stays off. The runtime keeps its own check regardless: the
   database is not the only way a row can appear.
+
+### Wire dialects (added 2026-12-01, after the first review)
+
+The initial implementation posted `{ prompt }` to `/v1/generate` for every
+provider, which is only correct for this repository's own local runner. Every
+hosted provider speaks the chat-completions shape instead, so a fully populated
+catalog would have failed at the first request. Two consequences are now
+recorded here:
+
+1. Each row declares a `dialect` — `openai` (the default) or `moonwitness` — and
+   the runtime composes the request path and body from it. The dialect path is
+   resolved against the endpoint origin, so the row's stored `endpoint_path`
+   cannot produce a doubled path.
+2. Each row's `secret_ref` is resolved to a value at build time and attached to
+   _that_ provider only. A row naming a variable the process does not define
+   produces a warning naming the variable, never a silent unauthenticated
+   request that reads like an outage.
+
+The credential guard shaped one naming decision: the reply-length cap is stored
+as `response_limit`, not `max_tokens`, because a column whose name contains
+`token` is exactly what the guard exists to reject, and weakening the guard to
+admit it would have cost more than renaming the column.
 
 ## Consequences
 
