@@ -77,6 +77,7 @@ packages/assets/README.md
 packages/assets/tests/brand-assets.test.mjs
 packages/client/src/repository.ts
 packages/corpus/README.md
+packages/corpus/tests/private-archive-manifest.test.ts
 packages/knowledge/README.md
 packages/orm-knowledge/package.json
 packages/orm-storage/tests/storage.test.ts

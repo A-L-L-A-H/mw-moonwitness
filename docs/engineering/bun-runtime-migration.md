@@ -63,7 +63,7 @@ Files changed in this final sweep: `docker-compose.development.yml`, `docker-com
 
 ## Bun-only follow-up record
 
-- Source commit: `b89cb7f40bd0d2f56ef8459806d6695382f1584d`; pushed to existing `dev` with a non-force expected-ref push after verifying remote `dev` was `6c893d435043bbca915bd192fe3653d5b6f92575`. The exact follow-up commit SHA will be recorded after its push.
+- Source commit: `b89cb7f40bd0d2f56ef8459806d6695382f1584d`; follow-up commit `2171eff012b6be82ca7f6b3bced8172348b360ae` pushed to `dev` with non-force expected-ref after verifying remote `dev` was `b89cb7f40bd0d2f56ef8459806d6695382f1584d`.
 - `bun run test:unit:ci`: pass locally; API 364 passed/14 skipped, client 22 passed, critical branch coverage passed.
 - `bun run test:e2e:diagnostics`: pass, 42/42; includes PostgreSQL command plan coverage.
 - `bun run test:expected-ref`: pass, 10/10.
@@ -77,4 +77,7 @@ Files changed in this final sweep: `docker-compose.development.yml`, `docker-com
 - CI run [46591668951](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46591668951) for `b89cb7f40bd0d2f56ef8459806d6695382f1584d` passed workspace build/typecheck and the Bun startup/lifecycle tests, then failed one test in `packages/orm-storage/tests/storage.test.ts`: directory enumeration order differed on Linux. The assertion now checks the three names without depending on filesystem order.
 - The storage test passes locally under Bun: `bun run vitest run tests/storage.test.ts` in `packages/orm-storage` (13 passed, 1 skipped). A new local `bun run test:unit:ci` also completed with API 364 passed/14 skipped, client 22 passed and critical branch coverage passed.
 - Pages run [46591664049](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46591664049), release run [46591662442](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46591662442), release-plan run [46591665419](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46591665419), and release-prepare run [46591666967](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46591666967) reported failure with no jobs returned. They are not counted as successful hosted checks.
-- The storage-order correction has not yet been committed, pushed, or verified by hosted CI.
+- CI run [46593192935](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46593192935) for `2171eff012b6be82ca7f6b3bced8172348b360ae` passed format/build/typecheck, then failed one order-sensitive assertion in `packages/corpus/tests/private-archive-manifest.test.ts`. It expected `archive.json` before `manifests`; the correction now compares those names without relying on directory order.
+
+- Local `bun run vitest run tests/private-archive-manifest.test.ts` in `packages/corpus`: pass, 14 passed/3 skipped. Full local `bun run test:unit:ci` after this correction is pending.
+- Pages run [46593185975](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46593185975), release run [46593189992](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46593189992), release-plan run [46593187530](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46593187530), and release-prepare run [46593188756](https://github.com/A-L-L-A-H/mw-moonwitness/actions/runs/46593188756) reported failure with no jobs returned.
