@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildRoadmapProgress, renderRoadmapProgressMarkdown } from './progress-dashboard.mjs';
+import {
+  buildProjectsProjection,
+  buildRoadmapProgress,
+  renderRoadmapProgressMarkdown,
+} from './progress-dashboard.mjs';
 
 const sha = 'a'.repeat(40);
 const tasks = [
@@ -66,6 +70,49 @@ test('Markdown report is compact, source-bound and states the completion/deliver
   assert.match(markdown, /Source tree: clean/u);
   assert.match(markdown, /\| M1 \| 2 \|/u);
   assert.match(markdown, /not counted as verified, merged, or released/u);
+});
+
+test('Projects projection maps card fields, splits updates from creates by issue node ID, and is deterministic', () => {
+  const report = buildRoadmapProgress({
+    tasks,
+    roadmap,
+    sourceSha: sha,
+    generatedAt: '2026-10-07T12:00:00.000Z',
+  });
+  const issueNodeIds = new Map([
+    ['M1.01', 'I_1'],
+    ['M1.02', 'I_2'],
+  ]);
+  const projection = buildProjectsProjection({ report, issueNodeIds });
+  assert.equal(projection.sourceSha, sha);
+  assert.equal(projection.updates.length, 2);
+  assert.equal(projection.creates.length, 1);
+  assert.deepEqual(projection.updates[0], {
+    issueNodeId: 'I_1',
+    fields: {
+      taskId: 'M1.01',
+      status: 'complete',
+      priority: null,
+      lane: 'governance',
+      deliveryStage: 'unknown',
+    },
+  });
+  assert.deepEqual(
+    Object.keys(projection.creates[0].fields).sort(),
+    ['deliveryStage', 'lane', 'priority', 'status', 'taskId'].sort()
+  );
+  assert.equal(projection.creates[0].fields.taskId, 'M2.01');
+  assert.deepEqual(buildProjectsProjection({ report, issueNodeIds }), projection);
+});
+
+test('Projects projection rejects a missing issue node ID map rather than guessing', () => {
+  const report = buildRoadmapProgress({
+    tasks,
+    roadmap,
+    sourceSha: sha,
+    generatedAt: '2026-10-07T12:00:00.000Z',
+  });
+  assert.throws(() => buildProjectsProjection({ report }), /issue node ID map/u);
 });
 
 test('rejects malformed source SHA rather than emitting unbound progress', () => {

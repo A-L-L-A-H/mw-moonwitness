@@ -87,6 +87,43 @@ export function buildRoadmapProgress({
   };
 }
 
+const projectsFieldKeys = ['taskId', 'status', 'priority', 'lane', 'deliveryStage'];
+
+/**
+ * Build a Projects-ready projection from a progress report. Pure and offline:
+ * it performs no network calls and mutates nothing. Tasks with a known issue
+ * node ID become `updates` keyed by that ID; the rest become `creates`. The
+ * same report and map always produce the same projection, so a rerun emits an
+ * identical plan and cannot duplicate items.
+ */
+export function buildProjectsProjection({ report, issueNodeIds }) {
+  if (!issueNodeIds || typeof issueNodeIds.get !== 'function')
+    throw new Error('Projects projection requires an issue node ID map.');
+  const updates = [];
+  const creates = [];
+  for (const item of report.items) {
+    const nodeId = issueNodeIds.get(item.taskId);
+    const projection = {
+      ...Object.fromEntries(
+        projectsFieldKeys.map((key) => [
+          key,
+          key === 'status' ? item.workStatus : (item[key] ?? null),
+        ])
+      ),
+    };
+    if (nodeId) updates.push({ issueNodeId: nodeId, fields: projection });
+    else creates.push({ fields: projection });
+  }
+  return {
+    schemaVersion: 1,
+    sourceSha: report.sourceSha,
+    generatedAt: report.generatedAt,
+    deliveryEvidence: report.deliveryEvidence,
+    updates,
+    creates,
+  };
+}
+
 export function renderRoadmapProgressMarkdown(report) {
   const rows = Object.entries(report.milestones).map(([milestone, counts]) => {
     const work = counts.work;
