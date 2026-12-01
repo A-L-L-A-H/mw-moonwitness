@@ -22,6 +22,7 @@ import type { Knex } from 'knex';
 import type { AuthContext } from '../plugins/auth.plugin.js';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore } from '../http/headers.js';
 const corpusKey = 'research';
 const visibilities: readonly ResearchVisibility[] = [
   'PUBLIC_APPROVED',
@@ -631,7 +632,7 @@ export const researchExplanationRoutes: FastifyPluginAsync<
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       if (!request.auth)
         return reply.code(401).send({ success: false, error: 'Authentication required' });
       const auth = request.auth;
@@ -713,7 +714,7 @@ export const researchExplanationRoutes: FastifyPluginAsync<
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       if (!request.auth)
         return reply.code(401).send({ success: false, error: 'Authentication required' });
       const auth = request.auth;

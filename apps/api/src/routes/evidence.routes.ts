@@ -8,6 +8,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import { readQuranPassage, readTextualWitnessPassage } from '@moonwitness/corpus';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore, sendNoStore } from '../http/headers.js';
 const quranSourceId = 'mw:source:tanzil-quran-text';
 const quranEditionId = 'mw:edition:tanzil-quran-text-v1.1-uthmani-txt2';
 const quranLocator = 'Q7:46';
@@ -157,7 +158,7 @@ export const evidenceRoutes: FastifyPluginAsync = async (fastify) => {
     '/api/research/evidence/resolve',
     {
       onRequest: async (request, reply) => {
-        reply.header('Cache-Control', 'private, no-store');
+        noStore(reply);
         if (!request.auth) {
           return reply.code(401).send({ success: false, error: 'Authentication required' });
         }
@@ -208,9 +209,7 @@ export const evidenceRoutes: FastifyPluginAsync = async (fastify) => {
     async (request, reply) => {
       try {
         const resolved = await resolveResearchEvidenceReference(request.body, lookupPassage);
-        return reply
-          .header('Cache-Control', 'private, no-store')
-          .send({ success: true, data: resolved });
+        return sendNoStore(reply, { success: true, data: resolved });
       } catch (error) {
         if (error instanceof EvidenceResolutionError) {
           const result = httpError(error);

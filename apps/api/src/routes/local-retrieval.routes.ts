@@ -11,6 +11,7 @@ import {
 import { resolveConceptProfileEvidence } from '@moonwitness/orm-knowledge';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore } from '../http/headers.js';
 const quranReference = Object.freeze({
   sourceId: 'mw:source:tanzil-quran-text',
   editionId: 'mw:edition:tanzil-quran-text-v1.1-uthmani-txt2',
@@ -149,7 +150,7 @@ export const localRetrievalRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (

@@ -15,6 +15,8 @@ import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
 import * as integration from '../../packages/orm-integration/dist/index.js';
 import * as witness from '../../packages/orm-knowledge/dist/index.js';
+import * as whatsapp from '../../apps/api/dist/whatsapp/models.js';
+import { whatsappManifest } from '../../apps/api/dist/whatsapp/manifest.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const requireFromApi = createRequire(path.join(root, 'apps/api/package.json'));
@@ -31,9 +33,26 @@ const addonPackages = [
   { directory: 'orm-request', module: request, manifest: request.manifest },
   { directory: 'orm-integration', module: integration, manifest: integration.manifest },
   { directory: 'orm-knowledge', module: witness, manifest: witness.manifest },
+  { directory: 'apps/api/src/whatsapp', module: whatsapp, manifest: whatsappManifest },
 ];
+
+// The addon registry is the single source of truth for which addons the API installs.
+// Every registered addon must be covered here, otherwise a new addon could ship unverified.
+// The reverse is allowed: packages such as orm-storage are conformance-checked without being
+// installed, because they are deliberate provider-only packages.
 const addonManifests = addonPackages.map(({ manifest }) => manifest);
 const modelName = (model) => model.modelName;
+
+describe('addon registry', () => {
+  it('covers every addon the API installs', async () => {
+    const { addonRegistry } = await import('../../apps/api/dist/addon-registry.js');
+    const coveredNames = new Set(addonManifests.map((addon) => addon.name));
+    const missing = addonRegistry
+      .map(({ addon }) => addon.name)
+      .filter((name) => !coveredNames.has(name));
+    assert.deepEqual(missing, [], 'every registered addon must have a conformance entry');
+  });
+});
 
 describe('workspace addon conformance', () => {
   it('exposes valid manifests, public models, dependencies, views, menus, and stable seed identities', async () => {
@@ -50,6 +69,17 @@ describe('workspace addon conformance', () => {
     }
 
     for (const { directory, manifest: addon } of addonPackages) {
+      // App-local addons (apps/api/src/whatsapp) have no package boundary of their own.
+      if (directory.startsWith('apps/')) {
+        assert.match(directory, /^apps\/api\/src\//u, `${directory} must live under apps/api/src`);
+        assert.match(addon.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/u);
+        for (const dependency of addon.depends ?? []) {
+          assert.ok(addonsByName.has(dependency), `${addon.name} depends on missing ${dependency}`);
+        }
+        const addonModels = new Set(addon.models.map(modelName));
+        assert.equal(addonModels.size, addon.models.length, `${addon.name} repeats a model`);
+        continue;
+      }
       const packageJson = JSON.parse(
         await readFile(path.join(root, 'packages', directory, 'package.json'), 'utf8')
       );
@@ -93,6 +123,7 @@ describe('workspace addon conformance', () => {
     }
 
     for (const { directory, module, manifest: addon } of addonPackages) {
+      if (directory.startsWith('apps/')) continue;
       const exportedModels = new Set(
         Object.values(module)
           .filter((value) => typeof value === 'function' && typeof value.modelName === 'string')
@@ -170,6 +201,10 @@ describe('workspace addon conformance', () => {
       { id: 'workflow.definition_sample_request_v1', field: 'name' },
       { id: 'request.example_laptop', field: 'description' },
       { id: 'orm-integration.endpoint_example_disabled', field: 'name' },
+      {
+        id: 'orm-whatsapp.access_superadmin_whatsapp_account',
+        field: 'model_name',
+      },
     ];
     const immutableSeeds = [
       {

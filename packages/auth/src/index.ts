@@ -3,6 +3,7 @@ export { RefreshToken } from './refresh-token.js';
 export {
   AuthError,
   ConflictError,
+  ROLES,
   createAuthService,
   type AuthService,
   type AuthServiceOptions,

@@ -16,6 +16,7 @@ import {
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 import type { Knex } from 'knex';
 
+import { noStore } from '../http/headers.js';
 const sources = [
   {
     source_id: 'mw:source:tanzil-quran-text',
@@ -144,7 +145,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (
@@ -246,7 +247,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       const userId = auth.userId;
@@ -485,7 +486,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (

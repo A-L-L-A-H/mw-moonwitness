@@ -10,6 +10,7 @@ import {
 import { startWorkflow, WorkflowError, type WorkflowRole } from '@moonwitness/orm-workflow';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore } from '../http/headers.js';
 const corpusKey = 'research';
 const reviewCode = 'research.review';
 const canonicalIdPattern =
@@ -107,7 +108,7 @@ export const researchReviewRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (request.validationError || bodyWithAdditionalFields.has(request))
@@ -274,7 +275,7 @@ export const researchReviewRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (request.validationError || bodyWithAdditionalFields.has(request))
@@ -381,7 +382,7 @@ export const researchReviewRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (!reviewerRole(auth.role) || !auth.companyId)

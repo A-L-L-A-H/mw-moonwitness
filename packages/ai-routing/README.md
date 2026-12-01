@@ -1,0 +1,71 @@
+# `@moonwitness/ai-routing`
+
+Multi-provider routing for the local AI runtime. It answers the same
+`generate({ prompt })` call as `@moonwitness/local-ai` and returns the same
+result union, so a caller can swap one for the other without changing a line.
+
+Routing adds four things the single-endpoint adapter does not have: ordered
+provider selection, fallback across providers, a per-provider circuit breaker,
+and a request/cost budget ledger. Everything is in-memory and per-process.
+
+## Egress posture
+
+The default egress mode is `loopback`, and it is the only mode that accepts
+plain HTTP:
+
+| Mode        | Scheme  | Host                                    |
+| ----------- | ------- | --------------------------------------- |
+| `loopback`  | `http`  | `localhost`, `127.0.0.1`, `::1` only    |
+| `allowlist` | `https` | hosts listed in `allowedHosts`, exactly |
+
+In both modes an endpoint carrying credentials, a query string, or a fragment
+is rejected, and every request is issued with `redirect: 'error'` and an
+`AbortSignal` timeout. `allowlist` exists for an explicitly reviewed remote
+provider; it is never selected implicitly, and an empty `allowedHosts` is a
+configuration error rather than an open door.
+
+## Configuration
+
+```ts
+const runtime = createRoutedRuntime({
+  mode: 'routed',
+  egress: 'loopback',
+  strategy: 'priority', // priority | round_robin | cheapest
+  timeoutMs: 15_000,
+  maxAttempts: 3,
+  providers: [
+    { id: 'primary', endpoint: new URL('http://127.0.0.1:8090'), priority: 10 },
+    { id: 'spare', endpoint: new URL('http://127.0.0.1:8091'), priority: 20 },
+  ],
+  breaker: { failureThreshold: 3, cooldownMs: 30_000 },
+  budget: { maxRequests: 500, maxCost: 50 },
+  onRoute: (event) => log.debug(event),
+});
+```
+
+`costPerRequest` on a provider is an abstract unit used by the `cheapest`
+strategy and by the budget ledger. This package does not price models.
+
+## Deliberate limits
+
+- The result union is inherited from `local-ai` and has exactly three
+  `unavailable` reasons. Budget exhaustion and an open breaker therefore
+  collapse to `provider_unreachable`; a distinct reason would be a contract
+  change to `local-ai`, not something this package may invent.
+- No persistence, no cross-process sharing, no background retry, no streaming,
+  and no prompt compression. Prompt bytes are forwarded unchanged.
+- Output stays untrusted suggestion text, exactly as `local-ai` defines it. It
+  must never mutate canonical records or publish content.
+
+## Observability
+
+`generate()` returns only the contract result. Routing detail is out of band
+through `onRoute` (one event per attempt) and `stats()` (per-provider requests,
+failures, consecutive failures, breaker deadline, accumulated cost).
+
+## Verification
+
+`bun --filter @moonwitness/ai-routing build`, `typecheck`, and `test` cover
+egress rejection, fallback ordering, timeout and malformed-payload mapping,
+breaker opening and half-open recovery, budget enforcement, both selection
+strategies, and event emission.

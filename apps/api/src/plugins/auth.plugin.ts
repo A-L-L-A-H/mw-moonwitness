@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import fp from 'fastify-plugin';
 import jwt from '@fastify/jwt';
 import type { Role } from '@moonwitness/auth';
+import { ROLES } from '@moonwitness/auth';
 import {
   AccessGroup,
   Company,
@@ -31,8 +32,12 @@ export interface AuthPluginOptions {
   accessTtlSeconds: number;
 }
 
-const ROLES: readonly string[] = ['system', 'superadmin', 'user'];
 const ISSUER = 'moonwitness';
+
+/** Narrows an untrusted claim to a known role, using the shared allow-list from @moonwitness/auth. */
+function isRole(value: unknown): value is Role {
+  return typeof value === 'string' && (ROLES as readonly string[]).includes(value);
+}
 
 /** Routes reachable without a token. Logout is public: the refresh token is its credential. */
 function isPublic(url: string): boolean {
@@ -82,9 +87,9 @@ const authPlugin: FastifyPluginAsync<AuthPluginOptions> = async (fastify, option
     if (request.method === 'OPTIONS' || url === undefined || isPublic(url)) return;
     let userId: number;
     try {
-      const payload = await request.jwtVerify<{ sub: string; role: string }>();
+      const payload = await request.jwtVerify<{ sub: string; role: unknown }>();
       userId = Number(payload.sub);
-      if (!Number.isInteger(userId) || userId < 1 || !ROLES.includes(payload.role)) {
+      if (!Number.isInteger(userId) || userId < 1 || !isRole(payload.role)) {
         throw new Error('Malformed token claims');
       }
     } catch {
@@ -110,8 +115,8 @@ const authPlugin: FastifyPluginAsync<AuthPluginOptions> = async (fastify, option
         .header('WWW-Authenticate', 'Bearer')
         .send({ success: false, error: 'Authentication required' });
     }
-    const role = String(user.role) as Role;
-    if (!ROLES.includes(role)) {
+    const role = String(user.role);
+    if (!isRole(role)) {
       return reply
         .code(401)
         .header('WWW-Authenticate', 'Bearer')

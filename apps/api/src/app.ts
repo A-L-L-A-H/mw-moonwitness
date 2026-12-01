@@ -41,17 +41,10 @@ import {
 import { createDatabase } from './database/knex.js';
 import { databaseErrorCode, databaseErrorContext } from './database/errors.js';
 import type { Knex } from 'knex';
-import { manifest as baseAddon, initializeSuperadminPassword } from '@moonwitness/orm-base';
+import { initializeSuperadminPassword } from '@moonwitness/orm-base';
 import { installAddons } from '@moonwitness/orm';
-import { manifest as authAddon, createAuthService } from '@moonwitness/auth';
-import { jobsManifest } from '@moonwitness/jobs';
-import { manifest as notificationAddon } from '@moonwitness/orm-notification';
-import { manifest as workflowAddon } from '@moonwitness/orm-workflow';
-import { manifest as organizationAddon } from '@moonwitness/orm-organization';
-import { manifest as integrationAddon } from '@moonwitness/orm-integration';
-import { whatsappManifest } from './whatsapp/manifest.js';
-import { manifest as requestAddon } from '@moonwitness/orm-request';
-import { manifest as knowledgeAddon } from '@moonwitness/orm-knowledge';
+import { createAuthService } from '@moonwitness/auth';
+import { addonManifests } from './addon-registry.js';
 
 import { createLogger, type LogLevel } from '@moonwitness/logger';
 import { installPrivacySafeNotFoundHandler } from './not-found.js';
@@ -59,7 +52,8 @@ import { isRecord } from '@moonwitness/types';
 import observabilityPlugin from './plugins/observability.plugin.js';
 import { createAttachmentStorage } from './storage/attachment-storage.js';
 import { createAttachmentScanner, type AttachmentScanner } from './whatsapp/clamav-scanner.js';
-import { createVideoPoster } from './whatsapp/media-thumbnail.js';
+import type { createVideoPoster } from './whatsapp/media-thumbnail.js';
+
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -113,18 +107,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   const db = options.db ?? createDatabase();
   try {
-    await installAddons(db, [
-      baseAddon,
-      authAddon,
-      jobsManifest,
-      integrationAddon,
-      whatsappManifest,
-      requestAddon,
-      notificationAddon,
-      organizationAddon,
-      workflowAddon,
-      knowledgeAddon,
-    ]);
+    await installAddons(db, addonManifests);
     await ensureResearchReviewWorkflow(db);
     await initializeSuperadminPassword(superadminPassword);
   } catch (error) {

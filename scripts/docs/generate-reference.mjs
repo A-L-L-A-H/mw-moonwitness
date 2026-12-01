@@ -266,6 +266,7 @@ export async function collectReferenceMetadata() {
   const organizationPath = path.join(root, 'packages/orm-organization/dist/manifest.js');
   const integrationPath = path.join(root, 'packages/orm-integration/dist/manifest.js');
   const witnessPath = path.join(root, 'packages/orm-knowledge/dist/manifest.js');
+  const whatsappPath = path.join(root, 'apps/api/dist/whatsapp/manifest.js');
   const [
     { manifest: base },
     { manifest: auth },
@@ -277,6 +278,7 @@ export async function collectReferenceMetadata() {
     { manifest: organization },
     { manifest: integration },
     { manifest: witness },
+    { whatsappManifest },
   ] = await Promise.all([
     import(pathToFileURL(basePath).href),
     import(pathToFileURL(authPath).href),
@@ -288,6 +290,7 @@ export async function collectReferenceMetadata() {
     import(pathToFileURL(organizationPath).href),
     import(pathToFileURL(integrationPath).href),
     import(pathToFileURL(witnessPath).href),
+    import(pathToFileURL(whatsappPath).href),
   ]);
   const addons = [
     base,
@@ -300,6 +303,7 @@ export async function collectReferenceMetadata() {
     organization,
     integration,
     witness,
+    whatsappManifest,
   ]
     .sort((left, right) => compare(left.name, right.name))
     .map((addon) => {

@@ -15,6 +15,7 @@ import {
 } from '@moonwitness/orm-knowledge';
 import type { Knex } from 'knex';
 
+import { noStore } from '../http/headers.js';
 const corpusKey = 'research';
 const visibilities: readonly DuplicateVisibility[] = [
   'PUBLIC_APPROVED',
@@ -182,7 +183,7 @@ export const researchDuplicateCandidateRoutes: FastifyPluginAsync<
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       if (!request.auth)
         return reply.code(401).send({ success: false, error: 'Authentication required' });
       const hasActiveCompanyContext =

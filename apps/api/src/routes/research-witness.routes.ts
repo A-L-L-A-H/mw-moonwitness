@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { readOwnedSyntheticWitness, WitnessAccessError } from '@moonwitness/orm-knowledge';
 
+import { noStore } from '../http/headers.js';
 const errorSchema = {
   type: 'object',
   additionalProperties: false,
@@ -135,7 +136,7 @@ export const researchWitnessRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       if (request.validationError) {
         return reply.code(400).send({ success: false, error: 'Invalid witness identifier' });
       }

@@ -145,6 +145,15 @@
         "vite": "^8.3.3",
       },
     },
+    "packages/ai-routing": {
+      "name": "@moonwitness/ai-routing",
+      "version": "1.0.0-rc.1",
+      "devDependencies": {
+        "@types/node": "^26.6.4",
+        "typescript": "~5.7.3",
+        "vitest": "^5.0.3",
+      },
+    },
     "packages/assets": {
       "name": "@moonwitness/assets",
       "version": "1.0.0-rc.1",
@@ -670,6 +679,8 @@
     "@keyv/serialize": ["@keyv/serialize@1.1.1", "", {}, "sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA=="],
 
     "@lukeed/ms": ["@lukeed/ms@2.0.2", "", {}, "sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA=="],
+
+    "@moonwitness/ai-routing": ["@moonwitness/ai-routing@workspace:packages/ai-routing"],
 
     "@moonwitness/api": ["@moonwitness/api@workspace:apps/api"],
 

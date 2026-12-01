@@ -14,6 +14,7 @@ import {
 } from '@moonwitness/knowledge';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore } from '../http/headers.js';
 const storyIdPattern = '^mw:story:[a-z0-9][a-z0-9._-]{0,179}$';
 const mediaReferenceSchema = {
   type: 'object',
@@ -154,7 +155,7 @@ export const storyWorkbenchRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (
@@ -239,7 +240,7 @@ export const storyWorkbenchRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (

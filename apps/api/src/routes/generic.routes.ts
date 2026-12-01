@@ -46,6 +46,7 @@ import {
 } from './generic-query-graph.js';
 import { auditSnapshot } from './generic-audit.js';
 
+import { noStore } from '../http/headers.js';
 type RpcEnvelope = {
   jsonrpc?: unknown;
   method?: unknown;
@@ -828,9 +829,8 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
           'Content-Disposition',
           `attachment; filename*=UTF-8''${encodedAttachmentName(name)}`
         )
-        .header('X-Content-Type-Options', 'nosniff')
-        .header('Cache-Control', 'private, no-store');
-      return reply.send(content);
+        .header('X-Content-Type-Options', 'nosniff');
+      return noStore(reply).send(content);
     } catch (error) {
       req.log.error({ err: error }, 'Attachment storage download failed');
       return reply

@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import { readConceptProfileVersion } from '@moonwitness/orm-knowledge';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore } from '../http/headers.js';
 const error = {
   type: 'object',
   additionalProperties: false,
@@ -66,7 +67,7 @@ export const conceptProfileRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       const userId = auth.userId;
