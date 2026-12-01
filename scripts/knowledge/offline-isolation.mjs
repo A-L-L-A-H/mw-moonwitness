@@ -32,7 +32,7 @@ function testLinuxNetworkNamespaces() {
   return testResult.status === 0;
 }
 
-const linuxNetworkNamespacesWork = testLinuxNetworkNamespaces();
+export const linuxNetworkNamespacesWork = testLinuxNetworkNamespaces();
 
 /**
  * Offline proofs are only meaningful when the child process genuinely cannot reach the network.
