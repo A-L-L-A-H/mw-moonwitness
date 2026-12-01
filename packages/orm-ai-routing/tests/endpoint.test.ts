@@ -4,6 +4,7 @@ import {
   needsAllowlist,
   parseProviderEndpoint,
   providerConfigFromRow,
+  resolveProviderSecret,
   type AiProviderRow,
 } from '../src/index.js';
 
@@ -66,9 +67,7 @@ describe('catalog endpoint reconstruction', () => {
       /non-negative integer/u
     );
     expect(() => parseProviderEndpoint(row({ priority: 1.5 }))).toThrow(/priority/u);
-    expect(() => parseProviderEndpoint(row({ endpoint_host: '   ' }))).toThrow(
-      /no endpoint host/u
-    );
+    expect(() => parseProviderEndpoint(row({ endpoint_host: '   ' }))).toThrow(/no endpoint host/u);
   });
 
   it('adds a leading slash to a stored path that lost it', () => {
@@ -95,6 +94,58 @@ describe('routing provider projection', () => {
 
   it('omits model when the row has none, so the runtime never sends model: null', () => {
     expect(providerConfigFromRow(row())).not.toHaveProperty('model');
+  });
+
+  it('passes the row dialect through, and omits it when unset', () => {
+    expect(providerConfigFromRow(row({ dialect: 'openai' }))).toMatchObject({ dialect: 'openai' });
+    expect(providerConfigFromRow(row({ dialect: 'moonwitness' }))).toMatchObject({
+      dialect: 'moonwitness',
+    });
+    expect(providerConfigFromRow(row())).not.toHaveProperty('dialect');
+  });
+
+  it('maps the response limit onto maxTokens and omits it when unset', () => {
+    expect(providerConfigFromRow(row({ response_limit: 256 }))).toMatchObject({ maxTokens: 256 });
+    expect(providerConfigFromRow(row())).not.toHaveProperty('maxTokens');
+  });
+
+  it('attaches a resolved credential without ever reading it from the row', () => {
+    const projected = providerConfigFromRow(row({ secret_ref: 'MW_AI_SECRET_ONE' }), {
+      apiKey: 'sk-resolved',
+    });
+    expect(projected).toMatchObject({ apiKey: 'sk-resolved' });
+    // The row itself still carries only the variable name.
+    expect(JSON.stringify(row({ secret_ref: 'MW_AI_SECRET_ONE' }))).not.toContain('sk-resolved');
+  });
+
+  describe('resolveProviderSecret', () => {
+    it('returns nothing for a row without a secret_ref', () => {
+      expect(resolveProviderSecret(row(), {})).toEqual({});
+    });
+
+    it('returns the value when the named variable is set', () => {
+      expect(
+        resolveProviderSecret(row({ secret_ref: 'MW_AI_SECRET_ONE' }), {
+          MW_AI_SECRET_ONE: 'sk-one',
+        })
+      ).toEqual({ apiKey: 'sk-one' });
+    });
+
+    it('reports the variable name when it is unset or blank', () => {
+      const missing = { missing: 'MW_AI_SECRET_ONE' };
+      expect(resolveProviderSecret(row({ secret_ref: 'MW_AI_SECRET_ONE' }), {})).toEqual(missing);
+      expect(
+        resolveProviderSecret(row({ secret_ref: 'MW_AI_SECRET_ONE' }), {
+          MW_AI_SECRET_ONE: '   ',
+        })
+      ).toEqual(missing);
+    });
+
+    it('refuses a secret_ref that is not a MW_AI_SECRET_* name', () => {
+      expect(() =>
+        resolveProviderSecret(row({ secret_ref: 'OPENAI_API_KEY' }), { OPENAI_API_KEY: 'sk' })
+      ).toThrow(/MW_AI_SECRET_/u);
+    });
   });
 
   it('reports when an enabled row would leave the machine', () => {

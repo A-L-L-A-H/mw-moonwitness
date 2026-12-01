@@ -6,8 +6,19 @@ import {
   type RouteEvent,
 } from '../src/index.js';
 
+/**
+ * The default dialect is `openai` (hosted providers are the common case), but these tests were
+ * written against the `moonwitness` shape this repository serves. They opt into it explicitly
+ * rather than relying on a default that no longer matches, so a change to the default cannot
+ * quietly turn a passing routing test into a test of something else.
+ */
 function provider(id: string, port: number, extra: Partial<ProviderConfig> = {}): ProviderConfig {
-  return { id, endpoint: new URL(`http://127.0.0.1:${port}`), ...extra };
+  return {
+    id,
+    endpoint: new URL(`http://127.0.0.1:${port}`),
+    dialect: 'moonwitness',
+    ...extra,
+  };
 }
 
 function config(overrides: Partial<AiRoutingConfig> = {}): AiRoutingConfig {
@@ -34,11 +45,24 @@ function failing(status = 503): Response {
   });
 }
 
+interface RecordedCall {
+  readonly port: string;
+  readonly path: string;
+  readonly body: Record<string, unknown>;
+  readonly headers: Record<string, string>;
+}
+
 function recordFetch(handlers: Record<string, () => Response | Promise<Response>>) {
-  const calls: { port: string; body: Record<string, unknown> }[] = [];
+  const calls: RecordedCall[] = [];
   const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === 'string' ? input : input.toString());
-    calls.push({ port: url.port, body: JSON.parse(String(init?.body ?? '{}')) });
+    const headers = (init?.headers ?? {}) as Record<string, string>;
+    calls.push({
+      port: url.port,
+      path: url.pathname,
+      body: JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>,
+      headers,
+    });
     const handler = handlers[url.port];
     if (!handler) throw new Error(`unexpected port ${url.port}`);
     return handler();
@@ -258,7 +282,9 @@ describe('routed runtime', () => {
   it('accepts string endpoints and names the provider when they are invalid', async () => {
     const { fetchImpl } = recordFetch({ '9101': () => ok('ok') });
     const runtime = createRoutedRuntime(
-      config({ providers: [{ id: 'as-string', endpoint: 'http://127.0.0.1:9101' }] }),
+      config({
+        providers: [{ id: 'as-string', endpoint: 'http://127.0.0.1:9101', dialect: 'moonwitness' }],
+      }),
       { fetch: fetchImpl }
     );
     await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
@@ -267,10 +293,9 @@ describe('routed runtime', () => {
     });
 
     expect(() =>
-      createRoutedRuntime(
-        config({ providers: [{ id: 'broken-endpoint', endpoint: 'nope' }] }),
-        { fetch: fetchImpl }
-      )
+      createRoutedRuntime(config({ providers: [{ id: 'broken-endpoint', endpoint: 'nope' }] }), {
+        fetch: fetchImpl,
+      })
     ).toThrow(/broken-endpoint/);
   });
 });

@@ -8,6 +8,7 @@ export {
   parseProviderEndpoint,
   providerConfigFromRow,
   providerRowToConfig,
+  resolveProviderSecret,
   type AiProviderRow,
   type ResolvedProviderEndpoint,
 } from './endpoint.js';

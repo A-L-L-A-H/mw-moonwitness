@@ -1,11 +1,11 @@
 import { createBreaker, createLedger } from './ledger.js';
 import { assertAllowedEndpoint, toEndpoint } from './policy.js';
+import { dialectExtract, dialectRequest, dialectRequestUrl, DIALECTS } from './wire.js';
 import {
   DEFAULT_MAX_ATTEMPTS,
   DEFAULT_PRIORITY,
   DEFAULT_TIMEOUT_MS,
   MAX_PROMPT_LENGTH,
-  MAX_RESPONSE_LENGTH,
   MAX_TIMEOUT_MS,
   type AiRoutingConfig,
   type ProviderConfig,
@@ -15,7 +15,14 @@ import {
   type RoutedResult,
   type RoutedRuntime,
   type UnavailableReason,
+  type WireDialect,
 } from './types.js';
+
+/**
+ * Hosted providers are the common case, so an unset dialect means the chat-completions shape.
+ * A row that wants this repository's own runner has to say `moonwitness` explicitly.
+ */
+export const DEFAULT_DIALECT: WireDialect = 'openai';
 
 export interface RuntimeDeps {
   readonly fetch: typeof fetch;
@@ -31,10 +38,6 @@ interface ProviderState {
   requests: number;
   failures: number;
   cost: number;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /**
@@ -78,6 +81,27 @@ function validateConfig(config: AiRoutingConfig): readonly ResolvedProvider[] {
     ids.add(provider.id);
     const endpoint = toEndpoint(provider.endpoint, provider.id);
     assertAllowedEndpoint(endpoint, config.egress, allowedHosts);
+    if (
+      provider.dialect !== undefined &&
+      !(DIALECTS as readonly string[]).includes(provider.dialect)
+    ) {
+      throw new TypeError(`provider ${provider.id} dialect must be one of: ${DIALECTS.join(', ')}`);
+    }
+    // A key is either absent or non-empty. An empty string would produce `Bearer ` on the wire,
+    // which some providers accept as "no key" and others reject with an opaque 401; refusing it
+    // here turns a confusing runtime failure into a startup error.
+    if (provider.apiKey !== undefined && provider.apiKey.trim().length === 0) {
+      throw new TypeError(`provider ${provider.id} apiKey must be omitted rather than empty`);
+    }
+    if (provider.apiKey !== undefined && /[\r\n]/u.test(provider.apiKey)) {
+      throw new TypeError(`provider ${provider.id} apiKey must not contain line breaks`);
+    }
+    if (
+      provider.maxTokens !== undefined &&
+      (!Number.isInteger(provider.maxTokens) || provider.maxTokens < 1)
+    ) {
+      throw new TypeError(`provider ${provider.id} maxTokens must be a positive integer`);
+    }
     if (
       provider.timeoutMs !== undefined &&
       (!Number.isInteger(provider.timeoutMs) ||
@@ -214,15 +238,23 @@ export function createRoutedRuntime(
 
         const startedAt = now();
         const timeoutMs = provider.timeoutMs ?? config.timeoutMs;
-        const payload: Record<string, string> = { prompt: request.prompt };
-        if (provider.model) payload.model = provider.model;
+        const dialect = provider.dialect ?? DEFAULT_DIALECT;
+        const { body, headers } = dialectRequest(
+          dialect,
+          {
+            prompt: request.prompt,
+            ...(provider.model === undefined ? {} : { model: provider.model }),
+            ...(provider.apiKey === undefined ? {} : { apiKey: provider.apiKey }),
+          },
+          provider.maxTokens === undefined ? {} : { maxTokens: provider.maxTokens }
+        );
 
         let outcome: { text: string } | { failure: UnavailableReason };
         try {
-          const response = await fetchImpl(new URL('/v1/generate', provider.endpoint), {
+          const response = await fetchImpl(dialectRequestUrl(provider.endpoint, dialect), {
             method: 'POST',
-            headers: { accept: 'application/json', 'content-type': 'application/json' },
-            body: JSON.stringify(payload),
+            headers,
+            body: JSON.stringify(body),
             signal: AbortSignal.timeout(timeoutMs),
             redirect: 'error',
           });
@@ -230,13 +262,10 @@ export function createRoutedRuntime(
           if (!response.ok) {
             outcome = { failure: 'provider_unreachable' };
           } else {
-            const body: unknown = await response.json();
+            const payload: unknown = await response.json();
+            const extracted = dialectExtract(dialect, payload);
             outcome =
-              !isRecord(body) ||
-              typeof body.text !== 'string' ||
-              body.text.length > MAX_RESPONSE_LENGTH
-                ? { failure: 'invalid_response' }
-                : { text: body.text };
+              'text' in extracted ? { text: extracted.text } : { failure: 'invalid_response' };
           }
         } catch (error) {
           outcome = {

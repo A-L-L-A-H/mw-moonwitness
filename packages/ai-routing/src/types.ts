@@ -6,11 +6,25 @@ export type RoutingStrategy = 'priority' | 'round_robin' | 'cheapest';
 
 export type UnavailableReason = 'timeout' | 'provider_unreachable' | 'invalid_response';
 
+/**
+ * How a provider expects to be called. `moonwitness` is the local runtime's own contract;
+ * `openai` is the chat-completions shape every hosted provider speaks.
+ */
+export type WireDialect = 'moonwitness' | 'openai';
+
 export interface ProviderConfig {
   readonly id: string;
   /** A URL, or a string that parses as one. Validated at construction time. */
   readonly endpoint: URL | string;
   readonly model?: string;
+  /** Defaults to `openai`: the common case is a hosted provider, not this repository's runner. */
+  readonly dialect?: WireDialect;
+  /**
+   * Bearer token for this provider. Resolved from the environment by the caller and held only
+   * for the lifetime of the config; it is never written to a log, a ledger, or a response.
+   */
+  readonly apiKey?: string;
+  readonly maxTokens?: number;
   readonly priority?: number;
   readonly costPerRequest?: number;
   readonly timeoutMs?: number;

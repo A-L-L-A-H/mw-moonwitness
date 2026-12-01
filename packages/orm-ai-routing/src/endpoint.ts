@@ -12,9 +12,17 @@ export interface AiProviderRow {
   readonly endpoint_host: string;
   readonly endpoint_port: number;
   readonly endpoint_path: string;
+  /** How the provider expects to be called; defaults to `openai` when absent. */
+  readonly dialect?: 'moonwitness' | 'openai' | null;
   readonly model?: string | null;
+  readonly response_limit?: number | null;
   readonly priority: number;
   readonly cost_per_request: number;
+  /**
+   * Name of the environment variable holding the key. Never the key itself — passing the secret
+   * itself as a second argument keeps the row free of anything worth leaking.
+   */
+  readonly secret_ref?: string | null;
   readonly enabled: boolean;
 }
 
@@ -60,8 +68,7 @@ export function parseProviderEndpoint(row: AiProviderRow): ResolvedProviderEndpo
   }
   const scheme = row.retention === 'loopback' ? 'http:' : 'https:';
   const port = row.endpoint_port;
-  const defaultPort =
-    row.retention === 'loopback' ? DEFAULT_HTTP_PORT : DEFAULT_HTTPS_PORT;
+  const defaultPort = row.retention === 'loopback' ? DEFAULT_HTTP_PORT : DEFAULT_HTTPS_PORT;
   const path = row.endpoint_path.startsWith('/') ? row.endpoint_path : `/${row.endpoint_path}`;
   const authority = `${host.includes(':') ? `[${host}]` : host}${
     port === defaultPort ? '' : `:${port}`
@@ -69,13 +76,50 @@ export function parseProviderEndpoint(row: AiProviderRow): ResolvedProviderEndpo
   return { url: new URL(`${scheme}//${authority}${path || '/'}`), loopback };
 }
 
-/** Converts one enabled catalog row into the routing contract's provider shape. */
-export function providerConfigFromRow(row: AiProviderRow): ProviderConfig {
+/**
+ * Resolves the credential for one row without ever putting it in the row.
+ *
+ * Returns `{ missing }` when the row names a variable that the environment does not define.
+ * That is not the same as "no key": a row that *expects* a credential and silently sends none
+ * produces an opaque 401 from the provider, which looks like an outage and hides the real
+ * cause. The caller turns `missing` into a startup warning naming the variable, never the value.
+ */
+export function resolveProviderSecret(
+  row: AiProviderRow,
+  environment: Readonly<Record<string, string | undefined>>
+): { apiKey?: string; missing?: string } {
+  const name = row.secret_ref;
+  if (name === undefined || name === null || name.length === 0) return {};
+  if (!/^MW_AI_SECRET_[A-Z0-9_]{1,80}$/u.test(name)) {
+    throw new TypeError(`provider ${row.code} secret_ref is not a MW_AI_SECRET_* name`);
+  }
+  const value = environment[name];
+  if (value === undefined || value.trim().length === 0) return { missing: name };
+  return { apiKey: value };
+}
+
+/**
+ * Converts one enabled catalog row into the routing contract's provider shape.
+ *
+ * `secrets` is a resolved map rather than the raw environment so this function stays pure and
+ * unit-testable, and so the mapping from variable name to value happens in exactly one place.
+ */
+export function providerConfigFromRow(
+  row: AiProviderRow,
+  secret?: { readonly apiKey?: string }
+): ProviderConfig {
   const { url } = parseProviderEndpoint(row);
   return {
     id: row.code,
     endpoint: url,
+    // Emitted only when the row chose one, so the projection stays a projection: a caller that
+    // did not set a dialect inherits the contract's default instead of receiving it restated.
+    ...(row.dialect === undefined || row.dialect === null ? {} : { dialect: row.dialect }),
     ...(row.model ? { model: row.model } : {}),
+    ...(row.response_limit === undefined || row.response_limit === null
+      ? {}
+      : { maxTokens: row.response_limit }),
+    ...(secret?.apiKey === undefined ? {} : { apiKey: secret.apiKey }),
     priority: row.priority,
     costPerRequest: row.cost_per_request,
   };

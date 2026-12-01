@@ -48,7 +48,20 @@ export const AiProvider = defineModel('ai.provider', {
     }),
     endpoint_port: fields.integer({ required: true, default: 443, label: 'Endpoint port' }),
     endpoint_path: fields.string({ required: true, default: '/', label: 'Endpoint path' }),
+    dialect: fields.enum(['moonwitness', 'openai'], {
+      required: true,
+      default: 'openai',
+      label: 'Wire dialect',
+      help: 'openai posts to /v1/chat/completions with messages; moonwitness posts to /v1/generate with a prompt.',
+    }),
     model: fields.string({ label: 'Model' }),
+    // Named `response_limit`, not `max_tokens`: a column whose name reads like a secret is
+    // exactly what the credential guard rejects, and the guard is right to keep that rule blunt.
+    // This bounds the *reply* length the provider may return; it carries no authority.
+    response_limit: fields.integer({
+      label: 'Response limit',
+      help: 'Optional cap on reply length in tokens; leave empty to accept the provider default.',
+    }),
     priority: fields.integer({ required: true, default: 100, label: 'Priority' }),
     cost_per_request: fields.integer({ required: true, default: 0, label: 'Cost per request' }),
     secret_ref: fields.string({

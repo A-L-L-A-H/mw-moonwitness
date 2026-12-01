@@ -5,13 +5,32 @@ export const views = [
   defineView(AiProvider, {
     title: 'AI Providers',
     list: {
-      columns: ['code', 'label', 'company', 'retention', 'endpoint_host', 'priority', 'enabled'],
+      columns: [
+        'code',
+        'label',
+        'company',
+        'retention',
+        'dialect',
+        'endpoint_host',
+        'priority',
+        'enabled',
+      ],
       order: 'priority asc, code asc',
     },
     form: {
       sections: [
         { title: 'Identity', fields: ['code', 'label', 'company', 'enabled'] },
-        { title: 'Endpoint', fields: ['endpoint_host', 'endpoint_port', 'endpoint_path', 'model'] },
+        {
+          title: 'Endpoint',
+          fields: [
+            'dialect',
+            'endpoint_host',
+            'endpoint_port',
+            'endpoint_path',
+            'model',
+            'response_limit',
+          ],
+        },
         { title: 'Routing', fields: ['priority', 'cost_per_request'] },
         { title: 'Review', fields: ['retention', 'secret_ref', 'review_notes'] },
       ],

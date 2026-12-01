@@ -20,10 +20,34 @@ for that company only. `apps/api` merges the two sets in `mergeCatalogRows`, so
 
 Three choices make a leaked row harmless on its own:
 
-- **`secret_ref`, not a secret.** The column stores an *environment variable
-  name* matching `MW_AI_SECRET_*`. A pattern constraint enforces the shape, and a
+- **`secret_ref`, not a secret.** The column stores an _environment variable
+  name_ matching `MW_AI_SECRET_*`. A pattern constraint enforces the shape, and a
   test asserts that no column name matches a credential-shaped pattern
-  (`api_key`, `token`, `password`, `secret`).
+  (`api_key`, `token`, `password`, `secret`). `resolveProviderSecret` turns that
+  name into a value at rebuild time and returns `{ missing: name }` — never a
+  throw, never a guess — when the variable is unset, so the caller can warn and
+  keep routing.
+
+  That guard is the reason the reply cap is called **`response_limit`** and not
+  `max_tokens`: a column named `max_tokens` reads like a place to store a
+  credential, and the test above is deliberately blunt about that. Renaming the
+  column was cheaper and safer than teaching the guard exceptions.
+
+## Wire dialect
+
+`dialect` is `openai` (default) or `moonwitness`. `openai` posts
+`{ messages, model, stream: false, max_tokens }` to `/v1/chat/completions`;
+`moonwitness` posts `{ prompt, model }` to `/v1/generate`. The dialect decides
+the path, so a row that keeps its old stored `endpoint_path` still reaches the
+right route — the path is resolved against the endpoint **origin**, never
+concatenated onto whatever the row happened to store.
+
+| Column           | Purpose                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| `dialect`        | which wire format and route this provider speaks            |
+| `model`          | model id sent on every request, when the provider needs one |
+| `response_limit` | per-request reply cap, mapped to `maxTokens`                |
+
 - **Three scalar columns, not a URL.** `endpoint_host`, `endpoint_port`, and
   `endpoint_path` are recombined by `parseProviderEndpoint` into a `URL`. Storing
   a URL string would give userinfo, a query string, and a fragment somewhere to
@@ -51,16 +75,17 @@ found by the test, not by inspection.
 
 ## Exports
 
-| Export | Purpose |
-| ------ | ------- |
-| `AiProvider` | the `ai.provider` model |
-| `manifest` | addon `ai-routing` v0.1.0, depends on `base` |
-| `views` | the management view |
-| `parseProviderEndpoint` | row → validated `URL` + loopback flag |
-| `providerConfigFromRow` / `providerRowToConfig` | row → `@moonwitness/ai-routing` `ProviderConfig` |
-| `describeProviderEndpoint` | row → endpoint string, for display |
-| `needsAllowlist` | whether any enabled row leaves this machine |
-| `isCatalogLoopbackHost` | loopback predicate used by the above |
+| Export                                          | Purpose                                           |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `AiProvider`                                    | the `ai.provider` model                           |
+| `manifest`                                      | addon `ai-routing` v0.1.0, depends on `base`      |
+| `views`                                         | the management view                               |
+| `parseProviderEndpoint`                         | row → validated `URL` + loopback flag             |
+| `resolveProviderSecret`                         | row + environment → `{ apiKey }` or `{ missing }` |
+| `providerConfigFromRow` / `providerRowToConfig` | row → `@moonwitness/ai-routing` `ProviderConfig`  |
+| `describeProviderEndpoint`                      | row → endpoint string, for display                |
+| `needsAllowlist`                                | whether any enabled row leaves this machine       |
+| `isCatalogLoopbackHost`                         | loopback predicate used by the above              |
 
 ## Seeds
 
@@ -76,6 +101,8 @@ Both seeds are inert until an operator acts:
 
 `bun --filter @moonwitness/orm-ai-routing test` runs `tsc -p tsconfig.check.json`
 then `vitest`, covering endpoint projection (default-port omission, IPv6
-bracketing, loopback-claim rejection, out-of-range ports), the manifest shape
+bracketing, loopback-claim rejection, out-of-range ports), dialect passthrough
+and omission, `response_limit` → `maxTokens`, `secret_ref` resolution (absent,
+set, unset, blank, and a name outside `MW_AI_SECRET_*`), the manifest shape
 (single model, superadmin-only access, no credential column), and the global
 uniqueness rule.

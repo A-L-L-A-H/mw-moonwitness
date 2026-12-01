@@ -8,6 +8,27 @@ Routing adds four things the single-endpoint adapter does not have: ordered
 provider selection, fallback across providers, a per-provider circuit breaker,
 and a request/cost budget ledger. Everything is in-memory and per-process.
 
+## Wire dialects
+
+A provider is called the way it expects, not the way this repository happens to
+serve its own runner. Two dialects exist:
+
+| Dialect       | Path                   | Body                                    |
+| ------------- | ---------------------- | --------------------------------------- |
+| `openai`      | `/v1/chat/completions` | `{ messages: [{role,content}], model }` |
+| `moonwitness` | `/v1/generate`         | `{ prompt, model }`                     |
+
+`openai` is the default, because a hosted provider is the common case and a row
+that wants this repository's own runner can say so explicitly. The dialect path
+is resolved against the endpoint _origin_, so a catalog row storing
+`/v1/generate` still reaches `/v1/chat/completions` for an OpenAI provider.
+
+Each provider carries its own `apiKey`, so two accounts at the same vendor
+coexist. The key is set as a `Bearer` header only when it is present, is never
+written to telemetry, and is rejected at construction if it is empty or
+contains a line break — an empty key produces `Bearer ` on the wire, which some
+providers treat as anonymous and others as an opaque 401.
+
 ## Egress posture
 
 The default egress mode is `loopback`, and it is the only mode that accepts
@@ -25,7 +46,7 @@ provider; it is never selected implicitly, and an empty `allowedHosts` is a
 configuration error rather than an open door.
 
 An allowlisted endpoint must also use the protocol default port and stay on the
-root path. Naming a host approves an *origin*, not every endpoint that origin
+root path. Naming a host approves an _origin_, not every endpoint that origin
 happens to expose, so `https://api.example.test:8443/x` and
 `https://api.example.test/evil` are both rejected even when the host matches.
 

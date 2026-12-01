@@ -20,6 +20,7 @@ export {
   type RoutedRuntime,
   type RoutingStrategy,
   type UnavailableReason,
+  type WireDialect,
 } from './types.js';
 export {
   assertAllowedEndpoint,
@@ -28,5 +29,20 @@ export {
   isLoopbackHost,
   toEndpoint,
 } from './policy.js';
+export {
+  DIALECTS,
+  describeCredential,
+  dialectExtract,
+  dialectRequest,
+  dialectRequestUrl,
+  type DialectName,
+  type ExtractedText,
+  type RequestPayload,
+} from './wire.js';
 export { createBreaker, createLedger, type Breaker, type Ledger } from './ledger.js';
-export { createRoutedRuntime, routingDefaults, type RuntimeDeps } from './runtime.js';
+export {
+  createRoutedRuntime,
+  DEFAULT_DIALECT,
+  routingDefaults,
+  type RuntimeDeps,
+} from './runtime.js';
