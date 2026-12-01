@@ -43,6 +43,9 @@ export class UploadTicketConsumedError extends Error {
  */
 export const rawWebhookBodies = new WeakMap<FastifyRequest, Buffer>();
 
+/** Cooldown before another optional /app/status enrichment attempt for the same device. */
+export const DEVICE_STATUS_JID_RETRY_COOLDOWN_MS = 60_000;
+
 /**
  * Consecutive GoWA status polls that may hit `/app/status` to enrich a missing `jid`.
  *

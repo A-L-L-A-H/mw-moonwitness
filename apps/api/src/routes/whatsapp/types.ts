@@ -10,6 +10,18 @@ export type WhatsappRoutesOptions = {
   fetchContactAvatar?: typeof fetch;
 };
 
+/**
+ * Resolved collaborators handed to every route module.
+ *
+ * The scanner and poster hook are optional in `WhatsappRoutesOptions` but mandatory here: the
+ * plugin resolves the defaults once, so individual handlers never repeat the fallback logic.
+ */
+export type WhatsappRouteContext = {
+  readonly options: WhatsappRoutesOptions;
+  readonly attachmentScanner: AttachmentScanner | null;
+  readonly createVideoPoster: typeof createVideoPoster;
+};
+
 export type Params = { id: string };
 
 /** Storage backends that can hand out presigned upload URLs instead of proxying bytes. */

@@ -171,10 +171,18 @@ test('the plugin instance is recognised under its conventional aliases and nothi
 });
 
 test('generated API reference matches literal route declarations in source', async () => {
-  const routesDirectory = path.join(root, 'apps/api/src/routes');
-  const routeFiles = (await readdir(routesDirectory, { withFileTypes: true }))
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.ts'))
-    .map((entry) => path.join(routesDirectory, entry.name));
+  // Routes may live in nested directories (for example routes/whatsapp/*.ts), which is exactly how
+  // the generator discovers them, so this walk has to recurse to stay a true cross-check.
+  async function routeFilesUnder(directory) {
+    const files = [];
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) files.push(...(await routeFilesUnder(full)));
+      else if (entry.isFile() && entry.name.endsWith('.ts')) files.push(full);
+    }
+    return files.sort();
+  }
+  const routeFiles = await routeFilesUnder(path.join(root, 'apps/api/src/routes'));
   const routeGroups = await Promise.all(
     routeFiles.map(async (file) => extractRoutes(await readFile(file, 'utf8'), file))
   );

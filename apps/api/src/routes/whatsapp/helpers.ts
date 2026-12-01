@@ -25,7 +25,6 @@ export const INBOX_SYNC_PAGE_SIZE = 100;
 export const INBOX_SYNC_MAX_MESSAGES_PER_POLL = 500;
 export const MAX_GOWA_WEBHOOK_BYTES = 256 * 1024;
 export const AMBIGUOUS_SEND_MATCH_WINDOW_MS = 2 * 60 * 1_000;
-export const DEVICE_STATUS_JID_RETRY_COOLDOWN_MS = 60_000;
 export const WHATSAPP_REACTION_EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '🎉'] as const;
 export const GOWA_MEDIA_TYPES = new Set(['image', 'video', 'audio', 'document', 'sticker']);
 export const GOWA_KNOWN_NON_MEDIA_TYPES = new Set([
