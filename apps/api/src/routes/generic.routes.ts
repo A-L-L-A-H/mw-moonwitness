@@ -47,6 +47,7 @@ import {
 import { auditSnapshot } from './generic-audit.js';
 
 import { noStore } from '../http/headers.js';
+import { readIntegerOr, readPagination } from '../http/query.js';
 type RpcEnvelope = {
   jsonrpc?: unknown;
   method?: unknown;
@@ -98,7 +99,7 @@ function parseModelDomain(raw: string | undefined, Model: typeof BaseModel): Dom
 function requireId(value: string, reply: FastifyReply): number | null {
   const id = parseInteger(value);
   if (id === undefined || id < 1) {
-    reply.status(400).send({ success: false, error: 'Invalid ID parameter' });
+    reply.code(400).send({ success: false, error: 'Invalid ID parameter' });
     return null;
   }
   return id;
@@ -868,7 +869,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
 
   fastify.get<{ Params: ModelParam }>('/api/:model/fields', async (req, reply) => {
     if (!Registry.has(req.params.model))
-      return reply.status(404).send(modelNotFound(req.params.model));
+      return reply.code(404).send(modelNotFound(req.params.model));
     return {
       success: true,
       model: req.params.model,
@@ -879,7 +880,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
 
   fastify.get<{ Params: ModelParam }>('/api/:model/views', async (req, reply) => {
     if (!Registry.has(req.params.model))
-      return reply.status(404).send(modelNotFound(req.params.model));
+      return reply.code(404).send(modelNotFound(req.params.model));
     const views = resolveViews(Registry.get(req.params.model));
     return {
       success: true,
@@ -893,7 +894,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     '/api/:model/group-count',
     async (req, reply) => {
       const Model = resolveModel(req, req.params.model);
-      if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+      if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
       const domain = parseModelDomain(req.query.domain, Model);
       if (!domain) {
         return reply
@@ -904,14 +905,13 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
         return reply.code(400).send({ success: false, error: 'group_by is required' });
       }
       const groupBy = req.query.group_by.split(',').map((field) => field.trim());
-      const limit = parseInteger(req.query.limit, 100);
-      const offset = parseInteger(req.query.offset, 0);
-      if (limit === undefined || limit < 1 || limit > 500) {
-        return reply.code(400).send({ success: false, error: 'limit must be 1–500' });
-      }
-      if (offset === undefined || offset < 0 || offset > 10_000) {
-        return reply.code(400).send({ success: false, error: 'offset must be 0–10000' });
-      }
+      const page = readPagination(req, reply, {
+        defaultLimit: 100,
+        maxLimit: 500,
+        maxOffset: 10_000,
+      });
+      if (!page) return reply;
+      const { limit, offset } = page;
       try {
         const scope = await userReadScope(req, req.params.model);
         const page = await Model.search_group_count([...domain, ...scope], groupBy, {
@@ -935,38 +935,39 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     '/api/:model',
     async (req, reply) => {
       const Model = resolveModel(req, req.params.model);
-      if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+      if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
 
       const domain = parseModelDomain(req.query.domain, Model);
       if (!domain) {
         return reply
-          .status(400)
+          .code(400)
           .send({ success: false, error: 'Invalid domain; expected a JSON domain array' });
       }
 
-      const limit = parseInteger(req.query.limit, 80);
-      const offset = parseInteger(req.query.offset, 0);
-      const cursor = parseInteger(req.query.cursor);
+      const page = readPagination(req, reply, {
+        defaultLimit: 80,
+        maxLimit: 500,
+        maxOffset: 10_000,
+      });
+      if (!page) return reply;
+      const { limit, offset } = page;
       const cursorMode = req.query.cursor !== undefined;
-      if (
-        limit === undefined ||
-        limit < 1 ||
-        limit > 500 ||
-        offset === undefined ||
-        offset < 0 ||
-        (cursorMode && (cursor === undefined || cursor < 0 || offset > 0))
-      ) {
-        return reply.status(400).send({
+      const cursor = cursorMode
+        ? readIntegerOr(req.query.cursor, 'cursor', 0, 0)
+        : { value: undefined };
+      if ('error' in cursor) {
+        return reply.code(400).send({ success: false, error: cursor.error });
+      }
+      if (cursorMode && offset > 0) {
+        return reply.code(400).send({
           success: false,
-          error:
-            'limit must be 1–500; offset and cursor must be non-negative and cannot be combined',
+          error: 'Offset and cursor cannot be combined',
         });
       }
       if (cursorMode && req.query.order && req.query.order.trim().toLowerCase() !== 'id asc') {
-        return reply.code(400).send({
-          success: false,
-          error: 'cursor pagination requires ascending id order',
-        });
+        return reply
+          .code(400)
+          .send({ success: false, error: 'Cursor pagination requires ascending id order' });
       }
       const fields = req.query.fields
         ?.split(',')
@@ -995,7 +996,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       const scope = await userReadScope(req, req.params.model);
       if (!userGraphAllowed(req.auth?.role, req.params.model, req.query.with))
         return reply.code(403).send({ success: false, error: 'Forbidden relation graph' });
-      const cursorDomain = cursorMode ? ([['id', '>', cursor]] as Domain) : [];
+      const cursorDomain = cursorMode ? ([['id', '>', cursor.value]] as Domain) : [];
       const [pageRecords, total] = await Promise.all([
         Model.search_read([...domain, ...scope, ...cursorDomain], options),
         req.query.count === 'true'
@@ -1019,7 +1020,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     '/api/:model/:id',
     async (req, reply) => {
       const Model = resolveModel(req, req.params.model);
-      if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+      if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
       const id = requireId(req.params.id, reply);
       if (id === null) return;
       if (!queryGraphIsBounded(req.query.with))
@@ -1034,30 +1035,30 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
           limit: 1,
           withGraphFetched: relationExpression(req.query.with),
         });
-        if (!record) return reply.status(404).send(recordNotFound(req.params.model, id));
+        if (!record) return reply.code(404).send(recordNotFound(req.params.model, id));
         return { success: true, model: req.params.model, data: record };
       }
       const record = await Model.browse(id, {
         withGraphFetched: relationExpression(req.query.with),
       });
-      if (!record) return reply.status(404).send(recordNotFound(req.params.model, id));
+      if (!record) return reply.code(404).send(recordNotFound(req.params.model, id));
       return { success: true, model: req.params.model, data: record };
     }
   );
 
   fastify.post<{ Params: ModelParam; Body: unknown }>('/api/:model', async (req, reply) => {
     const Model = resolveModel(req, req.params.model);
-    if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+    if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
     const body = req.body;
     const values = Array.isArray(body) ? body.map(asJsonObject) : [asJsonObject(body)];
     if (values.some((value) => value === null))
       return reply
-        .status(400)
+        .code(400)
         .send({ success: false, error: 'Request body must be a JSON object or array of objects' });
     const inputRecords = values as JsonObject[];
     if (inputRecords.some(hasServerManagedFields))
       return reply
-        .status(400)
+        .code(400)
         .send({ success: false, error: 'Identity and audit fields are managed by the server' });
     if (
       req.params.model === 'base.user' &&
@@ -1117,7 +1118,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       }
       return result;
     });
-    return reply.status(201).send({ success: true, model: req.params.model, data: created });
+    return reply.code(201).send({ success: true, model: req.params.model, data: created });
   });
 
   const updateHandler = async (
@@ -1125,19 +1126,17 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     reply: FastifyReply
   ) => {
     const Model = resolveModel(req, req.params.model);
-    if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+    if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
     const id = requireId(req.params.id, reply);
     if (id === null) return;
     const record = await scopedRecord(req, Model, req.params.model, id);
-    if (!record) return reply.status(404).send(recordNotFound(req.params.model, id));
+    if (!record) return reply.code(404).send(recordNotFound(req.params.model, id));
     const values = asJsonObject(req.body);
     if (values === null)
-      return reply
-        .status(400)
-        .send({ success: false, error: 'Request body must be a JSON object' });
+      return reply.code(400).send({ success: false, error: 'Request body must be a JSON object' });
     if (hasServerManagedFields(values))
       return reply
-        .status(400)
+        .code(400)
         .send({ success: false, error: 'Identity and audit fields are managed by the server' });
     if (!(await hasCompanyAccess(req, req.params.model, values, record)))
       return reply.code(403).send({ success: false, error: 'Company access denied' });
@@ -1203,7 +1202,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       await recordOutbox(req, req.params.model, 'updated', id, snapshot, trx);
       return next;
     });
-    if (!updated) return reply.status(404).send(recordNotFound(req.params.model, id));
+    if (!updated) return reply.code(404).send(recordNotFound(req.params.model, id));
     return { success: true, model: req.params.model, data: updated };
   };
   fastify.put<{ Params: ModelIdParam; Body: unknown }>('/api/:model/:id', updateHandler);
@@ -1213,11 +1212,11 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     '/api/:model/:id',
     async (req, reply) => {
       const Model = resolveModel(req, req.params.model);
-      if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+      if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
       const id = requireId(req.params.id, reply);
       if (id === null) return;
       const record = await scopedRecord(req, Model, req.params.model, id);
-      if (!record) return reply.status(404).send(recordNotFound(req.params.model, id));
+      if (!record) return reply.code(404).send(recordNotFound(req.params.model, id));
       if (
         req.params.model === 'base.user' &&
         !canManageBaseUser(req.auth?.role, 'unlink', roleOf(record))
@@ -1273,8 +1272,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
             : undefined;
         return { deleted: true as const, storageKey };
       });
-      if ('missing' in deletion)
-        return reply.status(404).send(recordNotFound(req.params.model, id));
+      if ('missing' in deletion) return reply.code(404).send(recordNotFound(req.params.model, id));
       if ('forbidden' in deletion) return forbidden(reply);
       if ('reference' in deletion && typeof deletion.reference === 'string')
         return relationConflict(reply, req.params.model, deletion.reference);
@@ -1300,7 +1298,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     '/api/:model/:id/action/:method',
     async (req, reply) => {
       const Model = resolveModel(req, req.params.model);
-      if (!Model) return reply.status(404).send(modelNotFound(req.params.model));
+      if (!Model) return reply.code(404).send(modelNotFound(req.params.model));
       const id = requireId(req.params.id, reply);
       if (id === null) return;
       const record = await scopedRecord(
@@ -1310,7 +1308,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
         id,
         req.params.method !== 'action_unarchive'
       );
-      if (!record) return reply.status(404).send(recordNotFound(req.params.model, id));
+      if (!record) return reply.code(404).send(recordNotFound(req.params.model, id));
       if (
         req.params.model === 'base.user' &&
         !canManageBaseUser(req.auth?.role, 'action', roleOf(record))
@@ -1318,12 +1316,12 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
         return forbidden(reply);
       if (!Model.exposedActions.includes(req.params.method)) {
         return reply
-          .status(400)
+          .code(400)
           .send({ success: false, error: `Action '${req.params.method}' is not exposed` });
       }
       if (!req.params.method.startsWith('action_')) {
         return reply
-          .status(400)
+          .code(400)
           .send({ success: false, error: `Action '${req.params.method}' is invalid` });
       }
       const actionResult = await inRequestTransaction(req, async (trx) => {
@@ -1368,7 +1366,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
         return { record: locked, result };
       });
       if ('missing' in actionResult)
-        return reply.status(404).send(recordNotFound(req.params.model, id));
+        return reply.code(404).send(recordNotFound(req.params.model, id));
       if ('forbidden' in actionResult) return forbidden(reply);
       if ('reference' in actionResult && typeof actionResult.reference === 'string')
         return relationConflict(reply, req.params.model, actionResult.reference);
@@ -1378,7 +1376,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
           .send({ success: false, error: 'An active user requires an active partner' });
       if ('invalid' in actionResult)
         return reply
-          .status(400)
+          .code(400)
           .send({ success: false, error: `Action '${req.params.method}' is invalid` });
       const jsonResult = isJsonValue(actionResult.result)
         ? actionResult.result
@@ -1412,11 +1410,11 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       params.method !== 'execute_kw' ||
       !Array.isArray(params.args)
     ) {
-      return reply.status(400).send(rpcError(-32600, 'Invalid JSON-RPC Request'));
+      return reply.code(400).send(rpcError(-32600, 'Invalid JSON-RPC Request'));
     }
     const [modelName, method, rawArgs, rawKwargs] = params.args;
     if (typeof modelName !== 'string' || typeof method !== 'string')
-      return reply.status(400).send(rpcError(-32602, 'Invalid execute_kw arguments'));
+      return reply.code(400).send(rpcError(-32602, 'Invalid execute_kw arguments'));
     const Model = resolveModel(req, modelName);
     if (!Model) return reply.send(rpcError(-32000, `Model '${modelName}' not found`));
     const required = rpcOperation(method);
@@ -1427,7 +1425,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       return reply.send(rpcError(-32003, 'Use the attachment content endpoints'));
     }
     if (required && !canAccess(req.auth?.role, modelName, required, req.auth?.groupPermissions)) {
-      return reply.status(403).send(rpcError(-32003, 'Forbidden'));
+      return reply.code(403).send(rpcError(-32003, 'Forbidden'));
     }
     const args = Array.isArray(rawArgs) && rawArgs.every(isJsonValue) ? rawArgs : [];
     const kwargs = asJsonObject(rawKwargs) ?? {};
@@ -1456,13 +1454,13 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
     if (required === 'read' && method === 'search_read' && !rpcSearchReadIsBounded(kwargs))
       return reply.send(rpcError(-32602, 'Search query exceeds configured limits'));
     if (required === 'read' && !userGraphAllowed(req.auth?.role, modelName, requestedGraph))
-      return reply.status(403).send(rpcError(-32003, 'Forbidden relation graph'));
+      return reply.code(403).send(rpcError(-32003, 'Forbidden relation graph'));
     if (
       modelName === 'base.user' &&
       (required === 'create' || required === 'write' || required === 'unlink') &&
       !(await rpcUserMutationAllowed(req.auth?.role, Model, required, args))
     )
-      return reply.status(403).send(rpcError(-32003, 'Forbidden'));
+      return reply.code(403).send(rpcError(-32003, 'Forbidden'));
     if (required === 'create' && modelName === 'base.model_access') {
       const values = asJsonObject(args[0]);
       if (!values || !hasValidAccessRule(modelName, values))
@@ -1481,7 +1479,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       for (const id of ids) {
         const reference = await findReference(modelName, id, modelName === 'base.partner');
         if (reference)
-          return reply.status(409).send(rpcError(-32009, `Record is still used by '${reference}'`));
+          return reply.code(409).send(rpcError(-32009, `Record is still used by '${reference}'`));
       }
     }
     if (required === 'write' && kwargs.active === false) {
@@ -1495,7 +1493,7 @@ export const genericRoutes: FastifyPluginAsync<GenericRoutesOptions> = async (fa
       for (const id of ids) {
         const reference = await findReference(modelName, id, modelName === 'base.partner');
         if (reference)
-          return reply.status(409).send(rpcError(-32009, `Record is still used by '${reference}'`));
+          return reply.code(409).send(rpcError(-32009, `Record is still used by '${reference}'`));
       }
     }
     try {

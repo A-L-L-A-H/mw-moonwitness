@@ -7,14 +7,32 @@
 import type { FastifyInstance } from 'fastify';
 
 // >>> managed imports (scripts/.emit-whatsapp-imports.mjs)
-import { WhatsappAccount, WhatsappConversation, WhatsappMessage, WhatsappUploadTicket } from '../../whatsapp/models.js';
+import {
+  WhatsappAccount,
+  WhatsappConversation,
+  WhatsappMessage,
+  WhatsappUploadTicket,
+} from '../../whatsapp/models.js';
 import { gowaRequest } from '../../whatsapp/gowa-client.js';
 import { safeMime } from '../../whatsapp/media.js';
 import { randomUUID } from 'node:crypto';
 import { MAX_ATTACHMENT_BYTES, isRecord } from '@moonwitness/types';
 import { requireCompany } from '../../http/guards.js';
+import { readPagination } from '../../http/query.js';
 import { whatsappLogErrorContext } from '../../whatsapp/log-redaction.js';
-import { INBOX_SYNC_MAX_MESSAGES_PER_POLL, INBOX_SYNC_PAGE_SIZE, classifyGoWaMessageType, id, mediaDefaultMime, providerTimestamp, recordWhatsAppAudit, requireWhatsAppAction, safeFileName, supportsDirectUploads, whatsappRateLimit } from './helpers.js';
+import {
+  INBOX_SYNC_MAX_MESSAGES_PER_POLL,
+  INBOX_SYNC_PAGE_SIZE,
+  classifyGoWaMessageType,
+  id,
+  mediaDefaultMime,
+  providerTimestamp,
+  recordWhatsAppAudit,
+  requireWhatsAppAction,
+  safeFileName,
+  supportsDirectUploads,
+  whatsappRateLimit,
+} from './helpers.js';
 import type { Params, WhatsappRouteContext } from './types.js';
 // <<< managed imports
 
@@ -224,8 +242,13 @@ export function route13(app: FastifyInstance, _ctx: WhatsappRouteContext): void 
   }>('/whatsapp/conversations', async (req, reply) => {
     const companyId = requireCompany(req, reply);
     if (!companyId) return;
-    const limit = Number(req.query.limit ?? 50);
-    const offset = Number(req.query.offset ?? 0);
+    const page = readPagination(req, reply, {
+      defaultLimit: 50,
+      maxLimit: 100,
+      maxOffset: 10_000,
+    });
+    if (!page) return reply;
+    const { limit, offset } = page;
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
     const archived = req.query.archived === 'true';
     const unreadOnly = req.query.unread === 'true';
@@ -250,12 +273,6 @@ export function route13(app: FastifyInstance, _ctx: WhatsappRouteContext): void 
     }
     if (!['all', 'open', 'closed'].includes(workState)) {
       return reply.code(400).send({ success: false, error: 'Invalid work state' });
-    }
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
-      return reply.code(400).send({ success: false, error: 'Limit must be between 1 and 100' });
-    }
-    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 10_000) {
-      return reply.code(400).send({ success: false, error: 'Offset must be between 0 and 10000' });
     }
     if (search.length > 100) {
       return reply
@@ -899,12 +916,13 @@ export function route21(app: FastifyInstance, _ctx: WhatsappRouteContext): void 
     });
     if (!conversation)
       return reply.code(404).send({ success: false, error: 'Conversation not found' });
-    const limit = Number(req.query.limit ?? 50);
-    const offset = Number(req.query.offset ?? 0);
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
-      return reply.code(400).send({ success: false, error: 'Limit must be between 1 and 100' });
-    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 5_000)
-      return reply.code(400).send({ success: false, error: 'Offset must be between 0 and 5000' });
+    const page = readPagination(req, reply, {
+      defaultLimit: 50,
+      maxLimit: 100,
+      maxOffset: 5_000,
+    });
+    if (!page) return reply;
+    const { limit, offset } = page;
     const data = await app
       .db('whatsapp_internal_notes as note')
       .leftJoin('users as author', 'author.id', 'note.user_id')

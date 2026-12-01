@@ -3,6 +3,7 @@ import type { Transaction } from 'objection';
 import { CronExpressionParser } from 'cron-parser';
 import { Cron, Job, JobRun, OutboxEvent, cancelJob, enqueueJob } from '@moonwitness/jobs';
 import type { BaseModel } from '@moonwitness/orm';
+import { readPagination } from '../http/query.js';
 
 function isAdmin(role: string | undefined): boolean {
   return role === 'system' || role === 'superadmin';
@@ -71,10 +72,10 @@ export const jobsRoutes: FastifyPluginAsync = async (fastify) => {
     '/admin/jobs',
     async (req, reply) => {
       if (!adminOnly(req.auth?.role)) return reply.code(403).send({ success: false });
-      const limit = Number(req.query.limit ?? 50);
+      const page = readPagination(req, reply, { defaultLimit: 50, maxLimit: 200 });
+      if (!page) return reply;
+      const { limit } = page;
       const allowedStatuses = new Set(['queued', 'running', 'succeeded', 'dead', 'cancelled']);
-      if (!Number.isInteger(limit) || limit < 1 || limit > 200)
-        return reply.code(400).send({ success: false, error: 'limit must be between 1 and 200' });
       if (req.query.status && !allowedStatuses.has(req.query.status))
         return reply.code(400).send({ success: false, error: 'Invalid job status' });
       let query = Job.query().orderBy('id', 'desc').limit(limit);
@@ -123,10 +124,10 @@ export const jobsRoutes: FastifyPluginAsync = async (fastify) => {
     '/admin/outbox',
     async (req, reply) => {
       if (!adminOnly(req.auth?.role)) return reply.code(403).send({ success: false });
-      const limit = Number(req.query.limit ?? 50);
+      const page = readPagination(req, reply, { defaultLimit: 50, maxLimit: 200 });
+      if (!page) return reply;
+      const { limit } = page;
       const statuses = new Set(['pending', 'processing', 'published', 'dead']);
-      if (!Number.isInteger(limit) || limit < 1 || limit > 200)
-        return reply.code(400).send({ success: false, error: 'limit must be between 1 and 200' });
       if (req.query.status && !statuses.has(req.query.status))
         return reply.code(400).send({ success: false, error: 'Invalid outbox status' });
       let query = OutboxEvent.query().orderBy('id', 'desc').limit(limit);

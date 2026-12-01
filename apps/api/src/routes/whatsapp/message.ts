@@ -7,7 +7,12 @@
 import type { FastifyInstance } from 'fastify';
 
 // >>> managed imports (scripts/.emit-whatsapp-imports.mjs)
-import { WhatsappAccount, WhatsappConversation, WhatsappMessage, WhatsappUploadTicket } from '../../whatsapp/models.js';
+import {
+  WhatsappAccount,
+  WhatsappConversation,
+  WhatsappMessage,
+  WhatsappUploadTicket,
+} from '../../whatsapp/models.js';
 import { gowaRequest } from '../../whatsapp/gowa-client.js';
 import { mediaType, mimeMatchesSignature, safeMime, sniffMime } from '../../whatsapp/media.js';
 import { createHash, randomUUID } from 'node:crypto';
@@ -18,10 +23,33 @@ import { MalwareScannerUnavailableError } from '../../whatsapp/clamav-scanner.js
 import { WHATSAPP_SEND_EVENT } from '../../whatsapp/outbox-consumer.js';
 import { recordWhatsAppMediaTransfer } from '../../observability/metrics.js';
 import { requireCompany } from '../../http/guards.js';
+import { readPagination } from '../../http/query.js';
 import { whatsappLogErrorContext } from '../../whatsapp/log-redaction.js';
-import { parseOutgoingUpload, readStoredAttachmentBounded, reconcileAmbiguousOutboundMessage } from './shared.js';
-import { GOWA_MEDIA_TYPES, WHATSAPP_REACTION_EMOJIS, classifyGoWaMessageType, id, mediaDefaultMime, normalizedReactions, providerReplyId, providerTimestamp, recordWhatsAppAudit, requireWhatsAppAction, supportsDirectUploads, whatsappRateLimit } from './helpers.js';
-import { MediaScanInfectedError, MediaStorageError, MediaTooLargeError, UploadTicketConsumedError } from './state.js';
+import {
+  parseOutgoingUpload,
+  readStoredAttachmentBounded,
+  reconcileAmbiguousOutboundMessage,
+} from './shared.js';
+import {
+  GOWA_MEDIA_TYPES,
+  WHATSAPP_REACTION_EMOJIS,
+  classifyGoWaMessageType,
+  id,
+  mediaDefaultMime,
+  normalizedReactions,
+  providerReplyId,
+  providerTimestamp,
+  recordWhatsAppAudit,
+  requireWhatsAppAction,
+  supportsDirectUploads,
+  whatsappRateLimit,
+} from './helpers.js';
+import {
+  MediaScanInfectedError,
+  MediaStorageError,
+  MediaTooLargeError,
+  UploadTicketConsumedError,
+} from './state.js';
 import type { OutgoingUpload, Params, WhatsAppReaction, WhatsappRouteContext } from './types.js';
 // <<< managed imports
 
@@ -113,14 +141,13 @@ export function route32(app: FastifyInstance, ctx: WhatsappRouteContext): void {
     });
     if (!conversation)
       return reply.code(404).send({ success: false, error: 'Conversation not found' });
-    const limit = Number(req.query.limit ?? 50);
-    const offset = Number(req.query.offset ?? 0);
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
-      return reply.code(400).send({ success: false, error: 'Limit must be between 1 and 100' });
-    }
-    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 5_000) {
-      return reply.code(400).send({ success: false, error: 'Offset must be between 0 and 5000' });
-    }
+    const page = readPagination(req, reply, {
+      defaultLimit: 50,
+      maxLimit: 100,
+      maxOffset: 5_000,
+    });
+    if (!page) return reply;
+    const { limit, offset } = page;
     const account = await WhatsappAccount.query().findOne({ company_id: companyId });
     if (!account?.gateway_device_id) return { success: true, data: [] };
     const latestCached = (await app
@@ -694,9 +721,12 @@ export function route38(app: FastifyInstance, ctx: WhatsappRouteContext): void {
       let upload: OutgoingUpload;
       try {
         if (!ctx.attachmentScanner) throw new MalwareScannerUnavailableError();
-        upload = await parseOutgoingUpload(req, ctx.options.attachmentStorage, ctx.attachmentScanner, [
-          'mentions',
-        ]);
+        upload = await parseOutgoingUpload(
+          req,
+          ctx.options.attachmentStorage,
+          ctx.attachmentScanner,
+          ['mentions']
+        );
       } catch (error) {
         if (error instanceof MediaScanInfectedError)
           return reply

@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { isRecord } from '@moonwitness/types';
 import { Notification, NotificationPreference } from '@moonwitness/orm-notification';
+import { readPagination } from '../http/query.js';
 
 interface InboxQuery {
   state?: string;
@@ -32,9 +33,9 @@ export const notificationRoutes: FastifyPluginAsync = async (fastify) => {
       return reply.code(401).send({ success: false, error: 'Authentication required' });
     if (!req.auth.companyId)
       return reply.code(403).send({ success: false, error: 'Active company is required' });
-    const limit = Number(req.query.limit ?? 30);
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100)
-      return reply.code(400).send({ success: false, error: 'limit must be between 1 and 100' });
+    const page = readPagination(req, reply, { defaultLimit: 30, maxLimit: 100 });
+    if (!page) return reply;
+    const { limit } = page;
     if (req.query.state && !['unread', 'read', 'archived'].includes(req.query.state))
       return reply.code(400).send({ success: false, error: 'Invalid notification state' });
 

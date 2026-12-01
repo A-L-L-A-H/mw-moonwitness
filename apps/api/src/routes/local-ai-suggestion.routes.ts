@@ -17,6 +17,7 @@ import { resolveCorpusDataRoot } from './corpus.routes.js';
 import type { Knex } from 'knex';
 
 import { noStore } from '../http/headers.js';
+import { readPagination } from '../http/query.js';
 const sources = [
   {
     source_id: 'mw:source:tanzil-quran-text',
@@ -168,16 +169,14 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
         !auth.companyId
       )
         return reply.code(403).send({ success: false, error: 'Suggestion list is unavailable' });
-      const limit = request.query.limit === undefined ? 50 : Number(request.query.limit);
-      if (
-        request.validationError ||
-        queryWithAdditionalFields.has(request) ||
-        (request.query.limit !== undefined && String(limit) !== request.query.limit) ||
-        !Number.isSafeInteger(limit) ||
-        limit < 1 ||
-        limit > researchSuggestionListMaxLimit
-      )
-        return reply.code(400).send({ success: false, error: 'Invalid suggestion list page size' });
+      const page = readPagination(request, reply, {
+        defaultLimit: 50,
+        maxLimit: researchSuggestionListMaxLimit,
+      });
+      if (!page) return reply;
+      const { limit } = page;
+      if (request.validationError || queryWithAdditionalFields.has(request))
+        return reply.code(400).send({ success: false, error: 'Invalid suggestion list page' });
       try {
         const page = await listResearchSuggestionVersions(fastify.db, {
           authenticatedReader: {
