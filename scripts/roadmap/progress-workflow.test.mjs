@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
@@ -8,40 +9,52 @@ import { fileURLToPath, URL } from 'node:url';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 
+// The hosted workflow was intentionally disabled in 9e68b9dc; assert its contract only when present.
 // The assertion anchors below are LF-only and a Windows checkout carries CRLF.
-const workflow = (
-  await readFile(new URL('../../.github/workflows/roadmap-progress.yml', import.meta.url), 'utf8')
-).replaceAll('\r\n', '\n');
+const workflowUrl = new URL('../../.github/workflows/roadmap-progress.yml', import.meta.url);
+const present = existsSync(workflowUrl);
+const workflow = present ? (await readFile(workflowUrl, 'utf8')).replaceAll('\r\n', '\n') : '';
+const skip = present
+  ? false
+  : 'hosted roadmap-progress workflow is disabled or absent on this branch';
 
-test('progress report workflow reads dev and publishes only short-lived Markdown and JSON artifacts', () => {
-  assert.match(workflow, /branches: \[dev\]/u);
-  assert.match(
-    workflow,
-    /github\.event_name == 'schedule' \|\| github\.ref == 'refs\/heads\/dev'/u
-  );
-  assert.match(workflow, /ref: dev\n/u);
-  assert.match(workflow, /mkdir -p dist\/roadmap-progress/u);
-  assert.match(workflow, /permissions:\n\x20{2}contents: read\n/u);
-  assert.doesNotMatch(workflow, /^\s+(?:issues|pull-requests|contents):\s+write\s*$/mu);
-  assert.match(
-    workflow,
-    /name: Generate Markdown progress report\n\s+run: bun scripts\/roadmap\/progress-dashboard\.mjs --output dist\/roadmap-progress\/roadmap-progress\.md/u
-  );
-  assert.match(
-    workflow,
-    /name: Generate JSON progress report\n\s+run: bun scripts\/roadmap\/progress-dashboard\.mjs --format json --output dist\/roadmap-progress\/roadmap-progress\.json/u
-  );
-  assert.match(workflow, /if-no-files-found: error/u);
-  assert.match(workflow, /retention-days: 7/u);
-});
+test(
+  'progress report workflow reads dev and publishes only short-lived Markdown and JSON artifacts',
+  { skip },
+  () => {
+    assert.match(workflow, /branches: \[dev\]/u);
+    assert.match(
+      workflow,
+      /github\.event_name == 'schedule' \|\| github\.ref == 'refs\/heads\/dev'/u
+    );
+    assert.match(workflow, /ref: dev\n/u);
+    assert.match(workflow, /mkdir -p dist\/roadmap-progress/u);
+    assert.match(workflow, /permissions:\n\x20{2}contents: read\n/u);
+    assert.doesNotMatch(workflow, /^\s+(?:issues|pull-requests|contents):\s+write\s*$/mu);
+    assert.match(
+      workflow,
+      /name: Generate Markdown progress report\n\s+run: bun scripts\/roadmap\/progress-dashboard\.mjs --output dist\/roadmap-progress\/roadmap-progress\.md/u
+    );
+    assert.match(
+      workflow,
+      /name: Generate JSON progress report\n\s+run: bun scripts\/roadmap\/progress-dashboard\.mjs --format json --output dist\/roadmap-progress\/roadmap-progress\.json/u
+    );
+    assert.match(workflow, /if-no-files-found: error/u);
+    assert.match(workflow, /retention-days: 7/u);
+  }
+);
 
-test('progress workflow checks out the trusted dev ref without persisting credentials', () => {
-  assert.match(workflow, /ref: dev\n[\s\S]{0,80}persist-credentials: false/u);
-  assert.match(
-    workflow,
-    /github\.event_name == 'schedule' \|\| github\.ref == 'refs\/heads\/dev'/u
-  );
-});
+test(
+  'progress workflow checks out the trusted dev ref without persisting credentials',
+  { skip },
+  () => {
+    assert.match(workflow, /ref: dev\n[\s\S]{0,80}persist-credentials: false/u);
+    assert.match(
+      workflow,
+      /github\.event_name == 'schedule' \|\| github\.ref == 'refs\/heads\/dev'/u
+    );
+  }
+);
 
 test('workflow CLI commands write valid source-bound Markdown and JSON reports', async () => {
   const outputDirectory = path.join(
