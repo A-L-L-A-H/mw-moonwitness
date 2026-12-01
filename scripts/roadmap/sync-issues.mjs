@@ -403,6 +403,34 @@ export function planIssueSync({
   };
 }
 
+/**
+ * True only for a well-formed page of the expected GitHub inventory.
+ * @param {string} url
+ * @param {unknown} json
+ * @returns {boolean}
+ */
+export function isValidIssuesPage(url, json) {
+  if (!Array.isArray(json)) return false;
+  const { pathname } = new URL(String(url));
+  if (pathname.endsWith('/issues'))
+    return json.every(
+      (issue) => issue !== null && typeof issue === 'object' && Number.isInteger(issue.number)
+    );
+  if (pathname.endsWith('/milestones'))
+    return json.every(
+      (milestone) =>
+        milestone !== null &&
+        typeof milestone === 'object' &&
+        Number.isInteger(milestone.number) &&
+        typeof milestone.title === 'string'
+    );
+  if (pathname.endsWith('/labels'))
+    return json.every(
+      (label) => label !== null && typeof label === 'object' && typeof label.name === 'string'
+    );
+  return true;
+}
+
 /** GitHub REST adapter; list-all follows pagination and retains closed issues. */
 export function createGitHubIssuesClient({
   token,
@@ -414,7 +442,8 @@ export function createGitHubIssuesClient({
   maxRetryDelayMs = 60_000,
   assertSourceCurrent,
 }) {
-  const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues`;
+  const repositoryApi = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const base = `${repositoryApi}/issues`;
   function assertWritable() {
     if (!token) throw new Error('GITHUB_TOKEN is required for GitHub issue mutations.');
   }
@@ -443,7 +472,9 @@ export function createGitHubIssuesClient({
         await sleepImpl(Math.min(500 * 2 ** attempt, maxRetryDelayMs));
         continue;
       }
-      if (response.ok) return response.status === 204 ? null : response.json();
+      if (response.ok) {
+        return response.status === 204 ? null : response.json();
+      }
 
       const message = await response.text();
       const retryAfter = response.headers?.get('retry-after');
@@ -479,23 +510,21 @@ export function createGitHubIssuesClient({
   async function listPages(url) {
     const result = [];
     for (let page = 1; ; page += 1) {
-      const batch = await request(`${url}?per_page=100&page=${page}`);
+      const pageUrl = `${url}?per_page=100&page=${page}`;
+      const batch = await request(pageUrl);
+      if (!isValidIssuesPage(url, batch))
+        throw new Error(
+          `GitHub Issues API returned an invalid or partial inventory for ${new URL(url).pathname}; no writes attempted.`
+        );
       result.push(...batch);
       if (batch.length < 100) return result;
     }
   }
   async function listMilestones() {
-    const result = [];
-    for (let page = 1; ; page += 1) {
-      const batch = await request(
-        `${base.replace(/\/issues$/u, '/milestones')}?state=all&per_page=100&page=${page}`
-      );
-      result.push(...batch);
-      if (batch.length < 100) return result;
-    }
+    return listPages(`${repositoryApi}/milestones?state=all&`);
   }
   async function listLabels() {
-    return listPages(base.replace(/\/issues$/u, '/labels'));
+    return listPages(`${repositoryApi}/labels`);
   }
   async function validateAssignees(tasks) {
     const logins = [...new Set(tasks.flatMap((task) => (task.assignee ? [task.assignee] : [])))];
@@ -551,6 +580,15 @@ export function createGitHubIssuesClient({
   }
   return {
     assertWritable,
+    async repositoryId() {
+      const repository = await request(repositoryApi);
+      const id = repository?.id === undefined ? '' : String(repository.id);
+      if (!/^[1-9][0-9]*$/u.test(id))
+        throw new Error(
+          `GitHub repository API returned an invalid numeric repository ID (${id || 'missing'}).`
+        );
+      return id;
+    },
     async listAll() {
       const result = [];
       for (const state of ['open', 'closed']) {
@@ -562,6 +600,9 @@ export function createGitHubIssuesClient({
           page += 1;
         }
       }
+      const linked = result.filter(({ number }) => Number.isInteger(number)).length;
+      if (linked !== result.length)
+        throw new Error('GitHub issue inventory contains entries without a numeric issue number.');
       return result;
     },
     async getIssue(issueNumber) {
@@ -815,6 +856,11 @@ async function main() {
       );
   };
   const client = createGitHubIssuesClient({ token, owner, repo, assertSourceCurrent });
+  const resolvedRepositoryId = await client.repositoryId();
+  if (resolvedRepositoryId !== repositoryId)
+    throw new Error(
+      `Configured GITHUB_REPOSITORY_ID ${repositoryId} does not match the numeric ID ${resolvedRepositoryId} returned for ${owner}/${repo}; refusing to plan or write against a different repository.`
+    );
   const issues = await client.listAll();
   const validAssignees = await client.validateAssignees(tasks);
   const repositoryUrl = `https://github.com/${owner}/${repo}`;
