@@ -287,6 +287,8 @@ jobs:
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-storage
       - name: Build documentation package knowledge
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-knowledge
+      - name: Build documentation package AI routing (dependency)
+        run: bun --filter @moonwitness/ai-routing build
       - name: Build documentation package AI routing
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-routing
       - name: Build documentation package AI usage ledger
