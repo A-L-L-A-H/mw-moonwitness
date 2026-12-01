@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
-import process from 'node:process';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
@@ -58,11 +57,11 @@ test('workflow CLI commands write valid source-bound Markdown and JSON reports',
   await mkdir(outputDirectory, { recursive: true });
 
   try {
-    execFileSync(process.execPath, [cliPath, '--output', relativeMarkdownPath], {
+    execFileSync('bun', [cliPath, '--output', relativeMarkdownPath], {
       cwd: repositoryRoot,
       stdio: 'pipe',
     });
-    execFileSync(process.execPath, [cliPath, '--format', 'json', '--output', relativeJsonPath], {
+    execFileSync('bun', [cliPath, '--format', 'json', '--output', relativeJsonPath], {
       cwd: repositoryRoot,
       stdio: 'pipe',
     });

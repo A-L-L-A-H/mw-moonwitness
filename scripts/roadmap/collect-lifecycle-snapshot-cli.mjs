@@ -151,14 +151,10 @@ async function main() {
     throw new Error(
       'GITHUB_REPOSITORY, GITHUB_REPOSITORY_ID and a workflow source SHA are required.'
     );
-  execFileSync(
-    process.execPath,
-    [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')],
-    {
-      cwd: repositoryRoot,
-      stdio: 'inherit',
-    }
-  );
+  execFileSync('bun', [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')], {
+    cwd: repositoryRoot,
+    stdio: 'inherit',
+  });
   const currentSha = git(['rev-parse', 'HEAD']);
   if (currentSha !== eventSha)
     throw new Error('Checkout HEAD does not match the workflow event SHA.');

@@ -224,7 +224,7 @@ async function main(args) {
   if (!['rc', 'stable', 'hotfix'].includes(channel))
     throw new Error(`Unsupported release channel: ${channel}`);
   const planOutput = execFileSync(
-    process.execPath,
+    'bun',
     [
       path.join(repositoryRoot, 'scripts/release-plan.mjs'),
       '--head',

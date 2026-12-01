@@ -125,13 +125,7 @@ await runPreflight(
 await runPreflight(
   'seed-knowledge-search-fixture',
   packageManager.command,
-  [
-    ...packageManager.prefixArgs,
-    '--filter',
-    '@moonwitness/api',
-    'tsx',
-    'src/commands/seed-knowledge-e2e.ts',
-  ],
+  ['apps/api/src/commands/seed-knowledge-e2e.ts'],
   {
     ...env,
     DATABASE_URL: env.POSTGRES_TEST_URL,

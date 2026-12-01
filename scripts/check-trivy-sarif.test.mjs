@@ -24,7 +24,7 @@ function runGate(reports, outcomes = reports.map(() => 'success')) {
       writeFileSync(file, JSON.stringify(report));
       return file;
     });
-    return spawnSync(process.execPath, [checker, ...files], {
+    return spawnSync('bun', [checker, ...files], {
       encoding: 'utf8',
       env: { ...process.env, TRIVY_SCAN_OUTCOMES: JSON.stringify(completeOutcomes) },
     });
@@ -87,7 +87,7 @@ test('SARIF gate requires a report from every configured scan target', () => {
   try {
     const file = path.join(directory, 'workspace.sarif');
     writeFileSync(file, JSON.stringify(report('HIGH')));
-    const result = spawnSync(process.execPath, [checker, file], {
+    const result = spawnSync('bun', [checker, file], {
       encoding: 'utf8',
       env: { ...process.env, TRIVY_SCAN_OUTCOMES: '["success"]' },
     });

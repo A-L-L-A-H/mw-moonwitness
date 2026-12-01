@@ -32,7 +32,7 @@ const skip = isolationSkip();
 function isolatedInvocation() {
   if (permissionDeniesNetwork) {
     return {
-      command: process.execPath,
+      command: 'bun',
       prefix: [permissionFlag, '--allow-fs-read=*', '--allow-fs-write=*'],
     };
   }
@@ -56,7 +56,7 @@ function isolatedInvocation() {
       `--regid=${gid}`,
       '--clear-groups',
       '--',
-      process.execPath,
+      'bun',
     ],
   };
 }

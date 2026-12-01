@@ -246,19 +246,15 @@ function run(command, args, options = {}) {
 
 function invokeFixture(mode, databaseUrl) {
   return JSON.parse(
-    run(
-      'bun',
-      ['--filter', '@moonwitness/api', 'tsx', 'src/commands/restore-drill-fixture.ts', mode],
-      {
-        env: {
-          ...process.env,
-          JWT_SECRET: fixtureJwtSecret,
-          RESTORE_DRILL_DATABASE_URL: databaseUrl,
-          RESTORE_DRILL_EXPECTATIONS_FILE: expectationsFile,
-          RESTORE_DRILL_PASSWORD: fixturePassword,
-        },
-      }
-    )
+    run('bun', ['apps/api/src/commands/restore-drill-fixture.ts', mode], {
+      env: {
+        ...process.env,
+        JWT_SECRET: fixtureJwtSecret,
+        RESTORE_DRILL_DATABASE_URL: databaseUrl,
+        RESTORE_DRILL_EXPECTATIONS_FILE: expectationsFile,
+        RESTORE_DRILL_PASSWORD: fixturePassword,
+      },
+    })
   );
 }
 

@@ -172,14 +172,10 @@ async function main() {
       now: Date.parse(generatedAt),
     });
   }
-  execFileSync(
-    process.execPath,
-    [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')],
-    {
-      cwd: repositoryRoot,
-      stdio: 'ignore',
-    }
-  );
+  execFileSync('bun', [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')], {
+    cwd: repositoryRoot,
+    stdio: 'ignore',
+  });
   const report = buildRoadmapProgress({
     tasks: index.tasks,
     roadmap,

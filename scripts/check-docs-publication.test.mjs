@@ -3,7 +3,6 @@ import { Buffer } from 'node:buffer';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
@@ -20,7 +19,7 @@ function withSite(run) {
 }
 
 function scan(directory) {
-  return spawnSync(process.execPath, [scriptPath, directory], { encoding: 'utf8' });
+  return spawnSync('bun', [scriptPath, directory], { encoding: 'utf8' });
 }
 
 test('accepts static public output without secrets or source maps', () => {

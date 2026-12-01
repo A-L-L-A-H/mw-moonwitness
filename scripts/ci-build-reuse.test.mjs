@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import process from 'node:process';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
+import { createPostgresTestCommands } from './postgres-test-plan.mjs';
 
 const rootManifest = JSON.parse(
   await readFile(new URL('../package.json', import.meta.url), 'utf8')
@@ -135,7 +134,7 @@ test('built variants consume existing package output without invoking package bu
 });
 
 test('built PostgreSQL mode is recognized and still requires an explicit test database', () => {
-  const result = spawnSync(process.execPath, ['scripts/run-postgres-tests.mjs', '--built'], {
+  const result = spawnSync('bun', ['scripts/run-postgres-tests.mjs', '--built'], {
     cwd: fileURLToPath(new URL('..', import.meta.url)),
     encoding: 'utf8',
     env: { ...process.env, POSTGRES_TEST_URL: '' },
@@ -145,51 +144,27 @@ test('built PostgreSQL mode is recognized and still requires an explicit test da
   assert.doesNotMatch(result.stderr, /Usage:/u);
 });
 
-test('built PostgreSQL mode reuses package output while running type and integration checks', async () => {
-  const temporaryDirectory = await mkdtemp(join(tmpdir(), 'moonwitness-postgres-runner-'));
-  try {
-    const packageManagerStub = join(temporaryDirectory, 'bun run.mjs');
-    await writeFile(
-      packageManagerStub,
-      "import { appendFile } from 'node:fs/promises'; await appendFile(process.env.COMMAND_LOG, JSON.stringify({ args: process.argv.slice(2), postgresRequired: process.env.REQUIRE_POSTGRES_TESTS }) + '\\n');\n",
-      'utf8'
-    );
-
-    for (const mode of ['--built', 'standalone']) {
-      const commandLog = join(temporaryDirectory, `${mode}.jsonl`);
-      const result = spawnSync(
-        process.execPath,
-        [
-          fileURLToPath(new URL('./run-postgres-tests.mjs', import.meta.url)),
-          ...(mode === 'standalone' ? [] : [mode]),
-        ],
-        {
-          cwd: fileURLToPath(new URL('..', import.meta.url)),
-          encoding: 'utf8',
-          env: {
-            ...process.env,
-            COMMAND_LOG: commandLog,
-            POSTGRES_TEST_URL: 'postgresql://postgres:postgres@localhost/moonwitness_test',
-            npm_execpath: packageManagerStub,
-          },
-        }
-      );
-      assert.equal(result.status, 0, result.stderr);
-      const commands = (await readFile(commandLog, 'utf8'))
-        .trim()
-        .split(/\r?\n/u)
-        .map((line) => JSON.parse(line));
-      assert.equal(commands[0]?.args[0], mode === 'standalone' ? 'build' : '--filter');
-      assert.ok(commands.some(({ args }) => args.includes('tsc')));
-      assert.ok(commands.some(({ args }) => args.includes('vitest')));
-      assert.ok(
-        commands.some(({ args }) =>
-          args.includes('tests/research-suggestion-store.postgres.integration.test.ts')
-        )
-      );
-      assert.ok(commands.every(({ postgresRequired }) => postgresRequired === 'true'));
-    }
-  } finally {
-    await rm(temporaryDirectory, { recursive: true, force: true });
-  }
+test('built PostgreSQL mode uses Bun package scripts and preserves every integration gate', () => {
+  const built = createPostgresTestCommands({
+    built: true,
+    reportDirectory: 'test-results/junit',
+  });
+  const standalone = createPostgresTestCommands({
+    built: false,
+    reportDirectory: 'test-results/junit',
+  });
+  assert.equal(built.length, 3);
+  assert.equal(standalone[0]?.[0], 'build');
+  assert.ok(built.some((args) => args.includes('typecheck:integration')));
+  assert.ok(built.every((args) => !args.includes('exec')));
+  assert.ok(
+    built.some((args) =>
+      args.includes('tests/research-suggestion-store.postgres.integration.test.ts')
+    )
+  );
+  assert.ok(
+    built.some(
+      (args) => args.includes('--no-file-parallelism') && args.includes('--reporter=junit')
+    )
+  );
 });

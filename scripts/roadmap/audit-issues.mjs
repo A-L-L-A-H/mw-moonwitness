@@ -298,11 +298,10 @@ async function main() {
   const repositoryId = process.env.GITHUB_REPOSITORY_ID;
   if (!repository || !repositoryId)
     throw new Error('Set GITHUB_REPOSITORY and GITHUB_REPOSITORY_ID.');
-  execFileSync(
-    process.execPath,
-    [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')],
-    { cwd: repositoryRoot, stdio: 'ignore' }
-  );
+  execFileSync('bun', [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')], {
+    cwd: repositoryRoot,
+    stdio: 'ignore',
+  });
   const index = JSON.parse(
     await readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8')
   );

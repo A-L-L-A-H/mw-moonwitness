@@ -91,7 +91,7 @@ export async function buildGuide() {
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify(bundle, null, 2)}\n`);
   execFileSync(
-    process.execPath,
+    'bun',
     [
       path.join(root, 'scripts/roadmap/progress-dashboard.mjs'),
       '--format',

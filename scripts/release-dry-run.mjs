@@ -248,7 +248,7 @@ async function run(options) {
   if (!['rc', 'stable', 'hotfix'].includes(channel))
     throw new Error(`Unsupported release channel: ${channel}`);
   const preparationOutput = execFileSync(
-    process.execPath,
+    'bun',
     [
       path.join(repositoryRoot, 'scripts/prepare-release.mjs'),
       '--include-content',

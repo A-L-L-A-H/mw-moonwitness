@@ -25,7 +25,7 @@ async function withFreshDataset(run) {
 }
 
 function invoke(dataset, nodeFlags = [], cliFlags = []) {
-  return spawnSync(process.execPath, [...nodeFlags, cli, dataset, ...cliFlags], {
+  return spawnSync('bun', [...nodeFlags, cli, dataset, ...cliFlags], {
     cwd: repositoryRoot,
     encoding: 'utf8',
   });
@@ -218,7 +218,7 @@ test(
       let command;
       let prefix;
       if (permissionDeniesNetwork) {
-        command = process.execPath;
+        command = 'bun';
         prefix = [permissionFlag, '--allow-fs-read=*'];
       } else {
         assert.equal(
@@ -227,7 +227,7 @@ test(
           'Network isolation requires Node 25+ or Linux unshare'
         );
         command = 'sudo';
-        prefix = ['-n', 'unshare', '--net', '--', process.execPath];
+        prefix = ['-n', 'unshare', '--net', '--', 'bun'];
       }
       const denied = spawnSync(command, [...prefix, '--input-type=module', '-e', probe], {
         cwd: repositoryRoot,

@@ -12,7 +12,7 @@ const scriptPath = fileURLToPath(new URL('./write-docs-metadata.mjs', import.met
 test('writes immutable source identity into an empty site directory', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'mw-docs-metadata-'));
   try {
-    const result = spawnSync(process.execPath, [scriptPath, directory], {
+    const result = spawnSync('bun', [scriptPath, directory], {
       encoding: 'utf8',
       env: {
         ...process.env,
@@ -37,7 +37,7 @@ test('writes immutable source identity into an empty site directory', () => {
     assert.equal(metadata.releaseChangeKind, 'none');
     assert.ok(Number.isFinite(Date.parse(metadata.generatedAt)));
     assert.equal(
-      spawnSync(process.execPath, [scriptPath, directory], {
+      spawnSync('bun', [scriptPath, directory], {
         encoding: 'utf8',
         env: {
           ...process.env,
@@ -58,7 +58,7 @@ test('writes immutable source identity into an empty site directory', () => {
 test('rejects a non-immutable source identifier', () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'mw-docs-metadata-'));
   try {
-    const result = spawnSync(process.execPath, [scriptPath, directory], {
+    const result = spawnSync('bun', [scriptPath, directory], {
       encoding: 'utf8',
       env: { ...process.env, SOURCE_SHA: 'main', SOURCE_REF: 'main', RUN_ID: '1234' },
     });

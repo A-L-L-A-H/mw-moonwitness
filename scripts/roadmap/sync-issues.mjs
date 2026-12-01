@@ -793,14 +793,10 @@ async function main() {
   const index = JSON.parse(
     await readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8')
   );
-  execFileSync(
-    process.execPath,
-    [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')],
-    {
-      cwd: repositoryRoot,
-      stdio: 'inherit',
-    }
-  );
+  execFileSync('bun', [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')], {
+    cwd: repositoryRoot,
+    stdio: 'inherit',
+  });
   const tasks = selectTasksForSync(index.tasks, rawTaskIds, apply);
   const sha = process.env.SOURCE_SHA ?? process.env.GITHUB_SHA;
   const sourceSha =

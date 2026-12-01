@@ -19,7 +19,9 @@
     "build": "tsc",
     "start": "bun dist/server.js",
     "start:built": "bun dist/server.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:postgres": "vitest run",
+    "typecheck:integration": "tsc --noEmit -p tsconfig.integration.json"
   },
   "keywords": [
     "fastify",
