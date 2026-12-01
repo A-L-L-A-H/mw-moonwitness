@@ -999,7 +999,7 @@
       "dependsOn": ["M0.04", "M2.04"],
       "output": "Security workflow dan policy",
       "detailFile": "docs/roadmap/08-security-maintenance.md",
-      "status": "in_progress",
+      "status": "complete",
       "evidence": "docs/roadmap/evidence/M8.03.md"
     },
     {
@@ -1040,6 +1040,7 @@
     },
     {
       "id": "M8.08",
+      "status": "complete",
       "title": "Scheduled regression: browser tambahan, schema upgrade, jobs recovery, application restore drill, dan security rescan.",
       "milestone": "M8",
       "dependsOn": ["M3.11", "M4.10", "M4.14"],
@@ -1173,7 +1174,7 @@
     },
     {
       "id": "M10.03",
-      "status": "in_progress",
+      "status": "complete",
       "evidence": "docs/roadmap/evidence/M10.03.md",
       "title": "Lint/types/build/tests dan seluruh required checks lolos pada commit yang dipromosikan.",
       "milestone": "M10",
@@ -1193,7 +1194,7 @@
     },
     {
       "id": "M10.05",
-      "status": "in_progress",
+      "status": "complete",
       "evidence": "docs/roadmap/evidence/M10.05.md",
       "title": "Image API/Board berjalan pada runner; health/readiness/shutdown dan konfigurasi container terverifikasi.",
       "milestone": "M10",
@@ -1206,7 +1207,7 @@
       "title": "Simulasi gagal membuktikan promosi/release diblokir; rerun tidak membuat duplikasi atau workflow loop.",
       "milestone": "M10",
       "dependsOn": ["M7.14"],
-      "status": "in_progress",
+      "status": "complete",
       "output": "Automation failure acceptance report",
       "detailFile": "docs/roadmap/10-acceptance.md",
       "evidence": "docs/roadmap/evidence/M10.06.md"
