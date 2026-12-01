@@ -26,7 +26,9 @@ export const ISOLATION_REQUIREMENT =
 function testLinuxNetworkNamespaces() {
   if (!linuxNamespaces) return false;
   // Test with bun --version to ensure bun is available in the sudo environment
-  const testResult = spawnSync('sudo', ['-n', 'unshare', '--net', '--', 'bun', '--version'], { timeout: 5000 });
+  const testResult = spawnSync('sudo', ['-n', 'unshare', '--net', '--', 'bun', '--version'], {
+    timeout: 5000,
+  });
   return testResult.status === 0;
 }
 
