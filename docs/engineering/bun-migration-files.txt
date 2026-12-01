@@ -79,6 +79,7 @@ packages/client/src/repository.ts
 packages/corpus/README.md
 packages/knowledge/README.md
 packages/orm-knowledge/package.json
+packages/orm-storage/tests/storage.test.ts
 packages/types/package.json
 packages/ui/package.json
 packages/ui/README.md

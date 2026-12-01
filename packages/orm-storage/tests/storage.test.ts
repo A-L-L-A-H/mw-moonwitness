@@ -185,7 +185,8 @@ describe('LocalFileAttachmentStorage', () => {
     await storage.put(keyA, Buffer.from('managed'));
     await utimes(path.join(storage.directory, keyA), new Date(0), new Date(0));
     const names = await readdir(storage.directory);
-    expect(names).toEqual([keyA, 'keep.tmp', 'not-a-uuid']);
+    expect(names).toHaveLength(3);
+    expect(names).toEqual(expect.arrayContaining([keyA, 'keep.tmp', 'not-a-uuid']));
     const stale = new Date(Date.now() - 60_000);
     expect(stale.getTime()).toBeGreaterThan(0);
     await expect(storage.get(keyA)).resolves.toEqual(Buffer.from('managed'));
