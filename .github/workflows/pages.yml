@@ -301,6 +301,10 @@ jobs:
         run: bun --filter @moonwitness/client build
       - name: Build documentation API WhatsApp module
         run: bun --filter @moonwitness/api build
+      - name: Build documentation package UI
+        run: bun --filter @moonwitness/ui build
+      - name: Build documentation package UI catalog
+        run: bun --filter @moonwitness/ui-catalog build
       - name: Test documentation generators
         run: bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs
       - name: Verify generated documentation reference
