@@ -293,6 +293,12 @@ jobs:
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-routing
       - name: Build documentation package AI usage ledger
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-usage
+      - name: Build documentation package local AI
+        run: bun --filter @moonwitness/local-ai build
+      - name: Build documentation package logger
+        run: bun --filter @moonwitness/logger build
+      - name: Build documentation package client
+        run: bun --filter @moonwitness/client build
       - name: Build documentation API WhatsApp module
         run: bun --filter @moonwitness/api build
       - name: Test documentation generators
