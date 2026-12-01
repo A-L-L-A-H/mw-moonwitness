@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `f9fe47d6902a980eea3ddcd21e25951f27fe2b400f0cad4eb25c5d16bc134106`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f8f220`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -26,6 +26,11 @@ Extracted from literal Fastify route declarations. Source fingerprint: `f9fe47d6
 | GET    | `/api/:model/fields`                                     |
 | GET    | `/api/:model/group-count`                                |
 | GET    | `/api/:model/views`                                      |
+| GET    | `/api/ai/providers`                                      |
+| POST   | `/api/ai/providers`                                      |
+| DELETE | `/api/ai/providers/:code`                                |
+| GET    | `/api/ai/providers/:code`                                |
+| PATCH  | `/api/ai/providers/:code`                                |
 | GET    | `/api/base.attachment/:id/download`                      |
 | POST   | `/api/base.attachment/upload`                            |
 | GET    | `/api/corpus/passages/:editionId/:locator`               |

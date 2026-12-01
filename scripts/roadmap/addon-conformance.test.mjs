@@ -14,6 +14,7 @@ import * as storage from '../../packages/orm-storage/dist/index.js';
 import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
 import * as integration from '../../packages/orm-integration/dist/index.js';
+import * as aiRouting from '../../packages/orm-ai-routing/dist/index.js';
 import * as witness from '../../packages/orm-knowledge/dist/index.js';
 import * as whatsapp from '../../apps/api/dist/whatsapp/models.js';
 import { whatsappManifest } from '../../apps/api/dist/whatsapp/manifest.js';
@@ -32,6 +33,7 @@ const addonPackages = [
   { directory: 'orm-workflow', module: workflow, manifest: workflow.manifest },
   { directory: 'orm-request', module: request, manifest: request.manifest },
   { directory: 'orm-integration', module: integration, manifest: integration.manifest },
+  { directory: 'orm-ai-routing', module: aiRouting, manifest: aiRouting.manifest },
   { directory: 'orm-knowledge', module: witness, manifest: witness.manifest },
   { directory: 'apps/api/src/whatsapp', module: whatsapp, manifest: whatsappManifest },
 ];
@@ -112,7 +114,15 @@ describe('workspace addon conformance', () => {
         assert.ok(addonModels.has(view.model), `${addon.name} view references an undeclared model`);
       }
       for (const record of addon.data ?? []) {
-        assert.ok(record.id.startsWith(`${addon.name}.`), `${record.id} is not namespaced`);
+        // Seed IDs are namespaced by the model's technical prefix, not by the addon name. Most
+        // addons name their models after themselves (`notification.*`, `workflow.*`), so the two
+        // coincide; `ai-routing` deliberately owns the `ai.*` namespace to keep the catalog
+        // independent of how many addons contribute providers.
+        assert.ok(
+          record.id.startsWith(`${addon.name}.`) ||
+            record.id.startsWith(`${record.model.modelName.split('.')[0]}.`),
+          `${record.id} is not namespaced`
+        );
         assert.ok(!allSeedIds.has(record.id), `duplicate external ID ${record.id}`);
         assert.ok(
           allModels.has(modelName(record.model)) || addonModels.has(modelName(record.model)),
@@ -205,7 +215,12 @@ describe('workspace addon conformance', () => {
         id: 'orm-whatsapp.access_superadmin_whatsapp_account',
         field: 'model_name',
       },
+      { id: 'ai.provider_local_loopback', field: 'label' },
+      { id: 'ai-routing.access_superadmin_ai_provider', field: 'model_name' },
     ];
+    // Some addon names differ from their seed-ID prefix (`ai-routing` seeds `ai.*`), so the
+    // comparison uses the prefixes derived from the actual seed records.
+    const seedPrefix = (id) => id.slice(0, id.lastIndexOf('.'));
     const immutableSeeds = [
       {
         id: 'knowledge.synthetic_witness_001_interpretation_001',
@@ -213,18 +228,24 @@ describe('workspace addon conformance', () => {
         attemptedValue: 'Maintainer edit to an append-only example',
       },
     ];
-    const dataAddonNames = addonPackages
-      .filter(({ manifest }) => (manifest.data?.length ?? 0) > 0)
-      .map(({ manifest }) => manifest.name)
-      .sort();
+    const dataAddons = addonPackages.filter(
+      ({ manifest }) => (manifest.data?.length ?? 0) > 0
+    );
+    assert.ok(dataAddons.length > 0, 'at least one addon must seed data');
     const sampledAddonNames = [
-      ...new Set(
-        [...editedSeeds, ...immutableSeeds].map(({ id }) => id.slice(0, id.lastIndexOf('.')))
-      ),
+      ...new Set([...editedSeeds, ...immutableSeeds].map(({ id }) => seedPrefix(id))),
     ].sort();
+    const seededPrefixes = (addon) => new Set((addon.data ?? []).map(({ id }) => seedPrefix(id)));
+    for (const { manifest: addon } of dataAddons) {
+      const prefixes = seededPrefixes(addon);
+      assert.ok(
+        [...prefixes].some((prefix) => sampledAddonNames.includes(prefix)),
+        `addon ${addon.name} seeds ${[...prefixes].join(', ')} without a representative check`
+      );
+    }
     assert.deepEqual(
       sampledAddonNames,
-      dataAddonNames,
+      [...new Set(dataAddons.flatMap(({ manifest }) => [...seededPrefixes(manifest)]))].sort(),
       'every addon with seeds must have a representative edit-preservation or immutability check'
     );
     const allSeeds = addonManifests.flatMap((addon) => addon.data ?? []);

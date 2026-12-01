@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `f9fe47d6902a980eea3ddcd21e25951f27fe2b400f0cad4eb25c5d16bc134106`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f8f220`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -21,6 +21,7 @@ Source fingerprint: `f9fe47d6902a980eea3ddcd21e25951f27fe2b400f0cad4eb25c5d16bc1
 | `@moonwitness/local-ai`         | Package | 1.0.0-rc.1 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                            |
 | `@moonwitness/logger`           | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                         |
 | `@moonwitness/orm`              | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                         |
+| `@moonwitness/orm-ai-routing`   | Package | 0.1.0      | `build`, `test`                                                                                                                                                                                                                                                                                                         |
 | `@moonwitness/orm-base`         | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                         |
 | `@moonwitness/orm-integration`  | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                         |
 | `@moonwitness/orm-knowledge`    | Package | 1.0.0-rc.1 | `build`, `test`, `test:postgres`                                                                                                                                                                                                                                                                                        |
@@ -39,6 +40,14 @@ Source fingerprint: `f9fe47d6902a980eea3ddcd21e25951f27fe2b400f0cad4eb25c5d16bc1
 | ----------------------------------- | -------------- | ------------------------- | ------------------------ |
 | `ACCESS_TOKEN_TTL_SECONDS`          | secret         | Yes                       | Yes                      |
 | `AI_MODE`                           | string         | Yes                       | No                       |
+| `AI_ROUTING_ALLOWED_HOSTS`          | string         | Yes                       | No                       |
+| `AI_ROUTING_AUTH_TOKEN_ENV`         | secret         | Yes                       | Yes                      |
+| `AI_ROUTING_EGRESS`                 | string         | Yes                       | No                       |
+| `AI_ROUTING_MAX_ATTEMPTS`           | integer        | Yes                       | No                       |
+| `AI_ROUTING_MODE`                   | string         | Yes                       | No                       |
+| `AI_ROUTING_SOURCE`                 | string         | Yes                       | No                       |
+| `AI_ROUTING_STRATEGY`               | string         | Yes                       | No                       |
+| `AI_ROUTING_TIMEOUT_MS`             | integer        | Yes                       | No                       |
 | `API_HOST`                          | string         | Yes                       | No                       |
 | `API_PORT`                          | integer        | Yes                       | No                       |
 | `ATTACHMENT_S3_ACCESS_KEY`          | secret         | Yes                       | Yes                      |

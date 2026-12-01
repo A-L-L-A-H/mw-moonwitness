@@ -28,8 +28,12 @@ import { conceptProfileRoutes } from './routes/concept-profile.routes.js';
 import { storyWorkbenchRoutes } from './routes/story-workbench.routes.js';
 import { localRetrievalRoutes } from './routes/local-retrieval.routes.js';
 import { localAiSuggestionRoutes } from './routes/local-ai-suggestion.routes.js';
+import { aiProviderRoutes } from './routes/ai-provider.routes.js';
+import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
+import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
+import { readAiRoutingConfig } from './config/ai-routing.js';
 import { ensureResearchReviewWorkflow } from './research-review-workflow.js';
-import { config, localAiConfig } from './config/env.js';
+import { config, localAiConfig, aiRoutingConfig, aiRoutingMode } from './config/env.js';
 import { checkWhatsAppGatewayVersion } from './whatsapp/version-guard.js';
 import { whatsappLogErrorContext } from './whatsapp/log-redaction.js';
 import {
@@ -82,8 +86,12 @@ export interface BuildAppOptions {
   attachmentScanner?: AttachmentScanner | null;
   /** Overrides video poster generation for isolated tests. */
   createVideoPoster?: typeof createVideoPoster;
-  /** Overrides contact avatar CDN access for isolated tests. */
+  // Overrides contact avatar CDN access for isolated tests.
   fetchContactAvatar?: typeof fetch;
+  /** Overrides AI routing provider discovery for isolated tests. */
+  aiRoutingProviders?: AiProviderQuery | null;
+  /** Overrides the outbound fetch used by the routed AI runtime for isolated tests. */
+  aiRoutingFetch?: typeof fetch;
   /** @deprecated Use attachmentStorage; retained for existing test/app callers. */
   attachmentStorageDirectory?: string;
 }
@@ -205,9 +213,20 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     accessTtlSeconds: authConfig.accessTtlSeconds,
   });
 
+  // Routed AI: after the ORM plugin because the provider catalog lives in the database.
+  // `AI_ROUTING_MODE` defaults to `disabled`, and only then is the catalog ever queried.
+  const routedAiConfig = aiRoutingConfig ?? readAiRoutingConfig({});
+  await app.register(aiRoutingPlugin, {
+    config: routedAiConfig,
+    mode: aiRoutingMode,
+    ...(options.aiRoutingFetch === undefined ? {} : { fetch: options.aiRoutingFetch }),
+    ...(options.aiRoutingProviders === undefined
+      ? {}
+      : { providers: options.aiRoutingProviders }),
+  });
+
   // Error handling
-  app.setErrorHandler((error, request, reply) => {
-    const isWhatsAppRoute = request.routeOptions.url?.startsWith('/whatsapp/') === true;
+  app.setErrorHandler((error, request, reply) => {    const isWhatsAppRoute = request.routeOptions.url?.startsWith('/whatsapp/') === true;
     const code = databaseErrorCode(error);
     if (code) {
       // Driver errors can contain SQL bindings, including password hashes.
@@ -311,6 +330,10 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(storyWorkbenchRoutes);
   await app.register(localRetrievalRoutes);
   await app.register(localAiSuggestionRoutes);
+  await app.register(aiProviderRoutes, {
+    egress: routedAiConfig.egress,
+    allowedHosts: routedAiConfig.allowedHosts,
+  });
 
   return app;
 }

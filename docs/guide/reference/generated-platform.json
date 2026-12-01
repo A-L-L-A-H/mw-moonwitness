@@ -118,6 +118,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-ai-routing",
+      "version": "0.1.0",
+      "directory": "packages/orm-ai-routing",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-base",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-base",
@@ -272,6 +278,10 @@
     "@moonwitness/orm": {
       "build": "tsc",
       "test": "vitest run"
+    },
+    "@moonwitness/orm-ai-routing": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
     },
     "@moonwitness/orm-base": {
       "build": "tsc",
@@ -467,6 +477,54 @@
       "configuredInExample": true,
       "secret": false,
       "valueType": "string"
+    },
+    {
+      "name": "AI_ROUTING_ALLOWED_HOSTS",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "AI_ROUTING_AUTH_TOKEN_ENV",
+      "configuredInExample": true,
+      "secret": true,
+      "valueType": "secret"
+    },
+    {
+      "name": "AI_ROUTING_EGRESS",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "AI_ROUTING_MAX_ATTEMPTS",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
+    },
+    {
+      "name": "AI_ROUTING_MODE",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "AI_ROUTING_SOURCE",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "AI_ROUTING_STRATEGY",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "AI_ROUTING_TIMEOUT_MS",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
     },
     {
       "name": "API_HOST",
@@ -776,6 +834,182 @@
     }
   ],
   "addons": [
+    {
+      "name": "ai-routing",
+      "version": "0.1.0",
+      "depends": ["base"],
+      "models": [
+        {
+          "name": "ai.provider",
+          "table": "ai_providers",
+          "fields": [
+            {
+              "name": "code",
+              "kind": "string",
+              "column": "code",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "cost_per_request",
+              "kind": "integer",
+              "column": "cost_per_request",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "enabled",
+              "kind": "boolean",
+              "column": "enabled",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "endpoint_host",
+              "kind": "string",
+              "column": "endpoint_host",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "endpoint_path",
+              "kind": "string",
+              "column": "endpoint_path",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "endpoint_port",
+              "kind": "integer",
+              "column": "endpoint_port",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "label",
+              "kind": "string",
+              "column": "label",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "model",
+              "kind": "string",
+              "column": "model",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "priority",
+              "kind": "integer",
+              "column": "priority",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "retention",
+              "kind": "enum",
+              "column": "retention",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["loopback", "third_party"]
+            },
+            {
+              "name": "review_notes",
+              "kind": "text",
+              "column": "review_notes",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "secret_ref",
+              "kind": "string",
+              "column": "secret_ref",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": [["code", "company"]]
+        }
+      ],
+      "menus": [
+        {
+          "model": "ai.provider",
+          "label": "AI Providers",
+          "group": "Technical",
+          "sequence": 495,
+          "developmentOnly": true
+        }
+      ],
+      "views": ["ai.provider"],
+      "seeds": {
+        "ai.provider": 1,
+        "base.model_access": 1
+      },
+      "accessRules": [
+        {
+          "group": "base.group_superadmin",
+          "model": "ai.provider",
+          "read": true,
+          "create": true,
+          "write": true,
+          "unlink": true
+        }
+      ]
+    },
     {
       "name": "auth",
       "version": "1.0.0",
@@ -8268,6 +8502,26 @@
     },
     {
       "method": "GET",
+      "path": "/api/ai/providers"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/providers"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/ai/providers/:code"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/providers/:code"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/ai/providers/:code"
+    },
+    {
+      "method": "GET",
       "path": "/api/base.attachment/:id/download"
     },
     {
@@ -8623,5 +8877,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "f9fe47d6902a980eea3ddcd21e25951f27fe2b400f0cad4eb25c5d16bc134106"
+  "generatedFromSha256": "af0689a6ae6a4a04e7cad65572794ce9eaf14090f0580f66cfa1d0e789f8f220"
 }

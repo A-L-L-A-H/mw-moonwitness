@@ -1,4 +1,4 @@
-import type { FastifyPluginAsync } from 'fastify';
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import { isRecord } from '@moonwitness/types';
 import { readQuranPassageSnapshot, readTextualWitnessPassageSnapshot } from '@moonwitness/corpus';
 import { generateLocalAiSuggestion } from '@moonwitness/local-ai';
@@ -82,6 +82,18 @@ async function localPassage(selector: { source_id: string; edition_id: string; l
 export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
   const bodyWithAdditionalFields = new WeakSet<object>();
   const queryWithAdditionalFields = new WeakSet<object>();
+  /**
+   * Prefers the routed runtime so the provider catalog actually governs prompts.
+   *
+   * `fastify.ai` answers the same `generate({ prompt })` call with the same result union, and it
+   * reports `disabled` when `AI_ROUTING_MODE` is off, so this fallback only applies to a build
+   * that registered the routes without the routing plugin. Keeping a fallback rather than
+   * asserting the decorator means the route stays mountable in isolation for its own tests.
+   */
+  const aiRuntime = (): Pick<FastifyInstance, 'ai'>['ai'] =>
+    fastify.hasDecorator('ai')
+      ? fastify.ai
+      : (fastify.localAi as unknown as Pick<FastifyInstance, 'ai'>['ai']);
   fastify.get<{ Querystring: { limit?: string } }>(
     '/api/research/suggestions',
     {
@@ -633,7 +645,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
         });
         const resolver = createResolver(fastify.db);
         const result = await generateLocalAiSuggestion({
-          runtime: fastify.localAi,
+          runtime: aiRuntime(),
           request: { kind: body.kind as 'summary' | 'term' | 'duplicate', passages },
           validate: (value) => validateResearchSuggestionEnvelopeWithResolver(value, resolver),
         });
