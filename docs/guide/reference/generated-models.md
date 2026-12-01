@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `fdca7f79daf48289e7b081b33f27e4db0bdf166013e6ba96b548c7b5c02f324e`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `336a78cd22e0d214c4b5a7dfee250fb7d80bce7ba820ac54edab31e5bd23864f`. Seed values and field defaults are intentionally omitted.
 
 ## Addon `auth`
 

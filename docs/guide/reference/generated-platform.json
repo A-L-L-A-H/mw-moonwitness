@@ -52,6 +52,12 @@
       "scripts": ["build", "build:built", "dev", "preview", "test"]
     },
     {
+      "name": "@moonwitness/ai-routing",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/ai-routing",
+      "scripts": ["build", "test", "typecheck"]
+    },
+    {
       "name": "@moonwitness/assets",
       "version": "1.0.0-rc.1",
       "directory": "packages/assets",
@@ -221,6 +227,11 @@
       "dev": "vite",
       "preview": "vite preview",
       "test": "playwright test"
+    },
+    "@moonwitness/ai-routing": {
+      "build": "tsc -p tsconfig.json",
+      "test": "vitest run",
+      "typecheck": "tsc --noEmit -p tsconfig.test.json"
     },
     "@moonwitness/assets": {
       "artwork:prepare": "bun scripts/prepare-artwork.mjs",
@@ -7042,5 +7053,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "fdca7f79daf48289e7b081b33f27e4db0bdf166013e6ba96b548c7b5c02f324e"
+  "generatedFromSha256": "336a78cd22e0d214c4b5a7dfee250fb7d80bce7ba820ac54edab31e5bd23864f"
 }
