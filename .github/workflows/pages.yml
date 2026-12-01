@@ -58,6 +58,11 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.4.5'
+      - name: Install frozen workspace dependencies
+        run: bun install --frozen-lockfile
       - name: Detect docs-related paths
         id: filter
         env:
@@ -282,6 +287,12 @@ jobs:
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-storage
       - name: Build documentation package knowledge
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-knowledge
+      - name: Build documentation package AI routing
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-routing
+      - name: Build documentation package AI usage ledger
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-usage
+      - name: Build documentation API WhatsApp module
+        run: bun --filter @moonwitness/api build
       - name: Test documentation generators
         run: bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs
       - name: Verify generated documentation reference
