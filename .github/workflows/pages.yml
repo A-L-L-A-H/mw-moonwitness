@@ -60,22 +60,40 @@ jobs:
           persist-credentials: false
       - name: Detect docs-related paths
         id: filter
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        with:
-          filters: |
-            docs:
-              - 'apps/docs/**'
-              - 'apps/api/**'
-              - 'packages/**'
-              - 'docs/**'
-              - 'README.md'
-              - 'ROADMAP.md'
-              - 'scripts/docs/**'
-              - 'packages/assets/**'
-              - 'packages/ui/**'
-              - '.github/workflows/pages.yml'
-              - 'package.json'
-              - 'bun.lock'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          docs_patterns=(
+            'apps/docs/**'
+            'apps/api/**'
+            'packages/**'
+            'docs/**'
+            'README.md'
+            'ROADMAP.md'
+            'scripts/docs/**'
+            '.github/workflows/pages.yml'
+            'package.json'
+            'bun.lock'
+          )
+          while IFS= read -r changed; do
+            [[ -n "$changed" ]] || continue
+            for pattern in "${docs_patterns[@]}"; do
+              # shellcheck disable=SC2254
+              case "$changed" in
+                $pattern)
+                  echo "docs=true" >> "$GITHUB_OUTPUT"
+                  exit 0
+                  ;;
+              esac
+            done
+          done < <(git diff --name-only -M "$BASE_SHA" "$HEAD_SHA")
+          echo "docs=false" >> "$GITHUB_OUTPUT"
       - name: Classify docs-only content separately from executable changes
         id: classification
         if: steps.filter.outputs.docs == 'true'
