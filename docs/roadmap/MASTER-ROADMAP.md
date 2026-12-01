@@ -79,7 +79,7 @@ apps/api/src/routes/
 
 | Issue | Title                        | Status | Work Status | Priority |
 | ----- | ---------------------------- | ------ | ----------- | -------- |
-| #31   | M8.03 - Security Scanning    | Open   | in_progress | **P0**   |
+| #31   | M8.03 - Security Scanning    | ✅ CLOSED | complete | **P0** ← DONE |
 | #32   | M8.11 - Security Runbook     | Open   | in_progress | **P0**   |
 | #43   | M8.10 - Platform Audit       | Open   | planned     | High     |
 | #47   | M8.06 - Dependency Candidate | Open   | blocked     | Medium   |
@@ -159,7 +159,7 @@ apps/api/src/routes/
 ### PHASE 2: SECURITY FOUNDATION
 
 ```
-#31 M8.03 - Security Scanning (in_progress)
+#31 M8.03 - Security Scanning ✅ CLOSED (4e88e135, CI/CodeQL/Gitleaks green)
 #32 M8.11 - Security Runbook (in_progress)
 ```
 
