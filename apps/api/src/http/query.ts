@@ -79,17 +79,11 @@ export function readPagination(
   reply: FastifyReply,
   options: { readonly defaultLimit: number; readonly maxLimit: number; readonly maxOffset?: number }
 ): { readonly limit: number; readonly offset: number } | null {
-  const query = (typeof request.query === 'object' && request.query !== null
-    ? request.query
-    : {}) as Record<string, unknown>;
+  const query = (
+    typeof request.query === 'object' && request.query !== null ? request.query : {}
+  ) as Record<string, unknown>;
 
-  const limit = readIntegerOr(
-    query.limit,
-    'limit',
-    options.defaultLimit,
-    1,
-    options.maxLimit
-  );
+  const limit = readIntegerOr(query.limit, 'limit', options.defaultLimit, 1, options.maxLimit);
   if ('error' in limit) {
     reply.code(400).send({ success: false, error: limit.error });
     return null;

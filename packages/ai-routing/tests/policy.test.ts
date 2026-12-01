@@ -60,7 +60,11 @@ describe('egress policy', () => {
 
   it('rejects allowlisted hosts with a path', () => {
     const allowed = ['api.x.ai'];
-    for (const raw of ['https://api.x.ai/evil/path', 'https://api.x.ai/v1', 'https://api.x.ai/../x']) {
+    for (const raw of [
+      'https://api.x.ai/evil/path',
+      'https://api.x.ai/v1',
+      'https://api.x.ai/../x',
+    ]) {
       expect(isAllowedEndpoint(new URL(raw), 'allowlist', allowed)).toBe(false);
     }
     expect(isAllowedEndpoint(new URL('https://api.x.ai/'), 'allowlist', allowed)).toBe(true);

@@ -15,7 +15,14 @@ import { isRecord } from '@moonwitness/types';
 import parsePhoneNumberFromString from 'libphonenumber-js/max';
 import { requireCompany } from '../../http/guards.js';
 import { whatsappLogErrorContext } from '../../whatsapp/log-redaction.js';
-import { id, readBoundedAvatar, recordWhatsAppAudit, requireWhatsAppAction, trustedWhatsAppAvatarUrl, whatsappRateLimit } from './helpers.js';
+import {
+  id,
+  readBoundedAvatar,
+  recordWhatsAppAudit,
+  requireWhatsAppAction,
+  trustedWhatsAppAvatarUrl,
+  whatsappRateLimit,
+} from './helpers.js';
 import type { Params, WhatsappRouteContext } from './types.js';
 // <<< managed imports
 

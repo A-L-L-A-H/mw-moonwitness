@@ -32,7 +32,9 @@ describe('ai-routing addon', () => {
   it('declares a single global catalog model with no dangling dependencies', () => {
     expect(aiRoutingManifest.name).toBe('ai-routing');
     expect(aiRoutingManifest.depends).toEqual(['base']);
-    expect(aiRoutingManifest.models.map((model) => model.modelName)).toEqual([AiProvider.modelName]);
+    expect(aiRoutingManifest.models.map((model) => model.modelName)).toEqual([
+      AiProvider.modelName,
+    ]);
   });
 
   it('seeds one disabled loopback example and nothing that could egress', async () => {

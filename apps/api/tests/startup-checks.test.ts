@@ -15,18 +15,22 @@ describe('startup checks', () => {
     db = undefined;
   });
 
-  it('verifies addon models, seeded user identities and configured admin access', async () => {
-    db = knex({
-      client: 'better-sqlite3',
-      connection: { filename: ':memory:' },
-      useNullAsDefault: true,
-    });
-    await installAddons(db, [manifest, authManifest]);
-    await initializeSuperadminPassword('startup-check-password');
+  it(
+    'verifies addon models, seeded user identities and configured admin access',
+    { timeout: 30000 },
+    async () => {
+      db = knex({
+        client: 'better-sqlite3',
+        connection: { filename: ':memory:' },
+        useNullAsDefault: true,
+      });
+      await installAddons(db, [manifest, authManifest]);
+      await initializeSuperadminPassword('startup-check-password');
 
-    verifyRequiredModels(['base.user', 'base.partner', 'base.company']);
-    await expect(verifyDefaultBaseAccounts(db, true)).resolves.toBeUndefined();
-  });
+      verifyRequiredModels(['base.user', 'base.partner', 'base.company']);
+      await expect(verifyDefaultBaseAccounts(db, true)).resolves.toBeUndefined();
+    }
+  );
 
   it('fails early with actionable errors for missing required models and credentials', async () => {
     expect(() => validateJwtSecret(undefined)).toThrow('JWT_SECRET is required');

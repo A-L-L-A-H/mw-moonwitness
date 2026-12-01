@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "addons": ["auth", "base", "jobs", "notification"],
   "generatedFrom": "core addon manifests and model field metadata; no seed values included",
-  "sourceSha256": "c7c6f092723fe64ffb0c15859725c52312e3960b43fe6a3166c22257a666ecf1",
+  "sourceSha256": "334884babe64fdf2009e96332734cb3a5a17e795ff428df124ead5d0ff15e777",
   "models": [
     {
       "name": "auth.refresh_token",

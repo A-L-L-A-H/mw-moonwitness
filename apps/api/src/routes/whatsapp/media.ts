@@ -19,8 +19,22 @@ import { recordWhatsAppMediaTransfer } from '../../observability/metrics.js';
 import { requireCompany } from '../../http/guards.js';
 import { whatsappLogErrorContext } from '../../whatsapp/log-redaction.js';
 import { scanStoredAttachment } from './shared.js';
-import { GOWA_MEDIA_TYPES, id, limitReadable, peekReadable, readLimitedMedia, recordWhatsAppAudit, safeFileName, streamResponseToStorage } from './helpers.js';
-import { MediaEmptyError, MediaIncompleteError, MediaStorageObjectMissingError, MediaTooLargeError } from './state.js';
+import {
+  GOWA_MEDIA_TYPES,
+  id,
+  limitReadable,
+  peekReadable,
+  readLimitedMedia,
+  recordWhatsAppAudit,
+  safeFileName,
+  streamResponseToStorage,
+} from './helpers.js';
+import {
+  MediaEmptyError,
+  MediaIncompleteError,
+  MediaStorageObjectMissingError,
+  MediaTooLargeError,
+} from './state.js';
 import type { Params, WhatsappRouteContext } from './types.js';
 // <<< managed imports
 

@@ -7,7 +7,13 @@
 import type { FastifyInstance } from 'fastify';
 
 // >>> managed imports (scripts/.emit-whatsapp-imports.mjs)
-import { WhatsappAccount, WhatsappConversation, WhatsappGroupCreation, WhatsappGroupJoin, WhatsappGroupOperation } from '../../whatsapp/models.js';
+import {
+  WhatsappAccount,
+  WhatsappConversation,
+  WhatsappGroupCreation,
+  WhatsappGroupJoin,
+  WhatsappGroupOperation,
+} from '../../whatsapp/models.js';
 import { GowaError, gowaRequest } from '../../whatsapp/gowa-client.js';
 import { sniffMime } from '../../whatsapp/media.js';
 import { createHash, randomUUID } from 'node:crypto';
@@ -15,7 +21,17 @@ import { isRecord } from '@moonwitness/types';
 import parsePhoneNumberFromString from 'libphonenumber-js/max';
 import { requireCompany } from '../../http/guards.js';
 import { whatsappLogErrorContext } from '../../whatsapp/log-redaction.js';
-import { PROVIDER_MULTI_LINE_CONTROL_PATTERN, PROVIDER_SINGLE_LINE_CONTROL_PATTERN, id, parseGroupInviteLink, readBoundedAvatar, recordWhatsAppAudit, requireWhatsAppAction, trustedWhatsAppAvatarUrl, whatsappRateLimit } from './helpers.js';
+import {
+  PROVIDER_MULTI_LINE_CONTROL_PATTERN,
+  PROVIDER_SINGLE_LINE_CONTROL_PATTERN,
+  id,
+  parseGroupInviteLink,
+  readBoundedAvatar,
+  recordWhatsAppAudit,
+  requireWhatsAppAction,
+  trustedWhatsAppAvatarUrl,
+  whatsappRateLimit,
+} from './helpers.js';
 import type { Params, WhatsappRouteContext } from './types.js';
 // <<< managed imports
 

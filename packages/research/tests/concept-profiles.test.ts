@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { URL } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { default as Ajv2020 } from 'ajv/dist/2020.js';
 import {
   mintConceptProfileReviewDecision,
   validateConceptProfileWithEvidence,
@@ -13,11 +13,6 @@ import {
   type TrustedConceptEvidenceResolution,
   type TrustedConceptProfileReviewContext,
 } from '../src/index.js';
-
-const requireKnowledgeDependency = createRequire(
-  new URL('../../../knowledge/package.json', import.meta.url)
-);
-const Ajv2020 = requireKnowledgeDependency('ajv/dist/2020.js').default;
 const schema = JSON.parse(
   await readFile(
     new URL('../../../ontology/domains/concept-profile.schema.json', import.meta.url),

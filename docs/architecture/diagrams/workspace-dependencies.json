@@ -1,8 +1,14 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "a5ca1de95ef2c12eedac4a2679f765afccf17947fcd11c4e9564b48d68583f51",
+  "sourceSha256": "8591f22463e1d42c4c1273db8d506cf01a14e1523ac89583a87b6dca24c93351",
   "packages": [
+    {
+      "name": "@moonwitness/ai-routing",
+      "kind": "package",
+      "version": "1.0.0-rc.1",
+      "manifest": "packages/ai-routing"
+    },
     {
       "name": "@moonwitness/api",
       "kind": "app",
@@ -80,6 +86,18 @@
       "kind": "package",
       "version": "1.0.0-rc.1",
       "manifest": "packages/orm"
+    },
+    {
+      "name": "@moonwitness/orm-ai-routing",
+      "kind": "package",
+      "version": "0.1.0",
+      "manifest": "packages/orm-ai-routing"
+    },
+    {
+      "name": "@moonwitness/orm-ai-usage",
+      "kind": "package",
+      "version": "0.1.0",
+      "manifest": "packages/orm-ai-usage"
     },
     {
       "name": "@moonwitness/orm-base",
@@ -163,6 +181,12 @@
     },
     {
       "from": "@moonwitness/api",
+      "to": "@moonwitness/ai-routing",
+      "kind": "runtime",
+      "manifest": "apps/api"
+    },
+    {
+      "from": "@moonwitness/api",
       "to": "@moonwitness/auth",
       "kind": "runtime",
       "manifest": "apps/api"
@@ -200,6 +224,18 @@
     {
       "from": "@moonwitness/api",
       "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "apps/api"
+    },
+    {
+      "from": "@moonwitness/api",
+      "to": "@moonwitness/orm-ai-routing",
+      "kind": "runtime",
+      "manifest": "apps/api"
+    },
+    {
+      "from": "@moonwitness/api",
+      "to": "@moonwitness/orm-ai-usage",
       "kind": "runtime",
       "manifest": "apps/api"
     },
@@ -334,6 +370,48 @@
       "to": "@moonwitness/types",
       "kind": "runtime",
       "manifest": "packages/orm"
+    },
+    {
+      "from": "@moonwitness/orm-ai-routing",
+      "to": "@moonwitness/ai-routing",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-routing"
+    },
+    {
+      "from": "@moonwitness/orm-ai-routing",
+      "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-routing"
+    },
+    {
+      "from": "@moonwitness/orm-ai-routing",
+      "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-routing"
+    },
+    {
+      "from": "@moonwitness/orm-ai-routing",
+      "to": "@moonwitness/types",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-routing"
+    },
+    {
+      "from": "@moonwitness/orm-ai-usage",
+      "to": "@moonwitness/ai-routing",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-usage"
+    },
+    {
+      "from": "@moonwitness/orm-ai-usage",
+      "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-usage"
+    },
+    {
+      "from": "@moonwitness/orm-ai-usage",
+      "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-usage"
     },
     {
       "from": "@moonwitness/orm-base",

@@ -19,8 +19,26 @@ import { attachPrivateLidAlias } from '../../whatsapp/conversation-identity.js';
 import { recordWhatsAppMediaTransfer } from '../../observability/metrics.js';
 import { requireCompany } from '../../http/guards.js';
 import { whatsappLogErrorContext } from '../../whatsapp/log-redaction.js';
-import { gowaDeviceStatus, parseOutgoingUpload, reconcileAmbiguousOutboundMessage } from './shared.js';
-import { MAX_GOWA_WEBHOOK_BYTES, captureGowaWebhookBody, classifyGoWaMessageType, mediaDefaultMime, providerReplyId, providerTimestamp, recordWhatsAppAudit, requireWhatsAppAction, supportsDirectUploads, validGowaWebhookSignature, whatsappGatewayFailure, whatsappPermissions, whatsappRateLimit } from './helpers.js';
+import {
+  gowaDeviceStatus,
+  parseOutgoingUpload,
+  reconcileAmbiguousOutboundMessage,
+} from './shared.js';
+import {
+  MAX_GOWA_WEBHOOK_BYTES,
+  captureGowaWebhookBody,
+  classifyGoWaMessageType,
+  mediaDefaultMime,
+  providerReplyId,
+  providerTimestamp,
+  recordWhatsAppAudit,
+  requireWhatsAppAction,
+  supportsDirectUploads,
+  validGowaWebhookSignature,
+  whatsappGatewayFailure,
+  whatsappPermissions,
+  whatsappRateLimit,
+} from './helpers.js';
 import { rawWebhookBodies } from './state.js';
 import type { OutgoingUpload, WhatsappRouteContext } from './types.js';
 // <<< managed imports
@@ -570,9 +588,12 @@ export function route2(app: FastifyInstance, ctx: WhatsappRouteContext): void {
     }
     let upload: OutgoingUpload;
     try {
-      upload = await parseOutgoingUpload(req, ctx.options.attachmentStorage, ctx.attachmentScanner, [
-        'allow_reshare',
-      ]);
+      upload = await parseOutgoingUpload(
+        req,
+        ctx.options.attachmentStorage,
+        ctx.attachmentScanner,
+        ['allow_reshare']
+      );
     } catch (error) {
       const statusCode =
         isRecord(error) && typeof error.statusCode === 'number' ? error.statusCode : 400;

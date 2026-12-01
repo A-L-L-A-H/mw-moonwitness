@@ -20,7 +20,8 @@
     "test": "tsc -p tsconfig.test.json && vitest run"
   },
   "dependencies": {
-    "@moonwitness/knowledge": "workspace:*"
+    "@moonwitness/knowledge": "workspace:*",
+    "ajv": "^8.20.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

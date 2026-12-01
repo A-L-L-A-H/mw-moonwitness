@@ -472,6 +472,7 @@
       "version": "1.0.0-rc.1",
       "dependencies": {
         "@moonwitness/knowledge": "workspace:*",
+        "ajv": "^8.20.0",
       },
       "devDependencies": {
         "@types/node": "^26.6.4",

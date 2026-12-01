@@ -18,7 +18,10 @@ import { gowaRequest } from '../../whatsapp/gowa-client.js';
 import {} from '@moonwitness/jobs';
 import {} from '../../whatsapp/outbox-consumer.js';
 import {} from '@moonwitness/orm-notification';
-import { MalwareScannerUnavailableError, type AttachmentScanner } from '../../whatsapp/clamav-scanner.js';
+import {
+  MalwareScannerUnavailableError,
+  type AttachmentScanner,
+} from '../../whatsapp/clamav-scanner.js';
 import type {} from '../../whatsapp/media-thumbnail.js';
 import {} from '../../observability/metrics.js';
 import type { GoWADeviceStatus, OutgoingUpload } from './types.js';
@@ -197,21 +200,6 @@ export async function readStoredAttachmentBounded(
   return total === 0 ? null : Buffer.concat(chunks, total);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export async function reconcileAmbiguousOutboundMessage(input: {
   db: Knex;
   companyId: number;
@@ -297,7 +285,6 @@ export async function reconcileAmbiguousOutboundMessage(input: {
     return true;
   });
 }
-
 
 export async function gowaDeviceStatus(
   deviceId: string,
