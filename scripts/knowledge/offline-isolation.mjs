@@ -21,11 +21,12 @@ export const ISOLATION_REQUIREMENT =
   'requires the Node permission model with --allow-net or Linux network namespaces with passwordless sudo';
 
 /**
- * Test if sudo -n unshare --net actually works in this environment.
+ * Test if sudo -n unshare --net actually works with bun in this environment.
  * This is a one-time check at module load time. */
 function testLinuxNetworkNamespaces() {
   if (!linuxNamespaces) return false;
-  const testResult = spawnSync('sudo', ['-n', 'unshare', '--net', '--', 'true'], { timeout: 5000 });
+  // Test with bun --version to ensure bun is available in the sudo environment
+  const testResult = spawnSync('sudo', ['-n', 'unshare', '--net', '--', 'bun', '--version'], { timeout: 5000 });
   return testResult.status === 0;
 }
 
