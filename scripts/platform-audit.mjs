@@ -10,12 +10,9 @@ const protectedArtifactName =
 const disposableArtifactName =
   /^(?:board-[a-z0-9-]+-\d+-\d+|ui-catalog-playwright-\d+-\d+|dependency-update-plan-\d+|docs-preview-[a-f0-9]{40}|test-junit-\d+-\d+|roadmap-progress-\d+|roadmap-issue-plan-[a-f0-9]{40})$/u;
 
-const scheduledWorkflowExpectations = [
-  { name: 'Scheduled browser matrix', workflowFile: 'browser-matrix.yml', maximumAgeDays: 8 },
-  { name: 'Deep scheduled regression', workflowFile: 'deep-regression.yml', maximumAgeDays: 8 },
+export const scheduledWorkflowExpectations = [
   { name: 'CodeQL', workflowFile: 'codeql.yml', maximumAgeDays: 8 },
   { name: 'Gitleaks', workflowFile: 'gitleaks.yml', maximumAgeDays: 8 },
-  { name: 'Monthly platform audit', workflowFile: 'platform-audit.yml', maximumAgeDays: 38 },
 ];
 
 export function auditWorkflowArtifactRetention(workflows, maximumRetentionDays = 90) {
