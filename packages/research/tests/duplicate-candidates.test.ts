@@ -303,4 +303,33 @@ describe('bounded duplicate candidates', () => {
       TypeError
     );
   });
+
+  it('bounds shared term counts at the 256-term budget without probabilistic merging', () => {
+    const sharedTerms = Array.from({ length: 256 }, (_, index) => `term${index}`);
+    const leftClaim = [...sharedTerms, 'leftOnly1', 'leftOnly2', 'leftOnly3', 'leftOnly4'].join(
+      ' '
+    );
+    const rightClaim = [
+      ...sharedTerms,
+      'rightOnly1',
+      'rightOnly2',
+      'rightOnly3',
+      'rightOnly4',
+    ].join(' ');
+    const result = findDuplicateCandidates({
+      assertions: [assertion('left', leftClaim), assertion('right', rightClaim)],
+      evidence: [],
+    });
+
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]).toMatchObject({
+      status: 'unresolved',
+      kind: 'overlap',
+      shared_claim_terms: 256,
+      compared_claim_terms: 256,
+    });
+    expect(result.candidates[0]?.rationale.join(' ')).toContain(
+      'Feature counts are not probabilities or certainty; no merge or record mutation is performed.'
+    );
+  });
 });
