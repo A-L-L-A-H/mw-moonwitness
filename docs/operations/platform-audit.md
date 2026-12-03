@@ -1,3 +1,14 @@
+---
+title: "Monthly platform audit"
+description: "Read-only audit of GitHub Actions artifacts, workflow outcomes, permissions, registry, retention, and upstream runtime reviews."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["platform", "audit", "github-actions", "retention", "runtime"]
+generated: false
+---
+
 # Monthly platform audit
 
 The monthly audit is read-only. It records GitHub Actions artifacts and 90-day workflow outcomes, repository and workflow permissions, package-registry and billing visibility, artifact retention, and dated upstream reviews for Bun, PostgreSQL, Playwright, and the Actions runner image. Bun is the repository's only JavaScript runtime and package manager; the audit does not install or invoke Node.js.

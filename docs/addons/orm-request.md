@@ -1,3 +1,13 @@
+---
+title: "Purchase request example addon"
+description: "@moonwitness/orm-request is a small reference business addon. It demonstrates how an addon can add a company-scoped model, generated Board list/form views, menu metadata, model access, deterministic examples, notification templates, and a workflow definition without adding request-specific API route"
+audience: "developer"
+status: "active"
+owner: "addons"
+lastVerified: "2026-12-03"
+tags: ["addons", "orm", "request", "workflow", "security", "addon", "api", "model"]
+generated: false
+---
 # Purchase request example addon
 
 `@moonwitness/orm-request` is a small reference business addon. It demonstrates how an addon can add a company-scoped model, generated Board list/form views, menu metadata, model access, deterministic examples, notification templates, and a workflow definition without adding request-specific API routes or changing the ORM core.

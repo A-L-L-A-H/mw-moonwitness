@@ -1,3 +1,14 @@
+---
+title: "Release artifact flow"
+description: "Verify and publish phases, image build once, attestations, SBOMs, orchestrated lifecycle, consumer verification, and current limits."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["release", "artifact", "verify", "publish", "attestation", "sbom", "orchestration"]
+generated: false
+---
+
 # Release artifact flow
 
 The release workflow has a verify phase and a separately dispatched publish phase. A version tag is eligible only when it points to a commit reachable from `main` and the exact SHA has a successful `ci-gate` from a `main` push. The release verify job then runs the release checks, full quality/integration suite, Board/API container smoke checks, and a blocking CRITICAL vulnerability scan.

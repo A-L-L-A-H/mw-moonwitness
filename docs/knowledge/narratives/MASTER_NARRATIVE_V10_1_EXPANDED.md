@@ -1,3 +1,13 @@
+---
+title: "MOONWITNESS XIV — V10.1 EXPANDED NARRATIVE & LEGACY COMPANION"
+description: "Rangkaian dokumen: V10 99-chapter index → V10.1 pendalaman enam belas bagian ini → Sumber → Riwayat dan progres → Gap. V10 asli tidak ditimpa. Nama V10.1 adalah versi editorial, bukan rilis software."
+audience: "developer"
+status: "active"
+owner: "knowledge"
+lastVerified: "2026-12-03"
+tags: ["knowledge", "master", "narrative", "v10", "expanded", "release", "addon", "api"]
+generated: false
+---
 # MOONWITNESS XIV — V10.1 EXPANDED NARRATIVE & LEGACY COMPANION
 
 > **Edisi penelitian publik yang diperluas** · 2026-10-24 · Bukan transkrip V9/V10 asli · Bukan canon sah · Tidak berisi export pribadi mentah · Belum memberi izin publikasi manuskrip/poster.

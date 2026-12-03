@@ -1,3 +1,14 @@
+---
+title: "Menjalankan attachment storage dengan Garage / S3-compatible storage"
+description: "Konfigurasi Garage S3, bucket, key, reverse proxy, migrasi legacy, rekonsiliasi, dan bukti cutover."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["attachment", "storage", "garage", "s3", "migration", "reconcile"]
+generated: false
+---
+
 # Menjalankan attachment storage dengan Garage / S3-compatible storage
 
 ## Kebijakan ukuran

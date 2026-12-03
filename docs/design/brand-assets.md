@@ -1,3 +1,13 @@
+---
+title: "Brand assets for documentation and GitHub Pages"
+description: "@moonwitness/assets is the canonical source for the logo, wordmark, banner, icons, and illustrations. The shared UI token source is packages/ui/src/styles/tokens.css. The root README embeds the banner directly from the asset package so it does not"
+audience: "developer"
+status: "active"
+owner: "design"
+lastVerified: "2026-12-03"
+tags: ["design", "brand", "assets", "workflow", "api", "docs"]
+generated: false
+---
 # Brand assets for documentation and GitHub Pages
 
 `@moonwitness/assets` is the canonical source for the logo, wordmark, banner,

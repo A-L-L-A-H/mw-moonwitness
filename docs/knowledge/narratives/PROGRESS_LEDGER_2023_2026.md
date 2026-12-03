@@ -1,3 +1,13 @@
+---
+title: "MOONWITNESS XIV — PREVIOUS PROGRESS & DECISION LEDGER (2023–2026)"
+description: "Snapshot date: 2026-10-24 Asia/Jakarta. Last API-verified XIV dev SHA at research start: 42639e6ee8a41d1314adbb2073f647fc4863be0e (02:49 UTC commit). This is a historical snapshot, not a live-updating dashboard or exact CI acceptance of future commits."
+audience: "developer"
+status: "active"
+owner: "knowledge"
+lastVerified: "2026-12-03"
+tags: ["knowledge", "progress", "ledger", "2023", "2026", "workflow", "release", "security"]
+generated: false
+---
 # MOONWITNESS XIV — PREVIOUS PROGRESS & DECISION LEDGER (2023–2026)
 
 **Snapshot date:** 2026-10-24 Asia/Jakarta. **Last API-verified XIV dev SHA at research start:** `42639e6ee8a41d1314adbb2073f647fc4863be0e` (02:49 UTC commit). This is a **historical snapshot**, not a live-updating dashboard or exact CI acceptance of future commits.

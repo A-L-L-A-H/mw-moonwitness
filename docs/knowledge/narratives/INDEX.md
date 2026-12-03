@@ -1,3 +1,13 @@
+---
+title: "MoonWitness V10 Narrative Research — XIV review pack"
+description: "This public review pack consolidates the narrative family's 99-chapter index into safe-to-share editorial descriptions while intentionally withholding the full private manuscript and personal creative materials. It preserves old versions, avoids invented direct quotes, and does not ingest data into "
+audience: "developer"
+status: "active"
+owner: "knowledge"
+lastVerified: "2026-12-03"
+tags: ["knowledge", "index", "release", "roadmap"]
+generated: false
+---
 # MoonWitness V10 Narrative Research — XIV review pack
 
 > Editorial archive / source and correlation review. **Not live canon or a published personal archive.**

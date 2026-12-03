@@ -1,3 +1,13 @@
+---
+title: "Refactor candidates from initial source scan"
+description: "This list is a review queue, not a mandate to split files by line count. Preserve existing behavior; first add a behavior assertion, then extract one responsibility, then compare the consumer and bundle/test results."
+audience: "developer"
+status: "active"
+owner: "engineering"
+lastVerified: "2026-12-03"
+tags: ["engineering", "refactor", "map", "release", "addon", "api", "model", "storage"]
+generated: false
+---
 # Refactor candidates from initial source scan
 
 This list is a review queue, not a mandate to split files by line count. Preserve existing behavior; first add a behavior assertion, then extract one responsibility, then compare the consumer and bundle/test results.

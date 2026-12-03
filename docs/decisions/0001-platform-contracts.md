@@ -1,3 +1,13 @@
+---
+title: "ADR 0001: Platform delivery contracts"
+description: "Revisit this ADR if GitHub cannot enforce exactly two branch names, if maintainers need parallel feature branches, if independent package releases become necessary, or if a user authorizes application deployment. Record an amended ADR rather than silently changing the contract."
+audience: "developer"
+status: "active"
+owner: "decisions"
+lastVerified: "2026-12-03"
+tags: ["decisions", "0001", "platform", "contracts", "release", "security", "addon", "roadmap"]
+generated: false
+---
 # ADR 0001: Platform delivery contracts
 
 - Status: accepted as roadmap contract; implementation is in progress.

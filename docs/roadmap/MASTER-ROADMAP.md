@@ -1,3 +1,13 @@
+---
+title: "MASTER ROADMAP - MoonWitness"
+description: "Single Source of Truth - Semua roadmap, TODO, dan tracking ada di sini."
+audience: "developer"
+status: "active"
+owner: "roadmap"
+lastVerified: "2026-12-03"
+tags: ["roadmap", "master", "workflow", "release", "security", "addon", "api", "model"]
+generated: false
+---
 # MASTER ROADMAP - MoonWitness
 
 **Single Source of Truth** - Semua roadmap, TODO, dan tracking ada di sini.

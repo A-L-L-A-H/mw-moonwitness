@@ -1,3 +1,14 @@
+---
+title: "Backup dan recovery PostgreSQL"
+description: "Custom-format dump, verifikasi katalog, retensi lokal, dan restore dua langkah dengan konfirmasi interaktif."
+audience: "operator"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["backup", "recovery", "postgresql", "pg-dump", "pg-restore"]
+generated: false
+---
+
 # Backup dan recovery PostgreSQL
 
 **Pembaca:** operator yang bertanggung jawab atas data. **Prasyarat:** PostgreSQL client tools

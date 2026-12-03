@@ -1,3 +1,13 @@
+---
+title: "MOONWITNESS XIV — Master Narrative V10.0 (Public Research Draft)"
+description: "Repository: bjo163/moonwitness-xiv • Track: dev • Research freeze: 2026-10-24 • Archive scope: earlier work through 2026-10-24."
+audience: "developer"
+status: "active"
+owner: "knowledge"
+lastVerified: "2026-12-03"
+tags: ["knowledge", "master", "narrative", "v10", "public", "draft", "release", "model"]
+generated: false
+---
 # MOONWITNESS XIV — Master Narrative V10.0 (Public Research Draft)
 
 > **PUBLIC EDITORIAL SYNTHESIS — NOT ORIGINAL TRANSCRIPT, NOT RATIFIED CANON, NOT IMPLEMENTATION PLAN.**

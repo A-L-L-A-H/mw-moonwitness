@@ -1,3 +1,13 @@
+---
+title: "Flaky test policy"
+description: "CI retries a browser test at most once. The Playwright retry diagnostics report keeps the first attempt's status and concise error alongside the retry result, even if the retry passes. CI scans that JSON with the other reports before uploading it."
+audience: "developer"
+status: "active"
+owner: "testing"
+lastVerified: "2026-12-03"
+tags: ["testing", "flaky", "tests", "workflow", "release", "security", "api", "roadmap"]
+generated: false
+---
 # Flaky test policy
 
 CI retries a browser test at most once. The Playwright retry diagnostics report keeps the first attempt's status and concise error alongside the retry result, even if the retry passes. CI scans that JSON with the other reports before uploading it.

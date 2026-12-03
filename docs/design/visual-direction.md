@@ -1,3 +1,13 @@
+---
+title: "MoonWitness Board visual direction"
+description: "Keep the existing MoonWitness identity and refine it into an observatory field notebook: lunar mark, inked editorial typography, paper surfaces, and a small luminous signal color. Manga speed lines and hand-drawn marks remain recognizable accents, used to establish focus or brand character. They sho"
+audience: "developer"
+status: "active"
+owner: "design"
+lastVerified: "2026-12-03"
+tags: ["design", "visual", "direction", "test"]
+generated: false
+---
 # MoonWitness Board visual direction
 
 ## Direction

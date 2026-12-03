@@ -1,3 +1,13 @@
+---
+title: "API and addon compatibility policy"
+description: "This document defines the public compatibility boundary for MoonWitness API consumers and programmatic ORM addons. It applies to the current 1.0.0-rc package line and becomes the release contract for the first stable 1.x line. Internal source files are not public entry points; consumers must use the"
+audience: "developer"
+status: "active"
+owner: "engineering"
+lastVerified: "2026-12-03"
+tags: ["engineering", "compatibility", "release", "security", "addon", "api", "model", "test"]
+generated: false
+---
 # API and addon compatibility policy
 
 This document defines the public compatibility boundary for MoonWitness API consumers and programmatic ORM addons. It applies to the current `1.0.0-rc` package line and becomes the release contract for the first stable `1.x` line. Internal source files are not public entry points; consumers must use the package root exports.

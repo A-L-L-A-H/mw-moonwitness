@@ -1,3 +1,14 @@
+---
+title: "Roadmap issue sync audit and recovery"
+description: "Read-only audit of GitHub issue drift vs task index, bounded manual recovery via CLI, safety rules, and recurring audit contract."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["roadmap", "issue-sync", "audit", "recovery", "cli", "drift"]
+generated: false
+---
+
 # Roadmap issue sync audit and recovery
 
 This runbook covers the read-only roadmap issue drift audit and bounded manual recovery using the local CLI scripts in `scripts/roadmap/`. The Git source on `dev` remains authoritative for Task ID, scope, dependencies, acceptance, and evidence. A GitHub issue is a projection plus maintainer-owned discussion. The audit never deletes issues, closes/reopens them, or rewrites maintainer notes.

@@ -1,3 +1,14 @@
+---
+title: "Security incident response and credential rotation"
+description: "Roles, severity, containment, credential-specific rotation (PAT, App, JWT, DB, metrics), release correction, tabletop, and activation gaps."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["security", "incident", "response", "rotation", "jwt", "database", "release"]
+generated: false
+---
+
 # Security incident response and credential rotation
 
 This runbook applies to MoonWitness source, GitHub automation, API authentication, database access, and stored application data. Use it with [the public reporting policy](../../SECURITY.md). It describes response actions; it does not assert that production infrastructure, a GitHub App, cloud storage provider, or private reporting channel is currently configured.

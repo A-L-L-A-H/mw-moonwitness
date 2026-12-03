@@ -1,3 +1,14 @@
+---
+title: "Release dan upgrade"
+description: "Alur release candidate, stable, hotfix; addon versioning, upgrade hook, backup, dan verifikasi CI."
+audience: "operator"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["release", "upgrade", "addon-version", "rc", "stable", "hotfix"]
+generated: false
+---
+
 # Release dan upgrade
 
 **Pembaca:** maintainer package/addon dan operator yang meninjau perubahan versi. **Prasyarat:**

@@ -1,3 +1,14 @@
+---
+title: "Release activation checklist"
+description: "Ordered, owner-gated steps from dry-run plan to first real publication: preconditions, baseline, environment, candidate cycle, and evidence."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["release", "checklist", "activation", "baseline", "candidate", "evidence"]
+generated: false
+---
+
 # Release activation checklist
 
 This checklist turns the release dry-run plan into the ordered, owner-gated steps required before the repository's first real publication. Every step names the exact command or repository setting, the evidence that must be attached to the release, and the current status. A step is `proven` only when its evidence was observed on the exact SHA stated; anything not yet observed is marked `owner-gated` with the blocking reason. No step here has been executed against production: as of 2026-12-02 the repository has zero GitHub Releases, only the `v1.0.0-rc.1` tag exists, and the `release` environment is not configured.

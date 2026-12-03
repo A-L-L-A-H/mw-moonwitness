@@ -1,3 +1,13 @@
+---
+title: "Arsip metode delivery — 2026-10-15"
+description: "Arsip historis; aturan operasional aktif ada di EXECUTION.md dan prioritas saat ini ada di ACTIVE-PLAN.md. Pernyataan status, push per task dan antrean CI di bawah bukan instruksi aktif. Tidak ada task atau acceptance yang dihapus."
+audience: "developer"
+status: "active"
+owner: "roadmap"
+lastVerified: "2026-12-03"
+tags: ["roadmap", "delivery", "plan", "history", "2026", "workflow", "release", "security"]
+generated: false
+---
 # Arsip metode delivery — 2026-10-15
 
 Arsip historis; aturan operasional aktif ada di [EXECUTION.md](EXECUTION.md) dan prioritas saat ini ada di [ACTIVE-PLAN.md](ACTIVE-PLAN.md). Pernyataan status, push per task dan antrean CI di bawah bukan instruksi aktif. Tidak ada task atau acceptance yang dihapus.

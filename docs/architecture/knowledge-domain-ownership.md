@@ -1,3 +1,13 @@
+---
+title: "Knowledge domain ownership and data flow"
+description: "This page assigns one canonical owner to each class of information. ADR 0004 selects local PostgreSQL for canonical structured knowledge and operational workflow/review data through the existing programmatic addon boundary. The ADR does not select an object store or authorize additional corpus impor"
+audience: "developer"
+status: "active"
+owner: "architecture"
+lastVerified: "2026-12-03"
+tags: ["architecture", "knowledge", "domain", "ownership", "workflow", "release", "security", "addon"]
+generated: false
+---
 # Knowledge domain ownership and data flow
 
 - Status: design baseline accepted under [ADR 0004](../decisions/0004-knowledge-rebuild-centralization.md)

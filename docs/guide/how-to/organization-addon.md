@@ -1,3 +1,14 @@
+---
+title: "Menggunakan addon organisasi"
+description: "Struktur organisasi: department, team, position, membership di atas company dan user."
+audience: "user"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["organization", "department", "team", "position", "membership"]
+generated: false
+---
+
 # Menggunakan addon organisasi
 
 Addon `organization` menambahkan struktur organisasi sederhana di atas `base.company` dan `base.user`. Ia menghubungkan user yang sudah ada ke departemen, tim, posisi, dan tanggal keanggotaan; addon ini tidak membuat atau menggandakan akun user.

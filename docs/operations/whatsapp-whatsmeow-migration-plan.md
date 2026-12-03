@@ -1,3 +1,14 @@
+---
+title: "WhatsApp service migration: Baileys to whatsmeow"
+description: "Replace Baileys with Go whatsmeow service: architecture, device ownership, QR lifecycle, messaging parity, Docker, verification, and cutover gates."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["whatsapp", "migration", "whatsmeow", "go", "baileys", "postgresql"]
+generated: false
+---
+
 # WhatsApp service migration: Baileys to whatsmeow
 
 ## Objective

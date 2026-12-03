@@ -1,3 +1,14 @@
+---
+title: "Quickstart lingkungan lokal"
+description: "Jalankan PostgreSQL, API, dan Board dengan seed contoh untuk development lokal."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["quickstart", "local-dev", "postgresql", "docker"]
+generated: false
+---
+
 # Quickstart lingkungan lokal
 
 **Pembaca:** developer yang baru membuka repository. **Prasyarat:** Bun 1.4.5,

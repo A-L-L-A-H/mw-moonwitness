@@ -1,3 +1,13 @@
+---
+title: "Maintenance runbook"
+description: "This runbook is the handoff point for routine maintenance. Scheduled workflows use the default branch on GitHub; a workflow present on dev is not proof that its schedule is active. Before treating any scheduled row as operational, confirm its workflow exists on main, the Actions schedule is enabled,"
+audience: "developer"
+status: "active"
+owner: "engineering"
+lastVerified: "2026-12-03"
+tags: ["engineering", "maintenance", "runbook", "workflow", "release", "security", "api", "roadmap"]
+generated: false
+---
 # Maintenance runbook
 
 This runbook is the handoff point for routine maintenance. Scheduled workflows use the default branch on GitHub; a workflow present on `dev` is not proof that its schedule is active. Before treating any scheduled row as operational, confirm its workflow exists on `main`, the Actions schedule is enabled, and its first run completes against the recorded source SHA. Protected promotion and required review remain mandatory.

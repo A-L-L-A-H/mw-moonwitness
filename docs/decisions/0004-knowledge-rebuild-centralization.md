@@ -1,3 +1,13 @@
+---
+title: "ADR 0004: XI knowledge rebuild boundaries and deployment review"
+description: "The local AI rebuild plan proposes centralizing knowledge-domain development in this repository. It also describes a possible future application deployment scope. The accepted ADR 0001 currently excludes deployment of the running application to staging or production. This proposal"
+audience: "developer"
+status: "active"
+owner: "decisions"
+lastVerified: "2026-12-03"
+tags: ["decisions", "0004", "knowledge", "rebuild", "centralization", "workflow", "release", "security"]
+generated: false
+---
 # ADR 0004: XI knowledge rebuild boundaries and deployment review
 
 - Status: accepted

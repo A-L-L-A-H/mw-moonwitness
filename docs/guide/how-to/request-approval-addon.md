@@ -1,3 +1,14 @@
+---
+title: "Membuat alur request dan approval"
+description: "Contoh fitur bisnis: purchase request dengan approval workflow, notifikasi, dan seed."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["request", "approval", "workflow", "orm-request", "example"]
+generated: false
+---
+
 # Membuat alur request dan approval
 
 Addon `@moonwitness/orm-request` adalah contoh fitur bisnis yang dibangun melalui kontrak addon umum: model deklaratif, akses company-scoped, view Board, menu, manifest, dan seed. Approval memakai `@moonwitness/orm-workflow`; API tidak memiliki route khusus `request.purchase`.

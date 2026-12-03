@@ -1,3 +1,14 @@
+---
+title: "Referensi API"
+description: "Endpoint penemuan, model, fields, views, group-count, auth, pagination, dan kompatibilitas client."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["api", "reference", "endpoint", "model", "pagination", "auth"]
+generated: false
+---
+
 # Referensi API
 
 **Pembaca:** pemakai HTTP API atau SDK. **Prasyarat:** API lokal hidup dan pengguna memiliki sesi

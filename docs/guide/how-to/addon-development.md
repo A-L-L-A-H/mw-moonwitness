@@ -1,3 +1,14 @@
+---
+title: "Membuat addon"
+description: "Deklarasi model, manifest, install, upgrade hook, dan acceptance minimum untuk addon baru."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["addon", "manifest", "model", "upgrade", "seed"]
+generated: false
+---
+
 # Membuat addon
 
 **Pembaca:** pengembang package addon. **Prasyarat:** pahami TypeScript, `@moonwitness/orm`, dan

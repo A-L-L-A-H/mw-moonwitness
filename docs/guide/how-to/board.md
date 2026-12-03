@@ -1,3 +1,14 @@
+---
+title: "Menjalankan dan menguji Board"
+description: "Dev server, typecheck, lint, dan E2E untuk Board frontend."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["board", "frontend", "vite", "e2e", "typecheck"]
+generated: false
+---
+
 # Menjalankan dan menguji Board
 
 **Pembaca:** frontend engineer atau maintainer Board. **Prasyarat:** ikuti [quickstart](../tutorials/quickstart.md)

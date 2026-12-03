@@ -1,3 +1,13 @@
+---
+title: "Workflow and approval addon"
+description: "@moonwitness/orm-workflow provides versioned workflow definitions, company-scoped instances, approval votes, append-only events, optimistic revisions, idempotency, and bounded expiry through the normal ORM/addon contract."
+audience: "developer"
+status: "active"
+owner: "addons"
+lastVerified: "2026-12-03"
+tags: ["addons", "orm", "workflow", "addon", "api", "model"]
+generated: false
+---
 # Workflow and approval addon
 
 `@moonwitness/orm-workflow` provides versioned workflow definitions, company-scoped instances, approval votes, append-only events, optimistic revisions, idempotency, and bounded expiry through the normal ORM/addon contract.

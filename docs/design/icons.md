@@ -1,3 +1,13 @@
+---
+title: "MoonWitness icon inventory"
+description: "@moonwitness/assets/icons/* contains original, generated MoonWitness SVG symbols. Every icon uses a 24×24 viewBox, 1.8-unit rounded stroke, and currentColor; dimensions and names are recorded in the package manifest. The source definitions live in packages/assets/scripts/generate.mjs so regeneration"
+audience: "developer"
+status: "active"
+owner: "design"
+lastVerified: "2026-12-03"
+tags: ["design", "icons", "workflow", "security", "addon", "api", "model", "whatsapp"]
+generated: false
+---
 # MoonWitness icon inventory
 
 `@moonwitness/assets/icons/*` contains original, generated MoonWitness SVG symbols. Every icon uses a 24×24 viewBox, 1.8-unit rounded stroke, and `currentColor`; dimensions and names are recorded in the package manifest. The source definitions live in `packages/assets/scripts/generate.mjs` so regeneration does not require manually editing exported copies.

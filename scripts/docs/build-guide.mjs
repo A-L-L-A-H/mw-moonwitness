@@ -8,6 +8,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const navigationPath = path.join(root, 'docs/guide/navigation.json');
 const metadataPath = path.join(root, 'docs/guide/reference/generated/generated-platform.json');
 const outputPath = path.join(root, 'dist/docs/guide.bundle.json');
+
+export function stripFrontMatter(markdown) {
+  return markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+}
+
 export function createGuideBundle(navigation, pageContents, sourceFingerprint) {
   if (
     navigation?.schemaVersion !== 1 ||
@@ -83,7 +88,7 @@ export async function buildGuide() {
   const entries = await Promise.all(
     relativePaths.map(async (relativePath) => [
       relativePath,
-      await readFile(path.join(root, ...relativePath.split('/')), 'utf8'),
+      stripFrontMatter(await readFile(path.join(root, ...relativePath.split('/')), 'utf8')),
     ])
   );
   const pageContents = Object.fromEntries(entries);

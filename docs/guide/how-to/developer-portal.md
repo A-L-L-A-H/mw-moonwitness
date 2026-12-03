@@ -1,3 +1,14 @@
+---
+title: "Menjalankan portal dokumentasi"
+description: "Build, preview, dan fitur SPA statis untuk portal dokumentasi MoonWitness."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["portal", "docs", "vite", "spa", "search"]
+generated: false
+---
+
 # Menjalankan portal dokumentasi
 
 **Pembaca:** contributor dokumentasi dan frontend. **Prasyarat:** Bun 1.4.5 dan dependency workspace terpasang. Portal ini adalah SPA statis; API dan database tidak diperlukan.

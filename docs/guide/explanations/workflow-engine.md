@@ -1,3 +1,14 @@
+---
+title: "Engine workflow dan approval"
+description: "Definisi berversi, instance, transisi state, approval, event append-only, dan expiry melalui jobs."
+audience: "developer"
+status: "active"
+owner: "guide"
+lastVerified: "2026-12-03"
+tags: ["workflow", "approval", "state-machine", "orm-workflow"]
+generated: false
+---
+
 # Engine workflow dan approval
 
 `@moonwitness/orm-workflow` menyediakan definisi berversi, instance yang menyimpan snapshot definisi, transisi state, approval, event append-only, optimistic revision, idempotency, dan expiry melalui jobs. Addon bisnis memilih resource, role, transisi, dan template notifikasinya sendiri; engine tidak mengunci nama model bisnis.

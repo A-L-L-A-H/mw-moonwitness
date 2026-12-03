@@ -1,3 +1,13 @@
+---
+title: "PostgreSQL performance baseline"
+description: "bun run test:integration runs apps/api/tests/postgres.performance.integration.test.ts against a schema with a randomized name, then drops the schema. The synthetic fixture installs Base/Auth/Jobs, inserts 120 synthetic partners with 240 addresses, and schedules eight no-op jobs through the real job "
+audience: "developer"
+status: "active"
+owner: "engineering"
+lastVerified: "2026-12-03"
+tags: ["engineering", "performance", "baseline", "api", "roadmap", "test"]
+generated: false
+---
 # PostgreSQL performance baseline
 
 ## Method

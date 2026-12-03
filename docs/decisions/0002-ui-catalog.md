@@ -1,3 +1,13 @@
+---
+title: "ADR 0002: Use a standalone Vite app for the UI catalog"
+description: "The shared UI package needs an interactive reference that exercises its public exports with real focus, keyboard, theme, and responsive behavior. The catalog must build to static files below the repository Pages path and must not require application credentials, API access, or test data. The documen"
+audience: "developer"
+status: "active"
+owner: "decisions"
+lastVerified: "2026-12-03"
+tags: ["decisions", "0002", "catalog", "workflow", "addon", "api", "model", "roadmap"]
+generated: false
+---
 # ADR 0002: Use a standalone Vite app for the UI catalog
 
 - Status: accepted

@@ -1,3 +1,13 @@
+---
+title: "Active release plan and open-work audit"
+description: "Execution cut (2026-10-15): Treat the first usable release path below as the only active local scope. The 148 roadmap cards remain tracked, but they are not a serial pre-release checklist. Keep release blockers active; move the following equivalent or optional work to backlog until its trigger occur"
+audience: "developer"
+status: "active"
+owner: "roadmap"
+lastVerified: "2026-12-03"
+tags: ["roadmap", "execution", "history", "2026", "workflow", "release", "security", "addon"]
+generated: false
+---
 # Active release plan and open-work audit
 
 **Execution cut (2026-10-15):** Treat the first usable release path below as the only active local scope. The 148 roadmap cards remain tracked, but they are not a serial pre-release checklist. Keep release blockers active; move the following equivalent or optional work to backlog until its trigger occurs: (1) additional authorization fixtures for models that use an already-proven policy and mutation path; reopen only for a distinct guard, relation path, role, or persisted side effect; (2) scheduled Firefox/WebKit and broad visual matrices after the routine Chromium/PostgreSQL journey passes; reopen for a browser-specific regression or a planned cross-browser support claim; (3) recurring platform inventory, billing/growth, and remote artifact cleanup audits when GitHub access is rate-limited; reopen when trusted API access is available or an operational change needs verification; (4) provider durability and retention/legal-hold drills before a storage provider and data owner are selected; (5) release-plan parity, full local `pnpm verify`, and unchanged package suites after docs-only or isolated test-only edits. Reuse results only for identical source and inputs. Do not skip required exact-SHA hosted checks, security scans, typecheck/lint, PostgreSQL release acceptance, or CODEOWNER approval. The `dev` push CI and `main` promotion PR CI validate different source/gate contexts, so keep both; do not wait for either to start independent local work. Historical evidence below is reference, not a request to rerun every check.

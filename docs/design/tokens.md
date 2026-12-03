@@ -1,3 +1,13 @@
+---
+title: "MoonWitness design tokens"
+description: "The reusable token package owns the palette, semantic light/dark mapping, typography, layout scales, motion policy, and contrast contract. Read the published token guide and package instructions."
+audience: "developer"
+status: "active"
+owner: "design"
+lastVerified: "2026-12-03"
+tags: ["design", "tokens"]
+generated: false
+---
 # MoonWitness design tokens
 
 The reusable token package owns the palette, semantic light/dark mapping, typography, layout scales, motion policy, and contrast contract. Read the [published token guide](../../packages/ui/TOKENS.md) and [package instructions](../../packages/ui/README.md).

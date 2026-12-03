@@ -1,3 +1,13 @@
+---
+title: "Integration addon"
+description: "@moonwitness/orm-integration adds company-scoped webhook subscriptions on top of the jobs outbox. The API and the outbox worker both install its manifest; producers enqueue an event through enqueueWebhookEvent inside the same Knex transaction as the business write. The worker selects enabled endpoin"
+audience: "developer"
+status: "active"
+owner: "addons"
+lastVerified: "2026-12-03"
+tags: ["addons", "orm", "integration", "security", "addon", "api", "model", "roadmap"]
+generated: false
+---
 # Integration addon
 
 `@moonwitness/orm-integration` adds company-scoped webhook subscriptions on top of the `jobs` outbox. The API and the outbox worker both install its manifest; producers enqueue an event through `enqueueWebhookEvent` inside the same Knex transaction as the business write. The worker selects enabled endpoints for the outbox event's company, applies each endpoint's event-type filter, and stores one delivery per `(endpoint, outbox event)`.

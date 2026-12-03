@@ -1,3 +1,13 @@
+---
+title: "Plan Transformasi MoonWitness: Next.js, UI Bible, Brand Assets, Efek Visual, dan SFX"
+description: "Ubah app utama yang ada menjadi satu app Next.js yang memuat homepage publik dan Board. Lengkapi design system bersama agar dipakai homepage dan Board, termasuk komponen atomic, token, logo dan ikon vektor, ilustrasi, efek visual, loading state, serta audio SFX."
+audience: "developer"
+status: "frozen"
+owner: "archive"
+lastVerified: "2026-12-03"
+tags: ["archive", "2026", "transform", "workflow", "release", "api", "model", "test"]
+generated: false
+---
 # Plan Transformasi MoonWitness: Next.js, UI Bible, Brand Assets, Efek Visual, dan SFX
 
 ## Tujuan dan batasan

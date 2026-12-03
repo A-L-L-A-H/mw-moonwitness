@@ -1,91 +1,91 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 204822,
+  "totalBytes": 209562,
   "pages": [
     {
-      "path": "docs/guide/reference/generated/generated-models.md",
-      "bytes": 129412
-    },
-    {
-      "path": "docs/guide/reference/generated/generated-platform.md",
-      "bytes": 23542
-    },
-    {
-      "path": "docs/guide/reference/generated/generated-api.md",
-      "bytes": 9024
-    },
-    {
-      "path": "docs/guide/how-to/release-upgrade.md",
-      "bytes": 4657
+      "path": "docs/guide/index.md",
+      "bytes": 2495
     },
     {
       "path": "docs/guide/tutorials/quickstart.md",
-      "bytes": 4282
-    },
-    {
-      "path": "docs/guide/how-to/addon-development.md",
-      "bytes": 3571
-    },
-    {
-      "path": "docs/guide/reference/api.md",
-      "bytes": 3497
-    },
-    {
-      "path": "docs/guide/how-to/troubleshooting.md",
-      "bytes": 2972
-    },
-    {
-      "path": "docs/guide/how-to/local-ai-hardware.md",
-      "bytes": 2740
+      "bytes": 4586
     },
     {
       "path": "docs/guide/explanations/architecture.md",
-      "bytes": 2498
-    },
-    {
-      "path": "docs/guide/how-to/organization-addon.md",
-      "bytes": 2361
-    },
-    {
-      "path": "docs/guide/how-to/security.md",
-      "bytes": 2278
-    },
-    {
-      "path": "docs/guide/index.md",
-      "bytes": 2183
-    },
-    {
-      "path": "docs/guide/how-to/recovery.md",
-      "bytes": 1952
-    },
-    {
-      "path": "docs/guide/reference/models.md",
-      "bytes": 1850
-    },
-    {
-      "path": "docs/guide/how-to/request-approval-addon.md",
-      "bytes": 1841
-    },
-    {
-      "path": "docs/guide/how-to/jobs-outbox.md",
-      "bytes": 1660
+      "bytes": 2806
     },
     {
       "path": "docs/guide/explanations/workflow-engine.md",
-      "bytes": 1522
+      "bytes": 1856
     },
     {
-      "path": "docs/guide/how-to/developer-portal.md",
-      "bytes": 1346
+      "path": "docs/guide/how-to/addon-development.md",
+      "bytes": 3874
+    },
+    {
+      "path": "docs/guide/how-to/organization-addon.md",
+      "bytes": 2684
+    },
+    {
+      "path": "docs/guide/how-to/request-approval-addon.md",
+      "bytes": 2171
     },
     {
       "path": "docs/guide/how-to/board.md",
-      "bytes": 1303
+      "bytes": 1590
+    },
+    {
+      "path": "docs/guide/how-to/jobs-outbox.md",
+      "bytes": 1992
+    },
+    {
+      "path": "docs/guide/how-to/local-ai-hardware.md",
+      "bytes": 3095
+    },
+    {
+      "path": "docs/guide/how-to/security.md",
+      "bytes": 2610
+    },
+    {
+      "path": "docs/guide/how-to/troubleshooting.md",
+      "bytes": 3298
+    },
+    {
+      "path": "docs/guide/how-to/recovery.md",
+      "bytes": 2301
+    },
+    {
+      "path": "docs/guide/how-to/release-upgrade.md",
+      "bytes": 4989
+    },
+    {
+      "path": "docs/guide/how-to/developer-portal.md",
+      "bytes": 1644
+    },
+    {
+      "path": "docs/guide/reference/api.md",
+      "bytes": 3811
+    },
+    {
+      "path": "docs/guide/reference/models.md",
+      "bytes": 2171
+    },
+    {
+      "path": "docs/guide/reference/generated/generated-api.md",
+      "bytes": 8534
+    },
+    {
+      "path": "docs/guide/reference/generated/generated-models.md",
+      "bytes": 128740
+    },
+    {
+      "path": "docs/guide/reference/generated/generated-platform.md",
+      "bytes": 23665
     },
     {
       "path": "docs/guide/reference/integrations.md",
-      "bytes": 331
+      "bytes": 650
     }
   ]
 }
