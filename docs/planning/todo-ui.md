@@ -1,3 +1,14 @@
+---
+title: 'MoonWitness UI Visual Transformation — Todo'
+description: 'Execution checklist for visual transformation of Home, Board, and workbench to match MoonWitness mockups. Tracks design decisions, component work, and screenshot evidence.'
+audience: 'developer'
+status: 'active'
+owner: 'planning'
+lastVerified: '2026-12-03'
+tags: ['planning', 'ui', 'visual', 'board', 'homepage', 'workbench']
+generated: false
+---
+
 # MoonWitness UI Visual Transformation — Todo
 
 Checklist ini menjadi rencana kerja untuk mendekatkan Home, Board, dan workbench keempat mockup MoonWitness. Centang tugas setelah hasilnya dibuat dan kriteria tahap terkait diperiksa. Untuk pekerjaan visual, catat path screenshot atau specimen UI Catalog sebagai buktinya.

@@ -91,7 +91,6 @@ docs/
 │       └── rustfs-compose-acceptance-2026-10-24.md
 ├── roadmap/                  # Roadmap & delivery tracking
 │   ├── README.md             # Index & reading order
-│   ├── MASTER-ROADMAP.md     # Single source of truth (human-readable)
 │   ├── tasks.json            # Machine-readable index (schemaVersion: 1)
 │   ├── task.schema.json      # JSON schema for tasks.json
 │   ├── AUTOMATION-CONTRACTS.md
@@ -101,8 +100,6 @@ docs/
 │   ├── EXECUTION.md
 │   ├── ACTIVE-PLAN.md
 │   ├── EXECUTION-BACKLOG.md
-│   ├── EXECUTION-HISTORY-2026-10-15.md
-│   ├── DELIVERY-PLAN-HISTORY-2026-10-15.md
 │   ├── 00-baseline.md
 │   ├── 01-governance.md
 │   ├── 02-ci.md
@@ -167,15 +164,30 @@ docs/
 │   │   ├── board-mission-control.png
 │   │   └── board-project-universe.png
 │   └── ui-catalog/           # UI catalog screenshots (generated)
-└── assets/                   # Static assets (served by docs portal)
-    └── moonwitness/          # Brand, icons, illustrations, fonts, sounds
-        ├── brand/
-        ├── icons/
-        ├── illustrations/
-        ├── fonts/
-        ├── sounds/
-        ├── styles/
-        └── asset-map.json    # Generated manifest
+├── planning/                 # Long-lived planners (moved from root)
+│   ├── README.md
+│   ├── todo-ui.md
+│   ├── todo-wa.md
+│   └── todo-minio-orm.md
+├── schema/                   # Validation schemas
+│   ├── front-matter.schema.json
+│   └── navigation.schema.json
+├── archive/                  # Historical documents with date prefix
+│   ├── 2026-10-15-execution-history.md
+│   ├── 2026-10-15-delivery-plan.md
+│   ├── 2026-10-15-master-roadmap.md
+│   └── 2026-12-03-transform.md
+├── assets/                   # Static assets (served by docs portal)
+│   └── moonwitness/          # Brand, icons, illustrations, fonts, sounds
+│       ├── brand/
+│       ├── icons/
+│       ├── illustrations/
+│       ├── fonts/
+│       ├── sounds/
+│       ├── styles/
+│       └── asset-map.json    # Generated manifest
+├── doc-orphans.allow.json    # Allowlist for orphan documents (ratchet)
+└── README.md                 # Wiki root (wiki-style index)
 ```
 
 ---
@@ -386,8 +398,8 @@ Remaining items are sequenced, sized and assigned in [docs-system-plan.md](engin
 - [x] Create `docs/operations/README.md` index
 - [x] Add `docs/guide/index.md` and `docs/guide/navigation.json` entries for all guide pages
 - [x] Move `docs/transform.md` → archive or consolidate
-- [ ] Consolidate `docs/roadmap/*.md` milestone files (keep as cards, not duplicates of MASTER-ROADMAP)
-- [ ] Archive `docs/roadmap/DELIVERY-PLAN-HISTORY-2026-10-15.md` and `EXECUTION-HISTORY-2026-10-15.md`
+- [x] Consolidate `docs/roadmap/*.md` milestone files (keep as cards, not duplicates of MASTER-ROADMAP)
+- [x] Archive `docs/roadmap/DELIVERY-PLAN-HISTORY-2026-10-15.md` and `EXECUTION-HISTORY-2026-10-15.md`
 - [ ] Move large binary assets from `docs/design/` to `packages/assets/` + export
 
 ---

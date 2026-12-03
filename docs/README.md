@@ -11,13 +11,13 @@ generated: false
 
 # Dokumentasi MoonWitness
 
-Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — peta 14 area dokumentasi dengan tujuan, titik masuk, dan bahasa dominan tiap area.
+Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — peta 16 area dokumentasi dengan tujuan, titik masuk, dan bahasa dominan tiap area.
 
 > **Catatan:** Dokumentasi ini mengikuti [kontrak sistem dokumentasi](CONTRACT.md) dan [rencana pembenahan](engineering/docs-system-plan.md). Setiap dokumen memiliki front matter YAML yang divalidasi oleh skema [`docs/schema/front-matter.schema.json`](schema/front-matter.schema.json).
 
 ---
 
-## 14 Area Dokumentasi
+## 16 Area Dokumentasi
 
 | Area                             | Tujuan                                                                 | Titik Masuk                                                          | Bahasa                     | Pemilik        |
 | -------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------- | -------------- |
@@ -25,6 +25,7 @@ Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — 
 | [`engineering/`](engineering/)   | Desain teknis, arsitektur, migrasi, baseline performa                  | [`engineering/INDEX.md`](engineering/INDEX.md)                       | Inggris                    | `engineering`  |
 | [`operations/`](operations/)     | Runbook, checklist rilis, insiden, sinkronisasi roadmap                | [`operations/INDEX.md`](operations/INDEX.md)                         | Campur (mayoritas Inggris) | `operations`   |
 | [`roadmap/`](roadmap/)           | Perencanaan, bukti delivery, kontrak otomatisasi, baseline             | [`roadmap/INDEX.md`](roadmap/INDEX.md)                               | Indonesia                  | `roadmap`      |
+| [`planning/`](planning/)         | Planner berumur panjang UI, WhatsApp, storage                          | [`planning/INDEX.md`](planning/INDEX.md)                             | Indonesia                  | `planning`     |
 | [`design/`](design/)             | Sistem desain: token, komponen, ikon, ilustrasi, mockup                | [`design/INDEX.md`](design/INDEX.md)                                 | Inggris                    | `design`       |
 | [`decisions/`](decisions/)       | Architecture Decision Records (ADR) bernomor                           | [`decisions/INDEX.md`](decisions/INDEX.md)                           | Inggris                    | `decisions`    |
 | [`testing/`](testing/)           | Strategi tes, flaky tests, verifikasi WhatsApp                         | [`testing/INDEX.md`](testing/INDEX.md)                               | Inggris                    | `testing`      |
@@ -46,6 +47,7 @@ Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — 
 - **Rilis & Operasi:** [Release Activation Checklist](operations/release-activation-checklist.md) • [Security Incident Response](operations/security-incident-response.md)
 - **Keputusan Arsitektur:** [ADR Index](decisions/INDEX.md)
 - **Roadmap & Delivery:** [Roadmap Overview](roadmap/README.md) • [M6 Dokumentasi](roadmap/06-documentation.md)
+- **Planner aktif:** [UI](planning/todo-ui.md) • [WhatsApp](planning/todo-wa.md) • [Storage](planning/todo-minio-orm.md)
 
 ---
 

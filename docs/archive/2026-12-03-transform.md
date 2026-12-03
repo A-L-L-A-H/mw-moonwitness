@@ -19,7 +19,7 @@ Tidak menambah app workspace baru. `apps/board` menjadi app Next.js; `apps/docs`
 
 “Lengkap” berarti seluruh kebutuhan UI yang benar-benar dipakai homepage dan Board tercakup dalam sistem bersama. Bukan berarti setiap fitur pada mockup otomatis dibuat, semua file harus vektor, atau semua media dimasukkan ke `@moonwitness/ui`.
 
-Pelaksanaan detail visual Home, Board, workbench, aset sampai detail kecil, Bible terbaru, dan bukti review dicatat pada [`todo-ui.md`](../../todo-ui.md).
+Pelaksanaan detail visual Home, Board, workbench, aset sampai detail kecil, Bible terbaru, dan bukti review dicatat pada [`todo-ui.md`](../planning/todo-ui.md).
 
 ## 1. Pembagian tanggung jawab package
 

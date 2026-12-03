@@ -1,6 +1,6 @@
 # MoonWitness UI Bible
 
-This is the single design and implementation rulebook for `@moonwitness/ui`. `TOKENS.md` records the token contract and contrast requirements. `todo-ui.md` tracks implementation work; it is not a second source of design rules. Product copy and feature truth stay in the app.
+This is the single design and implementation rulebook for `@moonwitness/ui`. `TOKENS.md` records the token contract and contrast requirements. [`todo-ui.md`](../../docs/planning/todo-ui.md) tracks implementation work; it is not a second source of design rules. Product copy and feature truth stay in the app.
 
 ## Art direction from the references
 
@@ -105,4 +105,4 @@ Use real product copy and data on production pages. Dashboard percentage trends 
 - `bun run test:ui`, `bun run test:assets`, and the existing UI Catalog screenshot tests check reusable behavior and generated sources.
 - Visual acceptance uses reviewed screenshots and responsive specimens. The same deterministically rendered catalog examples are the visual regression surface.
 
-See [`TOKENS.md`](./TOKENS.md) for semantic token values, theme behavior, typography, and contrast targets. See repository [`todo-ui.md`](../../todo-ui.md) for the phased execution checklist and its current evidence.
+See [`TOKENS.md`](./TOKENS.md) for semantic token values, theme behavior, typography, and contrast targets. See repository [`todo-ui.md`](../../docs/planning/todo-ui.md) for the phased execution checklist and its current evidence.

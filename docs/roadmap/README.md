@@ -11,7 +11,7 @@ generated: false
 
 # Panduan Roadmap MoonWitness
 
-Roadmap ini terdiri dari 148 kartu M-series dan 65 kartu K-series (213 task). Checklist `ROADMAP.md` tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di [kartu AI lokal](12-local-ai-rebuild.md). Mulai dari [jalur rilis aktif](ACTIVE-PLAN.md) untuk melihat gate yang benar-benar menahan rilis dan [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang tetap dilacak tetapi tidak perlu menghambat rilis pertama. Riwayat batch lama ada di [arsip eksekusi](EXECUTION-HISTORY-2026-10-15.md).
+Roadmap ini terdiri dari 148 kartu M-series dan 65 kartu K-series (213 task). Checklist `ROADMAP.md` tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di [kartu AI lokal](12-local-ai-rebuild.md). Mulai dari [jalur rilis aktif](ACTIVE-PLAN.md) untuk melihat gate yang benar-benar menahan rilis dan [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang tetap dilacak tetapi tidak perlu menghambat rilis pertama. Riwayat batch lama ada di [arsip eksekusi](../archive/2026-10-15-execution-history.md) dan [arsip metode delivery](../archive/2026-10-15-delivery-plan.md).
 
 ## Urutan membaca untuk agen baru
 
@@ -48,6 +48,35 @@ Roadmap ini terdiri dari 148 kartu M-series dan 65 kartu K-series (213 task). Ch
 Lihat juga [Issues dan delivery — M11.01–M11.15](11-issues-delivery.md): issue sync, lifecycle, commit/push, auto-PR/merge dan recovery.
 
 Untuk jadwal operasi, pemilik lane, eskalasi dan pemulihan, lihat [maintenance runbook](../engineering/maintenance-runbook.md).
+
+## Prinsip non-negotiable
+
+1. **ORM first** — setiap `packages/*` punya entitas first-class dan `package.json` yang jelas; tidak ada package tanpa export atau package yang menjadi tempat pembuangan.
+2. **Thin API** — logika bisnis berada di `packages/*/src/`, bukan di `apps/api/src/routes/`.
+3. **Client first** — `apps/board/` dan `apps/web/` memiliki kontrak UI sendiri.
+4. **Single source of truth** — status task di `ROADMAP.md`, bukti di [evidence/](evidence/), detail delivery di kartu milestone.
+5. **Minimal but strong** — validasi ketat, CI self-healing, rilis otomatis.
+
+## Definisi selesai
+
+Sebuah task ditutup hanya jika keempat hal ini benar:
+
+1. Perubahan sudah di-commit dan di-push.
+2. CI hijau pada SHA yang tepat.
+3. Bukti tercatat di [evidence/](evidence/).
+4. Issue GitHub terkait sudah ditutup.
+
+## Lokasi sumber kebenaran
+
+| Keperluan          | Lokasi                                                            |
+| ------------------ | ----------------------------------------------------------------- |
+| Status task        | [`ROADMAP.md`](../../ROADMAP.md)                                  |
+| Detail delivery    | [kartu milestone](00-baseline.md) dan [tasks.json](tasks.json)    |
+| Prioritas rilis    | [ACTIVE-PLAN.md](ACTIVE-PLAN.md)                                  |
+| Bukti              | [evidence/](evidence/)                                            |
+| Feature inventory  | [inventory.md](../engineering/inventory.md)                       |
+| Baseline performa  | [performance-baseline.md](../engineering/performance-baseline.md) |
+| Kebijakan keamanan | [SECURITY.md](../../SECURITY.md)                                  |
 
 ## Gelombang pelaksanaan
 

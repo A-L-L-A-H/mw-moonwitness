@@ -2,8 +2,8 @@
 title: 'Arsip metode delivery — 2026-10-15'
 description: 'Arsip historis; aturan operasional aktif ada di EXECUTION.md dan prioritas saat ini ada di ACTIVE-PLAN.md. Pernyataan status, push per task dan antrean CI di bawah bukan instruksi aktif. Tidak ada task atau acceptance yang dihapus.'
 audience: 'developer'
-status: 'active'
-owner: 'roadmap'
+status: 'frozen'
+owner: 'archive'
 lastVerified: '2026-12-03'
 tags: ['roadmap', 'delivery', 'plan', 'history', '2026', 'workflow', 'release', 'security']
 generated: false
@@ -11,7 +11,7 @@ generated: false
 
 # Arsip metode delivery — 2026-10-15
 
-Arsip historis; aturan operasional aktif ada di [EXECUTION.md](EXECUTION.md) dan prioritas saat ini ada di [ACTIVE-PLAN.md](ACTIVE-PLAN.md). Pernyataan status, push per task dan antrean CI di bawah bukan instruksi aktif. Tidak ada task atau acceptance yang dihapus.
+Arsip historis; aturan operasional aktif ada di [EXECUTION.md](../roadmap/EXECUTION.md) dan prioritas saat ini ada di [ACTIVE-PLAN.md](../roadmap/ACTIVE-PLAN.md). Pernyataan status, push per task dan antrean CI di bawah bukan instruksi aktif. Tidak ada task atau acceptance yang dihapus.
 
 # Jalur rilis aktif
 
@@ -121,7 +121,7 @@ Tidak satu pun blocker tersebut alasan untuk menahan pekerjaan lokal independen.
 
 ## Backlog: ditunda, bukan dihapus
 
-Lihat daftar dan kondisi pembukaan kembali di [backlog yang ditunda](EXECUTION-BACKLOG.md). Kartu tetap tercatat pada roadmap; backlog ini mencegahnya menghambat rilis pertama.
+Lihat daftar dan kondisi pembukaan kembali di [backlog yang ditunda](../roadmap/EXECUTION-BACKLOG.md). Kartu tetap tercatat pada roadmap; backlog ini mencegahnya menghambat rilis pertama.
 
 ## Bukti reusable dan pemilihan batch berikutnya
 

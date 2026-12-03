@@ -32,12 +32,12 @@ here. Where a mockup and a normative document disagree, the normative document w
   already implemented in `apps/board`.
 - Iconography in the mockups is illustrative. Any icon actually shipped must come from the canonical
   `@moonwitness/ui` icon set through the asset generator, which is the open item recorded in
-  `todo-ui.md` section "SVG canonical dan React wrappers".
+  [`todo-ui.md`](../../planning/todo-ui.md) section "SVG canonical dan React wrappers".
 - Density, card chrome, and the hand-drawn surfaces are the maximal expression of the brand. The
   normative rule in `docs/design/visual-direction.md` keeps speed lines and brush marks as focus or
   brand accents rather than page-wide decoration.
 - The auth-side sibling reference stays at `docs/Moonwitness_ Enter the Shadow-Login.png`; that path
-  is cited by a closed backlog item in `todo-ui.md`, so it is intentionally not moved here.
+  is cited by a closed backlog item in [`todo-ui.md`](../../planning/todo-ui.md), so it is intentionally not moved here.
 
 ## Provenance
 

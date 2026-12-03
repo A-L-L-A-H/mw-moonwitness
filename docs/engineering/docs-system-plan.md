@@ -11,7 +11,7 @@ generated: false
 
 # Rencana Pembenahan Sistem Dokumentasi
 
-**Status:** Usulan aktif
+**Status:** Fase 0–2 selesai; Fase 3 berikutnya
 **Tanggal baseline:** 2026-12-03
 **Kontrak acuan:** [docs/CONTRACT.md](../CONTRACT.md)
 **Pemilik:** Documentation maintainers (`CODEOWNERS`)
@@ -130,6 +130,8 @@ Setiap fase: **Tujuan → Deliverable → File → Selesai bila → Verifikasi �
 ---
 
 ### Fase 2 — Konsolidasi (M)
+
+> **Status 2026-12-03: selesai.** `docs/planning/` berisi tiga planner; dua file riwayat dan `MASTER-ROADMAP.md` sudah diarsipkan; allowlist orphan turun 12 → 10. `ARCHITECTURE_BRAINSTORM.md` masih menjadi artefak sesi lain dan tidak dipindahkan.
 
 **Tujuan.** Menghapus duplikasi dan menempatkan setiap dokumen di kategori yang benar.
 

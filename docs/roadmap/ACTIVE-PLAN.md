@@ -56,7 +56,7 @@ Diperbarui 2026-10-23. Goal penuh: 213 task (148 M-series + 65 K-series); tidak 
 
 ## Satu metode kerja
 
-[EXECUTION.md](EXECUTION.md) adalah sumber aturan implementasi, pemeriksaan dan delivery. File ini hanya menentukan prioritas dan exit criteria. Riwayat metode dan bukti tetap tersedia di [arsip delivery](DELIVERY-PLAN-HISTORY-2026-10-15.md) dan evidence masing-masing task.
+[EXECUTION.md](EXECUTION.md) adalah sumber aturan implementasi, pemeriksaan dan delivery. File ini hanya menentukan prioritas dan exit criteria. Riwayat metode dan bukti tetap tersedia di [arsip delivery](../archive/2026-10-15-delivery-plan.md) dan evidence masing-masing task.
 
 - Ambil satu batch release-critical dengan gap perilaku konkret. Jangan mengaudit ulang kartu yang sudah punya bukti valid.
 - Jalankan focused test dan lint/typecheck area berubah. Setelah build terdampak, gunakan `pnpm release:preflight:built` untuk drift manifest Docker, diagram, generated reference/README dan kontrak roadmap. Command ini read-only dan tidak menggantikan required gates.

@@ -1,3 +1,14 @@
+---
+title: 'WhatsApp (GoWA) — Backlog Implementasi'
+description: 'Backlog for WhatsApp/GoWA integration: Board → API MoonWitness → GoWA. Tracks unverified capabilities, validation tasks, and cross-references to UI work.'
+audience: 'developer'
+status: 'active'
+owner: 'planning'
+lastVerified: '2026-12-03'
+tags: ['planning', 'whatsapp', 'gowa', 'integration', 'backlog']
+generated: false
+---
+
 # WhatsApp (GoWA) — backlog implementasi
 
 > Audit per 25 Oktober 2026. Cakupan: integrasi Board → API MoonWitness → GoWA di workspace ini. Kemampuan GoWA yang belum diverifikasi langsung ditandai untuk validasi, bukan diasumsikan tersedia.

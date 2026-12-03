@@ -1,11 +1,11 @@
 ---
 title: 'MASTER ROADMAP - MoonWitness'
-description: 'Single Source of Truth - Semua roadmap, TODO, dan tracking ada di sini.'
+description: 'Historical master roadmap snapshot (2026-10-15). Current status lives in ROADMAP.md; active priorities in ACTIVE-PLAN.md; execution rules in EXECUTION.md.'
 audience: 'developer'
-status: 'active'
-owner: 'roadmap'
+status: 'frozen'
+owner: 'archive'
 lastVerified: '2026-12-03'
-tags: ['roadmap', 'master', 'workflow', 'release', 'security', 'addon', 'api', 'model']
+tags: ['archive', 'roadmap', 'history', 'master', '2026']
 generated: false
 ---
 

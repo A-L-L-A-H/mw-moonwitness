@@ -1,3 +1,14 @@
+---
+title: 'Integrasi S3-Compatible (Garage, RustFS) dengan ORM dan Lampiran'
+description: 'Execution checklist for S3-compatible attachment storage (Garage production, RustFS development) integrated with ORM and WhatsApp media.'
+audience: 'developer'
+status: 'active'
+owner: 'planning'
+lastVerified: '2026-12-03'
+tags: ['planning', 'storage', 's3', 'garage', 'rustfs', 'orm', 'attachments']
+generated: false
+---
+
 # Integrasi S3-Compatible (Garage Production, RustFS Development) dengan ORM dan Lampiran
 
 ## 1. Ringkasan hasil pemeriksaan proyek
@@ -136,7 +147,7 @@
 - [x] Migrasi tidak pernah menghapus objek sumber lokal.
 - [x] JSON stdout menjadi laporan audit yang dapat disimpan operator.
 - [x] Dokumentasikan maintenance/read-only saat sinkronisasi final dan alih trafik terkoordinasi.
-- [x] Pemilik memilih tanpa migrasi legacy; tidak menjalankan inventaris/copy. Jalur API/ORM/WhatsApp telah diuji live terhadap Garage dengan database tes; lihat [bukti Garage](docs/operations/evidence/garage-live-acceptance-2026-10-24.md).
+- [x] Pemilik memilih tanpa migrasi legacy; tidak menjalankan inventaris/copy. Jalur API/ORM/WhatsApp telah diuji live terhadap Garage dengan database tes; lihat [bukti Garage](../operations/evidence/garage-live-acceptance-2026-10-24.md).
 - [x] Dokumentasikan masa retensi volume sumber sebelum penghapusan.
 - [x] Dokumentasikan rollback dan reverse-sync untuk upload/delete pasca-cutover.
 
@@ -179,13 +190,13 @@
 - [x] Tes alur WhatsApp dengan provider palsu yang mengikuti kontrak.
 - [x] Tes rekonsiliasi dry-run lokal melindungi key WhatsApp dan apply menghapus hanya orphan stale.
 - [x] Smoke test provider live lokal pada RustFS 1.0.3 berhasil: readiness, put, get, list, delete, dan verifikasi objek hilang; bucket/key uji dibuat unik dan dibersihkan.
-- [x] Penerimaan Compose historis dan live Garage: readiness, API/ORM, unggah-baca-hapus attachment, penyimpanan/baca media WhatsApp, dan cleanup object uji berhasil; hasil rinci dipisahkan di [bukti RustFS historis](docs/operations/evidence/rustfs-compose-acceptance-2026-10-24.md) dan [bukti Garage live](docs/operations/evidence/garage-live-acceptance-2026-10-24.md).
+- [x] Penerimaan Compose historis dan live Garage: readiness, API/ORM, unggah-baca-hapus attachment, penyimpanan/baca media WhatsApp, dan cleanup object uji berhasil; hasil rinci dipisahkan di [bukti RustFS historis](../operations/evidence/rustfs-compose-acceptance-2026-10-24.md) dan [bukti Garage live](../operations/evidence/garage-live-acceptance-2026-10-24.md).
 - [x] Tes penerimaan opsional dengan RustFS live melewati endpoint API/ORM: unggah-unduh-hapus lampiran dan simpan-baca media WhatsApp berhasil; objek uji dibersihkan. Perintah: aktifkan `ATTACHMENT_S3_ACCEPTANCE=1` dan set `ATTACHMENT_S3_*`, lalu jalankan tes `orm.test.ts` dan `whatsapp.routes.test.ts`.
-- [x] Catat versi, service, volume, konfigurasi non-secret, hasil tes, readiness, rekonsiliasi, dan gerbang terbuka pada [bukti penerimaan Compose 2026-10-24](docs/operations/evidence/rustfs-compose-acceptance-2026-10-24.md).
+- [x] Catat versi, service, volume, konfigurasi non-secret, hasil tes, readiness, rekonsiliasi, dan gerbang terbuka pada [bukti penerimaan Compose 2026-10-24](../operations/evidence/rustfs-compose-acceptance-2026-10-24.md).
 - [x] Preflight menerima konfigurasi Garage HTTPS dan menolak konfigurasi tidak aman; 6 uji kebijakan/validasi lulus, tanpa mencetak nilai secret.
 - [x] Restore drill historis development lulus: database sementara mempertahankan jumlah referensi; `pnpm test:restore-drill` memulihkan fixture aplikasi terisolasi, menolak target salah, dan memverifikasi relasi/login; objek RustFS development dipulihkan dari bucket backup sementara dan byte cocok. Ini bukan backup/restore Garage production; restore disaster-domain production tetap terbuka.
 - [x] Uji endpoint Garage HTTPS dengan key dan bucket dari `.env`: TLS, readiness, SigV4, region `garage`, path-style, put/get/list/delete, dan API acceptance berhasil. Ini belum berarti API production telah di-rollout.
-- [x] Build `@moonwitness/orm-storage` dan `@moonwitness/api` berhasil; suite API penuh 268 lulus/24 dilewati dan suite storage 14 lulus/1 dilewati. Acceptance live Garage terpisah lulus; detail ada di [bukti Garage](docs/operations/evidence/garage-live-acceptance-2026-10-24.md).
+- [x] Build `@moonwitness/orm-storage` dan `@moonwitness/api` berhasil; suite API penuh 268 lulus/24 dilewati dan suite storage 14 lulus/1 dilewati. Acceptance live Garage terpisah lulus; detail ada di [bukti Garage](../operations/evidence/garage-live-acceptance-2026-10-24.md).
 - [x] Compose development mempertahankan pilihan provider lokal/S3; overlay production menunjuk Garage melalui HTTPS dan memakai key yang diberi akses bucket tertentu.
 - [ ] Penerimaan cutover Garage pada runtime API production, proxy API, database production, backup offsite dan restore production belum dilakukan; bukti live Garage menggunakan runtime tes lokal.
 
@@ -297,7 +308,7 @@
 ### Fase 0 — Persiapan cutover tanpa migrasi legacy
 
 - [ ] Pastikan bucket Garage privat, endpoint HTTPS/proxy valid, key hanya mendapat akses bucket yang diperlukan, serta backup/retensi diputuskan pada runtime target.
-- [x] Catat bukti development: versi aplikasi/RustFS, endpoint, volume legacy, jumlah replica, dan seluruh tabel pemegang key di [laporan penerimaan Compose](docs/operations/evidence/rustfs-compose-acceptance-2026-10-24.md).
+- [x] Catat bukti development: versi aplikasi/RustFS, endpoint, volume legacy, jumlah replica, dan seluruh tabel pemegang key di [laporan penerimaan Compose](../operations/evidence/rustfs-compose-acceptance-2026-10-24.md).
 - [ ] Saat rollout, catat nilai runtime production aktual untuk versi, endpoint/TLS, volume, replica, dan tabel pemegang key.
 - [ ] Buat snapshot database dan backup volume lokal sebelum cutover untuk retensi/rollback.
 - [x] Tidak menghitung/copy inventory legacy karena pemilik mengizinkan berkas lokal lama tidak tersedia setelah cutover.
@@ -324,7 +335,7 @@
 - [x] Ulangi rekonsiliasi setelah tes live API membersihkan objek; hasil tetap tanpa orphan/penghapusan dan bucket tidak berisi objek uji tersisa.
 - [x] Pisahkan key lampiran lokal non-UUID ke `unsupportedReferences`; tidak dihitung sebagai missing atau orphan RustFS.
 - [x] Tidak membuat manifest migrasi legacy pada mode ini; simpan hasil penerimaan unggahan baru sebagai baseline.
-- [x] Lakukan restore drill aplikasi development dan uji pulih object Garage dari salinan kedua pada bucket yang sama; [laporan menjelaskan batas failure-domain](docs/operations/evidence/garage-live-acceptance-2026-10-24.md). Backup offsite dan restore production tetap belum dibuktikan.
+- [x] Lakukan restore drill aplikasi development dan uji pulih object Garage dari salinan kedua pada bucket yang sama; [laporan menjelaskan batas failure-domain](../operations/evidence/garage-live-acceptance-2026-10-24.md). Backup offsite dan restore production tetap belum dibuktikan.
 - [x] Simpan tanggal penerimaan development/tes Garage, versi, pengecualian legacy, dan hasil verifikasi di laporan evidence; checksum manifest migrasi tidak berlaku karena tidak ada migrasi legacy.
 - [ ] Setelah rollout, simpan tanggal cutover production, versi aktual, pengecualian, dan hasil verifikasi runtime.
 - [ ] Hapus volume sumber hanya setelah jendela rollback berlalu dan backup terverifikasi.
@@ -367,4 +378,4 @@
 
 ---
 
-Provider S3-compatible, batas UI/API 10 MiB, API/ORM, rekonsiliasi, migrator opsional, dan tes live Garage untuk attachment serta media WhatsApp telah diverifikasi. Request live membuktikan TLS, signing SigV4, region `garage`, path-style, serta operasi bucket yang diperlukan; bukti dan batas tes tercatat di [laporan Garage](docs/operations/evidence/garage-live-acceptance-2026-10-24.md). Yang belum selesai adalah rollout API pada runtime production, uji payload 15 MiB melalui reverse proxy API production, backup database/object store ke failure-domain terpisah, restore production/offsite, monitoring/retensi, dan penutupan masa rollback. Checklist membedakan implementasi yang sudah terbukti dari gate operasional yang belum dijalankan.
+Provider S3-compatible, batas UI/API 10 MiB, API/ORM, rekonsiliasi, migrator opsional, dan tes live Garage untuk attachment serta media WhatsApp telah diverifikasi. Request live membuktikan TLS, signing SigV4, region `garage`, path-style, serta operasi bucket yang diperlukan; bukti dan batas tes tercatat di [laporan Garage](../operations/evidence/garage-live-acceptance-2026-10-24.md). Yang belum selesai adalah rollout API pada runtime production, uji payload 15 MiB melalui reverse proxy API production, backup database/object store ke failure-domain terpisah, restore production/offsite, monitoring/retensi, dan penutupan masa rollback. Checklist membedakan implementasi yang sudah terbukti dari gate operasional yang belum dijalankan.

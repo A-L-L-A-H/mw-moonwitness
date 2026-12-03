@@ -24,3 +24,5 @@ Dockerfile
 # The architecture generator owns these bytes and `bun run architecture:check:built` compares them
 # verbatim, so Prettier must not demand a different markdown layout for its output.
 docs/architecture/diagrams/**
+# Area indexes are generated verbatim by `build-index.mjs`; `docs:index:check` compares bytes.
+docs/*/INDEX.md
