@@ -33,6 +33,8 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
     'bun run format:check',
     'bun run typecheck',
     'bun run test:unit:ci',
+    'bun run docs:links',
+    'bun run readme:check',
   ]) {
     assert.ok(ci.includes(command), `CI must run ${command}`);
   }

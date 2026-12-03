@@ -7,7 +7,7 @@
 From the repository root:
 
 ```sh
-bun run install
+bun install
 bun run dev:board
 ```
 

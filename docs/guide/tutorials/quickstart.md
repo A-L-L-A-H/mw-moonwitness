@@ -13,7 +13,7 @@ commit file `.env` atau menyalin nilai environment dari deployment.
 ```bash
 cp .env.example .env
 docker compose up -d postgres
-bun run install --frozen-lockfile
+bun install --frozen-lockfile
 ```
 
 Di PowerShell, salin template dengan `Copy-Item .env.example .env`. Compose memakai port loopback

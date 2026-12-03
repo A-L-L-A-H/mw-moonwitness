@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "description": "Documents with no inbound Markdown link. The list is a ratchet: every entry is a known gap from docs/engineering/docs-system-plan.md and must be removed once the document is linked or archived. Adding an entry needs a reason.",
+  "allowed": [
+    "docs/archive/2026-12-03-transform.md",
+    "docs/design/components.md",
+    "docs/design/icons.md",
+    "docs/design/illustrations.md",
+    "docs/design/reference-mockups/README.md",
+    "docs/design/tokens.md",
+    "docs/engineering/bun-runtime-migration.md",
+    "docs/engineering/performance-baseline.md",
+    "docs/engineering/support-policy.md",
+    "docs/knowledge/narratives/INDEX.md",
+    "docs/operations/github-bootstrap.md",
+    "docs/operations/roadmap-sync.md",
+    "docs/operations/whatsapp-whatsmeow-migration-plan.md",
+    "docs/roadmap/MASTER-ROADMAP.md",
+    "docs/testing/whatsapp-verification.md",
+    "todo-minio-orm.md"
+  ]
+}

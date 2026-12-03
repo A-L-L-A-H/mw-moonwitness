@@ -4,7 +4,7 @@ Source audit refreshed on `dev` at `4f1d29eb4866c1c780aeeafa4897aa871b59c601` (2
 
 ## Workspace and public package surfaces
 
-The bun run workspace has 4 applications and 21 packages (25 workspace children; 26 projects including the root, counted from `bun run install` scope and `package.json` globs at this SHA). `bun run audit:workspace` counted 700 TypeScript/JavaScript source files, no runtime import cycles, and no workspace dependency cycles. It reports four file-level local import cycles — `packages/local-ai/src/index.ts` → `suggestion-generation.ts`, `packages/orm-knowledge/src/research-release-validation.ts` → `research-release.ts`, and two ORM `base.model.ts` edges into `environment.ts` and `model-definition.ts` — and because the runtime-cycle list is empty, all four are type-only edges; inspect them in [the refactor map](refactor-map.md).
+The workspace has 4 applications and 21 packages (25 workspace children; 26 projects including the root, counted from the `bun install` scope and `package.json` globs at this SHA). `bun run audit:workspace` counted 700 TypeScript/JavaScript source files, no runtime import cycles, and no workspace dependency cycles. It reports four file-level local import cycles — `packages/local-ai/src/index.ts` → `suggestion-generation.ts`, `packages/orm-knowledge/src/research-release-validation.ts` → `research-release.ts`, and two ORM `base.model.ts` edges into `environment.ts` and `model-definition.ts` — and because the runtime-cycle list is empty, all four are type-only edges; inspect them in [the refactor map](refactor-map.md).
 
 | Workspace                       | Kind    | Public surface / purpose                                                                                                                           |
 | ------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ The bun run workspace has 4 applications and 21 packages (25 workspace children;
 | `@moonwitness/logger`           | Package | Structured logging and secret/error redaction.                                                                                                     |
 | `@moonwitness/eslint-config`    | Package | Shared repository lint rules.                                                                                                                      |
 
-Library packages expose their root `.` entry unless noted. UI and assets have explicit stable subpath exports to support tree-shaking and prevent consumer deep imports. Exact export maps and package versions are source-derived in [generated platform reference](../guide/reference/generated-platform.md); the model and relation inventory is in [generated models](../guide/reference/generated-models.md).
+Library packages expose their root `.` entry unless noted. UI and assets have explicit stable subpath exports to support tree-shaking and prevent consumer deep imports. Exact export maps and package versions are source-derived in [generated platform reference](../guide/reference/generated/generated-platform.md); the model and relation inventory is in [generated models](../guide/reference/generated/generated-models.md).
 
 ## Domain models, menus, access and example data
 

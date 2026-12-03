@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "description": "Documentation references to package scripts that do not exist in package.json. The list is empty on purpose: every reference was corrected. Add an entry only for a command that is intentionally documented before it ships, and remove it as soon as the script lands.",
+  "allowed": []
+}

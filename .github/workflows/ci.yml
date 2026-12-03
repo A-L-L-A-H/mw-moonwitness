@@ -63,6 +63,12 @@ jobs:
           sudo bash -c 'echo "runner ALL=(ALL) NOPASSWD: /usr/bin/unshare" > /etc/sudoers.d/unshare'
       - name: Run unit tests
         run: bun run test:unit:ci
+      - name: Check documentation links and navigation
+        run: bun run docs:links
+      - name: Check generated README block
+        run: bun run readme:check
+      - name: Check documentation guardrails (orphans, scripts, budget)
+        run: bun run docs:gate
 
   # Container and dependency vulnerability scanning
   # Runs on every PR/push to dev/main, uploads full SARIF, and gates on CRITICAL only
