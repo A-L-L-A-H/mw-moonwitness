@@ -1,86 +1,67 @@
 import type { BaseModel } from './base.model.js';
 import { columnName, type Field, type FieldMap } from './model-definition.js';
 import type { Domain } from './types.js';
+import type {
+  FieldType,
+  FieldMeta,
+  ListView,
+  FormSection,
+  FormView,
+  SearchFilter,
+  SearchView,
+  ViewSpec,
+  ResolvedViews,
+} from '@moonwitness/types';
 
-/** Type names a generic UI renders; stable public contract of the metadata API. */
-export type FieldType =
-  | 'integer'
-  | 'string'
-  | 'boolean'
-  | 'selection'
-  | 'many2one'
-  | 'one2many'
-  | 'password'
-  | 'datetime';
-
-export interface FieldMeta {
-  /** Column name used in API payloads (e.g. `partner_id` for a relation). */
-  name: string;
-  type: FieldType;
-  label: string;
-  help?: string;
-  required: boolean;
-  readonly: boolean;
-  unique: boolean;
-  /** Accepted on write but never returned by the API. */
-  writeOnly?: boolean;
-  default?: string | number | boolean;
-  selection?: { value: string; label: string }[];
-  /** Target model for `many2one` and `one2many`. */
-  relation?: string;
-  /** Foreign key on target model for `one2many`. */
-  foreignKey?: string;
-  invisible?: Domain | boolean;
-  readonlyIf?: Domain;
-  requiredIf?: Domain;
-}
-
-export interface ListView {
-  columns: string[];
-  order?: string;
-}
-
-export interface FormSection {
-  title?: string;
-  fields: string[];
-}
-
-export interface FormView {
-  sections: FormSection[];
-}
-
-export interface SearchFilter {
-  label: string;
-  domain: Domain;
-}
-
-export interface SearchView {
-  /** Fields matched with `ilike` by the free-text search box. */
-  fields: string[];
-  filters: SearchFilter[];
-}
-
-export interface ViewSpec {
-  title?: string;
-  list?: Partial<ListView>;
-  form?: Partial<FormView>;
-  search?: Partial<SearchView>;
-}
+export type {
+  FieldType,
+  FieldMeta,
+  ListView,
+  FormSection,
+  FormView,
+  SearchFilter,
+  SearchView,
+  ViewSpec,
+  ResolvedViews,
+} from '@moonwitness/types';
 
 export interface ViewDefinition {
   readonly model: string;
   readonly spec: ViewSpec;
 }
 
-export interface ResolvedViews {
-  model: string;
-  title: string;
-  fields: FieldMeta[];
-  list: ListView;
-  form: FormView;
-  search: SearchView;
-  actions?: string[];
+/**
+ * ViewRegistry - can be instantiated for isolated view registries (e.g., per Environment).
+ * The static functions delegate to a default global instance for backwards compatibility.
+ */
+export class ViewRegistry {
+  private views: Map<string, ViewSpec> = new Map();
+
+  register(view: ViewDefinition): void {
+    this.views.set(view.model, view.spec);
+  }
+
+  get(modelName: string): ViewSpec | undefined {
+    return this.views.get(modelName);
+  }
+
+  has(modelName: string): boolean {
+    return this.views.has(modelName);
+  }
+
+  getAll(): Map<string, ViewSpec> {
+    return this.views;
+  }
+
+  clear(): void {
+    this.views.clear();
+  }
 }
+
+/**
+ * Default global view registry instance for backwards compatibility.
+ */
+const defaultViewRegistry = new ViewRegistry();
 
 const AUDIT_FIELDS: FieldMeta[] = [
   { name: 'id', type: 'integer', label: 'ID', required: false, readonly: true, unique: true },
@@ -121,7 +102,7 @@ function hasFields(model: typeof BaseModel): model is typeof BaseModel & { field
   return typeof (model as { fields?: unknown }).fields === 'object';
 }
 
-function describeField(key: string, field: Field): FieldMeta {
+function describeField(key: string, field: Field<unknown, unknown>): FieldMeta {
   const type: FieldType =
     field.kind === 'belongsTo'
       ? 'many2one'
@@ -141,7 +122,8 @@ function describeField(key: string, field: Field): FieldMeta {
     readonly: false,
     unique: Boolean(field.unique),
     ...(field.kind === 'password' ? { writeOnly: true } : {}),
-    ...(field.default !== undefined ? { default: field.default } : {}),
+    ...(field.default !== undefined ? { default: field.default as FieldMeta['default'] } : {}),
+    ...(field.jsonSchema ? { jsonSchema: field.jsonSchema } : {}),
     ...(field.values
       ? { selection: field.values.map((value) => ({ value, label: humanize(value) })) }
       : {}),
@@ -188,9 +170,6 @@ export function describeFields(model: typeof BaseModel): FieldMeta[] {
   return [...business, ...AUDIT_FIELDS.map((field) => ({ ...field }))];
 }
 
-/** Registry of explicit views, filled by installAddons; models without one get defaults. */
-const views = new Map<string, ViewSpec>();
-
 /** Declare list/form/search views for a model using field keys from `defineModel`. */
 export function defineView(
   model: typeof BaseModel & { fields: FieldMap },
@@ -223,13 +202,62 @@ export function defineView(
 }
 
 export function registerView(view: ViewDefinition): void {
-  views.set(view.model, view.spec);
+  defaultViewRegistry.register(view);
+}
+
+export function getView(modelName: string): ViewSpec | undefined {
+  return defaultViewRegistry.get(modelName);
+}
+
+export function hasView(modelName: string): boolean {
+  return defaultViewRegistry.has(modelName);
+}
+
+export function getAllViews(): Map<string, ViewSpec> {
+  return defaultViewRegistry.getAll();
+}
+
+export function clearViews(): void {
+  defaultViewRegistry.clear();
 }
 
 /** Merge an explicit view (if any) with sensible defaults derived from field metadata. */
 export function resolveViews(model: typeof BaseModel): ResolvedViews {
   const fields = describeFields(model);
-  const spec = views.get(model.modelName) ?? {};
+  const spec = defaultViewRegistry.get(model.modelName) ?? {};
+  const business = fields.filter((field) => !AUDIT_NAMES.has(field.name));
+  const visible = business.filter((field) => !field.writeOnly);
+  const editable = business;
+  return {
+    model: model.modelName,
+    title: spec.title ?? humanize(model.modelName.split('.').pop() ?? model.modelName),
+    fields,
+    list: {
+      columns: spec.list?.columns ?? visible.slice(0, 6).map((field) => field.name),
+      order: spec.list?.order ?? model.defaultOrder,
+    },
+    form: {
+      sections: spec.form?.sections ?? [{ fields: editable.map((field) => field.name) }],
+    },
+    search: {
+      fields:
+        spec.search?.fields ??
+        visible.filter((field) => field.type === 'string').map((field) => field.name),
+      filters: spec.search?.filters ?? [],
+    },
+    actions: [...(model.exposedActions ?? [])],
+  };
+}
+
+/**
+ * Resolve views using a specific ViewRegistry instance (for isolated environments).
+ */
+export function resolveViewsWithRegistry(
+  model: typeof BaseModel,
+  registry: ViewRegistry
+): ResolvedViews {
+  const fields = describeFields(model);
+  const spec = registry.get(model.modelName) ?? {};
   const business = fields.filter((field) => !AUDIT_NAMES.has(field.name));
   const visible = business.filter((field) => !field.writeOnly);
   const editable = business;

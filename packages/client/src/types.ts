@@ -39,7 +39,8 @@ export type FieldType =
   | 'many2one'
   | 'one2many'
   | 'password'
-  | 'datetime';
+  | 'datetime'
+  | 'json';
 
 export interface FieldMeta {
   name: string;
@@ -50,10 +51,11 @@ export interface FieldMeta {
   readonly: boolean;
   unique: boolean;
   writeOnly?: boolean;
-  default?: string | number | boolean;
+  default?: unknown;
   selection?: { value: string; label: string }[];
   relation?: string;
   foreignKey?: string;
+  jsonSchema?: Record<string, unknown>;
   invisible?: Domain | boolean;
   readonlyIf?: Domain;
   requiredIf?: Domain;

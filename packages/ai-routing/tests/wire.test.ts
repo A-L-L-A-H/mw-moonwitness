@@ -139,7 +139,7 @@ describe('credentials on the wire', () => {
       },
       { fetch: fetchImpl }
     );
-    await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'halo' })).resolves.toMatchObject({
       status: 'generated',
       text: 'ok',
     });

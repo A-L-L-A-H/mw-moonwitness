@@ -4,10 +4,22 @@ import { Registry } from './registry.js';
 import type { BaseModel } from './base.model.js';
 import { columnName, type DefinedModel, type Field, type FieldMap } from './model-definition.js';
 import { registerView, type ViewDefinition } from './view.js';
+import type {
+  AddonMenu,
+  ModelMenuInfo,
+  SeedReference,
+  FieldType,
+  FieldMeta,
+  ListView,
+  FormSection,
+  FormView,
+  SearchFilter,
+  SearchView,
+  ViewSpec,
+  ResolvedViews,
+} from '@moonwitness/types';
 
-function resolveTargetModel(
-  target: typeof BaseModel | (() => typeof BaseModel) | undefined
-): typeof BaseModel | undefined {
+function resolveTargetModel(target: unknown): typeof BaseModel | undefined {
   if (!target) return undefined;
   if (typeof target === 'function' && !('tableName' in target)) {
     return (target as () => typeof BaseModel)();
@@ -15,10 +27,87 @@ function resolveTargetModel(
   return target as typeof BaseModel;
 }
 
-type AddonModel = typeof BaseModel & { readonly fields: FieldMap };
-export interface SeedReference {
-  readonly $ref: string;
+function getValidColumns(model: AddonModel): Set<string> {
+  const columns = new Set<string>([
+    'id',
+    'active',
+    'create_date',
+    'write_date',
+    'create_uid',
+    'write_uid',
+  ]);
+  for (const [name, field] of Object.entries(model.fields)) {
+    columns.add(name);
+    columns.add(columnName(name, field));
+  }
+  return columns;
 }
+
+function validateViewFields(
+  view: ViewDefinition,
+  validColumns: Set<string>,
+  addonName: string
+): void {
+  const spec = view.spec;
+  if (spec.list?.columns) {
+    for (const column of spec.list.columns) {
+      if (!validColumns.has(column)) {
+        throw new Error(
+          `View '${view.model}' list column '${column}' is not a valid field in addon '${addonName}'`
+        );
+      }
+    }
+  }
+  if (spec.form?.sections) {
+    for (const section of spec.form.sections) {
+      for (const field of section.fields) {
+        if (!validColumns.has(field)) {
+          throw new Error(
+            `View '${view.model}' form field '${field}' is not a valid field in addon '${addonName}'`
+          );
+        }
+      }
+    }
+  }
+  if (spec.search?.fields) {
+    for (const field of spec.search.fields) {
+      if (!validColumns.has(field)) {
+        throw new Error(
+          `View '${view.model}' search field '${field}' is not a valid field in addon '${addonName}'`
+        );
+      }
+    }
+  }
+}
+
+function validateSeedRecord(record: SeedRecord, model: AddonModel, addonName: string): void {
+  // Check required fields without defaults are present
+  for (const [name, field] of Object.entries(model.fields)) {
+    if (field.required && field.default === undefined && !(name in record.values)) {
+      throw new Error(
+        `Seed '${record.id}' in addon '${addonName}' is missing required field '${name}'`
+      );
+    }
+  }
+  // Check enum values are valid
+  for (const [name, value] of Object.entries(record.values)) {
+    const field = model.fields[name];
+    if (!field) {
+      throw new Error(
+        `Seed '${record.id}' in addon '${addonName}' references unknown field '${name}'`
+      );
+    }
+    if (field.values && value !== null && value !== undefined && typeof value !== 'object') {
+      if (!field.values.includes(String(value))) {
+        throw new Error(
+          `Seed '${record.id}' in addon '${addonName}' has invalid enum value '${value}' for field '${name}'`
+        );
+      }
+    }
+  }
+}
+
+export type AddonModel = typeof BaseModel & { readonly fields: FieldMap };
 export const ref = (id: string): SeedReference => ({ $ref: id });
 type SeedValue = string | number | boolean | null | SeedReference;
 type Value<F> = F extends { kind: 'belongsTo' }
@@ -58,9 +147,23 @@ export function seed<const F extends FieldMap>(
   return { id, model, values };
 }
 
+/**
+ * Transactional upgrade hook executed when an installed addon is upgraded from
+ * a prior version.
+ *
+ * Contract:
+ * - Runs inside the single database transaction (`trx`) used by `installAddons`.
+ * - Must be idempotent so retries after partial/aborted deployments are safe.
+ * - Must not depend on other addons' upgrade hooks (each hook must be
+ *   self-contained for its own addon's tables and data).
+ */
+export type UpgradeHook = (trx: Knex.Transaction) => Promise<void>;
+
 export interface Addon {
   readonly name: string;
   readonly version: string;
+  /** Optional schema version identifier; defaults to `addon.version` when omitted. */
+  readonly schemaVersion?: string;
   readonly depends?: readonly string[];
   readonly models: readonly AddonModel[];
   readonly data?: readonly SeedRecord[];
@@ -68,23 +171,13 @@ export interface Addon {
   readonly menus?: readonly AddonMenu[];
   /** Idempotent database setup run transactionally after addon tables are synchronized. */
   readonly setup?: (transaction: Knex.Transaction) => Promise<void>;
-  /** Programmatic, transactional data/schema backfills keyed by the exact prior addon version. */
-  readonly upgrade?: Readonly<Record<string, (transaction: Knex.Transaction) => Promise<void>>>;
-}
-
-export interface AddonMenu {
-  readonly model: string;
-  readonly label?: string;
-  readonly group: string;
-  readonly sequence?: number;
-  readonly developmentOnly?: boolean;
-}
-
-export interface ModelMenuInfo {
-  label?: string;
-  group: string;
-  sequence: number;
-  developmentOnly: boolean;
+  /**
+   * Programmatic, transactional data/schema backfills keyed by the exact prior addon version.
+   *
+   * Upgrade hooks run in addon dependency order within a single transaction,
+   * must be idempotent, and must not depend on other addons' upgrade hooks.
+   */
+  readonly upgrade?: Readonly<Record<string, UpgradeHook>>;
 }
 
 const modelMenus = new Map<string, ModelMenuInfo>();
@@ -103,6 +196,11 @@ export function defineAddon(addon: Addon): Readonly<Addon> {
     throw new Error(`Addon '${addon.name}' must use a semantic version (major.minor.patch)`);
   }
   const models = new Set(addon.models.map((model) => model.modelName));
+  // Validate views reference models in this addon
+  for (const view of addon.views ?? []) {
+    if (!models.has(view.model))
+      throw new Error(`View model '${view.model}' is not in addon '${addon.name}'`);
+  }
   const menuModels = new Set<string>();
   for (const menu of addon.menus ?? []) {
     if (!models.has(menu.model))
@@ -112,7 +210,10 @@ export function defineAddon(addon: Addon): Readonly<Addon> {
     if (!menu.group.trim()) throw new Error(`Menu group is required for '${menu.model}'`);
     menuModels.add(menu.model);
   }
-  return Object.freeze(addon);
+  return Object.freeze({
+    ...addon,
+    schemaVersion: addon.schemaVersion ?? addon.version,
+  });
 }
 
 interface InstalledAddon {
@@ -159,21 +260,27 @@ function sort<T>(
 function addField(
   table: Knex.CreateTableBuilder,
   name: string,
-  field: Field,
+  field: Field<unknown, unknown>,
   includeForeignKey = true
 ) {
   const column = columnName(name, field);
   const builder =
     field.kind === 'integer' || field.kind === 'belongsTo'
       ? table.integer(column)
-      : field.kind === 'text'
+      : field.kind === 'text' || field.kind === 'json'
         ? table.text(column)
         : field.kind === 'boolean'
           ? table.boolean(column)
           : table.string(column, 255);
   if (field.required || field.default !== undefined) builder.notNullable();
   else builder.nullable();
-  if (field.default !== undefined) builder.defaultTo(field.default);
+  if (field.default !== undefined) {
+    builder.defaultTo(
+      field.kind === 'json' && typeof field.default !== 'string'
+        ? JSON.stringify(field.default)
+        : (field.default as string | number | boolean)
+    );
+  }
   if (field.unique) builder.unique();
   if (field.values) builder.checkIn([...field.values]);
   const targetModel = resolveTargetModel(field.target);
@@ -398,6 +505,20 @@ export async function installAddons(db: Knex, addons: readonly Addon[]): Promise
     if (!models.includes(record.model))
       throw new Error(`Seed model not installed: ${record.model.modelName}`);
   }
+  const modelMap = new Map(models.map((model) => [model.modelName, model]));
+  for (const addon of ordered) {
+    for (const view of addon.views ?? []) {
+      const model = modelMap.get(view.model);
+      if (!model) throw new Error(`View model not installed: ${view.model}`);
+      const validColumns = getValidColumns(model);
+      validateViewFields(view, validColumns, addon.name);
+    }
+    for (const record of addon.data ?? []) {
+      const model = modelMap.get(record.model.modelName);
+      if (!model) throw new Error(`Seed model not installed: ${record.model.modelName}`);
+      validateSeedRecord(record, model, addon.name);
+    }
+  }
   await db.transaction(async (trx) => {
     // API and worker replicas can start together during a rolling deployment.
     // Serialize schema/seed installation per database before inspecting tables.
@@ -444,8 +565,6 @@ export async function installAddons(db: Knex, addons: readonly Addon[]): Promise
   }
   for (const addon of ordered) {
     for (const view of addon.views ?? []) {
-      if (!models.some((model) => model.modelName === view.model))
-        throw new Error(`View model not installed: ${view.model}`);
       registerView(view);
     }
   }

@@ -15,11 +15,13 @@ import { Sequence } from './models/sequence.js';
 import { AccessGroup, GroupMembership, ModelAccess } from './models/access-group.js';
 import { CompanyMembership } from './models/company-membership.js';
 import { data } from './data.js';
+import { setupBaseAddon } from './setup.js';
 import { views } from './views.js';
 
 export const manifest = defineAddon({
   name: 'base',
-  version: '1.0.0',
+  version: '1.1.0',
+  setup: setupBaseAddon,
   models: [
     Country,
     CountryState,

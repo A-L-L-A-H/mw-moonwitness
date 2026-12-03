@@ -40,8 +40,7 @@ const ormPlugin: FastifyPluginAsync<{ db: Knex }> = async (fastify, options) => 
     const activeTest = request.headers['x-active-test'] !== 'false';
 
     request.env = new Environment({
-      lang,
-      activeTest,
+      context: { lang, activeTest },
     });
   });
 

@@ -78,7 +78,7 @@ UI Bible tunggal tetap `packages/ui/README.md`. `packages/ui/TOKENS.md` menjadi 
 - [x] Tambahkan checklist review visual terhadap mockup.
 - [x] Tautkan `todo-ui.md` dari dokumen transformasi lama tanpa menyalin isi checklist.
 
-Bukti Bible: `packages/ui/README.md`, token/kontras: `packages/ui/TOKENS.md`; sumber roadmap lama: `docs/transform.md`.
+Bukti Bible: `packages/ui/README.md`, token/kontras: `packages/ui/TOKENS.md`; sumber roadmap lama: `docs/archive/2026-12-03-transform.md`.
 
 **Syarat selesai:** Bible tidak lagi mengunci crescent lama dan mencakup aturan yang dibutuhkan implementer.
 

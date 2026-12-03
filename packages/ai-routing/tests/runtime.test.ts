@@ -101,9 +101,11 @@ describe('routed runtime', () => {
     });
     const runtime = createRoutedRuntime(config(), { fetch: fetchImpl });
 
-    await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'halo' })).resolves.toMatchObject({
       status: 'generated',
       text: 'dari secondary',
+      providerId: 'secondary',
+      requestDigest: promptDigest('halo'),
     });
     expect(calls.map((call) => call.port)).toEqual(['9101', '9102']);
     expect(calls[0]?.body).toEqual({ prompt: 'halo' });
@@ -180,7 +182,7 @@ describe('routed runtime', () => {
       { fetch: fetchImpl }
     );
 
-    await expect(runtime.generate({ prompt: 'satu' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'satu' })).resolves.toMatchObject({
       status: 'generated',
       text: 'ok',
     });
@@ -202,7 +204,7 @@ describe('routed runtime', () => {
         fetch: recordFetch(handlers).fetchImpl,
       }
     );
-    await expect(cheapest.generate({ prompt: 'halo' })).resolves.toEqual({
+    await expect(cheapest.generate({ prompt: 'halo' })).resolves.toMatchObject({
       status: 'generated',
       text: 'cheap',
     });
@@ -305,7 +307,7 @@ describe('routed runtime', () => {
       { fetch: fetchImpl }
     );
 
-    await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'halo' })).resolves.toMatchObject({
       status: 'generated',
       text: 'paid answer',
     });
@@ -349,7 +351,7 @@ describe('routed runtime', () => {
       }),
       { fetch: fetchImpl }
     );
-    await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'halo' })).resolves.toMatchObject({
       status: 'generated',
       text: 'ok',
     });

@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "vitest run"
+    "test": "tsc -p tsconfig.check.json && vitest run"
   },
   "dependencies": {
     "@moonwitness/types": "workspace:*",
@@ -21,7 +21,14 @@
     "objection": "^3.1.5"
   },
   "devDependencies": {
+    "@moonwitness/orm-base": "workspace:*",
+    "@moonwitness/orm-project": "workspace:*",
+    "@moonwitness/orm-workflow": "workspace:*",
+    "@moonwitness/orm-integration": "workspace:*",
+    "@moonwitness/jobs": "workspace:*",
+    "@moonwitness/orm-notification": "workspace:*",
     "@vitest/coverage-v8": "5.0.3",
+    "better-sqlite3": "^13.0.3",
     "typescript": "~5.7.3",
     "vitest": "^5.0.3"
   }

@@ -124,10 +124,10 @@ describe('declarative addons', () => {
       .findOne({ name: 'MoonWitness' })
       .withGraphFetched('[country, currency, language]');
     expect(company?.timezone).toBe('UTC');
-    expect(company?.country?.code).toBe('US');
+    expect((company?.country as { code?: string } | undefined)?.code).toBe('US');
     expect(await Country.query().findOne({ code: 'ID' })).toMatchObject({ name: 'Indonesia' });
-    expect(company?.currency?.code).toBe('USD');
-    expect(company?.language?.code).toBe('en-US');
+    expect((company?.currency as { code?: string } | undefined)?.code).toBe('USD');
+    expect((company?.language as { code?: string } | undefined)?.code).toBe('en-US');
     expect(admin?.active).toBe(true);
     expect((await Company.query().findOne({ name: 'MoonWitness' }))?.email).toBe(
       'company@moonwitness.local'
@@ -398,7 +398,7 @@ describe('declarative addons', () => {
         models: [Country, Currency, Language, Company, LegacyPartner, User],
         menus: manifest.menus?.filter((menu) => legacyModels.has(menu.model)),
         views: manifest.views?.filter((view) =>
-          [Country, Currency, Language, Company, Partner, User].some(
+          [Country, Currency, Language, Company, User].some(
             (model) => model.modelName === view.model
           )
         ),
@@ -573,7 +573,9 @@ describe('declarative addons', () => {
 
   it('records audit dates and actor IDs on inserts and updates', async () => {
     await installAddons(db, [manifest]);
-    const actor = new Environment({ userId: 42 }).get<typeof Partner>(Partner.modelName);
+    const actor = new Environment({ context: { userId: 42 } }).get<typeof Partner>(
+      Partner.modelName
+    );
     const partner = await actor.query().insertAndFetch({ name: 'Audited Partner' });
     expect(Date.parse(partner.create_date ?? '')).not.toBeNaN();
     expect(Date.parse(partner.write_date ?? '')).not.toBeNaN();
@@ -592,7 +594,9 @@ describe('declarative addons', () => {
 
   it('keeps audit records append-only through direct ORM updates and deletes', async () => {
     await installAddons(db, [manifest]);
-    const audit = new Environment({ userId: 42 }).get<typeof AuditLog>(AuditLog.modelName);
+    const audit = new Environment({ context: { userId: 42 } }).get<typeof AuditLog>(
+      AuditLog.modelName
+    );
     const event = await audit.query().insertAndFetch({
       model: 'base.partner',
       record_id: 1,

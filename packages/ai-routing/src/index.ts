@@ -18,6 +18,8 @@ export {
   type RoutedRequest,
   type RoutedResult,
   type RoutedRuntime,
+  type StreamEvent,
+  type StreamUsage,
   type RoutingStrategy,
   type UnavailableReason,
   type WireDialect,
@@ -37,8 +39,17 @@ export {
   dialectRequestUrl,
   type DialectName,
   type ExtractedText,
+  type ProviderUsage,
   type RequestPayload,
 } from './wire.js';
+export {
+  encodeSseDone,
+  encodeSseFrame,
+  parseSseChunk,
+  SSE_DONE,
+  type ParsedChunk,
+  type SseFrame,
+} from './stream.js';
 export { createBreaker, createLedger, type Breaker, type Ledger } from './ledger.js';
 export { promptDigest } from './digest.js';
 export {

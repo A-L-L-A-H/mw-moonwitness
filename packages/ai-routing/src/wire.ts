@@ -40,7 +40,7 @@ export interface RequestPayload {
 export function dialectRequest(
   dialect: DialectName,
   request: { readonly prompt: string; readonly model?: string; readonly apiKey?: string },
-  options: { readonly maxTokens?: number }
+  options: { readonly maxTokens?: number; readonly stream?: boolean }
 ): RequestPayload {
   const headers: Record<string, string> = {
     accept: 'application/json',
@@ -53,9 +53,9 @@ export function dialectRequest(
   if (dialect === 'openai') {
     const body: Record<string, unknown> = {
       messages: [{ role: 'user', content: request.prompt }],
-      // Streaming is not implemented end to end, so ask for the non-streaming shape rather than
-      // silently receiving a stream this client cannot parse.
-      stream: false,
+      // Default stays false: existing callers must keep receiving a JSON body until a route
+      // explicitly opts into SSE. An opt-in flag cannot break a caller that never sets it.
+      stream: options.stream === true,
     };
     if (request.model !== undefined && request.model.length > 0) body.model = request.model;
     if (options.maxTokens !== undefined) body.max_tokens = options.maxTokens;
@@ -67,12 +67,47 @@ export function dialectRequest(
   return { body, headers };
 }
 
-export type ExtractedText = { readonly text: string } | { readonly error: string };
+/**
+ * Token counts reported by a provider, copied through verbatim.
+ *
+ * They are optional: a provider that omits `usage` must not make the request fail, and a missing
+ * count must stay missing all the way to the ledger. Reporting zero for an unknown count would
+ * make "not measured" indistinguishable from "measured none", which is exactly the mistake that
+ * makes a bill impossible to defend.
+ */
+export interface ProviderUsage {
+  readonly prompt_tokens?: number;
+  readonly completion_tokens?: number;
+  readonly total_tokens?: number;
+}
 
-function bounded(text: string): ExtractedText {
+export type ExtractedText =
+  | { readonly text: string; readonly usage?: ProviderUsage }
+  | { readonly error: string };
+
+function bounded(text: string, usage?: ProviderUsage): ExtractedText {
   if (text.length === 0) return { error: 'provider returned empty text' };
   if (text.length > MAX_RESPONSE_LENGTH) return { error: 'provider response exceeded the limit' };
-  return { text };
+  return usage === undefined ? { text } : { text, usage };
+}
+
+/** Reads the `usage` block without trusting its values to be numbers. */
+function readUsage(value: unknown): ProviderUsage | undefined {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+  const record = value as Record<string, unknown>;
+  const count = (key: string): number | undefined =>
+    typeof record[key] === 'number' && Number.isFinite(record[key]) && (record[key] as number) >= 0
+      ? (record[key] as number)
+      : undefined;
+  const prompt = count('prompt_tokens');
+  const completion = count('completion_tokens');
+  const total = count('total_tokens') ?? (prompt !== undefined && completion !== undefined ? prompt + completion : undefined);
+  if (prompt === undefined && completion === undefined && total === undefined) return undefined;
+  return {
+    ...(prompt === undefined ? {} : { prompt_tokens: prompt }),
+    ...(completion === undefined ? {} : { completion_tokens: completion }),
+    ...(total === undefined ? {} : { total_tokens: total }),
+  };
 }
 
 /**
@@ -103,12 +138,12 @@ export function dialectExtract(dialect: DialectName, body: unknown): ExtractedTe
     }
     const content = (message as Record<string, unknown>).content;
     if (typeof content !== 'string') return { error: 'provider response content is not text' };
-    return bounded(content);
+    return bounded(content, readUsage(record.usage));
   }
 
   const text = record.text;
   if (typeof text !== 'string') return { error: 'provider response has no text' };
-  return bounded(text);
+  return bounded(text, readUsage(record.usage));
 }
 
 /** Never logs the value: only whether a key is present. Used in error messages and reviews. */

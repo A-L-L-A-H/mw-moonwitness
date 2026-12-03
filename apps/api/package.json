@@ -21,8 +21,7 @@
     "start:built": "bun dist/server.js",
     "test": "vitest run",
     "test:postgres": "vitest run",
-    "typecheck:integration": "tsc --noEmit -p tsconfig.integration.json",
-    "ai:import-providers": "bun src/commands/import-ai-providers.ts"
+    "typecheck:integration": "tsc --noEmit -p tsconfig.integration.json"
   },
   "keywords": [
     "fastify",
@@ -50,8 +49,10 @@
     "@moonwitness/logger": "workspace:*",
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-ai-routing": "workspace:*",
+    "@moonwitness/orm-ai-gateway": "workspace:*",
     "@moonwitness/orm-ai-usage": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
+    "@moonwitness/orm-project": "workspace:*",
     "@moonwitness/orm-integration": "workspace:*",
     "@moonwitness/orm-knowledge": "workspace:*",
     "@moonwitness/orm-notification": "workspace:*",

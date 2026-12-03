@@ -28,7 +28,14 @@ import { conceptProfileRoutes } from './routes/concept-profile.routes.js';
 import { storyWorkbenchRoutes } from './routes/story-workbench.routes.js';
 import { localRetrievalRoutes } from './routes/local-retrieval.routes.js';
 import { localAiSuggestionRoutes } from './routes/local-ai-suggestion.routes.js';
+import { aiGatewayKeyRoutes } from './routes/ai-gateway-key.routes.js';
 import { aiProviderRoutes } from './routes/ai-provider.routes.js';
+import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
+import { gatewayCostsRoutes } from './routes/gateway-costs.routes.js';
+import { aiUsageExportRoutes } from './routes/ai-usage-export.routes.js';
+import { gatewayChatRoutes } from './routes/gateway-chat.routes.js';
+import { gatewayModelsRoutes } from './routes/gateway-models.routes.js';
+import { gatewayUsageRoutes } from './routes/gateway-usage.routes.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
 import { readAiRoutingConfig } from './config/ai-routing.js';
@@ -357,6 +364,17 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     egress: routedAiConfig.egress,
     allowedHosts: routedAiConfig.allowedHosts,
   });
+  await app.register(aiProviderHealthRoutes);
+  await app.register(aiGatewayKeyRoutes);
+
+  // Public gateway surface. These routes use `mw_live_` keys, not JWTs; auth.plugin.ts lets the
+  // three /v1 paths through its global guard so the gateway key plugin can make that decision.
+  // Registering them here is what makes the gateway reachable outside the isolated route tests.
+  await app.register(gatewayModelsRoutes);
+  await app.register(gatewayChatRoutes, { config: routedAiConfig });
+  await app.register(gatewayUsageRoutes);
+  await app.register(aiUsageExportRoutes);
+  await app.register(gatewayCostsRoutes);
 
   return app;
 }

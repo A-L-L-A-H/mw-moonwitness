@@ -4,10 +4,6 @@ dist
 .env.*
 !.env.example
 !.env.production.example
-# Local Magpie migration data. Generated from the user's own config and never committed:
-# even without key values, it is their account inventory, not repository content.
-.env.ai.local
-config/ai-providers.local.json
 services/
 backups/
 storage/attachments/
@@ -17,6 +13,9 @@ tmp-test-logs/
 roadmap-issue-plan.json
 .roadmap-lifecycle-snapshot.json
 .roadmap-issue-audit.json
+# Plan-TaskOS machine state: the SQLite brain and local leases are not source.
+.plan/.brain/
+.plan/*/.leases.local.json
 test-results/
 coverage/
 .codex-worktrees/

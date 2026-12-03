@@ -98,6 +98,69 @@ test('deleting documentation alone does not require approval', () => {
   assert.deepEqual(result.reasons, []);
 });
 
+test('agent instructions and skills require release-surface approval for additions, changes, and deletions', () => {
+  const paths = [
+    'AGENTS.md',
+    'apps/board/AGENTS.md',
+    'apps/board/CLAUDE.md',
+    'GEMINI.md',
+    '.cursorrules',
+    'apps/board/.cursorrules',
+    '.cursor/rules/review.mdc',
+    'apps/board/.cursor/rules/nested/review.mdc',
+    '.claude/skills/review/SKILL.md',
+    'apps/board/.claude/skills/review/check.sh',
+    '.agents/skills/review/SKILL.md',
+    '.github/copilot-instructions.md',
+    '.github/instructions/ui.instructions.md',
+    '.github/agents/reviewer.agent.md',
+    '.github/skills/review/check.mjs',
+    '.github/prompts/review.prompt.md',
+    'docs/agents/knowledge.md',
+    'docs/roadmap/EXECUTION.md',
+    'scripts/tests/AGENTS.md',
+  ];
+
+  for (const filePath of paths) {
+    for (const status of ['A', 'M', 'D']) {
+      const result = classifyPromotionRisk({
+        commits: [commit('c8', 'docs: update agent guidance')],
+        changes: [{ status, path: filePath }],
+      });
+
+      assert.equal(result.requiresApproval, true, `${status} ${filePath}`);
+      assert.equal(result.riskTier, 'release-surface', `${status} ${filePath}`);
+      assert.ok(result.reasons.includes(`sensitive-path:${filePath}`), `${status} ${filePath}`);
+    }
+  }
+});
+
+test('ordinary documentation near agent policy paths remains exempt', () => {
+  for (const filePath of [
+    'docs/agents-notes.md',
+    'docs/roadmap/EXECUTION-BACKLOG.md',
+    'docs/roadmap/evidence/AGENTS.md.backup',
+  ]) {
+    const result = classifyPromotionRisk({
+      commits: [commit('c9', 'docs: update notes')],
+      changes: [{ status: 'M', path: filePath }],
+    });
+
+    assert.equal(result.requiresApproval, false, filePath);
+    assert.deepEqual(result.reasons, [], filePath);
+  }
+});
+
+test('agent instruction path matching normalizes Windows separators', () => {
+  const result = classifyPromotionRisk({
+    commits: [commit('c10', 'docs: update agent guidance')],
+    changes: [{ status: 'M', path: 'docs\\agents\\knowledge.md' }],
+  });
+
+  assert.equal(result.riskTier, 'release-surface');
+  assert.ok(result.reasons.includes('sensitive-path:docs/agents/knowledge.md'));
+});
+
 test('API routes, add-on manifests, and operational scripts require a CODEOWNER', () => {
   for (const change of [
     { status: 'M', path: 'apps/api/src/routes/partner.routes.ts' },
@@ -160,6 +223,31 @@ test('a rename out of a sensitive path is still a sensitive promotion', () => {
 
   assert.equal(result.requiresApproval, true);
   assert.equal(result.riskTier, 'runtime-data');
+  assert.ok(result.reasons.includes('sensitive-path:packages/auth/src/generated.ts'));
+});
+
+test('renaming agent instructions preserves the highest tier and the matched path', () => {
+  for (const change of [
+    { status: 'R', previousPath: 'docs/agents/knowledge.md', path: 'docs/archive/knowledge.md' },
+    { status: 'R', previousPath: 'docs/notes.md', path: 'docs/agents/knowledge.md' },
+    { status: 'R', previousPath: 'AGENTS.md', path: 'packages/auth/src/guidance.ts' },
+  ]) {
+    const result = classifyPromotionRisk({
+      commits: [commit('f8', 'refactor: move agent guidance')],
+      changes: [change],
+    });
+
+    assert.equal(result.requiresApproval, true);
+    assert.equal(result.riskTier, 'release-surface');
+    assert.ok(
+      result.reasons.includes(
+        `sensitive-path:${change.previousPath === 'docs/notes.md' ? change.path : change.previousPath}`
+      )
+    );
+    if (change.path.startsWith('packages/auth/')) {
+      assert.ok(result.reasons.includes(`sensitive-path:${change.path}`));
+    }
+  }
 });
 
 test('invalid source commit messages fail closed', () => {
