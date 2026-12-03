@@ -31,8 +31,8 @@ test('lands in the guide and renders responsive navigation and document content'
   page,
 }) => {
   await page.goto('');
-  await expect(page).toHaveURL(new RegExp(`${portalPath('guide/tutorials/quickstart')}$`, 'u'));
-  await expect(page.getByRole('heading', { name: 'Quickstart lingkungan lokal' })).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${portalPath('guide/index')}$`, 'u'));
+  await expect(page.getByRole('heading', { name: 'Panduan MoonWitness' })).toBeVisible();
   await expect(page.getByLabel('Versi dokumentasi')).toContainText(/(?:Preview|Stable|Next)/u);
   await expect(page.getByLabel('Versi dokumentasi')).toContainText('1.0.0-rc.1');
   await expect(page.getByRole('navigation', { name: 'Mulai' })).toContainText('Arsitektur');
@@ -168,6 +168,6 @@ test('nested page reload and branded not-found route work under the repository b
   await expect(page.getByRole('heading', { name: 'Halaman ini tidak ditemukan.' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Buka panduan awal/u })).toHaveAttribute(
     'href',
-    new RegExp(`${portalPath('guide/tutorials/quickstart')}`, 'u')
+    new RegExp(`${portalPath('guide/index')}`, 'u')
   );
 });
