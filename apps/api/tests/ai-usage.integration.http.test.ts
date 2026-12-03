@@ -2,6 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { installAddons } from '@moonwitness/orm';
 import { manifest as baseManifest } from '@moonwitness/orm-base';
 import { manifest as aiRoutingManifest } from '@moonwitness/orm-ai-routing';
+import { manifest as aiGatewayManifest } from '@moonwitness/orm-ai-gateway';
 import { manifest as aiUsageManifest } from '@moonwitness/orm-ai-usage';
 import { promptDigest } from '@moonwitness/ai-routing';
 import { createUsageRecorder } from '@moonwitness/orm-ai-usage';
@@ -71,7 +72,7 @@ describe('routed prompts leave an append-only usage ledger', () => {
       connection: { filename: ':memory:' },
       useNullAsDefault: true,
     });
-    await installAddons(db, [baseManifest, aiRoutingManifest, aiUsageManifest]);
+    await installAddons(db, [baseManifest, aiRoutingManifest, aiGatewayManifest, aiUsageManifest]);
     await db('ai_providers').insert({
       code: 'local_one',
       label: 'Local',
@@ -113,7 +114,7 @@ describe('routed prompts leave an append-only usage ledger', () => {
 
   it('records one row with the provider, model, cost and digest of the served prompt', async () => {
     const result = await app.ai.generateForCompany(1, { prompt: 'halo dari katalog' });
-    expect(result).toEqual({ status: 'generated', text: 'jawaban nyata' });
+    expect(result).toMatchObject({ status: 'generated', text: 'jawaban nyata' });
 
     for (const recorder of recorders) await recorder.flush();
     const rows = await db('ai_usage_events').select();

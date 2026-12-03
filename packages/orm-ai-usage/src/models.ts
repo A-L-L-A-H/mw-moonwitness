@@ -1,4 +1,5 @@
 import { defineModel, fields } from '@moonwitness/orm';
+import { AiApiKey } from '@moonwitness/orm-ai-gateway';
 import { Company } from '@moonwitness/orm-base';
 
 /**
@@ -28,6 +29,7 @@ export const AiUsageEvent = defineModel('ai.usage_event', {
         'invalid_response',
         'budget_exhausted',
         'breaker_open',
+        'pricing_unavailable',
       ],
       { required: true, label: 'Outcome' }
     ),
@@ -35,6 +37,13 @@ export const AiUsageEvent = defineModel('ai.usage_event', {
     // Integer units, not a floating-point amount: money that cannot be rounded identically on
     // two machines is not an amount an operator can reconcile.
     cost_unit: fields.integer({ required: true, default: 0, label: 'Cost unit' }),
+    // Gateway billing columns intentionally remain nullable: legacy/local AI events do not have a
+    // gateway request id, key, or token count. The key foreign key preserves tenant-safe attribution.
+    api_key: fields.belongsTo(AiApiKey, { label: 'API key' }),
+    request_id: fields.string({ label: 'Request ID' }),
+    prompt_tokens: fields.integer({ label: 'Prompt tokens' }),
+    completion_tokens: fields.integer({ label: 'Completion tokens' }),
+    cost_micros: fields.integer({ required: true, default: 0, label: 'Cost (micros)' }),
     // SHA-256 of the prompt, never the prompt and never an HMAC: there is no key here that would
     // survive a database export, so pretending to have a secret MAC would be misleading.
     request_digest: fields.string({ pattern: '^[a-f0-9]{64}$', hidden: true }),

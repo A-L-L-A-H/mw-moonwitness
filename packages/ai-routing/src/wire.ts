@@ -1,4 +1,4 @@
-import { MAX_RESPONSE_LENGTH, type WireDialect } from './types.js';
+import { MAX_RESPONSE_LENGTH, type StreamUsage, type WireDialect } from './types.js';
 
 /**
  * Where a provider's chat completion lives, and how the response is read back.
@@ -37,10 +37,19 @@ export interface RequestPayload {
  * The API key is placed on this object rather than passed separately so it cannot be
  * forgotten by a caller, and so the caller never needs to know the header name.
  */
+export interface DialectRequestOptions {
+  readonly maxTokens?: number;
+  /**
+   * Ask the provider for a token stream. Only the `openai` dialect has a stream contract; the
+   * `moonwitness` dialect answers with one JSON body either way, so it never receives the flag.
+   */
+  readonly stream?: boolean;
+}
+
 export function dialectRequest(
   dialect: DialectName,
   request: { readonly prompt: string; readonly model?: string; readonly apiKey?: string },
-  options: { readonly maxTokens?: number }
+  options: DialectRequestOptions
 ): RequestPayload {
   const headers: Record<string, string> = {
     accept: 'application/json',
@@ -51,12 +60,16 @@ export function dialectRequest(
   }
 
   if (dialect === 'openai') {
+    const streaming = options.stream === true;
     const body: Record<string, unknown> = {
       messages: [{ role: 'user', content: request.prompt }],
-      // Streaming is not implemented end to end, so ask for the non-streaming shape rather than
-      // silently receiving a stream this client cannot parse.
-      stream: false,
+      stream: streaming,
     };
+    if (streaming) {
+      // Without this, OpenAI-compatible providers omit the usage block from a stream and the
+      // gateway would bill every streamed completion at zero.
+      body.stream_options = { include_usage: true };
+    }
     if (request.model !== undefined && request.model.length > 0) body.model = request.model;
     if (options.maxTokens !== undefined) body.max_tokens = options.maxTokens;
     return { body, headers };
@@ -67,7 +80,27 @@ export function dialectRequest(
   return { body, headers };
 }
 
-export type ExtractedText = { readonly text: string } | { readonly error: string };
+export type ExtractedText =
+  { readonly text: string; readonly usage?: StreamUsage } | { readonly error: string };
+
+/** Reads a provider `usage` block, tolerating the missing and malformed forms seen in practice. */
+export function extractUsage(value: unknown): StreamUsage | undefined {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+  const record = value as Record<string, unknown>;
+  const read = (key: string): number | undefined => {
+    const entry = record[key];
+    return typeof entry === 'number' && Number.isInteger(entry) && entry >= 0 ? entry : undefined;
+  };
+  const prompt = read('prompt_tokens');
+  const completion = read('completion_tokens');
+  const total = read('total_tokens');
+  if (prompt === undefined && completion === undefined && total === undefined) return undefined;
+  return {
+    ...(prompt === undefined ? {} : { prompt_tokens: prompt }),
+    ...(completion === undefined ? {} : { completion_tokens: completion }),
+    ...(total === undefined ? {} : { total_tokens: total }),
+  };
+}
 
 function bounded(text: string): ExtractedText {
   if (text.length === 0) return { error: 'provider returned empty text' };
@@ -103,12 +136,22 @@ export function dialectExtract(dialect: DialectName, body: unknown): ExtractedTe
     }
     const content = (message as Record<string, unknown>).content;
     if (typeof content !== 'string') return { error: 'provider response content is not text' };
-    return bounded(content);
+    const boundedResult = bounded(content);
+    if ('text' in boundedResult) {
+      const usage = extractUsage(record.usage);
+      return usage === undefined ? boundedResult : { text: boundedResult.text, usage };
+    }
+    return boundedResult;
   }
 
   const text = record.text;
   if (typeof text !== 'string') return { error: 'provider response has no text' };
-  return bounded(text);
+  const boundedResult = bounded(text);
+  if ('text' in boundedResult) {
+    const usage = extractUsage(record.usage);
+    return usage === undefined ? boundedResult : { text: boundedResult.text, usage };
+  }
+  return boundedResult;
 }
 
 /** Never logs the value: only whether a key is present. Used in error messages and reviews. */

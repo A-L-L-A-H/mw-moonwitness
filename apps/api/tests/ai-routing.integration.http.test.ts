@@ -179,7 +179,7 @@ describe('a catalog row reaches a real provider over a real socket', () => {
   it('sends a prompt from a SQL row to the provider and returns its text', async () => {
     await seedRow({ code: 'integration_one', secret_ref: 'MW_AI_SECRET_TEST_ACCOUNT' });
 
-    await expect(app.ai.generate({ prompt: 'halo dari katalog' })).resolves.toEqual({
+    await expect(app.ai.generate({ prompt: 'halo dari katalog' })).resolves.toMatchObject({
       status: 'generated',
       text: 'test-model:halo dari katalog:Bearer sk-integration',
     });

@@ -1,4 +1,6 @@
 import type { Knex } from 'knex';
+import { cronMetrics, jobMetrics, outboxMetrics } from '@moonwitness/jobs';
+import { workflowTransitionMetrics } from '@moonwitness/orm-workflow';
 
 export interface HttpMetric {
   count: number;
@@ -12,11 +14,183 @@ type WhatsAppMetricRow = {
   oldest?: string | null;
 };
 
+type JobDatabaseMetricRow = Record<string, unknown> & {
+  handler?: string;
+  code?: string;
+  event_type?: string;
+  resource_model?: string;
+  total?: string | number;
+  oldest?: string | null;
+};
+
+type DurationMetricRow = { count: number; seconds: number };
+
 const httpMetrics = new Map<string, HttpMetric>();
 const gatewayMetrics = new Map<string, HttpMetric>();
 const pollMetrics = new Map<string, HttpMetric>();
 const mediaMetrics = new Map<string, { transfers: number; bytes: number }>();
 let gatewayRequestsInFlight = 0;
+
+export async function readJobDatabaseMetrics(db: Knex): Promise<string[]> {
+  try {
+    const lines: string[] = [];
+    // Job queue gauges
+    const queued = await db<JobDatabaseMetricRow>('jobs')
+      .where({ status: 'queued' })
+      .select('handler')
+      .count({ total: 'id' })
+      .groupBy('handler');
+    const running = await db<JobDatabaseMetricRow>('jobs')
+      .where({ status: 'running' })
+      .select('handler')
+      .count({ total: 'id' })
+      .groupBy('handler');
+    const dead = await db<JobDatabaseMetricRow>('jobs')
+      .where({ status: 'dead' })
+      .select('handler')
+      .count({ total: 'id' })
+      .groupBy('handler');
+    lines.push(
+      '# HELP moonwitness_jobs_queued_total Number of queued jobs by handler.',
+      '# TYPE moonwitness_jobs_queued_total gauge'
+    );
+    for (const row of queued) {
+      lines.push(
+        `moonwitness_jobs_queued_total{handler="${escapeLabel(String(row.handler))}"} ${Number(row.total)}`
+      );
+    }
+    lines.push(
+      '# HELP moonwitness_jobs_running_total Number of running jobs by handler.',
+      '# TYPE moonwitness_jobs_running_total gauge'
+    );
+    for (const row of running) {
+      lines.push(
+        `moonwitness_jobs_running_total{handler="${escapeLabel(String(row.handler))}"} ${Number(row.total)}`
+      );
+    }
+    lines.push(
+      '# HELP moonwitness_jobs_dead_total Number of dead jobs by handler.',
+      '# TYPE moonwitness_jobs_dead_total gauge'
+    );
+    for (const row of dead) {
+      lines.push(
+        `moonwitness_jobs_dead_total{handler="${escapeLabel(String(row.handler))}"} ${Number(row.total)}`
+      );
+    }
+    // Cron gauges
+    const due = await db<JobDatabaseMetricRow>('crons')
+      .where({ enabled: true, active: true })
+      .where('next_run_at', '<=', new Date().toISOString())
+      .select('code')
+      .count({ total: 'id' })
+      .groupBy('code');
+    const enabled = await db<JobDatabaseMetricRow>('crons')
+      .where({ enabled: true, active: true })
+      .select('code')
+      .count({ total: 'id' })
+      .groupBy('code');
+    lines.push(
+      '# HELP moonwitness_crons_due_total Number of due crons by definition.',
+      '# TYPE moonwitness_crons_due_total gauge'
+    );
+    for (const row of due) {
+      lines.push(
+        `moonwitness_crons_due_total{code="${escapeLabel(String(row.code))}"} ${Number(row.total)}`
+      );
+    }
+    lines.push(
+      '# HELP moonwitness_crons_enabled_total Number of enabled crons by definition.',
+      '# TYPE moonwitness_crons_enabled_total gauge'
+    );
+    for (const row of enabled) {
+      lines.push(
+        `moonwitness_crons_enabled_total{code="${escapeLabel(String(row.code))}"} ${Number(row.total)}`
+      );
+    }
+    // Outbox gauges
+    const pending = await db<JobDatabaseMetricRow>('outbox_events')
+      .whereIn('status', ['pending', 'processing'])
+      .select('event_type')
+      .count({ total: 'id' })
+      .groupBy('event_type');
+    const deadOutbox = await db<JobDatabaseMetricRow>('outbox_events')
+      .where({ status: 'dead' })
+      .select('event_type')
+      .count({ total: 'id' })
+      .groupBy('event_type');
+    const oldest = await db<JobDatabaseMetricRow>('outbox_events')
+      .whereIn('status', ['pending', 'processing'])
+      .select('event_type')
+      .min({ oldest: 'created_at' })
+      .groupBy('event_type');
+    lines.push(
+      '# HELP moonwitness_outbox_pending_total Number of pending outbox events by type.',
+      '# TYPE moonwitness_outbox_pending_total gauge'
+    );
+    for (const row of pending) {
+      lines.push(
+        `moonwitness_outbox_pending_total{event_type="${escapeLabel(String(row.event_type))}"} ${Number(row.total)}`
+      );
+    }
+    lines.push(
+      '# HELP moonwitness_outbox_dead_total Number of dead outbox events by type.',
+      '# TYPE moonwitness_outbox_dead_total gauge'
+    );
+    for (const row of deadOutbox) {
+      lines.push(
+        `moonwitness_outbox_dead_total{event_type="${escapeLabel(String(row.event_type))}"} ${Number(row.total)}`
+      );
+    }
+    lines.push(
+      '# HELP moonwitness_outbox_oldest_pending_seconds Age of oldest pending outbox event by type.',
+      '# TYPE moonwitness_outbox_oldest_pending_seconds gauge'
+    );
+    for (const row of oldest) {
+      const ageSeconds = row.oldest
+        ? Math.max(0, (Date.now() - new Date(String(row.oldest)).getTime()) / 1000)
+        : 0;
+      lines.push(
+        `moonwitness_outbox_oldest_pending_seconds{event_type="${escapeLabel(String(row.event_type))}"} ${Number.isFinite(ageSeconds) ? ageSeconds : 0}`
+      );
+    }
+    // Workflow gauges
+    const active = await db<JobDatabaseMetricRow>('workflow_instances')
+      .where({ status: 'active' })
+      .select('resource_model')
+      .count({ total: 'id' })
+      .groupBy('resource_model');
+    const completed = await db<JobDatabaseMetricRow>('workflow_instances')
+      .whereIn('status', ['completed', 'rejected'])
+      .select('resource_model')
+      .count({ total: 'id' })
+      .groupBy('resource_model');
+    lines.push(
+      '# HELP moonwitness_workflow_instances_active_total Number of active workflow instances by definition.',
+      '# TYPE moonwitness_workflow_instances_active_total gauge'
+    );
+    for (const row of active) {
+      lines.push(
+        `moonwitness_workflow_instances_active_total{resource_model="${escapeLabel(String(row.resource_model))}"} ${Number(row.total)}`
+      );
+    }
+    lines.push(
+      '# HELP moonwitness_workflow_instances_completed_total Number of completed workflow instances by definition.',
+      '# TYPE moonwitness_workflow_instances_completed_total gauge'
+    );
+    for (const row of completed) {
+      lines.push(
+        `moonwitness_workflow_instances_completed_total{resource_model="${escapeLabel(String(row.resource_model))}"} ${Number(row.total)}`
+      );
+    }
+    return lines;
+  } catch {
+    return [
+      '# HELP moonwitness_job_database_metrics_available Whether job database metrics were read.',
+      '# TYPE moonwitness_job_database_metrics_available gauge',
+      'moonwitness_job_database_metrics_available 0',
+    ];
+  }
+}
 
 function escapeLabel(value: string): string {
   return value.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('\n', '\\n');
@@ -307,5 +481,47 @@ export function renderMetrics(
     lines.push(`moonwitness_whatsapp_media_bytes_total{direction="${direction}"} ${metric.bytes}`);
   }
   lines.push(...whatsappDatabaseMetrics);
+  appendDurationMetrics(
+    lines,
+    'moonwitness_job_duration',
+    jobMetrics as Map<string, DurationMetricRow>,
+    (key) => {
+      const [handler, outcome] = key.split('\u0000');
+      return `handler="${escapeLabel(handler ?? '')}",outcome="${escapeLabel(outcome ?? '')}"`;
+    }
+  );
+  appendDurationMetrics(
+    lines,
+    'moonwitness_cron_duration',
+    cronMetrics as Map<string, DurationMetricRow>,
+    (key) => {
+      const [code, outcome] = key.split('\u0000');
+      return `code="${escapeLabel(code ?? '')}",outcome="${escapeLabel(outcome ?? '')}"`;
+    }
+  );
+  appendDurationMetrics(
+    lines,
+    'moonwitness_outbox_duration',
+    outboxMetrics as Map<string, DurationMetricRow>,
+    (key) => {
+      const [eventType, outcome] = key.split('\u0000');
+      return `event_type="${escapeLabel(eventType ?? '')}",outcome="${escapeLabel(outcome ?? '')}"`;
+    }
+  );
+  appendDurationMetrics(
+    lines,
+    'moonwitness_workflow_transition_duration',
+    workflowTransitionMetrics as Map<string, DurationMetricRow>,
+    (key) => {
+      const [definitionCode, action, fromState, toState] = key.split('\u0000');
+      return `definition_code="${escapeLabel(definitionCode ?? '')}",action="${escapeLabel(action ?? '')}",from_state="${escapeLabel(fromState ?? '')}",to_state="${escapeLabel(toState ?? '')}"`;
+    }
+  );
   return `${lines.join('\n')}\n`;
+}
+
+export async function renderMetricsWithJobs(uptimeSeconds: number, db: Knex): Promise<string> {
+  const whatsappMetrics = await readWhatsAppDatabaseMetrics(db);
+  const jobMetrics = await readJobDatabaseMetrics(db);
+  return renderMetrics(uptimeSeconds, [...whatsappMetrics, ...jobMetrics]);
 }

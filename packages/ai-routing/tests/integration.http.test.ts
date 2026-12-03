@@ -1,6 +1,11 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createRoutedRuntime, type AiRoutingConfig, type RouteEvent } from '../src/index.js';
+import {
+  createRoutedRuntime,
+  promptDigest,
+  type AiRoutingConfig,
+  type RouteEvent,
+} from '../src/index.js';
 
 /**
  * End-to-end proof over real HTTP.
@@ -151,6 +156,8 @@ describe('routing against real loopback servers', () => {
     await expect(runtime.generate({ prompt: 'halo dunia' })).resolves.toEqual({
       status: 'generated',
       text: 'test-model|halo dunia|Bearer sk-from-env',
+      providerId: 'openai_style',
+      requestDigest: promptDigest('halo dunia'),
     });
 
     expect(openai.received).toHaveLength(1);
@@ -182,6 +189,8 @@ describe('routing against real loopback servers', () => {
     await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'local:halo',
+      providerId: 'local',
+      requestDigest: promptDigest('halo'),
     });
 
     expect(local.received[0]?.path).toBe('/v1/generate');
@@ -217,6 +226,8 @@ describe('routing against real loopback servers', () => {
     await expect(runtime.generate({ prompt: 'fallback' })).resolves.toEqual({
       status: 'generated',
       text: 'local:fallback',
+      providerId: 'secondary',
+      requestDigest: promptDigest('fallback'),
     });
     expect(events.map(({ providerId, outcome }) => `${providerId}:${outcome}`)).toEqual([
       'primary:failed',

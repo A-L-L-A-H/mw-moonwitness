@@ -29,10 +29,18 @@ import { storyWorkbenchRoutes } from './routes/story-workbench.routes.js';
 import { localRetrievalRoutes } from './routes/local-retrieval.routes.js';
 import { localAiSuggestionRoutes } from './routes/local-ai-suggestion.routes.js';
 import { aiProviderRoutes } from './routes/ai-provider.routes.js';
+import { gatewayChatRoutes } from './routes/gateway-chat.routes.js';
+import { gatewayModelsRoutes } from './routes/gateway-models.routes.js';
+import { gatewayUsageRoutes } from './routes/gateway-usage.routes.js';
+import { gatewayCostsRoutes } from './routes/gateway-costs.routes.js';
+import { aiUsageExportRoutes } from './routes/ai-usage-export.routes.js';
+import { aiGatewayKeyRoutes } from './routes/ai-gateway-key.routes.js';
+import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
 import { readAiRoutingConfig } from './config/ai-routing.js';
 import { createUsageRecorder } from '@moonwitness/orm-ai-usage';
+import { createRouteEventLogger } from './ai/gateway-observability.js';
 import { ensureResearchReviewWorkflow } from './research-review-workflow.js';
 import { config, localAiConfig, aiRoutingConfig, aiRoutingMode } from './config/env.js';
 import { checkWhatsAppGatewayVersion } from './whatsapp/version-guard.js';
@@ -140,6 +148,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   const app = Fastify({
     bodyLimit: 1024 * 1024,
+    handlerTimeout: 120_000, // 2 minutes; SSE handlers call reply.hijack() and remain uncapped
     requestIdHeader: false,
     logController: new LogController({ disableRequestLogging: true }),
     genReqId: (request) => requestIdFromHeader(request.headers['x-request-id']) ?? randomUUID(),
@@ -245,6 +254,11 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
             'AI usage event could not be recorded'
           ),
       }),
+    // Opt-in request logging (gateway observability). The gateway tenant setting gates it.
+    // The logger resolves per-company so a tenant who enables it gets their rows, while an
+    // operator who never toggles it pays no I/O. Gateway events carry a requestId that the
+    // logger stores for traceability.
+    requestLogs: (companyId) => createRouteEventLogger(app.db, companyId),
   });
 
   // Error handling
@@ -357,6 +371,19 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     egress: routedAiConfig.egress,
     allowedHosts: routedAiConfig.allowedHosts,
   });
+
+  // Public gateway routes (customer-facing, key-authenticated)
+  await app.register(gatewayModelsRoutes);
+  await app.register(gatewayChatRoutes, { config: routedAiConfig });
+  await app.register(gatewayUsageRoutes);
+
+  // Company-scoped admin routes (JWT-authenticated)
+  await app.register(gatewayCostsRoutes);
+  await app.register(aiUsageExportRoutes);
+  await app.register(aiGatewayKeyRoutes);
+
+  // Operator/superadmin routes
+  await app.register(aiProviderHealthRoutes);
 
   return app;
 }

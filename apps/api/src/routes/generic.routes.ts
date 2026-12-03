@@ -365,6 +365,13 @@ const PROTECTED_ACCESS_MODELS = new Set([
   'base.job_run',
   'base.cron',
   'base.outbox_event',
+  'ai.provider',
+  'ai.api_key',
+  'ai.quota_period',
+  'ai.model_price',
+  'ai.gateway_setting',
+  'ai.request_log',
+  'ai.usage_event',
 ]);
 
 function hasValidAccessRule(modelName: string, values: JsonObject, current?: BaseModel): boolean {

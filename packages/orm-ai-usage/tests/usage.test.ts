@@ -3,6 +3,7 @@ import knex, { type Knex } from 'knex';
 import { promptDigest } from '@moonwitness/ai-routing';
 import { installAddons } from '@moonwitness/orm';
 import { Company, manifest as baseManifest } from '@moonwitness/orm-base';
+import { manifest as gatewayManifest } from '@moonwitness/orm-ai-gateway';
 import { AiUsageEvent, createUsageRecorder, manifest as usageManifest } from '../src/index.js';
 
 async function makeDb(): Promise<Knex> {
@@ -20,12 +21,25 @@ async function makeDb(): Promise<Knex> {
       },
     },
   });
-  await installAddons(db, [baseManifest, usageManifest]);
+  await installAddons(db, [baseManifest, gatewayManifest, usageManifest]);
   return db;
 }
 
-function insert(db: Knex, companyId: number, outcome: string, provider = 'one') {
-  return AiUsageEvent.query(db).insert({
+type UsageOutcome =
+  | 'generated'
+  | 'timeout'
+  | 'provider_unreachable'
+  | 'invalid_response'
+  | 'budget_exhausted'
+  | 'breaker_open';
+
+async function insert(
+  db: Knex,
+  companyId: number,
+  outcome: UsageOutcome,
+  provider = 'one'
+): Promise<void> {
+  await AiUsageEvent.query(db).insert({
     company_id: companyId,
     provider_slug: provider,
     outcome,
@@ -46,7 +60,7 @@ describe('ai-usage addon', () => {
 
   it('installs one model with no seed rows, views, or menu', () => {
     expect(usageManifest.name).toBe('ai-usage');
-    expect(usageManifest.depends).toEqual(['base']);
+    expect(usageManifest.depends).toEqual(['base', 'ai-gateway']);
     expect(usageManifest.models.map((model) => model.modelName)).toEqual([AiUsageEvent.modelName]);
     expect(usageManifest.data ?? []).toEqual([]);
   });
@@ -61,11 +75,11 @@ describe('ai-usage addon', () => {
 
   it('rejects UPDATE and DELETE at the database level', async () => {
     await insert(db, 1, 'generated');
-    const row = await db('ai_usage_events').first('id');
+    const row = (await db('ai_usage_events').first('id')) as { id: number };
     await expect(
-      db('ai_usage_events').where({ id: row.id }).update({ outcome: 'timeout' })
+      db.raw('UPDATE ai_usage_events SET outcome = ? WHERE id = ?', ['timeout', row.id])
     ).rejects.toThrow(/append-only/u);
-    await expect(db('ai_usage_events').where({ id: row.id }).delete()).rejects.toThrow(
+    await expect(db.raw('DELETE FROM ai_usage_events WHERE id = ?', [row.id])).rejects.toThrow(
       /append-only/u
     );
   });
@@ -99,14 +113,15 @@ describe('ai-usage addon', () => {
   });
 
   it('records every outcome the routing runtime can emit', async () => {
-    for (const outcome of [
+    const outcomes: readonly UsageOutcome[] = [
       'generated',
       'timeout',
       'provider_unreachable',
       'invalid_response',
       'budget_exhausted',
       'breaker_open',
-    ]) {
+    ];
+    for (const outcome of outcomes) {
       await insert(db, 1, outcome);
     }
     const stored = await db('ai_usage_events').pluck('outcome');

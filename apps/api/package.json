@@ -49,6 +49,7 @@
     "@moonwitness/local-ai": "workspace:*",
     "@moonwitness/logger": "workspace:*",
     "@moonwitness/orm": "workspace:*",
+    "@moonwitness/orm-ai-gateway": "workspace:*",
     "@moonwitness/orm-ai-routing": "workspace:*",
     "@moonwitness/orm-ai-usage": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",

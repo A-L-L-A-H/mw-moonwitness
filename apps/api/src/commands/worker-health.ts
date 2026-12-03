@@ -2,7 +2,11 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import type { Knex } from 'knex';
 import { timingSafeEqual } from 'node:crypto';
 import { testConnection } from '../database/knex.js';
-import { readWhatsAppDatabaseMetrics, renderMetrics } from '../observability/metrics.js';
+import {
+  readWhatsAppDatabaseMetrics,
+  renderMetrics,
+  renderMetricsWithJobs,
+} from '../observability/metrics.js';
 
 export interface WorkerHealthOptions {
   db: Knex;
@@ -60,7 +64,7 @@ export async function startWorkerHealthServer(
     return reply
       .header('Cache-Control', 'no-store')
       .type('text/plain; version=0.0.4; charset=utf-8')
-      .send(renderMetrics(process.uptime(), await readWhatsAppDatabaseMetrics(options.db)));
+      .send(await renderMetricsWithJobs(process.uptime(), options.db));
   });
   try {
     await app.listen({ host: options.host, port: options.port });

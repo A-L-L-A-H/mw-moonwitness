@@ -2,7 +2,14 @@
 export type Operation = 'read' | 'create' | 'write' | 'unlink' | 'action';
 
 /** Never reachable through the generic API, whatever the role (tokens, sessions, ...). */
-const INTERNAL_PREFIXES = ['auth.', 'base.job', 'base.cron', 'base.outbox_event', 'workflow.'];
+const INTERNAL_PREFIXES = [
+  'auth.',
+  'base.job',
+  'base.cron',
+  'base.outbox_event',
+  'workflow.',
+  'ai.',
+];
 
 /** Sensitive knowledge tables are reachable only through their dedicated scoped routes or service functions. */
 const NON_GENERIC_MODELS = new Set([
@@ -54,6 +61,9 @@ export function canAccess(
   op: Operation,
   groupGrants: readonly GroupModelGrant[] = []
 ): boolean {
+  // Exception: ai.usage_event is readable by users (audit trail for their own spend)
+  if (modelName === 'ai.usage_event' && op === 'read')
+    return role === 'user' || role === 'superadmin' || role === 'system';
   if (INTERNAL_PREFIXES.some((prefix) => modelName.startsWith(prefix))) return false;
   if (NON_GENERIC_MODELS.has(modelName)) return false;
   // WhatsApp mutations must pass the dedicated company-scoped queue/control routes.

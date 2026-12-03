@@ -419,6 +419,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
     '/api/research/suggestions/generate',
     {
       attachValidation: true,
+      handlerTimeout: 300_000, // local inference may legitimately take up to five minutes
       config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
       preValidation: async (request) => {
         if (

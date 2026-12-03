@@ -3,6 +3,7 @@ import { manifest as baseAddon } from '@moonwitness/orm-base';
 import { manifest as authAddon } from '@moonwitness/auth';
 import { jobsManifest } from '@moonwitness/jobs';
 import { manifest as integrationAddon } from '@moonwitness/orm-integration';
+import { manifest as aiGatewayAddon } from '@moonwitness/orm-ai-gateway';
 import { manifest as aiRoutingAddon } from '@moonwitness/orm-ai-routing';
 import { manifest as aiUsageAddon } from '@moonwitness/orm-ai-usage';
 import { manifest as notificationAddon } from '@moonwitness/orm-notification';
@@ -32,6 +33,7 @@ export const addonRegistry: readonly RegisteredAddon[] = [
   { source: 'jobs', addon: jobsManifest },
   { source: 'orm-integration', addon: integrationAddon },
   { source: 'orm-ai-routing', addon: aiRoutingAddon },
+  { source: 'orm-ai-gateway', addon: aiGatewayAddon },
   { source: 'orm-ai-usage', addon: aiUsageAddon },
   { source: 'apps/api/src/whatsapp', addon: whatsappManifest },
   { source: 'orm-request', addon: requestAddon },

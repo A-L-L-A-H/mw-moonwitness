@@ -5,6 +5,7 @@ import {
   dialectExtract,
   dialectRequest,
   dialectRequestUrl,
+  promptDigest,
   type AiRoutingConfig,
   type RouteEvent,
 } from '../src/index.js';
@@ -142,6 +143,8 @@ describe('credentials on the wire', () => {
     await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'ok',
+      providerId: 'remote',
+      requestDigest: promptDigest('halo'),
     });
     expect(requests).toHaveLength(1);
     expect(requests[0]?.url).toBe('http://127.0.0.1:9201/v1/chat/completions');

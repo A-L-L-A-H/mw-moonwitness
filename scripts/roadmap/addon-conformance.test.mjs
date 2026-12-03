@@ -15,6 +15,7 @@ import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
 import * as integration from '../../packages/orm-integration/dist/index.js';
 import * as aiRouting from '../../packages/orm-ai-routing/dist/index.js';
+import * as aiGateway from '../../packages/orm-ai-gateway/dist/index.js';
 import * as aiUsage from '../../packages/orm-ai-usage/dist/index.js';
 import * as witness from '../../packages/orm-knowledge/dist/index.js';
 import * as whatsapp from '../../apps/api/dist/whatsapp/models.js';
@@ -35,6 +36,7 @@ const addonPackages = [
   { directory: 'orm-request', module: request, manifest: request.manifest },
   { directory: 'orm-integration', module: integration, manifest: integration.manifest },
   { directory: 'orm-ai-routing', module: aiRouting, manifest: aiRouting.manifest },
+  { directory: 'orm-ai-gateway', module: aiGateway, manifest: aiGateway.manifest },
   { directory: 'orm-ai-usage', module: aiUsage, manifest: aiUsage.manifest },
   { directory: 'orm-knowledge', module: witness, manifest: witness.manifest },
   { directory: 'apps/api/src/whatsapp', module: whatsapp, manifest: whatsappManifest },

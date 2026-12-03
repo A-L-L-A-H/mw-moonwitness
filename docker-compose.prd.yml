@@ -59,12 +59,29 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 45s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     ports:
       - '127.0.0.1:${API_PORT:-3000}:3000'
     environment:
       <<: [*app-environment, *whatsapp-gateway-credentials, *whatsapp-webhook-environment]
     volumes:
       - attachments:/var/lib/moonwitness/attachments
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:3000/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
 
   board:
     build:
@@ -75,8 +92,25 @@ services:
     image: moonwitness-board:prd
     restart: unless-stopped
     init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     ports:
       - '127.0.0.1:${BOARD_PORT:-8080}:8080'
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --spider
+        - http://127.0.0.1:8080/
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
     depends_on:
       api:
         condition: service_healthy
@@ -87,9 +121,16 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment: *app-environment
     volumes:
       - attachments:/var/lib/moonwitness/attachments
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
 
   jobs-scheduler:
     image: moonwitness-api:prd
@@ -97,9 +138,16 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 30s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment: *app-environment
     volumes:
       - attachments:/var/lib/moonwitness/attachments
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
 
   outbox-worker:
     image: moonwitness-api:prd
@@ -107,10 +155,17 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       <<: [*app-environment, *whatsapp-gateway-credentials]
     volumes:
       - attachments:/var/lib/moonwitness/attachments
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
 
 volumes:
   attachments:

@@ -291,6 +291,8 @@ jobs:
         run: bun --filter @moonwitness/ai-routing build
       - name: Build documentation package AI routing
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-routing
+      - name: Build documentation package AI gateway billing
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-gateway
       - name: Build documentation package AI usage ledger
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-usage
       - name: Build documentation package local AI

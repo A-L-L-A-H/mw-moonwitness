@@ -5,8 +5,10 @@ import {
   type ProviderConfig,
   type ProviderStats,
   type RouteEvent,
+  type RoutedRequest,
   type RoutedResult,
   type RoutedRuntime,
+  type RoutedStreamResult,
 } from '@moonwitness/ai-routing';
 import {
   needsAllowlist,
@@ -65,12 +67,15 @@ export interface AiRuntimeStatus {
  * answers, so any caller written against `LocalAiRuntime` can take either one.
  */
 export interface RoutedAiRuntime {
-  generate(request: { readonly prompt: string }): Promise<RoutedResult>;
+  generate(request: RoutedRequest): Promise<RoutedResult>;
   /** Generates inside one company's scope, so breakers and budgets stay per tenant. */
-  generateForCompany(
+  generateForCompany(companyId: number, request: RoutedRequest): Promise<RoutedResult>;
+  /** Streams inside one company's scope; per-request cancellation arrives via `options.signal`. */
+  generateStreamForCompany(
     companyId: number,
-    request: { readonly prompt: string }
-  ): Promise<RoutedResult>;
+    request: RoutedRequest,
+    options?: { readonly signal?: AbortSignal }
+  ): Promise<RoutedStreamResult>;
   stats(companyId?: number | null): readonly ProviderStats[];
   status(): AiRuntimeStatus;
   /** Re-reads the catalog for the global scope and every company already in use. */
@@ -99,6 +104,20 @@ export interface AiRuntimeOptions {
     companyId: number,
     rows: readonly AiProviderRow[]
   ) => { readonly record: (event: RouteEvent) => void } | null;
+  /**
+   * Creates the opt-in request-log recorder for one tenant, resolved once per rebuild.
+   *
+   * Unlike `usage`, this recorder is for operators (prompt-free attempt metadata) and is gated
+   * by a per-company setting, so the resolver returns null while logging stays off. Events that
+   * carry a `requestId` are gateway traffic; the recorder stores it so a client-visible request
+   * id can be traced to the attempts behind it.
+   */
+  readonly requestLogs?: (
+    companyId: number
+  ) =>
+    | Promise<{ readonly record: (event: RouteEvent) => void } | null>
+    | { readonly record: (event: RouteEvent) => void }
+    | null;
   readonly logger?: Pick<FastifyBaseLogger, 'warn' | 'error'>;
   readonly now?: () => number;
   readonly fetch?: typeof fetch;
@@ -231,6 +250,15 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
     // A failed usage write must not change the request outcome. The recorder swallows its own
     // insert errors, and the runtime already isolates reporter exceptions.
     const recorder = companyId === null ? null : (options.usage?.(companyId, rows) ?? null);
+    let requestLogger: { readonly record: (event: RouteEvent) => void } | null = null;
+    if (companyId !== null && options.requestLogs !== undefined) {
+      try {
+        requestLogger = (await options.requestLogs(companyId)) ?? null;
+      } catch {
+        // Observability is never allowed to take routing down with it.
+        requestLogger = null;
+      }
+    }
     runtimes.set(
       companyId,
       createRoutedRuntime(
@@ -239,6 +267,7 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
           onRoute: (event) => {
             report(event, companyId);
             recorder?.record(event);
+            requestLogger?.record(event);
           },
         },
         {
@@ -251,7 +280,7 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
 
   async function generateScoped(
     companyId: number | null,
-    request: { readonly prompt: string }
+    request: RoutedRequest
   ): Promise<RoutedResult> {
     const runtime = runtimes.get(companyId);
     if (runtime) return runtime.generate(request);
@@ -262,12 +291,27 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
     return rebuilt ? rebuilt.generate(request) : disabledResult;
   }
 
+  async function generateStreamScoped(
+    companyId: number | null,
+    request: RoutedRequest,
+    streamOptions: { readonly signal?: AbortSignal } | undefined
+  ): Promise<RoutedStreamResult> {
+    const runtime = runtimes.get(companyId);
+    if (runtime) return runtime.generateStream(request, streamOptions);
+    await rebuild(companyId);
+    const rebuilt = runtimes.get(companyId);
+    return rebuilt ? rebuilt.generateStream(request, streamOptions) : { status: 'disabled' };
+  }
+
   return {
     generate(request) {
       return generateScoped(null, request);
     },
     generateForCompany(companyId, request) {
       return generateScoped(companyId, request);
+    },
+    generateStreamForCompany(companyId, request, streamOptions) {
+      return generateStreamScoped(companyId, request, streamOptions);
     },
     stats(companyId = null) {
       return runtimes.get(companyId)?.stats() ?? [];

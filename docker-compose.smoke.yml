@@ -15,6 +15,11 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    volumes:
+      - type: volume
+        source: whatsapp_attachments
+        target: /var/lib/moonwitness/attachments
+        read_only: false
 
   board:
     ports:

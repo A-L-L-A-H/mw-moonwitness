@@ -53,7 +53,10 @@ function isPublic(url: string): boolean {
     url === '/auth/register' ||
     url === '/auth/login' ||
     url === '/auth/refresh' ||
-    url === '/auth/logout'
+    url === '/auth/logout' ||
+    url === '/v1/models' ||
+    url === '/v1/chat/completions' ||
+    url === '/v1/usage'
   );
 }
 

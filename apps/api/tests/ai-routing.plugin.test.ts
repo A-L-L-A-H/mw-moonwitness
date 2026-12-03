@@ -117,7 +117,7 @@ describe('routed runtime lifecycle', () => {
       providers: { rows: async () => [row()] },
       fetch: fetchImpl,
     });
-    await expect(runtime.generate({ prompt: 'x' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'x' })).resolves.toMatchObject({
       status: 'generated',
       text: 'hello',
     });
@@ -240,7 +240,7 @@ describe('routed runtime lifecycle', () => {
     await expect(runtime.generate({ prompt: 'x' })).resolves.toEqual({ status: 'disabled' });
     enabled = true;
     await runtime.refresh();
-    await expect(runtime.generate({ prompt: 'x' })).resolves.toEqual({
+    await expect(runtime.generate({ prompt: 'x' })).resolves.toMatchObject({
       status: 'generated',
       text: 'hello',
     });

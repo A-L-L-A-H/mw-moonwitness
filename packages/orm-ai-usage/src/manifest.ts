@@ -21,7 +21,7 @@ const installUsageAppendOnlyGuards: NonNullable<Addon['setup']> = async (trx) =>
 export const manifest = defineAddon({
   name: 'ai-usage',
   version: '0.1.0',
-  depends: ['base'],
+  depends: ['base', 'ai-gateway'],
   models: [AiUsageEvent],
   setup: installUsageAppendOnlyGuards,
 });

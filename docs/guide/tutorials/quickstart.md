@@ -38,8 +38,8 @@ bun run build
 bun run dev
 ```
 
-`bun run dev` menjalankan API dan Board bersama-sama. API membaca `.env`, memasang addon base/auth
-secara programmatic, dan baru listen setelah koneksi database serta seed startup siap. Periksa
+`bun run dev` menjalankan API, Board, jobs worker, scheduler, dan outbox worker bersama-sama. API membaca
+`.env`, memasang addon base/auth secara programmatic, dan baru listen setelah koneksi database serta seed startup siap. Periksa
 `http://localhost:3000/readyz`: hasil yang diharapkan adalah HTTP 200 dengan readiness bernilai
 sehat. `/livez` hanya membuktikan proses hidup; gunakan `/readyz` untuk memeriksa database.
 
@@ -64,29 +64,28 @@ Buat database sementara dari service Compose dan arahkan `POSTGRES_TEST_URL` ke 
 `moonwitness_db` atau database yang berisi data yang ingin disimpan.
 
 ```bash
-docker compose exec -T postgres createdb -U postgres moonwitness_local_test
+bun run db:test:prepare
 pg_user="$(docker compose exec -T postgres printenv POSTGRES_USER | tr -d '\r\n')"
 pg_password="$(docker compose exec -T postgres printenv POSTGRES_PASSWORD | tr -d '\r\n')"
 export POSTGRES_TEST_URL='postgresql://'
-POSTGRES_TEST_URL+="${pg_user}:${pg_password}@127.0.0.1:5432/moonwitness_local_test"
+POSTGRES_TEST_URL+="${pg_user}:${pg_password}@127.0.0.1:5432/moonwitness_test"
 bun run test:integration
-docker compose exec -T postgres dropdb -U postgres moonwitness_local_test
 ```
 
 Di PowerShell, gunakan perintah berikut untuk menyiapkan environment tanpa menampilkan kredensial:
 
 ```powershell
+bun run db:test:prepare
 $pgUser = (docker compose exec -T postgres printenv POSTGRES_USER).Trim()
 $pgPassword = (docker compose exec -T postgres printenv POSTGRES_PASSWORD).Trim()
 $env:POSTGRES_TEST_URL = 'postgresql://'
-$env:POSTGRES_TEST_URL += "${pgUser}:${pgPassword}@127.0.0.1:5432/moonwitness_local_test"
+$env:POSTGRES_TEST_URL += "${pgUser}:${pgPassword}@127.0.0.1:5432/moonwitness_test"
 bun run test:integration
-docker compose exec -T postgres dropdb -U postgres moonwitness_local_test
 ```
 
-Jika tes gagal, tetap hapus database sementara setelah memeriksa bahwa namanya tepat `moonwitness_local_test`:
-`docker compose exec -T postgres dropdb -U postgres moonwitness_local_test`. Jalankan tes secara serial
-untuk database tersebut; setiap run E2E paralel perlu nama database disposable yang berbeda.
+Jika tes gagal, periksa bahwa database yang dituju tepat `moonwitness_test` sebelum menjalankan ulang.
+Jalankan tes secara serial untuk database tersebut; setiap run E2E paralel perlu nama database
+disposable yang berbeda. `bun run db:test:prepare` aman dijalankan berulang kali.
 
 ## 5. Verifikasi perubahan
 

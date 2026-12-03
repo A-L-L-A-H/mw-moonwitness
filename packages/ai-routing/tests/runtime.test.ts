@@ -104,6 +104,8 @@ describe('routed runtime', () => {
     await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'dari secondary',
+      providerId: 'secondary',
+      requestDigest: promptDigest('halo'),
     });
     expect(calls.map((call) => call.port)).toEqual(['9101', '9102']);
     expect(calls[0]?.body).toEqual({ prompt: 'halo' });
@@ -183,6 +185,8 @@ describe('routed runtime', () => {
     await expect(runtime.generate({ prompt: 'satu' })).resolves.toEqual({
       status: 'generated',
       text: 'ok',
+      providerId: 'only',
+      requestDigest: promptDigest('satu'),
     });
     await expect(runtime.generate({ prompt: 'dua' })).resolves.toEqual({
       status: 'unavailable',
@@ -205,6 +209,8 @@ describe('routed runtime', () => {
     await expect(cheapest.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'cheap',
+      providerId: 'cheap',
+      requestDigest: promptDigest('halo'),
     });
 
     const rotation = recordFetch(handlers);
@@ -308,6 +314,8 @@ describe('routed runtime', () => {
     await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'paid answer',
+      providerId: 'primary',
+      requestDigest: promptDigest('halo'),
     });
     expect(calls).toHaveLength(1);
     expect(runtime.stats()).toEqual([
@@ -352,6 +360,8 @@ describe('routed runtime', () => {
     await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'ok',
+      providerId: 'as-string',
+      requestDigest: promptDigest('halo'),
     });
 
     expect(() =>

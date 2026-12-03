@@ -11,6 +11,8 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
+      # Provision the canonical disposable integration-test database on first boot.
+      - ./scripts/postgres-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: [CMD-SHELL, pg_isready -U postgres -d moonwitness_db]
       interval: 5s

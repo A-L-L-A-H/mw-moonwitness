@@ -18,6 +18,7 @@
   "dependencies": {
     "@moonwitness/ai-routing": "workspace:*",
     "@moonwitness/orm": "workspace:*",
+    "@moonwitness/orm-ai-gateway": "workspace:*",
     "@moonwitness/orm-base": "workspace:*"
   },
   "devDependencies": {

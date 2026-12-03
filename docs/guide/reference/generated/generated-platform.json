@@ -119,6 +119,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-ai-gateway",
+      "version": "0.1.0",
+      "directory": "packages/orm-ai-gateway",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-ai-routing",
       "version": "0.1.0",
       "directory": "packages/orm-ai-routing",
@@ -158,6 +164,12 @@
       "name": "@moonwitness/orm-organization",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-organization",
+      "scripts": ["build", "test"]
+    },
+    {
+      "name": "@moonwitness/orm-project",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-project",
       "scripts": ["build", "test"]
     },
     {
@@ -287,6 +299,10 @@
       "build": "tsc",
       "test": "vitest run"
     },
+    "@moonwitness/orm-ai-gateway": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
     "@moonwitness/orm-ai-routing": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
@@ -313,6 +329,10 @@
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
     "@moonwitness/orm-organization": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@moonwitness/orm-project": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
@@ -366,6 +386,7 @@
       "board:visual:update": "bun run test:e2e --grep 'responsive screen audit|responsive protected screens' --update-snapshots",
       "build": "bun --filter @moonwitness/client build && bun scripts/ci/build-workspace.mjs",
       "ci:affected": "bun scripts/select-affected.mjs",
+      "db:test:prepare": "bun scripts/prepare-postgres-test-db.mjs",
       "dependency:candidate": "bun scripts/dependency-candidate.mjs",
       "dependency:plan": "bun scripts/dependency-update-plan.mjs",
       "dev": "bun --filter @moonwitness/ui build && bun scripts/run-local-services.mjs dev",
@@ -374,14 +395,14 @@
       "docs:build": "bun run docs:check && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build",
       "docs:build:built": "bun run docs:check:built && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build:built",
       "docs:change:classify": "bun scripts/classify-docs-change.mjs",
-      "docs:check": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-usage build && bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
+      "docs:check": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
       "docs:check:built": "bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
       "docs:examples:check": "bun --filter @moonwitness/orm build && bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
       "docs:examples:check:built": "bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
       "docs:front-matter": "bun scripts/docs/check-front-matter.mjs",
       "docs:front-matter:strict": "bun scripts/docs/check-front-matter.mjs --strict",
       "docs:gate": "bun scripts/docs/check-doc-orphans.mjs && bun scripts/docs/check-doc-scripts.mjs && bun scripts/docs/check-guide-budget.mjs",
-      "docs:generate": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-usage build && bun scripts/docs/generate-reference.mjs && bun scripts/docs/update-readme.mjs",
+      "docs:generate": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun scripts/docs/generate-reference.mjs && bun scripts/docs/update-readme.mjs",
       "docs:index": "bun scripts/docs/build-index.mjs",
       "docs:index:check": "bun scripts/docs/build-index.mjs --check",
       "docs:links": "bun scripts/check-docs.mjs && bun scripts/check-doc-navigation.mjs && bun test scripts/check-docs.test.mjs scripts/check-doc-navigation.test.mjs scripts/check-external-doc-links.test.mjs",
@@ -470,7 +491,7 @@
       "test:ui-catalog": "bun --filter @moonwitness/ui-catalog build && bun --filter @moonwitness/ui-catalog test",
       "test:unit": "bun run build && bun run test:unit:built",
       "test:unit-runner-policy": "bun test scripts/unit-runner-policy.test.mjs",
-      "test:unit:built": "bun --filter @moonwitness/types test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
+      "test:unit:built": "bun --filter @moonwitness/types test && bun --filter @moonwitness/ai-routing test && bun --filter @moonwitness/orm-ai-routing test && bun --filter @moonwitness/orm-ai-gateway test && bun --filter @moonwitness/orm-ai-usage test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
       "test:unit:ci": "bun scripts/run-unit-tests.mjs",
       "test:versioned-docs": "bun test scripts/docs/versioned-site.test.mjs",
       "test:whatsapp": "bun test scripts/whatsapp-compose-env.test.mjs scripts/whatsapp-monitoring.test.mjs scripts/whatsapp-ci-runner.test.mjs scripts/verify-whatsapp-production-deployment.test.mjs && bun --filter @moonwitness/api test -- tests/whatsapp.config.test.ts tests/whatsapp.media.test.ts tests/whatsapp.routes.test.ts tests/whatsapp-attachment-references.test.ts tests/whatsapp-attachments-job.test.ts tests/whatsapp-attachments-job.postgres.integration.test.ts tests/whatsapp.version-guard.test.ts",
@@ -853,6 +874,436 @@
   ],
   "addons": [
     {
+      "name": "ai-gateway",
+      "version": "0.1.0",
+      "depends": ["base"],
+      "models": [
+        {
+          "name": "ai.api_key",
+          "table": "ai_api_keys",
+          "fields": [
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "concurrency_limit",
+              "kind": "integer",
+              "column": "concurrency_limit",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "created_by",
+              "kind": "string",
+              "column": "created_by",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "expires_at",
+              "kind": "string",
+              "column": "expires_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "hash",
+              "kind": "string",
+              "column": "hash",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "last_used_at",
+              "kind": "string",
+              "column": "last_used_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "name",
+              "kind": "string",
+              "column": "name",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "prefix",
+              "kind": "string",
+              "column": "prefix",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "rate_limit_rpm",
+              "kind": "integer",
+              "column": "rate_limit_rpm",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "revoked_at",
+              "kind": "string",
+              "column": "revoked_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "scopes",
+              "kind": "text",
+              "column": "scopes",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": [["hash"]]
+        },
+        {
+          "name": "ai.gateway_setting",
+          "table": "ai_gateway_settings",
+          "fields": [
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "request_logs_enabled",
+              "kind": "boolean",
+              "column": "request_logs_enabled",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "retention_days",
+              "kind": "integer",
+              "column": "retention_days",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            }
+          ],
+          "uniqueConstraints": [["company"]]
+        },
+        {
+          "name": "ai.model_price",
+          "table": "ai_model_prices",
+          "fields": [
+            {
+              "name": "effective_from",
+              "kind": "string",
+              "column": "effective_from",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "input_micros_per_1k",
+              "kind": "integer",
+              "column": "input_micros_per_1k",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "markup_bps",
+              "kind": "integer",
+              "column": "markup_bps",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "model",
+              "kind": "string",
+              "column": "model",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "output_micros_per_1k",
+              "kind": "integer",
+              "column": "output_micros_per_1k",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "provider_code",
+              "kind": "string",
+              "column": "provider_code",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": [["effective_from", "model", "provider_code"]]
+        },
+        {
+          "name": "ai.quota_period",
+          "table": "ai_quota_periods",
+          "fields": [
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "limit_micros",
+              "kind": "integer",
+              "column": "limit_micros",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "period_end",
+              "kind": "string",
+              "column": "period_end",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "period_start",
+              "kind": "string",
+              "column": "period_start",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "reserved_micros",
+              "kind": "integer",
+              "column": "reserved_micros",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "state",
+              "kind": "enum",
+              "column": "state",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["exhausted", "open"]
+            },
+            {
+              "name": "used_micros",
+              "kind": "integer",
+              "column": "used_micros",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            }
+          ],
+          "uniqueConstraints": [["company", "period_start"]]
+        },
+        {
+          "name": "ai.request_log",
+          "table": "ai_request_logs",
+          "fields": [
+            {
+              "name": "attempt",
+              "kind": "integer",
+              "column": "attempt",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "error_class",
+              "kind": "enum",
+              "column": "error_class",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "values": [
+                "breaker_open",
+                "budget_exhausted",
+                "invalid_response",
+                "provider_unreachable",
+                "timeout"
+              ]
+            },
+            {
+              "name": "latency_ms",
+              "kind": "integer",
+              "column": "latency_ms",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "outcome",
+              "kind": "enum",
+              "column": "outcome",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "values": ["failed", "generated"]
+            },
+            {
+              "name": "provider_code",
+              "kind": "string",
+              "column": "provider_code",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "request_digest",
+              "kind": "string",
+              "column": "request_digest",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "request_id",
+              "kind": "string",
+              "column": "request_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "status",
+              "kind": "integer",
+              "column": "status",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": []
+        }
+      ],
+      "menus": [],
+      "views": [],
+      "seeds": {},
+      "accessRules": []
+    },
+    {
       "name": "ai-routing",
       "version": "0.1.0",
       "depends": ["base"],
@@ -1053,12 +1504,23 @@
     {
       "name": "ai-usage",
       "version": "0.1.0",
-      "depends": ["base"],
+      "depends": ["ai-gateway", "base"],
       "models": [
         {
           "name": "ai.usage_event",
           "table": "ai_usage_events",
           "fields": [
+            {
+              "name": "api_key",
+              "kind": "belongsTo",
+              "column": "api_key_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "ai.api_key"
+            },
             {
               "name": "company",
               "kind": "belongsTo",
@@ -1069,6 +1531,27 @@
               "optional": false,
               "hasDefault": false,
               "relation": "base.company"
+            },
+            {
+              "name": "completion_tokens",
+              "kind": "integer",
+              "column": "completion_tokens",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "cost_micros",
+              "kind": "integer",
+              "column": "cost_micros",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
             },
             {
               "name": "cost_unit",
@@ -1115,9 +1598,20 @@
                 "budget_exhausted",
                 "generated",
                 "invalid_response",
+                "pricing_unavailable",
                 "provider_unreachable",
                 "timeout"
               ]
+            },
+            {
+              "name": "prompt_tokens",
+              "kind": "integer",
+              "column": "prompt_tokens",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
             },
             {
               "name": "provider_slug",
@@ -1133,6 +1627,16 @@
               "name": "request_digest",
               "kind": "string",
               "column": "request_digest",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "request_id",
+              "kind": "string",
+              "column": "request_id",
               "declaredRequired": false,
               "required": false,
               "unique": false,
@@ -8640,6 +9144,26 @@
     },
     {
       "method": "GET",
+      "path": "/api/ai/gateway/costs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/keys"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/gateway/keys"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/ai/gateway/keys/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/usage/export.csv"
+    },
+    {
+      "method": "GET",
       "path": "/api/ai/providers"
     },
     {
@@ -8657,6 +9181,10 @@
     {
       "method": "PATCH",
       "path": "/api/ai/providers/:code"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/providers/health"
     },
     {
       "method": "GET",
@@ -8817,6 +9345,18 @@
     {
       "method": "GET",
       "path": "/readyz"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/usage"
     },
     {
       "method": "GET",
@@ -9015,5 +9555,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "5ffe848ba2b4b7141945b6b43a72e5e2e9b1ab5a474c089ccf36275c53f4f237"
+  "generatedFromSha256": "3d9f1036ebb14018a134dce2ad495c12889d7013aa1ddcde003fd34dfe81f377"
 }

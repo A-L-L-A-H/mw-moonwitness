@@ -29,6 +29,8 @@ export interface AiRoutingPluginOptions {
   readonly environment?: AiRuntimeOptions['environment'];
   /** Opt-in usage persistence. `app.ts` supplies it from the installed usage add-on. */
   readonly usage?: AiRuntimeOptions['usage'];
+  /** Opt-in request logging (gateway observability). `app.ts` supplies it from the gateway add-on. */
+  readonly requestLogs?: AiRuntimeOptions['requestLogs'];
   readonly fetch?: typeof fetch;
   readonly now?: () => number;
 }
@@ -48,6 +50,7 @@ const aiRoutingPlugin: FastifyPluginAsync<AiRoutingPluginOptions> = async (fasti
     logger: fastify.log,
     ...(options.environment === undefined ? {} : { environment: options.environment }),
     ...(options.usage === undefined ? {} : { usage: options.usage }),
+    ...(options.requestLogs === undefined ? {} : { requestLogs: options.requestLogs }),
     ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
     ...(options.now === undefined ? {} : { now: options.now }),
   });

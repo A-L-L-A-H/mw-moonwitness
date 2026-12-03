@@ -1,11 +1,12 @@
 # Generated model and addon reference
 
-Source fingerprint: `5ffe848ba2b4b7141945b6b43a72e5e2e9b1ab5a474c089ccf36275c53f4f237`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `3d9f1036ebb14018a134dce2ad495c12889d7013aa1ddcde003fd34dfe81f377`. Seed values and field defaults are intentionally omitted.
 
 Each addon has a dedicated page. The table below is generated from the same manifest catalog and stays in addon-name order.
 
 | Addon             | Version | Models | Views | Menus | Seed rows | Page                            |
 | ----------------- | ------- | -----: | ----: | ----: | --------: | ------------------------------- |
+| `ai-gateway`      | 0.1.0   |      5 |     0 |     0 |         0 | [Details](./ai-gateway.md)      |
 | `ai-routing`      | 0.1.0   |      1 |     1 |     1 |         2 | [Details](./ai-routing.md)      |
 | `ai-usage`        | 0.1.0   |      1 |     0 |     0 |         0 | [Details](./ai-usage.md)        |
 | `auth`            | 1.0.0   |      1 |     0 |     0 |         0 | [Details](./auth.md)            |

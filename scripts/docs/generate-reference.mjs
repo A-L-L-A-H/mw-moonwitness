@@ -261,6 +261,7 @@ export async function collectReferenceMetadata() {
   const organizationPath = path.join(root, 'packages/orm-organization/dist/manifest.js');
   const integrationPath = path.join(root, 'packages/orm-integration/dist/manifest.js');
   const aiRoutingPath = path.join(root, 'packages/orm-ai-routing/dist/manifest.js');
+  const aiGatewayPath = path.join(root, 'packages/orm-ai-gateway/dist/manifest.js');
   const aiUsagePath = path.join(root, 'packages/orm-ai-usage/dist/manifest.js');
   const witnessPath = path.join(root, 'packages/orm-knowledge/dist/manifest.js');
   const whatsappPath = path.join(root, 'apps/api/dist/whatsapp/manifest.js');
@@ -275,6 +276,7 @@ export async function collectReferenceMetadata() {
     { manifest: organization },
     { manifest: integration },
     { manifest: aiRouting },
+    { manifest: aiGateway },
     { manifest: aiUsage },
     { manifest: witness },
     { whatsappManifest },
@@ -289,6 +291,7 @@ export async function collectReferenceMetadata() {
     import(pathToFileURL(organizationPath).href),
     import(pathToFileURL(integrationPath).href),
     import(pathToFileURL(aiRoutingPath).href),
+    import(pathToFileURL(aiGatewayPath).href),
     import(pathToFileURL(aiUsagePath).href),
     import(pathToFileURL(witnessPath).href),
     import(pathToFileURL(whatsappPath).href),
@@ -304,6 +307,7 @@ export async function collectReferenceMetadata() {
     organization,
     integration,
     aiRouting,
+    aiGateway,
     aiUsage,
     witness,
     whatsappManifest,
@@ -398,6 +402,7 @@ export async function collectReferenceMetadata() {
     ...(await filesUnder('packages/orm-organization/src', '.ts')),
     ...(await filesUnder('packages/orm-integration/src', '.ts')),
     ...(await filesUnder('packages/orm-ai-routing/src', '.ts')),
+    ...(await filesUnder('packages/orm-ai-gateway/src', '.ts')),
     ...(await filesUnder('packages/orm-ai-usage/src', '.ts')),
     ...(await filesUnder('packages/orm-knowledge/src', '.ts')),
   ].sort(compare);

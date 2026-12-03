@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 
 export function createPostgresTestCommands({ built, reportDirectory }) {
   return [
-    ...(built ? [] : [['build']]),
+    ...(built ? [] : [['run', 'build']]),
     [
       '--filter',
       '@moonwitness/orm-knowledge',
