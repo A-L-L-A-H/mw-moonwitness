@@ -1,13 +1,14 @@
 ---
-title: "Protokol eksekusi untuk agen"
-description: "Project merupakan Bun monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQL, dan Next.js Board. Baca file sumber untuk memastikan versi dan kontrak aktual; jangan mengandalkan ringkasan ini untuk memilih API dependency."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "execution", "workflow", "release", "security", "addon", "api", "test"]
+title: 'Protokol eksekusi untuk agen'
+description: 'Project merupakan Bun monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQL, dan Next.js Board. Baca file sumber untuk memastikan versi dan kontrak aktual; jangan mengandalkan ringkasan ini untuk memilih API dependency.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'execution', 'workflow', 'release', 'security', 'addon', 'api', 'test']
 generated: false
 ---
+
 # Protokol eksekusi untuk agen
 
 ## 1. Konteks minimum
