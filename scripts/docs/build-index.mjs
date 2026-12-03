@@ -7,56 +7,12 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseFrontMatter } from './front-matter.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..', 'docs');
 
 const CHECK_MODE = process.argv.includes('--check');
-
-function extractFrontMatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-  try {
-    const yaml = match[1];
-    const fm = {};
-    for (const line of yaml.split('\n')) {
-      const colon = line.indexOf(':');
-      if (colon === -1) continue;
-      const key = line.slice(0, colon).trim();
-      let value = line.slice(colon + 1).trim();
-      if (value.startsWith('[') && value.endsWith(']')) {
-        value = value
-          .slice(1, -1)
-          .split(',')
-          .map((v) => v.trim())
-          .map((v) => {
-            if (v.startsWith('"') && v.endsWith('"')) {
-              try {
-                return JSON.parse(v);
-              } catch {
-                return v.replace(/^["']|["']$/g, '');
-              }
-            }
-            return v.replace(/^["']|["']$/g, '');
-          });
-      } else if (value.startsWith('"') && value.endsWith('"')) {
-        try {
-          value = JSON.parse(value);
-        } catch {
-          value = value.replace(/^["']|["']$/g, '');
-        }
-      } else if (value === 'true' || value === 'false') {
-        value = value === 'true';
-      } else {
-        value = value.replace(/^["']|["']$/g, '');
-      }
-      fm[key] = value;
-    }
-    return fm;
-  } catch {
-    return null;
-  }
-}
 
 function walkDir(dir, base = '') {
   const files = [];
@@ -73,7 +29,7 @@ function walkDir(dir, base = '') {
 }
 
 function getAreaFromPath(relPath) {
-  const parts = relPath.split('/');
+  const parts = relPath.replace(/\\/g, '/').split('/');
   // For files directly in docs/ (like CONTRACT.md), area is "root"
   // For files in subdirectories, area is the first directory
   if (parts.length === 1) return 'root';
@@ -85,21 +41,25 @@ function buildIndex() {
   const byArea = new Map();
 
   for (const rel of files) {
-    if (rel.startsWith('roadmap/evidence/') || rel.startsWith('guide/reference/generated/')) {
+    const norm = rel.replace(/\\/g, '/');
+    if (norm.includes('/evidence/') || norm.startsWith('guide/reference/generated/')) {
       continue; // skip evidence and generated
     }
+    // The generated area index is not its own entry.
+    if (norm.endsWith('/INDEX.md')) continue;
     const full = join(ROOT, rel);
     const content = readFileSync(full, 'utf8');
-    const fm = extractFrontMatter(content);
+    const fm = parseFrontMatter(content);
     const area = getAreaFromPath(rel);
 
     const entry = {
-      path: rel,
+      path: norm,
       title: fm?.title || rel.replace(/\.md$/, '').replace(/-/g, ' '),
       description: fm?.description || '(no description)',
       audience: fm?.audience || 'developer',
       status: fm?.status || 'draft',
       tags: fm?.tags || [],
+      lastVerified: fm?.lastVerified || '',
       generated: fm?.generated || false,
     };
 
@@ -119,8 +79,30 @@ function buildIndex() {
 }
 
 function renderIndex(area, entries) {
+  const title = `${area.charAt(0).toUpperCase() + area.slice(1)} Index`;
+  // Deterministic: newest lastVerified in the area, never the build clock.
+  const lastVerified =
+    entries
+      .map((entry) => entry.lastVerified)
+      .filter((value) => /^\d{4}-\d{2}-\d{2}$/u.test(value))
+      .sort()
+      .at(-1) ?? '1970-01-01';
+  const frontMatter = [
+    '---',
+    `title: "${title}"`,
+    `description: "Generated index of every document in docs/${area}, built from each page's front matter."`,
+    'audience: "developer"',
+    'status: "active"',
+    `owner: "${area}"`,
+    `lastVerified: "${lastVerified}"`,
+    `tags: ["index", "${area}"]`,
+    'generated: true',
+    '---',
+    '',
+  ];
   const lines = [
-    `# ${area.charAt(0).toUpperCase() + area.slice(1)} Index`,
+    ...frontMatter,
+    `# ${title}`,
     '',
     `> Auto-generated from front matter. Do not edit directly.`,
     `> Run \`bun scripts/docs/build-index.mjs\` to regenerate.`,
@@ -154,6 +136,9 @@ function main() {
   for (const [area, entries] of byArea) {
     // Skip "root" area - we don't create INDEX.md in docs/ root
     if (area === 'root') continue;
+    // The guide owns a hand-authored index.md that case-insensitively collides
+    // with the generated name on Windows, so its index stays curated.
+    if (area === 'guide') continue;
 
     const indexPath = join(ROOT, area, 'INDEX.md');
     const newContent = renderIndex(area, entries);

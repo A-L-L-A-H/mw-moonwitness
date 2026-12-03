@@ -17,6 +17,7 @@ generated: false
 - Related ADR: extends [ADR 0005](0005-ai-provider-catalog-and-egress.md); does not amend it
 - Related packages: `packages/ai-routing`, `packages/orm-ai-routing`, `apps/api/src/plugins/ai-routing.*`
 - Plan: [AI gateway product plan](../engineering/ai-gateway-product-plan.md)
+- Load test: [AI gateway load test](../engineering/ai-gateway-loadtest.md)
 
 ## Context
 

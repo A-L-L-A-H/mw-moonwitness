@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseFrontMatter } from './front-matter.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..', 'docs');
@@ -47,51 +48,6 @@ function walkDir(dir, base = '') {
     }
   }
   return files;
-}
-
-function extractFrontMatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-  try {
-    const yaml = match[1];
-    const fm = {};
-    for (const line of yaml.split('\n')) {
-      const colon = line.indexOf(':');
-      if (colon === -1) continue;
-      const key = line.slice(0, colon).trim();
-      let value = line.slice(colon + 1).trim();
-      if (value.startsWith('[') && value.endsWith(']')) {
-        value = value
-          .slice(1, -1)
-          .split(',')
-          .map((v) => v.trim())
-          .map((v) => {
-            if (v.startsWith('"') && v.endsWith('"')) {
-              try {
-                return JSON.parse(v);
-              } catch {
-                return v.replace(/^["']|["']$/g, '');
-              }
-            }
-            return v.replace(/^["']|["']$/g, '');
-          });
-      } else if (value.startsWith('"') && value.endsWith('"')) {
-        try {
-          value = JSON.parse(value);
-        } catch {
-          value = value.replace(/^["']|["']$/g, '');
-        }
-      } else if (value === 'true' || value === 'false') {
-        value = value === 'true';
-      } else {
-        value = value.replace(/^["']|["']$/g, '');
-      }
-      fm[key] = value;
-    }
-    return fm;
-  } catch {
-    return null;
-  }
 }
 
 function validateFrontMatter(fm, file) {
@@ -148,7 +104,7 @@ function main() {
 
     const full = rel === 'README.md' ? join(repoRoot, rel) : join(ROOT, rel);
     const content = readFileSync(full, 'utf8');
-    const fm = extractFrontMatter(content);
+    const fm = parseFrontMatter(content);
 
     if (!fm) {
       console.error(`❌ ${rel}: missing front matter`);
