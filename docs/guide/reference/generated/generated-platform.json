@@ -167,12 +167,6 @@
       "scripts": ["build", "test"]
     },
     {
-      "name": "@moonwitness/orm-project",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/orm-project",
-      "scripts": ["build", "test"]
-    },
-    {
       "name": "@moonwitness/orm-request",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-request",
@@ -329,10 +323,6 @@
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
     "@moonwitness/orm-organization": {
-      "build": "tsc",
-      "test": "tsc -p tsconfig.check.json && vitest run"
-    },
-    "@moonwitness/orm-project": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
@@ -9555,5 +9545,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "3d9f1036ebb14018a134dce2ad495c12889d7013aa1ddcde003fd34dfe81f377"
+  "generatedFromSha256": "969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab66d28"
 }
