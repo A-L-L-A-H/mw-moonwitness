@@ -45,7 +45,7 @@ The workspace has 4 applications and 21 packages (25 workspace children; 26 proj
 | `@moonwitness/logger`           | Package | Structured logging and secret/error redaction.                                                                                                     |
 | `@moonwitness/eslint-config`    | Package | Shared repository lint rules.                                                                                                                      |
 
-Library packages expose their root `.` entry unless noted. UI and assets have explicit stable subpath exports to support tree-shaking and prevent consumer deep imports. Exact export maps and package versions are source-derived in [generated platform reference](../guide/reference/generated/generated-platform.md); the model and relation inventory is in [generated models](../guide/reference/generated/generated-models.md).
+Library packages expose their root `.` entry unless noted. UI and assets have explicit stable subpath exports to support tree-shaking and prevent consumer deep imports. Exact export maps and package versions are source-derived in [generated platform reference](../guide/reference/generated/generated-platform.md); the model and relation inventory is in [generated models](../guide/reference/generated/models/index.md).
 
 ## Domain models, menus, access and example data
 

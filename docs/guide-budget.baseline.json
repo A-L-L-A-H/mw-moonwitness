@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 209681,
+  "totalBytes": 213813,
   "pages": [
     {
       "path": "docs/guide/index.md",
@@ -76,8 +76,60 @@
       "bytes": 8534
     },
     {
-      "path": "docs/guide/reference/generated/generated-models.md",
-      "bytes": 128740
+      "path": "docs/guide/reference/generated/models/index.md",
+      "bytes": 1856
+    },
+    {
+      "path": "docs/guide/reference/generated/models/ai-routing.md",
+      "bytes": 3087
+    },
+    {
+      "path": "docs/guide/reference/generated/models/ai-usage.md",
+      "bytes": 1583
+    },
+    {
+      "path": "docs/guide/reference/generated/models/auth.md",
+      "bytes": 1815
+    },
+    {
+      "path": "docs/guide/reference/generated/models/base.md",
+      "bytes": 25385
+    },
+    {
+      "path": "docs/guide/reference/generated/models/jobs.md",
+      "bytes": 8119
+    },
+    {
+      "path": "docs/guide/reference/generated/models/knowledge.md",
+      "bytes": 41379
+    },
+    {
+      "path": "docs/guide/reference/generated/models/notification.md",
+      "bytes": 5259
+    },
+    {
+      "path": "docs/guide/reference/generated/models/organization.md",
+      "bytes": 5767
+    },
+    {
+      "path": "docs/guide/reference/generated/models/orm-integration.md",
+      "bytes": 4275
+    },
+    {
+      "path": "docs/guide/reference/generated/models/orm-storage.md",
+      "bytes": 608
+    },
+    {
+      "path": "docs/guide/reference/generated/models/orm-whatsapp.md",
+      "bytes": 24469
+    },
+    {
+      "path": "docs/guide/reference/generated/models/request.md",
+      "bytes": 2260
+    },
+    {
+      "path": "docs/guide/reference/generated/models/workflow.md",
+      "bytes": 7010
     },
     {
       "path": "docs/guide/reference/generated/generated-platform.md",

@@ -45,7 +45,11 @@
           "kind": "how-to",
           "path": "docs/guide/how-to/request-approval-addon.md"
         },
-        { "title": "Menjalankan Board", "kind": "how-to", "path": "docs/guide/how-to/board.md" },
+        {
+          "title": "Menjalankan Board",
+          "kind": "how-to",
+          "path": "docs/guide/how-to/board.md"
+        },
         {
           "title": "Jobs dan outbox",
           "kind": "how-to",
@@ -56,13 +60,21 @@
           "kind": "how-to",
           "path": "docs/guide/how-to/local-ai-hardware.md"
         },
-        { "title": "Keamanan", "kind": "how-to", "path": "docs/guide/how-to/security.md" },
+        {
+          "title": "Keamanan",
+          "kind": "how-to",
+          "path": "docs/guide/how-to/security.md"
+        },
         {
           "title": "Troubleshooting",
           "kind": "how-to",
           "path": "docs/guide/how-to/troubleshooting.md"
         },
-        { "title": "Recovery", "kind": "how-to", "path": "docs/guide/how-to/recovery.md" },
+        {
+          "title": "Recovery",
+          "kind": "how-to",
+          "path": "docs/guide/how-to/recovery.md"
+        },
         {
           "title": "Release dan upgrade",
           "kind": "how-to",
@@ -78,8 +90,16 @@
     {
       "title": "Referensi",
       "items": [
-        { "title": "API", "kind": "reference", "path": "docs/guide/reference/api.md" },
-        { "title": "Model runtime", "kind": "reference", "path": "docs/guide/reference/models.md" },
+        {
+          "title": "API",
+          "kind": "reference",
+          "path": "docs/guide/reference/api.md"
+        },
+        {
+          "title": "Model runtime",
+          "kind": "reference",
+          "path": "docs/guide/reference/models.md"
+        },
         {
           "title": "API routes yang diekstrak",
           "kind": "reference",
@@ -88,7 +108,72 @@
         {
           "title": "Model, addon, menu, dan akses",
           "kind": "reference",
-          "path": "docs/guide/reference/generated/generated-models.md"
+          "path": "docs/guide/reference/generated/models/index.md"
+        },
+        {
+          "title": "Model: ai-routing",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/ai-routing.md"
+        },
+        {
+          "title": "Model: ai-usage",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/ai-usage.md"
+        },
+        {
+          "title": "Model: auth",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/auth.md"
+        },
+        {
+          "title": "Model: base",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/base.md"
+        },
+        {
+          "title": "Model: jobs",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/jobs.md"
+        },
+        {
+          "title": "Model: knowledge",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/knowledge.md"
+        },
+        {
+          "title": "Model: notification",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/notification.md"
+        },
+        {
+          "title": "Model: organization",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/organization.md"
+        },
+        {
+          "title": "Model: orm-integration",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/orm-integration.md"
+        },
+        {
+          "title": "Model: orm-storage",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/orm-storage.md"
+        },
+        {
+          "title": "Model: orm-whatsapp",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/orm-whatsapp.md"
+        },
+        {
+          "title": "Model: request",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/request.md"
+        },
+        {
+          "title": "Model: workflow",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/workflow.md"
         },
         {
           "title": "Paket, perintah, dan konfigurasi",

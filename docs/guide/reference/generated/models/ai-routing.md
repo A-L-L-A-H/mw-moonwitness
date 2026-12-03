@@ -1,0 +1,42 @@
+# Addon `ai-routing`
+
+Source fingerprint: `5ffe848ba2b4b7141945b6b43a72e5e2e9b1ab5a474c089ccf36275c53f4f237`. Seed values and field defaults are intentionally omitted.
+
+Back to [generated model index](./index.md).
+
+Version: `0.1.0`; dependencies: `base`.
+
+Models: 1; declared views: 1; menu entries: 1; seed rows: 2.
+
+| Model         | Table          | Field              | Kind      | Required | Optional | Default    | Relation       |
+| ------------- | -------------- | ------------------ | --------- | -------- | -------- | ---------- | -------------- |
+| `ai.provider` | `ai_providers` | `code`             | string    | Yes      | No       | No         | —              |
+| `ai.provider` | `ai_providers` | `company`          | belongsTo | No       | Yes      | No         | `base.company` |
+| `ai.provider` | `ai_providers` | `cost_per_request` | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `dialect`          | enum      | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `enabled`          | boolean   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `endpoint_host`    | string    | Yes      | No       | No         | —              |
+| `ai.provider` | `ai_providers` | `endpoint_path`    | string    | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `endpoint_port`    | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `label`            | string    | Yes      | No       | No         | —              |
+| `ai.provider` | `ai_providers` | `model`            | string    | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `priority`         | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `response_limit`   | integer   | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `retention`        | enum      | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `review_notes`     | text      | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `secret_ref`       | string    | No       | Yes      | No         | —              |
+
+## Menus and seed coverage
+
+| Menu model    | Label        | Group     | Sequence | Visibility       |
+| ------------- | ------------ | --------- | -------: | ---------------- |
+| `ai.provider` | AI Providers | Technical |      495 | Development mode |
+
+- Seed coverage: `ai.provider` has 1 declared seed row(s); seed values are not included.
+- Seed coverage: `base.model_access` has 1 declared seed row(s); seed values are not included.
+
+## Seeded model access rules
+
+| Group reference         | Model         | Read | Create | Write | Delete |
+| ----------------------- | ------------- | ---- | ------ | ----- | ------ |
+| `base.group_superadmin` | `ai.provider` | Yes  | Yes    | Yes   | Yes    |

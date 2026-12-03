@@ -42,7 +42,7 @@ engineering notes menjelaskan alasan serta batas sistem.
 - [Kontrak API](reference/api.md)
 - [Model dan metadata runtime](reference/models.md)
 - [API routes yang diekstrak dari source](reference/generated/generated-api.md)
-- [Model, addon, menu, akses, dan cakupan seed](reference/generated/generated-models.md)
+- [Model, addon, menu, akses, dan cakupan seed](reference/generated/models/index.md)
 - [Paket, perintah, dan konfigurasi](reference/generated/generated-platform.md)
 - [Integrasi webhook](reference/integrations.md)
 - [Engineering feature matrix](../engineering/feature-matrix.md)

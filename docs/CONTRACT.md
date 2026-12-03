@@ -34,9 +34,12 @@ docs/
 │       ├── integrations.md
 │       └── generated/        # ← GENERATED CONTENT ONLY (see §4)
 │           ├── generated-api.md
-│           ├── generated-models.md
 │           ├── generated-platform.md
-│           └── generated-platform.json
+│       ├── generated-platform.json
+│       └── models/               # ← SPLIT GENERATED MODEL PAGES
+│           ├── index.md
+│           ├── base.md
+│           └── <addon>.md
 ├── architecture/             # Architecture diagrams & decisions
 │   ├── diagrams/             # Mermaid source (.mmd) + generated SVG/JSON
 │   │   ├── README.md         # Index of diagrams
@@ -223,7 +226,7 @@ docs/
 ### Generated Content (Machine-maintained)
 
 - **Location:** `docs/guide/reference/generated/`
-- **Files:** `generated-api.md`, `generated-models.md`, `generated-platform.md`, `generated-platform.json`
+- **Files:** `generated-api.md`, `models/index.md`, `models/<addon>.md`, `generated-platform.md`, `generated-platform.json`
 - **Source:** `scripts/docs/generate-reference.mjs`
 - **Validation:** `bun run docs:generate && bun run docs:check:built`
 - **Markers:** Each generated file MUST start with:
@@ -238,7 +241,7 @@ docs/
 
 - **Location:** All other `.md` files under `docs/`
 - **Authority:** Single source of truth for concepts, procedures, decisions
-- **Cross-references:** Link to generated content using relative paths (e.g., `../reference/generated/generated-models.md`)
+- **Cross-references:** Link to generated content using relative paths (e.g., `../reference/generated/models/index.md`)
 
 ### Generated Assets
 
@@ -303,7 +306,7 @@ Each major section SHOULD have an index page:
 ### Generated Content References
 
 - Hand-authored docs link TO generated content (not vice versa)
-- Use stable relative paths: `../reference/generated/generated-models.md`
+- Use stable relative paths: `../reference/generated/models/index.md`
 
 ### Roadmap Evidence Links
 

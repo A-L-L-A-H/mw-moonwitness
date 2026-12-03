@@ -8,12 +8,7 @@ import prettier from 'prettier';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const outputs = new Map([
-  ['docs/guide/reference/generated/generated-platform.json', renderPlatformJson],
-  ['docs/guide/reference/generated/generated-platform.md', renderPlatformMarkdown],
-  ['docs/guide/reference/generated/generated-models.md', renderModelsMarkdown],
-  ['docs/guide/reference/generated/generated-api.md', renderApiMarkdown],
-]);
+const generatedDir = 'docs/guide/reference/generated';
 
 const compare = (left, right) => left.localeCompare(right, 'en');
 
@@ -490,67 +485,94 @@ function renderPlatformMarkdown(metadata) {
   ].join('\n');
 }
 
-function renderModelsMarkdown(metadata) {
-  const lines = [
+function renderModelsIndex(metadata) {
+  return [
     '# Generated model and addon reference',
     '',
     `Source fingerprint: \`${metadata.generatedFromSha256}\`. Seed values and field defaults are intentionally omitted.`,
     '',
+    'Each addon has a dedicated page. The table below is generated from the same manifest catalog and stays in addon-name order.',
+    '',
+    '| Addon | Version | Models | Views | Menus | Seed rows | Page |',
+    '| --- | --- | ---: | ---: | ---: | ---: | --- |',
+    ...metadata.addons.map(
+      (addon) =>
+        `| \`${addon.name}\` | ${addon.version} | ${addon.models.length} | ${addon.views.length} | ${addon.menus.length} | ${Object.values(addon.seeds).reduce((total, count) => total + count, 0)} | [Details](./${addon.name}.md) |`
+    ),
+    '',
+  ].join('\n');
+}
+
+function renderAddonMarkdown(addon, fingerprint) {
+  const lines = [
+    `# Addon \`${addon.name}\``,
+    '',
+    `Source fingerprint: \`${fingerprint}\`. Seed values and field defaults are intentionally omitted.`,
+    '',
+    'Back to [generated model index](./index.md).',
+    '',
+    `Version: \`${addon.version}\`; dependencies: ${addon.depends.map((name) => `\`${name}\``).join(', ') || 'none'}.`,
+    '',
+    `Models: ${addon.models.length}; declared views: ${addon.views.length}; menu entries: ${addon.menus.length}; seed rows: ${Object.values(addon.seeds).reduce((total, count) => total + count, 0)}.`,
+    '',
+    '| Model | Table | Field | Kind | Required | Optional | Default | Relation |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
   ];
-  for (const addon of metadata.addons) {
-    lines.push(
-      `## Addon \`${addon.name}\``,
-      '',
-      `Version: \`${addon.version}\`; dependencies: ${addon.depends.map((name) => `\`${name}\``).join(', ') || 'none'}.`,
-      '',
-      `Models: ${addon.models.length}; declared views: ${addon.views.length}; menu entries: ${addon.menus.length}; seed rows: ${Object.values(addon.seeds).reduce((total, count) => total + count, 0)}.`,
-      ''
-    );
-    lines.push(
-      '| Model | Table | Field | Kind | Required | Optional | Default | Relation |',
-      '| --- | --- | --- | --- | --- | --- | --- | --- |'
-    );
-    for (const model of addon.models) {
-      for (const field of model.fields) {
-        lines.push(
-          `| \`${model.name}\` | \`${model.table}\` | \`${field.name}\` | ${field.kind} | ${field.required ? 'Yes' : 'No'} | ${field.optional ? 'Yes' : 'No'} | ${field.hasDefault ? '[redacted]' : 'No'} | ${field.relation ? `\`${field.relation}\`` : '—'} |`
-        );
-      }
-    }
-    lines.push(
-      '',
-      '### Menus and seed coverage',
-      '',
-      '| Menu model | Label | Group | Sequence | Visibility |',
-      '| --- | --- | --- | ---: | --- |',
-      ...addon.menus.map(
-        (menu) =>
-          `| \`${menu.model}\` | ${menu.label} | ${menu.group} | ${menu.sequence} | ${menu.developmentOnly ? 'Development mode' : 'Standard'} |`
-      ),
-      '',
-      ...Object.entries(addon.seeds)
-        .sort(([a], [b]) => compare(a, b))
-        .map(
-          ([model, count]) =>
-            `- Seed coverage: \`${model}\` has ${count} declared seed row(s); seed values are not included.`
-        ),
-      ''
-    );
-    if (addon.accessRules.length) {
+  for (const model of addon.models) {
+    for (const field of model.fields) {
       lines.push(
-        '### Seeded model access rules',
-        '',
-        '| Group reference | Model | Read | Create | Write | Delete |',
-        '| --- | --- | --- | --- | --- | --- |',
-        ...addon.accessRules.map(
-          (rule) =>
-            `| \`${rule.group}\` | \`${rule.model}\` | ${rule.read ? 'Yes' : 'No'} | ${rule.create ? 'Yes' : 'No'} | ${rule.write ? 'Yes' : 'No'} | ${rule.unlink ? 'Yes' : 'No'} |`
-        ),
-        ''
+        `| \`${model.name}\` | \`${model.table}\` | \`${field.name}\` | ${field.kind} | ${field.required ? 'Yes' : 'No'} | ${field.optional ? 'Yes' : 'No'} | ${field.hasDefault ? '[redacted]' : 'No'} | ${field.relation ? `\`${field.relation}\`` : '—'} |`
       );
     }
   }
+  lines.push(
+    '',
+    '## Menus and seed coverage',
+    '',
+    '| Menu model | Label | Group | Sequence | Visibility |',
+    '| --- | --- | --- | ---: | --- |',
+    ...addon.menus.map(
+      (menu) =>
+        `| \`${menu.model}\` | ${menu.label} | ${menu.group} | ${menu.sequence} | ${menu.developmentOnly ? 'Development mode' : 'Standard'} |`
+    ),
+    '',
+    ...Object.entries(addon.seeds)
+      .sort(([a], [b]) => compare(a, b))
+      .map(
+        ([model, count]) =>
+          `- Seed coverage: \`${model}\` has ${count} declared seed row(s); seed values are not included.`
+      ),
+    ''
+  );
+  if (addon.accessRules.length) {
+    lines.push(
+      '## Seeded model access rules',
+      '',
+      '| Group reference | Model | Read | Create | Write | Delete |',
+      '| --- | --- | --- | --- | --- | --- |',
+      ...addon.accessRules.map(
+        (rule) =>
+          `| \`${rule.group}\` | \`${rule.model}\` | ${rule.read ? 'Yes' : 'No'} | ${rule.create ? 'Yes' : 'No'} | ${rule.write ? 'Yes' : 'No'} | ${rule.unlink ? 'Yes' : 'No'} |`
+      ),
+      ''
+    );
+  }
   return `${lines.join('\n')}\n`;
+}
+
+function buildOutputs(metadata) {
+  const outputs = new Map([
+    [`${generatedDir}/generated-platform.json`, () => renderPlatformJson(metadata)],
+    [`${generatedDir}/generated-platform.md`, () => renderPlatformMarkdown(metadata)],
+    [`${generatedDir}/generated-api.md`, () => renderApiMarkdown(metadata)],
+  ]);
+  outputs.set(`${generatedDir}/models/index.md`, () => renderModelsIndex(metadata));
+  for (const addon of metadata.addons) {
+    outputs.set(`${generatedDir}/models/${addon.name}.md`, () =>
+      renderAddonMarkdown(addon, metadata.generatedFromSha256)
+    );
+  }
+  return outputs;
 }
 
 function renderApiMarkdown(metadata) {
@@ -574,7 +596,7 @@ export async function generateReference({ check = false } = {}) {
   const expectedOutputs = new Map();
   const actualOutputs = new Map();
   try {
-    for (const [relativePath, render] of outputs) {
+    for (const [relativePath, render] of buildOutputs(metadata)) {
       const destination = path.join(root, relativePath);
       const options = await prettier.resolveConfig(destination);
       const expected = await prettier.format(render(metadata), {
