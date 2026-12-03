@@ -42,7 +42,7 @@ test('lands in the guide and renders responsive navigation and document content'
   await expect(navigation).not.toHaveClass(/sidebar-open/u);
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(navigation).toHaveClass(/sidebar-open/u);
-  await page.getByRole('link', { name: /Membuat addon/u }).click();
+  await navigation.getByRole('link', { name: /Membuat addon/u }).click();
   await expect(page.getByRole('heading', { name: 'Membuat addon' })).toBeVisible();
   await expect(navigation).not.toHaveClass(/sidebar-open/u);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
