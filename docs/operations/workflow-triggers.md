@@ -1,11 +1,11 @@
 ---
-title: "Workflow trigger and trust map"
-description: "Events that start repository automation, trusted sources, write boundaries, downstream dispatches, and trust invariants."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["workflow", "triggers", "trust", "github-actions", "release", "pages"]
+title: 'Workflow trigger and trust map'
+description: 'Events that start repository automation, trusted sources, write boundaries, downstream dispatches, and trust invariants.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['workflow', 'triggers', 'trust', 'github-actions', 'release', 'pages']
 generated: false
 ---
 

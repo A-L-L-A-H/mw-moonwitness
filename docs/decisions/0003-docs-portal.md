@@ -1,13 +1,14 @@
 ---
-title: "ADR 0003: Static developer documentation portal"
+title: 'ADR 0003: Static developer documentation portal'
 description: "The repository has a framework-neutral guide with generated reference data and a shared UI and assets package. It needs a branded developer portal that can be built without an application server, works under the repository's GitHub Pages subpath, and does not pull Board navigation or"
-audience: "developer"
-status: "active"
-owner: "decisions"
-lastVerified: "2026-12-03"
-tags: ["decisions", "0003", "docs", "portal", "api", "test"]
+audience: 'developer'
+status: 'active'
+owner: 'decisions'
+lastVerified: '2026-12-03'
+tags: ['decisions', '0003', 'docs', 'portal', 'api', 'test']
 generated: false
 ---
+
 # ADR 0003: Static developer documentation portal
 
 - Status: Accepted

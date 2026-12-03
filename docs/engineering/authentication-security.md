@@ -1,13 +1,14 @@
 ---
-title: "Authentication security and invalidation contract"
-description: "The API issues HS256 access JWTs with issuer moonwitness and a configured lifetime from ACCESS_TOKEN_TTL_SECONDS (default 900 seconds / 15 minutes). Every protected request also loads the current user, partner and role from the database. Demotion therefore changes authorization immediately, and deac"
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "authentication", "security", "api", "model", "storage", "test"]
+title: 'Authentication security and invalidation contract'
+description: 'The API issues HS256 access JWTs with issuer moonwitness and a configured lifetime from ACCESS_TOKEN_TTL_SECONDS (default 900 seconds / 15 minutes). Every protected request also loads the current user, partner and role from the database. Demotion therefore changes authorization immediately, and deac'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'authentication', 'security', 'api', 'model', 'storage', 'test']
 generated: false
 ---
+
 # Authentication security and invalidation contract
 
 The API issues HS256 access JWTs with issuer `moonwitness` and a configured lifetime from `ACCESS_TOKEN_TTL_SECONDS` (default 900 seconds / 15 minutes). Every protected request also loads the current user, partner and role from the database. Demotion therefore changes authorization immediately, and deactivation of the user or partner rejects the existing access token immediately. Access JWTs are stateless and are not individually revoked on password change; password change revokes every refresh session, so a stolen access token can remain usable for at most its remaining configured TTL (default at most 15 minutes), unless the user/partner is disabled first. Choose a shorter access TTL where this revocation window is not acceptable; reducing it increases refresh frequency.

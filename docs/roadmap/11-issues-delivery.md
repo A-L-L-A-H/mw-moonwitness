@@ -1,13 +1,14 @@
 ---
-title: "M11 — GitHub Issues, delivery dan promotion automation"
-description: "Jalur F dapat berjalan paralel dengan A–E setelah prasyarat kartu tersedia. Integrasikan dengan M1/M7/M8 yang sudah ada; jangan membuat sistem promosi/release kedua. Baca kontrak sinkronisasi dan protokol eksekusi."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "issues", "delivery", "workflow", "release", "api", "test", "docs"]
+title: 'M11 — GitHub Issues, delivery dan promotion automation'
+description: 'Jalur F dapat berjalan paralel dengan A–E setelah prasyarat kartu tersedia. Integrasikan dengan M1/M7/M8 yang sudah ada; jangan membuat sistem promosi/release kedua. Baca kontrak sinkronisasi dan protokol eksekusi.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'issues', 'delivery', 'workflow', 'release', 'api', 'test', 'docs']
 generated: false
 ---
+
 # M11 — GitHub Issues, delivery dan promotion automation
 
 Jalur F dapat berjalan paralel dengan A–E setelah prasyarat kartu tersedia. Integrasikan dengan M1/M7/M8 yang sudah ada; jangan membuat sistem promosi/release kedua. Baca [kontrak sinkronisasi](ISSUE-SYNC-CONTRACT.md) dan [protokol eksekusi](EXECUTION.md).

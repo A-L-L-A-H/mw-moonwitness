@@ -1,13 +1,14 @@
 ---
-title: "Job and scheduler runtime contract"
-description: "The jobs addon stores queue state, attempts, leases, fencing tokens, individual run history, and scheduler definitions in the application database. API and worker replicas can share the same database; claims and state transitions use database transactions and row locks (SKIP LOCKED where the driver "
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "jobs", "runtime", "addon", "api", "test"]
+title: 'Job and scheduler runtime contract'
+description: 'The jobs addon stores queue state, attempts, leases, fencing tokens, individual run history, and scheduler definitions in the application database. API and worker replicas can share the same database; claims and state transitions use database transactions and row locks (SKIP LOCKED where the driver '
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'jobs', 'runtime', 'addon', 'api', 'test']
 generated: false
 ---
+
 # Job and scheduler runtime contract
 
 The jobs addon stores queue state, attempts, leases, fencing tokens, individual run history, and scheduler definitions in the application database. API and worker replicas can share the same database; claims and state transitions use database transactions and row locks (`SKIP LOCKED` where the driver supports it).

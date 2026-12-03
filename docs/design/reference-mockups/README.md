@@ -1,13 +1,14 @@
 ---
-title: "Board reference mockups"
-description: "Non-normative design input. These three concept mockups describe the intended look of the logged-in MoonWitness Board surfaces. They are stored here so the visual direction has a durable source instead of loose files in docs/."
-audience: "developer"
-status: "active"
-owner: "design"
-lastVerified: "2026-12-03"
-tags: ["design", "readme", "workflow", "test", "docs"]
+title: 'Board reference mockups'
+description: 'Non-normative design input. These three concept mockups describe the intended look of the logged-in MoonWitness Board surfaces. They are stored here so the visual direction has a durable source instead of loose files in docs/.'
+audience: 'developer'
+status: 'active'
+owner: 'design'
+lastVerified: '2026-12-03'
+tags: ['design', 'readme', 'workflow', 'test', 'docs']
 generated: false
 ---
+
 # Board reference mockups
 
 Non-normative design input. These three concept mockups describe the intended look of the logged-in

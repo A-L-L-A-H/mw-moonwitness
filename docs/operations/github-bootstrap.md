@@ -1,11 +1,11 @@
 ---
-title: "GitHub automation bootstrap"
-description: "Workflow permissions, optional GitHub App design, creation/validation steps, operational checks, and Pages incident lifecycle."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["github", "workflow", "permissions", "app", "pages", "bootstrap"]
+title: 'GitHub automation bootstrap'
+description: 'Workflow permissions, optional GitHub App design, creation/validation steps, operational checks, and Pages incident lifecycle.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['github', 'workflow', 'permissions', 'app', 'pages', 'bootstrap']
 generated: false
 ---
 

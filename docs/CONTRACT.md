@@ -1,3 +1,13 @@
+---
+title: "Documentation Contract — MoonWitness"
+description: "Version: 1.0 Status: Active Source of Truth: This file defines the canonical structure, naming, and validation rules for all documentation in this repository. Plan: the phased work that brings the repository into compliance lives in docs-system-plan.md."
+audience: "developer"
+status: "active"
+owner: "engineering"
+lastVerified: "2026-12-03"
+tags: ["docs", "contract", "workflow", "release", "security", "addon", "api", "model"]
+generated: false
+---
 # Documentation Contract — MoonWitness
 
 **Version:** 1.0

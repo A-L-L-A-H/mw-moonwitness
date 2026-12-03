@@ -1,11 +1,11 @@
 ---
-title: "Referensi model runtime"
-description: "Metadata runtime model, fields, views, query relation, dan seed idempotent dari manifest addon."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["model", "runtime", "metadata", "fields", "views", "relation"]
+title: 'Referensi model runtime'
+description: 'Metadata runtime model, fields, views, query relation, dan seed idempotent dari manifest addon.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['model', 'runtime', 'metadata', 'fields', 'views', 'relation']
 generated: false
 ---
 

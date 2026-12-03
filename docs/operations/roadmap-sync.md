@@ -1,11 +1,11 @@
 ---
-title: "Roadmap issue sync audit and recovery"
-description: "Read-only audit of GitHub issue drift vs task index, bounded manual recovery via CLI, safety rules, and recurring audit contract."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "issue-sync", "audit", "recovery", "cli", "drift"]
+title: 'Roadmap issue sync audit and recovery'
+description: 'Read-only audit of GitHub issue drift vs task index, bounded manual recovery via CLI, safety rules, and recurring audit contract.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'issue-sync', 'audit', 'recovery', 'cli', 'drift']
 generated: false
 ---
 

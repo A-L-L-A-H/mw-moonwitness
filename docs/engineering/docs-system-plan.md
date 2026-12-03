@@ -1,3 +1,13 @@
+---
+title: "Rencana Pembenahan Sistem Dokumentasi"
+description: "Status: Usulan aktif Tanggal baseline: 2026-12-03 Kontrak acuan: docs/CONTRACT.md Pemilik: Documentation maintainers (CODEOWNERS) Relasi roadmap: meneruskan M6 — Dokumentasi; tidak mengubah status centang di ROADMAP.md"
+audience: "developer"
+status: "active"
+owner: "engineering"
+lastVerified: "2026-12-03"
+tags: ["engineering", "docs", "system", "plan", "workflow", "security", "addon", "api"]
+generated: false
+---
 # Rencana Pembenahan Sistem Dokumentasi
 
 **Status:** Usulan aktif

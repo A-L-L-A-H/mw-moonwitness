@@ -1,11 +1,11 @@
 ---
-title: "MoonWitness"
-description: "Monorepo TypeScript untuk aplikasi bisnis metadata-driven. Model dideklarasikan sekali di addon; @moonwitness/orm menurunkan tipe, validasi, tabel, relasi, hak akses, REST/JSON-RPC, dan tampilan data dari deklarasi yang sama."
-audience: "user"
-status: "active"
-owner: "root"
-lastVerified: "2026-12-03"
-tags: ["moonwitness", "monorepo", "typescript", "metadata-driven"]
+title: 'MoonWitness'
+description: 'Monorepo TypeScript untuk aplikasi bisnis metadata-driven. Model dideklarasikan sekali di addon; @moonwitness/orm menurunkan tipe, validasi, tabel, relasi, hak akses, REST/JSON-RPC, dan tampilan data dari deklarasi yang sama.'
+audience: 'user'
+status: 'active'
+owner: 'root'
+lastVerified: '2026-12-03'
+tags: ['moonwitness', 'monorepo', 'typescript', 'metadata-driven']
 generated: false
 ---
 

@@ -1,13 +1,14 @@
 ---
-title: "AI Gateway load test"
+title: 'AI Gateway load test'
 description: "scripts/load/gateway-stream.mjs sends concurrent streaming completions to the public gateway and reports latency for time-to-first-byte and total completion. It has no dependencies beyond Node's built-in fetch, so it can run from an operator's laptop without installing anything."
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "gateway", "loadtest", "api", "model", "test"]
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'gateway', 'loadtest', 'api', 'model', 'test']
 generated: false
 ---
+
 # AI Gateway load test
 
 `scripts/load/gateway-stream.mjs` sends concurrent streaming completions to the public gateway and
@@ -33,13 +34,13 @@ in shell history.
 
 ## Reading the numbers
 
-| Metric | Meaning | Why it matters |
-|---|---|---|
+| Metric           | Meaning                                       | Why it matters                                                     |
+| ---------------- | --------------------------------------------- | ------------------------------------------------------------------ |
 | `p50 first byte` | Median time until the first SSE frame arrives | This is what a user perceives as "the assistant started answering" |
-| `p95 first byte` | 95th-percentile time to first frame | A tail here means occasional users stare at a blank screen |
-| `p50 total` | Median time until `[DONE]` | Reflects provider throughput |
-| `p95 total` | 95th-percentile completion time | Reflects buffering and background contention |
-| `failed` | Streams that did not end cleanly | Any non-zero value fails the run with exit code 1 |
+| `p95 first byte` | 95th-percentile time to first frame           | A tail here means occasional users stare at a blank screen         |
+| `p50 total`      | Median time until `[DONE]`                    | Reflects provider throughput                                       |
+| `p95 total`      | 95th-percentile completion time               | Reflects buffering and background contention                       |
+| `failed`         | Streams that did not end cleanly              | Any non-zero value fails the run with exit code 1                  |
 
 The script exits `0` only when every stream completed. Exit `1` means at least one stream failed;
 exit `2` means the arguments or environment were invalid. `--dry-run` always exits `0` when the

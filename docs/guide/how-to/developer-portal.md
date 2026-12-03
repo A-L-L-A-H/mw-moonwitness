@@ -1,11 +1,11 @@
 ---
-title: "Menjalankan portal dokumentasi"
-description: "Build, preview, dan fitur SPA statis untuk portal dokumentasi MoonWitness."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["portal", "docs", "vite", "spa", "search"]
+title: 'Menjalankan portal dokumentasi'
+description: 'Build, preview, dan fitur SPA statis untuk portal dokumentasi MoonWitness.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['portal', 'docs', 'vite', 'spa', 'search']
 generated: false
 ---
 

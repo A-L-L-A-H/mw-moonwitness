@@ -1,11 +1,11 @@
 ---
-title: "Arsitektur"
-description: "Batas komponen, alur request, dan diagram workspace untuk engineer yang mengubah kontrak."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["architecture", "diagrams", "components", "dependencies"]
+title: 'Arsitektur'
+description: 'Batas komponen, alur request, dan diagram workspace untuk engineer yang mengubah kontrak.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['architecture', 'diagrams', 'components', 'dependencies']
 generated: false
 ---
 

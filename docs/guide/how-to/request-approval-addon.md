@@ -1,11 +1,11 @@
 ---
-title: "Membuat alur request dan approval"
-description: "Contoh fitur bisnis: purchase request dengan approval workflow, notifikasi, dan seed."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["request", "approval", "workflow", "orm-request", "example"]
+title: 'Membuat alur request dan approval'
+description: 'Contoh fitur bisnis: purchase request dengan approval workflow, notifikasi, dan seed.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['request', 'approval', 'workflow', 'orm-request', 'example']
 generated: false
 ---
 

@@ -1,11 +1,11 @@
 ---
-title: "Local AI evaluation status"
-description: "Model-off baseline: runtime defaults to disabled, no endpoint configured, container smoke passed, no model metrics claimed."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["local-ai", "evaluation", "baseline", "disabled", "container-smoke"]
+title: 'Local AI evaluation status'
+description: 'Model-off baseline: runtime defaults to disabled, no endpoint configured, container smoke passed, no model metrics claimed.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['local-ai', 'evaluation', 'baseline', 'disabled', 'container-smoke']
 generated: false
 ---
 

@@ -1,13 +1,14 @@
 ---
-title: "MoonWitness UI component catalog"
-description: "The catalog is an interactive consumer of the public @moonwitness/ui API. It demonstrates all 21 public component modules, representative typed icons, theme tokens, long labels, form errors, empty/loading/error states, and the real Radix keyboard flows."
-audience: "developer"
-status: "active"
-owner: "design"
-lastVerified: "2026-12-03"
-tags: ["design", "catalog", "api", "test", "docs"]
+title: 'MoonWitness UI component catalog'
+description: 'The catalog is an interactive consumer of the public @moonwitness/ui API. It demonstrates all 21 public component modules, representative typed icons, theme tokens, long labels, form errors, empty/loading/error states, and the real Radix keyboard flows.'
+audience: 'developer'
+status: 'active'
+owner: 'design'
+lastVerified: '2026-12-03'
+tags: ['design', 'catalog', 'api', 'test', 'docs']
 generated: false
 ---
+
 # MoonWitness UI component catalog
 
 The catalog is an interactive consumer of the public

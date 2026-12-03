@@ -1,3 +1,14 @@
+---
+title: "Operations"
+description: "Operational runbooks and evidence for MoonWitness: release, security, WhatsApp, platform audit, and local AI."
+audience: "operator"
+status: "active"
+owner: "operations"
+lastVerified: "2026-12-03"
+tags: ["operations", "runbook", "release", "security", "whatsapp", "audit"]
+generated: false
+---
+
 # Operations
 
 Operational runbooks and evidence for MoonWitness.

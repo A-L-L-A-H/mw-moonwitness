@@ -1,13 +1,14 @@
 ---
-title: "Jalur rilis aktif"
-description: "Diperbarui 2026-10-23. Goal penuh: 213 task (148 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan pnpm roadmap:progress -- --format json untuk jumlah terkini, bukan snapshot angka dalam dokumen."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "active", "plan", "workflow", "release", "security", "addon", "api"]
+title: 'Jalur rilis aktif'
+description: 'Diperbarui 2026-10-23. Goal penuh: 213 task (148 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan pnpm roadmap:progress -- --format json untuk jumlah terkini, bukan snapshot angka dalam dokumen.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'active', 'plan', 'workflow', 'release', 'security', 'addon', 'api']
 generated: false
 ---
+
 # Jalur rilis aktif
 
 Diperbarui 2026-10-23. Goal penuh: 213 task (148 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan `pnpm roadmap:progress -- --format json` untuk jumlah terkini, bukan snapshot angka dalam dokumen.

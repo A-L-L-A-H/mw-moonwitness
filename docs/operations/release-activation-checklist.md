@@ -1,11 +1,11 @@
 ---
-title: "Release activation checklist"
-description: "Ordered, owner-gated steps from dry-run plan to first real publication: preconditions, baseline, environment, candidate cycle, and evidence."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["release", "checklist", "activation", "baseline", "candidate", "evidence"]
+title: 'Release activation checklist'
+description: 'Ordered, owner-gated steps from dry-run plan to first real publication: preconditions, baseline, environment, candidate cycle, and evidence.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['release', 'checklist', 'activation', 'baseline', 'candidate', 'evidence']
 generated: false
 ---
 

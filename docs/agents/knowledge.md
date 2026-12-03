@@ -1,13 +1,14 @@
 ---
-title: "Knowledge agent operating contract"
-description: "This contract applies to the K0–K9 track. Use the shared execution protocol for verification, delivery and the evidence template; use the active plan for priorities. It does not authorize publication, corpus imports or deployment."
-audience: "agent"
-status: "active"
-owner: "agents"
-lastVerified: "2026-12-03"
-tags: ["agents", "knowledge", "security", "model", "roadmap", "test"]
+title: 'Knowledge agent operating contract'
+description: 'This contract applies to the K0–K9 track. Use the shared execution protocol for verification, delivery and the evidence template; use the active plan for priorities. It does not authorize publication, corpus imports or deployment.'
+audience: 'agent'
+status: 'active'
+owner: 'agents'
+lastVerified: '2026-12-03'
+tags: ['agents', 'knowledge', 'security', 'model', 'roadmap', 'test']
 generated: false
 ---
+
 # Knowledge agent operating contract
 
 This contract applies to the K0–K9 track. Use the shared [execution protocol](../roadmap/EXECUTION.md) for verification, delivery and the evidence template; use the [active plan](../roadmap/ACTIVE-PLAN.md) for priorities. It does not authorize publication, corpus imports or deployment.

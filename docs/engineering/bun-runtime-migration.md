@@ -1,13 +1,14 @@
 ---
-title: "Bun Runtime and Package Manager Migration"
-description: "Date: 2026-12-01 (Asia/Jakarta) Base source SHA: 206a39c940c9df6abacad0c22da6a58f5fbcb5b4 Worktree: dirty; migration and verification changes are uncommitted. The source SHA identifies the checked-out base, not a clean SHA for this worktree."
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "bun", "runtime", "migration", "workflow", "release", "security", "addon"]
+title: 'Bun Runtime and Package Manager Migration'
+description: 'Date: 2026-12-01 (Asia/Jakarta) Base source SHA: 206a39c940c9df6abacad0c22da6a58f5fbcb5b4 Worktree: dirty; migration and verification changes are uncommitted. The source SHA identifies the checked-out base, not a clean SHA for this worktree.'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'bun', 'runtime', 'migration', 'workflow', 'release', 'security', 'addon']
 generated: false
 ---
+
 # Bun Runtime and Package Manager Migration
 
 **Date:** 2026-12-01 (Asia/Jakarta)

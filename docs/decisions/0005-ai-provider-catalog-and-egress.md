@@ -1,13 +1,14 @@
 ---
-title: "ADR 0005: AI provider catalog, egress policy, and who may leave the machine"
-description: "ADR 0004 item 4 requires that any runtime AI be \"disabled by default, local-only, incapable of hidden remote fallback\". That clause answered the question it was written for — a single development assistant talking to one loopback endpoint — but it does not answer the question a catalog poses: _once "
-audience: "developer"
-status: "active"
-owner: "decisions"
-lastVerified: "2026-12-03"
-tags: ["decisions", "0005", "provider", "catalog", "and", "egress", "workflow", "addon"]
+title: 'ADR 0005: AI provider catalog, egress policy, and who may leave the machine'
+description: 'ADR 0004 item 4 requires that any runtime AI be "disabled by default, local-only, incapable of hidden remote fallback". That clause answered the question it was written for — a single development assistant talking to one loopback endpoint — but it does not answer the question a catalog poses: _once '
+audience: 'developer'
+status: 'active'
+owner: 'decisions'
+lastVerified: '2026-12-03'
+tags: ['decisions', '0005', 'provider', 'catalog', 'and', 'egress', 'workflow', 'addon']
 generated: false
 ---
+
 # ADR 0005: AI provider catalog, egress policy, and who may leave the machine
 
 - Status: accepted

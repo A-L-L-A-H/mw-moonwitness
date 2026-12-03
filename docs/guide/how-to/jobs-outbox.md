@@ -1,11 +1,11 @@
 ---
-title: "Menjalankan jobs, scheduler, dan outbox"
-description: "Proses terpisah scheduler/worker/outbox, handler idempotent, retry, dan outbox deduplication."
-audience: "operator"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["jobs", "scheduler", "outbox", "worker", "retry"]
+title: 'Menjalankan jobs, scheduler, dan outbox'
+description: 'Proses terpisah scheduler/worker/outbox, handler idempotent, retry, dan outbox deduplication.'
+audience: 'operator'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['jobs', 'scheduler', 'outbox', 'worker', 'retry']
 generated: false
 ---
 

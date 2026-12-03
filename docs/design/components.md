@@ -1,13 +1,14 @@
 ---
-title: "Shared UI component exports"
-description: "@moonwitness/ui exports each component through a stable subpath. Import @moonwitness/ui/components.css once after the token stylesheet. The stylesheet only defines .mw-ui-* classes; it does not reset global elements or require Tailwind."
-audience: "developer"
-status: "active"
-owner: "design"
-lastVerified: "2026-12-03"
-tags: ["design", "components", "release", "api", "model"]
+title: 'Shared UI component exports'
+description: '@moonwitness/ui exports each component through a stable subpath. Import @moonwitness/ui/components.css once after the token stylesheet. The stylesheet only defines .mw-ui-* classes; it does not reset global elements or require Tailwind.'
+audience: 'developer'
+status: 'active'
+owner: 'design'
+lastVerified: '2026-12-03'
+tags: ['design', 'components', 'release', 'api', 'model']
 generated: false
 ---
+
 # Shared UI component exports
 
 `@moonwitness/ui` exports each component through a stable subpath. Import `@moonwitness/ui/components.css` once after the token stylesheet. The stylesheet only defines `.mw-ui-*` classes; it does not reset global elements or require Tailwind.
