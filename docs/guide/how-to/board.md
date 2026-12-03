@@ -1,11 +1,11 @@
 ---
-title: "Menjalankan dan menguji Board"
-description: "Dev server, typecheck, lint, dan E2E untuk Board frontend."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["board", "frontend", "vite", "e2e", "typecheck"]
+title: 'Menjalankan dan menguji Board'
+description: 'Dev server, typecheck, lint, dan E2E untuk Board frontend.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['board', 'frontend', 'vite', 'e2e', 'typecheck']
 generated: false
 ---
 

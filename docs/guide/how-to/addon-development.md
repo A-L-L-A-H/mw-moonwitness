@@ -1,11 +1,11 @@
 ---
-title: "Membuat addon"
-description: "Deklarasi model, manifest, install, upgrade hook, dan acceptance minimum untuk addon baru."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["addon", "manifest", "model", "upgrade", "seed"]
+title: 'Membuat addon'
+description: 'Deklarasi model, manifest, install, upgrade hook, dan acceptance minimum untuk addon baru.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['addon', 'manifest', 'model', 'upgrade', 'seed']
 generated: false
 ---
 

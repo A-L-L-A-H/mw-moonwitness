@@ -1,11 +1,11 @@
 ---
-title: "Monthly platform audit"
-description: "Read-only audit of GitHub Actions artifacts, workflow outcomes, permissions, registry, retention, and upstream runtime reviews."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["platform", "audit", "github-actions", "retention", "runtime"]
+title: 'Monthly platform audit'
+description: 'Read-only audit of GitHub Actions artifacts, workflow outcomes, permissions, registry, retention, and upstream runtime reviews.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['platform', 'audit', 'github-actions', 'retention', 'runtime']
 generated: false
 ---
 

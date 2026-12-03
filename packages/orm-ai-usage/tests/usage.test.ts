@@ -24,7 +24,10 @@ async function makeDb(): Promise<Knex> {
   return db;
 }
 
-function insert(db: Knex, companyId: number, outcome: string, provider = 'one') {
+/** The outcome values the ledger accepts; mirrors the model's enum. */
+type UsageOutcome = 'generated' | 'timeout' | 'provider_unreachable' | 'invalid_response' | 'budget_exhausted' | 'breaker_open';
+
+function insert(db: Knex, companyId: number, outcome: UsageOutcome, provider = 'one') {
   return AiUsageEvent.query(db).insert({
     company_id: companyId,
     provider_slug: provider,
@@ -57,6 +60,50 @@ describe('ai-usage addon', () => {
       expect.arrayContaining(['prompt', 'text', 'api_key', 'token', 'secret'])
     );
     expect(columns.request_digest).toBeDefined();
+  });
+
+  it('carries the gateway billing columns without breaking pre-existing rows', async () => {
+    const columns = await db('ai_usage_events').columnInfo();
+    expect(Object.keys(columns)).toEqual(
+      expect.arrayContaining([
+        'api_key_id',
+        'request_id',
+        'prompt_tokens',
+        'completion_tokens',
+        'cost_micros',
+      ])
+    );
+
+    // A row shaped like the pre-gateway ledger still inserts: every new column is nullable or
+    // defaulted, so no backfill is required to deploy this schema.
+    await insert(db, 1, 'generated');
+    const legacy = await db('ai_usage_events').first();
+    expect(legacy).toMatchObject({
+      api_key_id: null,
+      request_id: null,
+      prompt_tokens: null,
+      completion_tokens: null,
+      cost_micros: 0,
+    });
+  });
+
+  it('keeps the ledger intact when the referenced key row is gone', async () => {
+    // api_key_id has no foreign key on purpose: a billing row must not be orphaned or rejected
+    // because the key it names was revoked and removed.
+    await AiUsageEvent.query(db).insert({
+      company_id: 1,
+      provider_slug: 'one',
+      outcome: 'generated',
+      duration_ms: 5,
+      cost_unit: 0,
+      cost_micros: 1_500,
+      api_key_id: 424_242,
+      request_id: 'req_abc',
+      prompt_tokens: 10,
+      completion_tokens: 20,
+    });
+    const row = await db('ai_usage_events').first();
+    expect(row).toMatchObject({ api_key_id: 424_242, request_id: 'req_abc', cost_micros: 1_500 });
   });
 
   it('rejects UPDATE and DELETE at the database level', async () => {
@@ -106,7 +153,7 @@ describe('ai-usage addon', () => {
       'invalid_response',
       'budget_exhausted',
       'breaker_open',
-    ]) {
+    ] as const) {
       await insert(db, 1, outcome);
     }
     const stored = await db('ai_usage_events').pluck('outcome');

@@ -1,13 +1,14 @@
 ---
-title: "Backlog eksekusi yang ditunda"
-description: "Item di bawah tetap berada di docs/roadmap/tasks.json. Item tidak menjadi blocker rilis pertama kecuali pemicu yang dicatat terjadi. Jangan mengerjakannya hanya untuk mengejar persentase kartu selesai."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "execution", "backlog", "workflow", "release", "security", "addon", "api"]
+title: 'Backlog eksekusi yang ditunda'
+description: 'Item di bawah tetap berada di docs/roadmap/tasks.json. Item tidak menjadi blocker rilis pertama kecuali pemicu yang dicatat terjadi. Jangan mengerjakannya hanya untuk mengejar persentase kartu selesai.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'execution', 'backlog', 'workflow', 'release', 'security', 'addon', 'api']
 generated: false
 ---
+
 # Backlog eksekusi yang ditunda
 
 Item di bawah tetap berada di `docs/roadmap/tasks.json`. Item tidak menjadi blocker rilis pertama kecuali pemicu yang dicatat terjadi. Jangan mengerjakannya hanya untuk mengejar persentase kartu selesai.

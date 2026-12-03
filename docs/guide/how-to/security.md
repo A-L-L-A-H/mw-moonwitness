@@ -1,11 +1,11 @@
 ---
-title: "Security untuk developer dan operator"
-description: "Local secrets, file upload limits, health probes, dan vulnerability scan exceptions."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["security", "secrets", "upload", "health", "vulnerability"]
+title: 'Security untuk developer dan operator'
+description: 'Local secrets, file upload limits, health probes, dan vulnerability scan exceptions.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['security', 'secrets', 'upload', 'health', 'vulnerability']
 generated: false
 ---
 

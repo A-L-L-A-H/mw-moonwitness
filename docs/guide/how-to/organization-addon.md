@@ -1,11 +1,11 @@
 ---
-title: "Menggunakan addon organisasi"
-description: "Struktur organisasi: department, team, position, membership di atas company dan user."
-audience: "user"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["organization", "department", "team", "position", "membership"]
+title: 'Menggunakan addon organisasi'
+description: 'Struktur organisasi: department, team, position, membership di atas company dan user.'
+audience: 'user'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['organization', 'department', 'team', 'position', 'membership']
 generated: false
 ---
 

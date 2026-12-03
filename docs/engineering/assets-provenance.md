@@ -1,13 +1,14 @@
 ---
-title: "Asset provenance and licensing"
-description: "@moonwitness/assets is licensed under ISC. The logo, icon, social card, and README banner geometry are authored for MoonWitness in packages/assets/scripts/generate.mjs; the generated manifest refers to that source. They contain no third-party icon set or external SVG references."
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "assets", "provenance", "docs"]
+title: 'Asset provenance and licensing'
+description: '@moonwitness/assets is licensed under ISC. The logo, icon, social card, and README banner geometry are authored for MoonWitness in packages/assets/scripts/generate.mjs; the generated manifest refers to that source. They contain no third-party icon set or external SVG references.'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'assets', 'provenance', 'docs']
 generated: false
 ---
+
 # Asset provenance and licensing
 
 `@moonwitness/assets` is licensed under ISC. The logo, icon, social card, and README banner geometry are authored for MoonWitness in `packages/assets/scripts/generate.mjs`; the generated manifest refers to that source. They contain no third-party icon set or external SVG references.

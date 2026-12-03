@@ -19,3 +19,14 @@
 /package.json @bjo163
 /bun.lock @bjo163
 /scripts/ @bjo163
+
+# Agent policy and skills need review even when stored as documentation.
+AGENTS.md @bjo163
+CLAUDE.md @bjo163
+GEMINI.md @bjo163
+.cursorrules @bjo163
+**/.cursor/rules/ @bjo163
+**/.claude/skills/ @bjo163
+**/.agents/skills/ @bjo163
+/docs/agents/ @bjo163
+/docs/roadmap/EXECUTION.md @bjo163

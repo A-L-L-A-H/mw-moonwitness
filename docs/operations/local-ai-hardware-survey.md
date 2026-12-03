@@ -1,11 +1,11 @@
 ---
-title: "Local AI hardware survey"
-description: "Inventory of local development workstation: CPU, memory, GPU, storage, and model/endpoint state."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["local-ai", "hardware", "survey", "inventory", "gpu"]
+title: 'Local AI hardware survey'
+description: 'Inventory of local development workstation: CPU, memory, GPU, storage, and model/endpoint state.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['local-ai', 'hardware', 'survey', 'inventory', 'gpu']
 generated: false
 ---
 

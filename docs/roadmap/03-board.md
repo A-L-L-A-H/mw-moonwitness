@@ -1,13 +1,14 @@
 ---
-title: "M3 — Kartu kerja terperinci"
-description: "Baca protokol eksekusi terlebih dahulu. Status resmi tetap di master checklist; dokumen ini menjelaskan pekerjaan, bukan bukti bahwa fitur sudah ada. Path output yang belum ada adalah usulan deliverable. Semua path kode relatif terhadap root repository."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "board", "workflow", "api", "model", "test", "docs"]
+title: 'M3 — Kartu kerja terperinci'
+description: 'Baca protokol eksekusi terlebih dahulu. Status resmi tetap di master checklist; dokumen ini menjelaskan pekerjaan, bukan bukti bahwa fitur sudah ada. Path output yang belum ada adalah usulan deliverable. Semua path kode relatif terhadap root repository.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'board', 'workflow', 'api', 'model', 'test', 'docs']
 generated: false
 ---
+
 # M3 — Kartu kerja terperinci
 
 Baca [protokol eksekusi](EXECUTION.md) terlebih dahulu. Status resmi tetap di [master checklist](../../ROADMAP.md); dokumen ini menjelaskan pekerjaan, bukan bukti bahwa fitur sudah ada. Path output yang belum ada adalah usulan deliverable. Semua path kode relatif terhadap root repository.

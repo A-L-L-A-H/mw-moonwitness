@@ -52,10 +52,10 @@ docs/guide/how-to/request-approval-addon.md
 docs/guide/how-to/security.md
 docs/guide/how-to/troubleshooting.md
 docs/guide/reference/api.md
-docs/guide/reference/generated-api.md
-docs/guide/reference/generated-models.md
-docs/guide/reference/generated-platform.json
-docs/guide/reference/generated-platform.md
+docs/guide/reference/generated/generated-api.md
+docs/guide/reference/generated/generated-models.md
+docs/guide/reference/generated/generated-platform.json
+docs/guide/reference/generated/generated-platform.md
 docs/guide/reference/models.md
 docs/guide/tutorials/quickstart.md
 docs/operations/attachment-storage.md
@@ -69,7 +69,7 @@ docs/operations/whatsapp.md
 docs/roadmap/evidence/K5-003.md
 docs/testing/FLAKY-TESTS.md
 docs/testing/whatsapp-verification.md
-docs/transform.md
+docs/archive/2026-12-03-transform.md
 eslint.config.js
 package.json
 packages/assets/package.json

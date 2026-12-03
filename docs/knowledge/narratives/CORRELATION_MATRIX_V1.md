@@ -1,13 +1,14 @@
 ---
-title: "Universal Correlation Matrix — V1 Candidate Research Edition"
-description: "Scope: 4 distinct lenses — Narrative, Terminology, Research, and System/Ownership. Status: PROPOSED / NONCANONICAL. No operational graph migration, new schema, Board feature, production data write or human approval is claimed."
-audience: "developer"
-status: "active"
-owner: "knowledge"
-lastVerified: "2026-12-03"
-tags: ["knowledge", "correlation", "matrix", "workflow", "addon", "api", "model", "test"]
+title: 'Universal Correlation Matrix — V1 Candidate Research Edition'
+description: 'Scope: 4 distinct lenses — Narrative, Terminology, Research, and System/Ownership. Status: PROPOSED / NONCANONICAL. No operational graph migration, new schema, Board feature, production data write or human approval is claimed.'
+audience: 'developer'
+status: 'active'
+owner: 'knowledge'
+lastVerified: '2026-12-03'
+tags: ['knowledge', 'correlation', 'matrix', 'workflow', 'addon', 'api', 'model', 'test']
 generated: false
 ---
+
 # Universal Correlation Matrix — V1 Candidate Research Edition
 
 **Scope:** 4 distinct lenses — Narrative, Terminology, Research, and System/Ownership. **Status:** PROPOSED / NONCANONICAL. No operational graph migration, new schema, Board feature, production data write or human approval is claimed.

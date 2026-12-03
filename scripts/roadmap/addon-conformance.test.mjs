@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installAddons } from '../../packages/orm/dist/index.js';
 import * as base from '../../packages/orm-base/dist/index.js';
+import * as project from '../../packages/orm-project/dist/index.js';
 import * as auth from '../../packages/auth/dist/index.js';
 import * as jobs from '../../packages/jobs/dist/index.js';
 import * as notification from '../../packages/orm-notification/dist/index.js';
@@ -15,6 +16,7 @@ import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
 import * as integration from '../../packages/orm-integration/dist/index.js';
 import * as aiRouting from '../../packages/orm-ai-routing/dist/index.js';
+import * as aiGateway from '../../packages/orm-ai-gateway/dist/index.js';
 import * as aiUsage from '../../packages/orm-ai-usage/dist/index.js';
 import * as witness from '../../packages/orm-knowledge/dist/index.js';
 import * as whatsapp from '../../apps/api/dist/whatsapp/models.js';
@@ -26,6 +28,7 @@ const knex = requireFromApi('knex');
 
 const addonPackages = [
   { directory: 'orm-base', module: base, manifest: base.manifest },
+  { directory: 'orm-project', module: project, manifest: project.manifest },
   { directory: 'auth', module: auth, manifest: auth.manifest },
   { directory: 'jobs', module: jobs, manifest: jobs.jobsManifest },
   { directory: 'orm-notification', module: notification, manifest: notification.manifest },
@@ -35,6 +38,7 @@ const addonPackages = [
   { directory: 'orm-request', module: request, manifest: request.manifest },
   { directory: 'orm-integration', module: integration, manifest: integration.manifest },
   { directory: 'orm-ai-routing', module: aiRouting, manifest: aiRouting.manifest },
+  { directory: 'orm-ai-gateway', module: aiGateway, manifest: aiGateway.manifest },
   { directory: 'orm-ai-usage', module: aiUsage, manifest: aiUsage.manifest },
   { directory: 'orm-knowledge', module: witness, manifest: witness.manifest },
   { directory: 'apps/api/src/whatsapp', module: whatsapp, manifest: whatsappManifest },
@@ -207,6 +211,7 @@ describe('workspace addon conformance', () => {
 
     const editedSeeds = [
       { id: 'base.partner_acme', field: 'name' },
+      { id: 'project.project_moonwitness', field: 'name' },
       { id: 'jobs.cron_example_disabled', field: 'name' },
       { id: 'notification.template_example_in_app', field: 'body' },
       { id: 'organization.department_operations', field: 'description' },

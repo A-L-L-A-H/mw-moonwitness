@@ -1,7 +1,8 @@
 import knex, { type Knex } from 'knex';
 import { afterEach, describe, expect, it } from 'vitest';
-import { defineAddon, installAddons, seed } from '../src/addon.js';
-import { defineModel, fields, type BaseModel } from '../src/model-definition.js';
+import { defineAddon, installAddons, seed, type AddonModel, type SeedRecord } from '../src/addon.js';
+import { defineModel, fields } from '../src/model-definition.js';
+import type { BaseModel } from '../src/base.model.js';
 import { Registry } from '../src/registry.js';
 import { manifest as documentedManifest } from '../examples/sales/manifest.js';
 
@@ -38,7 +39,7 @@ const RelatedChild = defineModel('test.related_child', {
     parent: fields.belongsTo(RelatedParent),
   },
 });
-const addon = (version: string, models = [Parent], data = []) =>
+const addon = (version: string, models: AddonModel[] = [Parent], data: SeedRecord[] = []) =>
   defineAddon({ name: 'test', version, models, data });
 
 describe('programmatic addon installer', () => {
@@ -248,5 +249,82 @@ describe('programmatic addon installer', () => {
         defineAddon({ name: 'one', version: '1.0.0', depends: ['missing'], models: [Parent] }),
       ])
     ).rejects.toThrow('Missing dependency');
+    expect(() =>
+      defineAddon({
+        name: 'bad-view',
+        version: '1.0.0',
+        models: [Parent],
+        views: [{ model: 'missing.model', spec: { list: { columns: ['name'] } } }],
+      })
+    ).toThrow("View model 'missing.model' is not in addon 'bad-view'");
+    await expect(
+      installAddons(database(), [
+        defineAddon({
+          name: 'bad-view-cols',
+          version: '1.0.0',
+          models: [Parent],
+          views: [{ model: Parent.modelName, spec: { list: { columns: ['nonexistent'] } } }],
+        }),
+      ])
+    ).rejects.toThrow("list column 'nonexistent' is not a valid field");
+    await expect(
+      installAddons(database(), [
+        defineAddon({
+          name: 'bad-view-form',
+          version: '1.0.0',
+          models: [Parent],
+          views: [
+            {
+              model: Parent.modelName,
+              spec: { form: { sections: [{ fields: ['nonexistent'] }] } },
+            },
+          ],
+        }),
+      ])
+    ).rejects.toThrow("form field 'nonexistent' is not a valid field");
+    await expect(
+      installAddons(database(), [
+        defineAddon({
+          name: 'bad-view-search',
+          version: '1.0.0',
+          models: [Parent],
+          views: [{ model: Parent.modelName, spec: { search: { fields: ['nonexistent'] } } }],
+        }),
+      ])
+    ).rejects.toThrow("search field 'nonexistent' is not a valid field");
+
+    const StatusModel = defineModel('test.status_model', {
+      table: 'test_status_models',
+      fields: {
+        name: fields.string({ required: true }),
+        status: fields.enum(['open', 'closed'] as const, { required: true }),
+      },
+    });
+    await expect(
+      installAddons(database(), [
+        defineAddon({
+          name: 'missing-required-seed',
+          version: '1.0.0',
+          models: [StatusModel],
+          data: [{ id: 'test.missing', model: StatusModel, values: { status: 'open' } }],
+        }),
+      ])
+    ).rejects.toThrow("missing required field 'name'");
+    await expect(
+      installAddons(database(), [
+        defineAddon({
+          name: 'invalid-enum-seed',
+          version: '1.0.0',
+          models: [StatusModel],
+          data: [
+            {
+              id: 'test.invalid_enum',
+              model: StatusModel,
+              values: { name: 'Item', status: 'invalid' },
+            },
+          ],
+        }),
+      ])
+    ).rejects.toThrow("invalid enum value 'invalid' for field 'status'");
   });
 });

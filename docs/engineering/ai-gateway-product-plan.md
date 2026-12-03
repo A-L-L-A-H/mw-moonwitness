@@ -1,13 +1,14 @@
 ---
-title: "Rencana produk: MoonWitness AI Gateway"
-description: "Kita membangun gateway sendiri dan tidak menempatkan aggregator eksternal di jalur produk. Yang dijual adalah satu endpoint OpenAI-compatible, multi-tenant, dengan plafon biaya keras dan audit yang bisa ditunjukkan ke pelanggan. Aggregator eksternal menyimpan key pelanggan, melihat semua"
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "gateway", "product", "plan", "addon", "api", "model"]
+title: 'Rencana produk: MoonWitness AI Gateway'
+description: 'Kita membangun gateway sendiri dan tidak menempatkan aggregator eksternal di jalur produk. Yang dijual adalah satu endpoint OpenAI-compatible, multi-tenant, dengan plafon biaya keras dan audit yang bisa ditunjukkan ke pelanggan. Aggregator eksternal menyimpan key pelanggan, melihat semua'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'gateway', 'product', 'plan', 'addon', 'api', 'model']
 generated: false
 ---
+
 # Rencana produk: MoonWitness AI Gateway
 
 - Status: draft eksekusi
@@ -42,7 +43,7 @@ dan tidak dibutuhkan pembeli pertama.
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | Mesin routing             | `priority` / `round_robin` / `cheapest`, fallback berurutan, circuit breaker, budget ledger, 2 dialect (`openai`, `moonwitness`) | `packages/ai-routing/src` (782 baris, 4 suite tes) |
 | Katalog provider          | Baris global + override per company, `secret_ref` (tidak ada kredensial di kolom), alur review superadmin                        | `packages/orm-ai-routing/src/models.ts`            |
-| Ledger pemakaian          | `ai_usage_events` append-only (trigger menolak UPDATE/DELETE), recorder antrean tanpa I/O di jalur request                        | `packages/orm-ai-usage/src`                        |
+| Ledger pemakaian          | `ai_usage_events` append-only (trigger menolak UPDATE/DELETE), recorder antrean tanpa I/O di jalur request                       | `packages/orm-ai-usage/src`                        |
 | Kebijakan egress          | `loopback` default, `allowlist` harus eksplisit dua tempat                                                                       | ADR 0005, `apps/api/src/config/ai-routing.ts`      |
 | Konfigurasi runtime       | `AI_ROUTING_MODE`, `AI_ROUTING_SOURCE`, `AI_ROUTING_STRATEGY`, `AI_ROUTING_EGRESS`, `AI_ROUTING_ALLOWED_HOSTS`                   | `apps/api/src/config/ai-routing.ts`                |
 | Tenancy, auth, rate limit | Company, membership, REST + JSON-RPC, plugin auth/observability                                                                  | `apps/api/src/plugins`                             |
@@ -54,18 +55,18 @@ sudah selesai dan sudah punya tes. Yang belum ada adalah **kulit komersialnya**.
 
 Ini daftar yang menentukan urutan kerja, bukan daftar keinginan.
 
-| #   | Gap                              | Bukti di kode                                                                        | Kenapa menghalangi                                   | Fase |
-| --- | -------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------- | ---- |
-| 1   | Tidak ada endpoint publik `/v1`  | `ai-routing.fastify.ts` hanya menghias `app.aiRouting`; tidak ada satu pun `route()` | Tidak ada yang bisa dipanggil pelanggan              | P0   |
-| 2   | Streaming belum ada              | `packages/ai-routing/src/wire.ts` memaksa `stream: false` dengan komentar eksplisit  | Chat tanpa SSE tidak layak dijual di 2026            | P0   |
-| 3   | Key pelanggan belum ada          | Katalog hanya punya `secret_ref` milik operator                                      | Tidak ada cara onboarding pelanggan                  | P0   |
+| #   | Gap                              | Bukti di kode                                                                                                                           | Kenapa menghalangi                                   | Fase |
+| --- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ---- |
+| 1   | Tidak ada endpoint publik `/v1`  | `ai-routing.fastify.ts` hanya menghias `app.aiRouting`; tidak ada satu pun `route()`                                                    | Tidak ada yang bisa dipanggil pelanggan              | P0   |
+| 2   | Streaming belum ada              | `packages/ai-routing/src/wire.ts` memaksa `stream: false` dengan komentar eksplisit                                                     | Chat tanpa SSE tidak layak dijual di 2026            | P0   |
+| 3   | Key pelanggan belum ada          | Katalog hanya punya `secret_ref` milik operator                                                                                         | Tidak ada cara onboarding pelanggan                  | P0   |
 | 4   | Metering token belum ada         | `ai_usage_events` ada (`cost_unit`, `duration_ms`, `outcome`), tetapi tanpa `prompt_tokens`/`completion_tokens` dan tanpa relasi ke key | Tidak bisa menagih, tidak bisa membuktikan pemakaian | P0   |
-| 5   | Plafon keras belum ada           | Budget ledger hidup di memori; restart atau replika kedua menghapusnya               | Plafon bocor justru saat trafik naik                 | P0   |
-| 6   | Harga per token belum ada        | `cost_per_request` satu kolom integer                                                | Tidak ada margin, tidak bisa bedakan input/output    | P0   |
-| 7   | Ekspor tagihan belum ada         | Tidak ada                                                                            | Tidak bisa menagih walau metering sudah akurat       | P0   |
-| 8   | Observability belum dipersist    | `onRoute` mengirim event, tidak ada yang menyimpannya                                | Tidak bisa menjawab "kenapa tagihan saya naik"       | P1   |
-| 9   | Onboarding provider masih manual | Katalog diisi lewat review superadmin                                                | Menambah provider butuh deploy                       | P1   |
-| 10  | Abuse control per key            | Rate limit ada di level API, belum per key/concurrency                               | Satu key bocor bisa menguras kredit                  | P1   |
+| 5   | Plafon keras belum ada           | Budget ledger hidup di memori; restart atau replika kedua menghapusnya                                                                  | Plafon bocor justru saat trafik naik                 | P0   |
+| 6   | Harga per token belum ada        | `cost_per_request` satu kolom integer                                                                                                   | Tidak ada margin, tidak bisa bedakan input/output    | P0   |
+| 7   | Ekspor tagihan belum ada         | Tidak ada                                                                                                                               | Tidak bisa menagih walau metering sudah akurat       | P0   |
+| 8   | Observability belum dipersist    | `onRoute` mengirim event, tidak ada yang menyimpannya                                                                                   | Tidak bisa menjawab "kenapa tagihan saya naik"       | P1   |
+| 9   | Onboarding provider masih manual | Katalog diisi lewat review superadmin                                                                                                   | Menambah provider butuh deploy                       | P1   |
+| 10  | Abuse control per key            | Rate limit ada di level API, belum per key/concurrency                                                                                  | Satu key bocor bisa menguras kredit                  | P1   |
 
 ## 5. Arsitektur target
 

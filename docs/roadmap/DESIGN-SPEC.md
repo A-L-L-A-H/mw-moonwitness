@@ -1,13 +1,14 @@
 ---
-title: "Spesifikasi minimum design system"
-description: "Ini kontrak deliverable, bukan izin untuk mengganti perilaku bisnis Board. Semua komponen baru harus dipakai oleh consumer nyata atau dibutuhkan oleh katalog; jangan menghasilkan ratusan variasi kosong."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "design", "spec", "api", "test"]
+title: 'Spesifikasi minimum design system'
+description: 'Ini kontrak deliverable, bukan izin untuk mengganti perilaku bisnis Board. Semua komponen baru harus dipakai oleh consumer nyata atau dibutuhkan oleh katalog; jangan menghasilkan ratusan variasi kosong.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'design', 'spec', 'api', 'test']
 generated: false
 ---
+
 # Spesifikasi minimum design system
 
 Ini kontrak deliverable, bukan izin untuk mengganti perilaku bisnis Board. Semua komponen baru harus dipakai oleh consumer nyata atau dibutuhkan oleh katalog; jangan menghasilkan ratusan variasi kosong.

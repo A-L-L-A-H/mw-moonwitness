@@ -1,13 +1,14 @@
 ---
-title: "ADR 0006: Own AI gateway as the product surface; no external aggregator"
-description: "ADR 0005 settled which providers may receive a prompt and who may add them. It did not settle how a prompt reaches us in the first place, because at that point the only caller was MoonWitness itself."
-audience: "developer"
-status: "active"
-owner: "decisions"
-lastVerified: "2026-12-03"
-tags: ["decisions", "0006", "own", "gateway", "workflow", "release", "addon", "api"]
+title: 'ADR 0006: Own AI gateway as the product surface; no external aggregator'
+description: 'ADR 0005 settled which providers may receive a prompt and who may add them. It did not settle how a prompt reaches us in the first place, because at that point the only caller was MoonWitness itself.'
+audience: 'developer'
+status: 'active'
+owner: 'decisions'
+lastVerified: '2026-12-03'
+tags: ['decisions', '0006', 'own', 'gateway', 'workflow', 'release', 'addon', 'api']
 generated: false
 ---
+
 # ADR 0006: Own AI gateway as the product surface; no external aggregator
 
 - Status: accepted

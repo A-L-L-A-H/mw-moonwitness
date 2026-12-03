@@ -1,13 +1,14 @@
 ---
-title: "Feature-to-test matrix"
-description: "The current feature matrix lives in the feature coverage report. That report is the single source for feature IDs, role/company scope, positive and negative assertions, test evidence with source SHA, owners, and remaining gaps."
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "feature", "matrix", "release", "roadmap", "test"]
+title: 'Feature-to-test matrix'
+description: 'The current feature matrix lives in the feature coverage report. That report is the single source for feature IDs, role/company scope, positive and negative assertions, test evidence with source SHA, owners, and remaining gaps.'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'feature', 'matrix', 'release', 'roadmap', 'test']
 generated: false
 ---
+
 # Feature-to-test matrix
 
 The current feature matrix lives in the [feature coverage report](feature-coverage.md). That report is the single source for feature IDs, role/company scope, positive and negative assertions, test evidence with source SHA, owners, and remaining gaps.

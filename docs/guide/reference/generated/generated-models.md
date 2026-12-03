@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `fb82898f8babe177787c9b8f444c0773cb9b51cdf459d05d052033b5dcf7c96a`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `a3653d647fa0566352491a6f0c83a237f77ba5f782c7ddd1c0d31aa39450f326`. Seed values and field defaults are intentionally omitted.
 
 ## Addon `ai-routing`
 
@@ -47,15 +47,20 @@ Version: `0.1.0`; dependencies: `base`.
 
 Models: 1; declared views: 0; menu entries: 0; seed rows: 0.
 
-| Model            | Table             | Field            | Kind      | Required | Optional | Default    | Relation       |
-| ---------------- | ----------------- | ---------------- | --------- | -------- | -------- | ---------- | -------------- |
-| `ai.usage_event` | `ai_usage_events` | `company`        | belongsTo | Yes      | No       | No         | `base.company` |
-| `ai.usage_event` | `ai_usage_events` | `cost_unit`      | integer   | No       | Yes      | [redacted] | —              |
-| `ai.usage_event` | `ai_usage_events` | `duration_ms`    | integer   | Yes      | No       | No         | —              |
-| `ai.usage_event` | `ai_usage_events` | `model_key`      | string    | No       | Yes      | No         | —              |
-| `ai.usage_event` | `ai_usage_events` | `outcome`        | enum      | Yes      | No       | No         | —              |
-| `ai.usage_event` | `ai_usage_events` | `provider_slug`  | string    | Yes      | No       | No         | —              |
-| `ai.usage_event` | `ai_usage_events` | `request_digest` | string    | No       | Yes      | No         | —              |
+| Model            | Table             | Field               | Kind      | Required | Optional | Default    | Relation       |
+| ---------------- | ----------------- | ------------------- | --------- | -------- | -------- | ---------- | -------------- |
+| `ai.usage_event` | `ai_usage_events` | `api_key_id`        | integer   | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `company`           | belongsTo | Yes      | No       | No         | `base.company` |
+| `ai.usage_event` | `ai_usage_events` | `completion_tokens` | integer   | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `cost_micros`       | integer   | No       | Yes      | [redacted] | —              |
+| `ai.usage_event` | `ai_usage_events` | `cost_unit`         | integer   | No       | Yes      | [redacted] | —              |
+| `ai.usage_event` | `ai_usage_events` | `duration_ms`       | integer   | Yes      | No       | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `model_key`         | string    | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `outcome`           | enum      | Yes      | No       | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `prompt_tokens`     | integer   | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `provider_slug`     | string    | Yes      | No       | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `request_digest`    | string    | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `request_id`        | string    | No       | Yes      | No         | —              |
 
 ### Menus and seed coverage
 
@@ -86,7 +91,7 @@ Models: 1; declared views: 0; menu entries: 0; seed rows: 0.
 
 ## Addon `base`
 
-Version: `1.0.0`; dependencies: none.
+Version: `1.1.0`; dependencies: none.
 
 Models: 22; declared views: 22; menu entries: 22; seed rows: 736.
 

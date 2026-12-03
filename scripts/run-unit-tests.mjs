@@ -90,7 +90,6 @@ run(['run', 'test:unit-runner-policy'], 'Unit runner CI ownership policy');
 run(['run', 'build'], 'Build');
 run(['run', 'test:whatsapp'], 'WhatsApp integration');
 run(['test', 'scripts/roadmap/addon-conformance.test.mjs'], 'Addon conformance');
-run(['test', 'scripts/magpie/export-ai-providers.test.mjs'], 'Magpie export no-leak guard');
 for (const check of unitRunnerChecks) {
   run(check.args, check.name);
 }

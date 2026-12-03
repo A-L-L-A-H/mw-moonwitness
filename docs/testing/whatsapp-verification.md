@@ -1,13 +1,14 @@
 ---
-title: "WhatsApp gateway verification"
+title: 'WhatsApp gateway verification'
 description: "The development Compose service uses GoWA v9.6.0. On 24 October 2026, the local container responded to /health with HTTP 200 and /app/info reported v9.6.0. The provider's /devices endpoint returned an empty device list at the time of the connector change, so a QR pairing and"
-audience: "developer"
-status: "active"
-owner: "testing"
-lastVerified: "2026-12-03"
-tags: ["testing", "whatsapp", "verification", "api", "storage", "test"]
+audience: 'developer'
+status: 'active'
+owner: 'testing'
+lastVerified: '2026-12-03'
+tags: ['testing', 'whatsapp', 'verification', 'api', 'storage', 'test']
 generated: false
 ---
+
 # WhatsApp gateway verification
 
 ## Current provider

@@ -1,11 +1,11 @@
 ---
-title: "Engine workflow dan approval"
-description: "Definisi berversi, instance, transisi state, approval, event append-only, dan expiry melalui jobs."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["workflow", "approval", "state-machine", "orm-workflow"]
+title: 'Engine workflow dan approval'
+description: 'Definisi berversi, instance, transisi state, approval, event append-only, dan expiry melalui jobs.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['workflow', 'approval', 'state-machine', 'orm-workflow']
 generated: false
 ---
 

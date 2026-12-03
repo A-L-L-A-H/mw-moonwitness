@@ -1,13 +1,14 @@
 ---
-title: "Revelation, witness, canon, and edition identity"
-description: "The domain contract at ontology/domains/revelation-identity.schema.json keeps four identity classes separate:"
-audience: "developer"
-status: "active"
-owner: "knowledge"
-lastVerified: "2026-12-03"
-tags: ["knowledge", "revelation", "identity", "model", "test"]
+title: 'Revelation, witness, canon, and edition identity'
+description: 'The domain contract at ontology/domains/revelation-identity.schema.json keeps four identity classes separate:'
+audience: 'developer'
+status: 'active'
+owner: 'knowledge'
+lastVerified: '2026-12-03'
+tags: ['knowledge', 'revelation', 'identity', 'model', 'test']
 generated: false
 ---
+
 # Revelation, witness, canon, and edition identity
 
 The domain contract at [`ontology/domains/revelation-identity.schema.json`](../../ontology/domains/revelation-identity.schema.json)

@@ -1,13 +1,14 @@
 ---
-title: "Local AI knowledge rebuild (K0–K9)"
-description: "Status: approved planning track under ADR 0004. Task execution remains gated by dependencies, rights/privacy approvals, and the existing delivery contract. This track does not authorize application deployment or create GitHub issues by itself."
-audience: "developer"
-status: "active"
-owner: "roadmap"
-lastVerified: "2026-12-03"
-tags: ["roadmap", "local", "rebuild", "workflow", "release", "security", "addon", "api"]
+title: 'Local AI knowledge rebuild (K0–K9)'
+description: 'Status: approved planning track under ADR 0004. Task execution remains gated by dependencies, rights/privacy approvals, and the existing delivery contract. This track does not authorize application deployment or create GitHub issues by itself.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'local', 'rebuild', 'workflow', 'release', 'security', 'addon', 'api']
 generated: false
 ---
+
 # Local AI knowledge rebuild (K0–K9)
 
 **Status:** approved planning track under [ADR 0004](../decisions/0004-knowledge-rebuild-centralization.md). Task execution remains gated by dependencies, rights/privacy approvals, and the existing delivery contract. This track does not authorize application deployment or create GitHub issues by itself.

@@ -4,13 +4,17 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
+  auditAddonMenuViews,
+  auditOrmAppendOnlyManifests,
   auditScheduledWorkflows,
   auditWorkflowArtifactRetention,
   buildPlatformAudit,
   evaluateRuntimeSupportReviews,
   fetchScheduledWorkflowRuns,
   fetchPublicGitHubPages,
+  loadAddonManifests,
   readApiInventory,
+  readOrmManifestFiles,
   planArtifactCleanup,
   scheduledWorkflowExpectations,
 } from './platform-audit.mjs';
@@ -741,4 +745,118 @@ test('scheduled workflow expectations match workflows checked into this checkout
   for (const { workflowFile } of scheduledWorkflowExpectations) {
     assert.equal(workflows.includes(workflowFile), true);
   }
+});
+
+test('ORM manifests use installAppendOnlyTriggers instead of raw trigger SQL', async () => {
+  const manifests = await readOrmManifestFiles();
+  const result = auditOrmAppendOnlyManifests(manifests);
+  assert.equal(result.status, 'compliant', result.violations.join('\n'));
+  assert.ok(result.manifestCount > 0);
+  assert.ok(result.entries.every(({ valid }) => valid));
+});
+
+test('ORM append-only manifest audit rejects raw CREATE TRIGGER or CREATE OR REPLACE FUNCTION SQL', () => {
+  const empty = auditOrmAppendOnlyManifests([]);
+  assert.equal(empty.status, 'unknown');
+
+  const result = auditOrmAppendOnlyManifests([
+    {
+      path: 'packages/orm-good/src/manifest.ts',
+      content: "await installAppendOnlyTriggers(trx, 'fn', [{ table: 't', message: 'm' }]);",
+    },
+    {
+      path: 'packages/orm-trigger/src/manifest.ts',
+      content: 'await trx.raw("CREATE TRIGGER reject_update BEFORE UPDATE ON t");',
+    },
+    {
+      path: 'packages/orm-fn/src/manifest.ts',
+      content: 'await trx.raw("create or replace function reject_mutation() returns trigger");',
+    },
+  ]);
+  assert.equal(result.status, 'noncompliant');
+  assert.equal(result.manifestCount, 3);
+  assert.equal(result.violations.length, 2);
+  assert.match(result.violations[0], /packages\/orm-trigger\/src\/manifest\.ts/u);
+  assert.match(result.violations[1], /packages\/orm-fn\/src\/manifest\.ts/u);
+});
+
+test('every checked-in ORM addon manifest with menus has matching views', async () => {
+  const manifests = await loadAddonManifests();
+  const result = auditAddonMenuViews(manifests);
+  assert.equal(result.status, 'compliant', result.violations.join('\n'));
+  assert.ok(result.addonCount > 0);
+  assert.ok(result.menuCount > 0);
+  assert.ok(result.entries.every(({ valid }) => valid));
+});
+
+test('addon menu-view audit fails when a menu references a model without a view', () => {
+  const empty = auditAddonMenuViews([]);
+  assert.equal(empty.status, 'unknown');
+
+  const result = auditAddonMenuViews([
+    {
+      name: 'valid-addon',
+      views: [{ model: 'valid.item' }],
+      menus: [{ model: 'valid.item', group: 'Workspace' }],
+    },
+    {
+      name: 'no-menus-addon',
+      views: [],
+    },
+    {
+      name: 'missing-view-addon',
+      views: [{ model: 'broken.other' }],
+      menus: [{ model: 'broken.item', group: 'Workspace' }],
+    },
+  ]);
+  assert.equal(result.status, 'noncompliant');
+  assert.equal(result.addonCount, 3);
+  assert.equal(result.menuCount, 2);
+  assert.equal(result.violations.length, 1);
+  assert.match(
+    result.violations[0],
+    /missing-view-addon: menu model broken\.item has no matching view/u
+  );
+});
+
+test('buildPlatformAudit surfaces ORM append-only and menu-view violations in limitations', () => {
+  const report = buildPlatformAudit({
+    repo: 'owner/project',
+    sourceSha: 'a'.repeat(40),
+    generatedAt,
+    repository: { artifact_and_log_retention_days: 90 },
+    workflowPermissions: {},
+    actionPermissions: {},
+    artifacts: [],
+    workflowRuns: [],
+    packages: { status: 'available', count: 0 },
+    billing: { status: 'available', minutes_used: 0 },
+    supportReviewPolicy,
+    workflowArtifactRetention: {
+      status: 'compliant',
+      maximumRetentionDays: 90,
+      uploadStepCount: 1,
+      entries: [],
+      violations: [],
+    },
+    ormAppendOnlyManifests: auditOrmAppendOnlyManifests([
+      {
+        path: 'packages/orm-bad/src/manifest.ts',
+        content: 'CREATE TRIGGER bad_trig BEFORE UPDATE ON t',
+      },
+    ]),
+    addonMenuViews: auditAddonMenuViews([
+      {
+        name: 'bad-addon',
+        views: [],
+        menus: [{ model: 'bad.model', group: 'Workspace' }],
+      },
+    ]),
+  });
+
+  assert.equal(report.status, 'partial');
+  assert.equal(report.ormAppendOnlyManifests.status, 'noncompliant');
+  assert.equal(report.addonMenuViews.status, 'noncompliant');
+  assert.match(report.limitations.join('\n'), /ORM append-only manifests:.*orm-bad/u);
+  assert.match(report.limitations.join('\n'), /Addon menu views:.*bad\.model/u);
 });

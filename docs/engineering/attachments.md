@@ -1,13 +1,14 @@
 ---
-title: "Attachment storage contract"
-description: "The Board chatter uploads real file bytes to POST /api/base.attachment/upload as application/octet-stream. The request includes the related model/record and original filename as query metadata, plus a declared MIME type in X-File-Mime. The API accepts a 16-type allowlist,"
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "attachments", "api", "model", "storage"]
+title: 'Attachment storage contract'
+description: 'The Board chatter uploads real file bytes to POST /api/base.attachment/upload as application/octet-stream. The request includes the related model/record and original filename as query metadata, plus a declared MIME type in X-File-Mime. The API accepts a 16-type allowlist,'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'attachments', 'api', 'model', 'storage']
 generated: false
 ---
+
 # Attachment storage contract
 
 The Board chatter uploads real file bytes to `POST /api/base.attachment/upload` as

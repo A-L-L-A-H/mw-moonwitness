@@ -1,13 +1,14 @@
 ---
-title: "Source rights and ingestion policy"
-description: "This is an operational proposal, not legal advice and not a determination that any particular text, translation, dataset, or source is free to use. No source license or redistribution right is established by this document. A source may be referenced for research while byte ingestion or publication r"
-audience: "developer"
-status: "active"
-owner: "knowledge"
-lastVerified: "2026-12-03"
-tags: ["knowledge", "source", "rights", "and", "ingestion", "release", "security", "model"]
+title: 'Source rights and ingestion policy'
+description: 'This is an operational proposal, not legal advice and not a determination that any particular text, translation, dataset, or source is free to use. No source license or redistribution right is established by this document. A source may be referenced for research while byte ingestion or publication r'
+audience: 'developer'
+status: 'active'
+owner: 'knowledge'
+lastVerified: '2026-12-03'
+tags: ['knowledge', 'source', 'rights', 'and', 'ingestion', 'release', 'security', 'model']
 generated: false
 ---
+
 # Source rights and ingestion policy
 
 - Status: accepted policy; source-specific clearance remains required

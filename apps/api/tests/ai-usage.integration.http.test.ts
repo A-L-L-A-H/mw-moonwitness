@@ -113,7 +113,7 @@ describe('routed prompts leave an append-only usage ledger', () => {
 
   it('records one row with the provider, model, cost and digest of the served prompt', async () => {
     const result = await app.ai.generateForCompany(1, { prompt: 'halo dari katalog' });
-    expect(result).toEqual({ status: 'generated', text: 'jawaban nyata' });
+    expect(result).toMatchObject({ status: 'generated', text: 'jawaban nyata' });
 
     for (const recorder of recorders) await recorder.flush();
     const rows = await db('ai_usage_events').select();

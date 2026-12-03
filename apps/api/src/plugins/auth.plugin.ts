@@ -53,7 +53,12 @@ function isPublic(url: string): boolean {
     url === '/auth/register' ||
     url === '/auth/login' ||
     url === '/auth/refresh' ||
-    url === '/auth/logout'
+    url === '/auth/logout' ||
+    // Public gateway routes authenticate with an mw_live_ key inside their own plugin. The JWT
+    // guard must let them reach it; calling them with no key still returns 401 there.
+    url === '/v1/models' ||
+    url === '/v1/chat/completions' ||
+    url === '/v1/usage'
   );
 }
 

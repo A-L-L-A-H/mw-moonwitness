@@ -487,7 +487,7 @@ async function createJobContext(job: JobRecord, signal: AbortSignal): Promise<Jo
     idempotencyKey: job.idempotency_key ?? `job:${job.id}`,
     companyId,
     requestedBy,
-    env: new Environment({ userId: requestedBy, role: actorRole, companyId }),
+    env: new Environment({ context: { userId: requestedBy, role: actorRole, companyId } }),
     signal,
   };
 }
@@ -762,7 +762,7 @@ export async function dispatchOneOutboxEvent(
       eventType: claim.event_type,
       companyId,
       requestedBy,
-      env: new Environment({ userId: requestedBy, companyId }),
+      env: new Environment({ context: { userId: requestedBy, companyId } }),
       signal: controller.signal,
     });
     if (controller.signal.aborted) throw controller.signal.reason;

@@ -1,11 +1,11 @@
 ---
-title: "Panduan MoonWitness"
-description: "Titik masuk dokumentasi: tutorial, how-to, referensi, dan penjelasan arsitektur untuk pengguna dan pengembang."
-audience: "user"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["landing", "navigation", "overview"]
+title: 'Panduan MoonWitness'
+description: 'Titik masuk dokumentasi: tutorial, how-to, referensi, dan penjelasan arsitektur untuk pengguna dan pengembang.'
+audience: 'user'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['landing', 'navigation', 'overview']
 generated: false
 ---
 

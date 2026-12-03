@@ -1,10 +1,215 @@
-import type { JSONSchema, RelationMappings, QueryContext, ModelOptions } from 'objection';
+import {
+  ValidationError,
+  type JSONSchema,
+  type RelationMappings,
+  type QueryContext,
+  type ModelOptions,
+} from 'objection';
+import { createRequire } from 'node:module';
 import { BaseModel } from './base.model.js';
 import { hashPassword } from './password.js';
-import type { Domain } from './types.js';
+import type { Domain, JsonValue } from './types.js';
 
 type Scalar = string | number | boolean;
-export interface FieldOptions<T extends Scalar = Scalar> {
+
+export interface StandardSchemaV1<Input = unknown, Output = Input> {
+  readonly '~standard': {
+    readonly version: 1;
+    readonly vendor: string;
+    readonly validate: (
+      value: unknown
+    ) =>
+      | { readonly value: Output; readonly issues?: undefined }
+      | { readonly issues: readonly { readonly message: string }[] }
+      | Promise<
+          | { readonly value: Output; readonly issues?: undefined }
+          | { readonly issues: readonly { readonly message: string }[] }
+        >;
+    readonly types?: {
+      readonly input: Input;
+      readonly output: Output;
+    };
+  };
+}
+
+export type ZodLikeSchema<Output = unknown> =
+  | {
+      readonly _output?: Output;
+      safeParse: (
+        input: unknown
+      ) =>
+        | { readonly success: true; readonly data: Output }
+        | { readonly success: false; readonly error?: { readonly message?: string } };
+      parse?: (input: unknown) => Output;
+    }
+  | {
+      readonly _output?: Output;
+      safeParse?: (
+        input: unknown
+      ) =>
+        | { readonly success: true; readonly data: Output }
+        | { readonly success: false; readonly error?: { readonly message?: string } };
+      parse: (input: unknown) => Output;
+    };
+
+export type JsonSchemaObject = Record<string, unknown>;
+
+export type JsonFieldSchema<T = unknown> =
+  JsonSchemaObject | StandardSchemaV1<unknown, T> | ZodLikeSchema<T>;
+
+/**
+ * Flattens the intersection produced by a mapped type so inferred record shapes
+ * stay identity-comparable (`{ a: 1 } & {}` becomes `{ a: 1 }`).
+ */
+type Simplify<T> = { [K in keyof T]: T[K] };
+
+type JsonSchemaRequiredKeys<S> = S extends { readonly required: readonly (infer K)[] }
+  ? K & string
+  : never;
+
+/**
+ * Maps the JSON Schema subset the ORM generates back to a TypeScript shape.
+ * Anything outside the subset falls back to {@link JsonValue}.
+ */
+type InferJsonSchemaType<S> = S extends { readonly enum: readonly (infer E)[] }
+  ? E
+  : S extends { readonly type: 'object'; readonly properties: infer P extends Record<string, unknown> }
+    ? Simplify<
+        {
+          -readonly [K in keyof P as K extends JsonSchemaRequiredKeys<S> ? K : never]: InferJsonSchemaType<
+            P[K]
+          >;
+        } & {
+          -readonly [K in keyof P as K extends JsonSchemaRequiredKeys<S> ? never : K]?: InferJsonSchemaType<
+            P[K]
+          >;
+        }
+      >
+    : S extends { readonly type: 'array'; readonly items: infer I }
+      ? InferJsonSchemaType<I>[]
+      : S extends { readonly type: 'string' }
+        ? string
+        : S extends { readonly type: 'integer' | 'number' }
+          ? number
+          : S extends { readonly type: 'boolean' }
+            ? boolean
+            : S extends { readonly type: 'null' }
+              ? null
+              : S extends { readonly type: 'object' }
+                ? Record<string, JsonValue>
+                : S extends { readonly type: 'array' }
+                  ? JsonValue[]
+                  : JsonValue;
+export type InferJsonType<S> =
+  S extends StandardSchemaV1<unknown, infer Output>
+    ? Output
+    : S extends { readonly _output: infer Output }
+      ? Output
+      : S extends { safeParse: (input: unknown) => infer Result }
+        ? Extract<Result, { readonly success: true }> extends { readonly data: infer Output }
+          ? Output
+          : InferJsonSchemaType<S>
+        : S extends { parse: (input: unknown) => infer Output }
+          ? Output
+          : InferJsonSchemaType<S>;
+
+const require = createRequire(import.meta.url);
+const { AjvValidator } = require('objection') as {
+  AjvValidator: new (options: { onCreateAjv: (ajv: unknown) => void }) => {
+    ajv: {
+      compile(schema: JsonSchemaObject): ((value: unknown) => boolean) & { errors?: unknown };
+      errorsText(errors: unknown, options?: { dataVar?: string }): string;
+    };
+  };
+};
+const jsonFieldAjv = new AjvValidator({ onCreateAjv: () => {} }).ajv;
+
+function isStandardSchema(schema: unknown): schema is StandardSchemaV1 {
+  return (
+    typeof schema === 'object' &&
+    schema !== null &&
+    '~standard' in schema &&
+    typeof (schema as StandardSchemaV1)['~standard']?.validate === 'function'
+  );
+}
+
+function isZodLikeSchema(schema: unknown): schema is ZodLikeSchema {
+  return (
+    typeof schema === 'object' &&
+    schema !== null &&
+    (typeof (schema as ZodLikeSchema).safeParse === 'function' ||
+      typeof (schema as ZodLikeSchema).parse === 'function')
+  );
+}
+
+function buildJsonValidator(schema: JsonFieldSchema): {
+  jsonSchema?: JsonSchemaObject;
+  validate: (fieldName: string, modelName: string, value: unknown) => Promise<unknown>;
+} {
+  if (isStandardSchema(schema)) {
+    return {
+      validate: async (fieldName, modelName, value) => {
+        const result = await schema['~standard'].validate(value);
+        if (result.issues && result.issues.length > 0) {
+          const message = result.issues.map((issue) => issue.message).join('; ');
+          throw new ValidationError({
+            type: 'ModelValidation',
+            message: `${modelName}.${fieldName}: ${message}`,
+            data: { [fieldName]: [{ message }] },
+          });
+        }
+        return (result as { readonly value: unknown }).value;
+      },
+    };
+  }
+
+  if (isZodLikeSchema(schema)) {
+    return {
+      validate: async (fieldName, modelName, value) => {
+        if (typeof schema.safeParse === 'function') {
+          const result = schema.safeParse(value);
+          if (!result.success) {
+            const message = result.error?.message ?? 'Invalid JSON value';
+            throw new ValidationError({
+              type: 'ModelValidation',
+              message: `${modelName}.${fieldName}: ${message}`,
+              data: { [fieldName]: [{ message }] },
+            });
+          }
+          return result.data;
+        }
+        try {
+          return schema.parse!(value);
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          throw new ValidationError({
+            type: 'ModelValidation',
+            message: `${modelName}.${fieldName}: ${message}`,
+            data: { [fieldName]: [{ message }] },
+          });
+        }
+      },
+    };
+  }
+
+  const compiled = jsonFieldAjv.compile(schema);
+  return {
+    jsonSchema: schema,
+    validate: async (fieldName, modelName, value) => {
+      if (!compiled(value)) {
+        const message = jsonFieldAjv.errorsText(compiled.errors, { dataVar: fieldName });
+        throw new ValidationError({
+          type: 'ModelValidation',
+          message: `${modelName}.${fieldName}: ${message}`,
+          data: { [fieldName]: [{ message }] },
+        });
+      }
+      return value;
+    },
+  };
+}
+
+export interface FieldOptions<T = Scalar> {
   required?: boolean;
   unique?: boolean;
   /** Excludes the field from serialized records and generic query inputs. */
@@ -33,13 +238,88 @@ export interface HasManyOptions {
   invisible?: Domain | boolean;
 }
 
-export interface Field<T extends Scalar = Scalar> extends FieldOptions<T> {
-  kind: 'string' | 'text' | 'integer' | 'boolean' | 'enum' | 'belongsTo' | 'hasMany' | 'password';
+/** A model reference: either the model class itself or a thunk for forward references. */
+export type ModelRef = typeof BaseModel | (() => typeof BaseModel);
+
+/**
+ * `M` is the relation target type. Keeping it as a type parameter (instead of
+ * re-declaring `target` in each relation helper) avoids TypeScript folding the
+ * declared and the concrete `target` types into an intersection, which would
+ * make the relation target un-inferrable.
+ */
+export interface Field<T = Scalar, M = ModelRef> extends FieldOptions<T> {
+  kind:
+    | 'string'
+    | 'text'
+    | 'integer'
+    | 'boolean'
+    | 'enum'
+    | 'belongsTo'
+    | 'hasMany'
+    | 'password'
+    | 'json';
   values?: readonly string[];
-  target?: typeof BaseModel | (() => typeof BaseModel);
+  target?: M;
   foreignKey?: string;
+  jsonSchema?: JsonSchemaObject;
+  jsonValidator?: (fieldName: string, modelName: string, value: unknown) => Promise<unknown>;
   /** Type-only marker used to infer the model's record shape. */
   readonly valueType?: T;
+}
+
+/**
+ * A relation field. `target` is required here so `Model['fields'][k]['target']`
+ * resolves to the model reference itself instead of `ModelRef | undefined`;
+ * `Field.target` stays optional for plain column fields.
+ */
+export interface RelationField<M = ModelRef> extends FieldOptions<number> {
+  kind: 'belongsTo' | 'hasMany';
+  target: M;
+}
+
+/**
+ * TypeScript uses a *defaulted* type parameter's default once any explicit type
+ * argument is supplied, so `jsonField<Settings>(schema, { required: true })` cannot
+ * infer the options literal. The overloads below are ordered so that a schema
+ * literal infers its record shape while an explicit type argument falls through
+ * to the `T` overloads, which re-establish the `required: true` literal.
+ */
+type JsonSchemaLiteral = { readonly type: string } | { readonly enum: readonly unknown[] };
+
+function jsonField<
+  const S extends JsonSchemaObject & JsonSchemaLiteral,
+  const O extends FieldOptions<InferJsonType<S>>,
+>(schema: S, options: O): Field<InferJsonType<S>> & { kind: 'json' } & O;
+function jsonField<const S extends JsonSchemaObject & JsonSchemaLiteral>(
+  schema: S
+): Field<InferJsonType<S>> & { kind: 'json' };
+function jsonField<
+  S extends StandardSchemaV1 | ZodLikeSchema,
+  const O extends FieldOptions<InferJsonType<S>>,
+>(schema: S, options: O): Field<InferJsonType<S>> & { kind: 'json' } & O;
+function jsonField<S extends StandardSchemaV1 | ZodLikeSchema>(
+  schema: S
+): Field<InferJsonType<S>> & { kind: 'json' };
+function jsonField<T>(
+  schema: JsonFieldSchema<T>,
+  options: FieldOptions<T> & { required: true }
+): Field<T> & { kind: 'json' } & { required: true };
+function jsonField<T, const O extends FieldOptions<T>>(
+  schema: JsonFieldSchema<T>,
+  options: O
+): Field<T> & { kind: 'json' } & O;
+function jsonField<T>(schema: JsonFieldSchema<T>): Field<T> & { kind: 'json' };
+function jsonField(
+  schema: JsonFieldSchema,
+  options: FieldOptions<unknown> = {}
+): Field<unknown> & { kind: 'json' } {
+  const { jsonSchema, validate } = buildJsonValidator(schema);
+  return {
+    kind: 'json' as const,
+    ...(jsonSchema ? { jsonSchema } : {}),
+    jsonValidator: validate,
+    ...options,
+  } as Field<unknown> & { kind: 'json' };
 }
 
 export const fields = {
@@ -62,20 +342,35 @@ export const fields = {
     values: V,
     options: O = {} as O
   ) {
-    return { kind: 'enum' as const, values, ...options } as Field<V[number]> & O;
+    return { kind: 'enum' as const, values, ...options } as unknown as Field<V[number]> & O;
   },
+  json: jsonField,
   belongsTo<M extends typeof BaseModel, const O extends FieldOptions<number>>(
     target: M | (() => M),
     options: O = {} as O
-  ) {
-    return { ...options, kind: 'belongsTo' as const, target };
+  ): RelationField<M | (() => M)> & { kind: 'belongsTo' } & O {
+    return { ...options, kind: 'belongsTo' as const, target } as unknown as RelationField<
+      M | (() => M)
+    > & { kind: 'belongsTo' } & O;
   },
-  hasMany<M extends typeof BaseModel>(target: M | (() => M), options: HasManyOptions = {}) {
-    return { ...options, kind: 'hasMany' as const, target };
+  hasMany<M extends typeof BaseModel, const O extends HasManyOptions = HasManyOptions>(
+    target: M | (() => M),
+    options: O = {} as O
+  ): RelationField<M | (() => M)> & { kind: 'hasMany' } & O {
+    return { ...options, kind: 'hasMany' as const, target } as unknown as RelationField<
+      M | (() => M)
+    > & { kind: 'hasMany' } & O;
   },
 };
 
-export type FieldMap = Readonly<Record<string, Field>>;
+/**
+ * The type arguments are `unknown`, not `any`, on purpose: a field map is used as
+ * the contextual type of a `defineModel` object literal, so its index signature is
+ * intersected into every declared field. With `any` type arguments that intersection
+ * contributes `Field<any, any>`, which collapses `target` to `any` and defeats the
+ * relation-target unwrapping in `RelationTargetType`.
+ */
+export type FieldMap = Readonly<Record<string, Field<unknown, unknown>>>;
 type FieldValue<F> = F extends { kind: 'belongsTo' }
   ? number
   : F extends Field<infer V>
@@ -86,28 +381,74 @@ type ColumnName<K, F> = K extends string
     ? `${K}_id`
     : K
   : never;
-type RequiredField<F> = F extends { required: true } | { default: Scalar } ? true : false;
-export type ModelValues<F extends FieldMap> = {
+/**
+ * A field is non-nullable only when it is explicitly `required`, or when its
+ * default is a scalar (a scalar default always materialises a value). Structured
+ * defaults — e.g. a JSON object — stay nullable, because the stored document may
+ * legitimately be absent.
+ */
+type RequiredField<F> = F extends { required: true }
+  ? true
+  : F extends { default: Scalar }
+    ? true
+    : false;
+type RelationTargetType<F> = F extends { target?: infer M }
+  ? ResolveRelationTarget<NonNullable<M>>
+  : never;
+type ResolveRelationTarget<M> = M extends () => infer T
+  ? T extends typeof BaseModel
+    ? InstanceType<T>
+    : BaseModel
+  : M extends typeof BaseModel
+    ? InstanceType<M>
+    : BaseModel;
+
+/**
+ * `ModelValues` maps over `keyof F`, so an index signature leaks into the result.
+ * That happens whenever `F` reaches here as `FieldMap & {…}` — the shape produced
+ * by `typeof SomeModel.fields`, because `DefinedModel` intersects the precise
+ * literal with `BaseModel`'s declared `static fields?: FieldMap`. With an index
+ * signature present, `keyof F` degrades to `string | number | symbol` and every
+ * field/relation type widens. Dropping the non-literal keys keeps the mapping on
+ * the concrete field names only.
+ */
+type LiteralKeys<F> = {
+  [K in keyof F as string extends K
+    ? never
+    : number extends K
+      ? never
+      : symbol extends K
+        ? never
+        : K]: F[K];
+};
+
+type ModelShape<F> = {
   -readonly [
-    K in keyof F as RequiredField<F[K]> extends true ? ColumnName<K, F[K]> : never
+    K in keyof F as F[K] extends { kind: 'hasMany' }
+      ? never
+      : RequiredField<F[K]> extends true
+        ? ColumnName<K, F[K]>
+        : never
   ]: FieldValue<F[K]>;
 } & {
   -readonly [
-    K in keyof F as RequiredField<F[K]> extends true ? never : ColumnName<K, F[K]>
+    K in keyof F as F[K] extends { kind: 'hasMany' }
+      ? never
+      : RequiredField<F[K]> extends true
+        ? never
+        : ColumnName<K, F[K]>
   ]?: FieldValue<F[K]> | null;
 } & {
-  -readonly [K in keyof F as F[K] extends { kind: 'belongsTo' } ? K : never]?: F[K] extends {
-    target: infer M;
-  }
-    ? M extends () => infer T
-      ? T extends typeof BaseModel
-        ? InstanceType<T>
-        : BaseModel
-      : M extends typeof BaseModel
-        ? InstanceType<M>
-        : BaseModel
-    : never;
+  -readonly [K in keyof F as F[K] extends { kind: 'belongsTo' } ? K : never]?: RelationTargetType<
+    F[K]
+  >;
+} & {
+  -readonly [K in keyof F as F[K] extends { kind: 'hasMany' } ? K : never]?: RelationTargetType<
+    F[K]
+  >[];
 };
+
+export type ModelValues<F extends FieldMap> = ModelShape<LiteralKeys<F>>;
 
 export type DefinedModel<F extends FieldMap = FieldMap> = typeof BaseModel & {
   new (): BaseModel & ModelValues<F>;
@@ -124,7 +465,7 @@ export const standardProperties: Record<string, JSONSchema> = {
   write_uid: { type: ['integer', 'null'] },
 };
 
-export function columnName(name: string, field: Field): string {
+export function columnName(name: string, field: Field<unknown, unknown>): string {
   return field.kind === 'belongsTo' ? `${name}_id` : name;
 }
 
@@ -137,7 +478,15 @@ function conflictsWithInstanceMember(name: string): boolean {
   return false;
 }
 
-function fieldSchema(field: Field): JSONSchema {
+function fieldSchema(field: Field<unknown, unknown>): JSONSchema {
+  if (field.kind === 'json') {
+    const nonNullable = field.required || field.default !== undefined;
+    const baseTypes = ['object', 'array', 'string', 'number', 'boolean'] as const;
+    return {
+      type: nonNullable ? [...baseTypes] : [...baseTypes, 'null'],
+      ...(field.default !== undefined ? { default: field.default as JSONSchema } : {}),
+    };
+  }
   const type =
     field.kind === 'belongsTo'
       ? 'integer'
@@ -211,15 +560,57 @@ export function defineModel<const F extends FieldMap>(
       }
     }
 
+    private async validateJsonFields(isPatch: boolean) {
+      const values = this as unknown as Record<string, unknown>;
+      for (const [key, field] of Object.entries(definition.fields)) {
+        if (field.kind !== 'json') continue;
+        let value = values[key];
+        if (value === undefined) {
+          if (isPatch) continue;
+          if (field.default !== undefined) {
+            value = structuredClone(field.default);
+            values[key] = value;
+          } else if (field.required) {
+            throw new ValidationError({
+              type: 'ModelValidation',
+              message: `${name}.${key}: is a required property`,
+              data: { [key]: [{ message: 'is a required property' }] },
+            });
+          } else {
+            continue;
+          }
+        }
+        if (value === null) {
+          if (field.required) {
+            throw new ValidationError({
+              type: 'ModelValidation',
+              message: `${name}.${key}: must not be null`,
+              data: { [key]: [{ message: 'must not be null' }] },
+            });
+          }
+          continue;
+        }
+        if (field.jsonValidator) {
+          values[key] = await field.jsonValidator(key, name, value);
+        }
+      }
+    }
+
     override async $beforeInsert(context: QueryContext) {
       await super.$beforeInsert(context);
       await this.hashPasswords();
+      await this.validateJsonFields(false);
     }
 
     override async $beforeUpdate(options: ModelOptions, context: QueryContext) {
       await super.$beforeUpdate(options, context);
       await this.hashPasswords();
+      await this.validateJsonFields(Boolean(options.patch));
     }
+
+    static override jsonAttributes = Object.entries(definition.fields)
+      .filter(([, field]) => field.kind === 'json')
+      .map(([key]) => key);
 
     override $formatJson(json: Record<string, unknown>): Record<string, unknown> {
       const result: Record<string, unknown> = super.$formatJson(json);

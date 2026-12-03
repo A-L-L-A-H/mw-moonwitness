@@ -87,7 +87,7 @@ describe('passwords', () => {
           )
         ),
         views: manifest.views?.filter((view) =>
-          [Country, CountryState, Currency, Language, Company, Partner, User].some(
+          [Country, CountryState, Currency, Language, Company, Partner].some(
             (model) => model.modelName === view.model
           )
         ),

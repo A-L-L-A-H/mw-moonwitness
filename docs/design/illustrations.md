@@ -1,13 +1,14 @@
 ---
-title: "MoonWitness interface illustrations"
-description: "@moonwitness/assets/illustrations/* provides light and dark decorative SVGs for empty, no-result, no-activity, access-denied, not-found, offline, and onboarding states, plus a subtle orbit pattern. Keep the matching explanation, recovery steps, and actions in regular HTML so the flow still works wit"
-audience: "developer"
-status: "active"
-owner: "design"
-lastVerified: "2026-12-03"
-tags: ["design", "illustrations"]
+title: 'MoonWitness interface illustrations'
+description: '@moonwitness/assets/illustrations/* provides light and dark decorative SVGs for empty, no-result, no-activity, access-denied, not-found, offline, and onboarding states, plus a subtle orbit pattern. Keep the matching explanation, recovery steps, and actions in regular HTML so the flow still works wit'
+audience: 'developer'
+status: 'active'
+owner: 'design'
+lastVerified: '2026-12-03'
+tags: ['design', 'illustrations']
 generated: false
 ---
+
 # MoonWitness interface illustrations
 
 `@moonwitness/assets/illustrations/*` provides light and dark decorative SVGs for empty, no-result, no-activity, access-denied, not-found, offline, and onboarding states, plus a subtle orbit pattern. Keep the matching explanation, recovery steps, and actions in regular HTML so the flow still works without the image.

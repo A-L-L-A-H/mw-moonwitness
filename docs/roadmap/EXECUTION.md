@@ -1,8 +1,18 @@
+---
+title: "Protokol eksekusi untuk agen"
+description: "Project merupakan Bun monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQL, dan Next.js Board. Baca file sumber untuk memastikan versi dan kontrak aktual; jangan mengandalkan ringkasan ini untuk memilih API dependency."
+audience: "developer"
+status: "active"
+owner: "roadmap"
+lastVerified: "2026-12-03"
+tags: ["roadmap", "execution", "workflow", "release", "security", "addon", "api", "test"]
+generated: false
+---
 # Protokol eksekusi untuk agen
 
 ## 1. Konteks minimum
 
-Project merupakan pnpm monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQL, dan React/Vite Board. Baca file sumber untuk memastikan versi dan kontrak aktual; jangan mengandalkan ringkasan ini untuk memilih API dependency.
+Project merupakan Bun monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQL, dan Next.js Board. Baca file sumber untuk memastikan versi dan kontrak aktual; jangan mengandalkan ringkasan ini untuk memilih API dependency.
 
 Scope aktif adalah menuntaskan jalur rilis pertama pada [active release plan](ACTIVE-PLAN.md). Seluruh roadmap (148 M-series + 65 K-series) tetap menjadi tujuan jangka panjang, tetapi kartu post-release tidak dikerjakan sebagai antrean prasyarat rilis. Ikuti [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang menunggu pemicu; jangan mengulang pekerjaan backlog tanpa pemicu tersebut.
 
@@ -43,6 +53,19 @@ Jangan mengulang gate yang input, source terdampak, dan runtime-nya identik deng
 
 Version bump mengikuti release planner dan substantive release batch, bukan setiap commit. Jangan membuat empty commit atau memasukkan file pengguna yang tidak terkait. `main` hanya lewat protected PR setelah required checks dan review; jangan deploy aplikasi. Lihat [kontrak delivery](ISSUE-SYNC-CONTRACT.md).
 
+### Instruksi agen dan review
+
+Classifier promosi memperlakukan path berikut sebagai `release-surface`, termasuk saat ditambah, diubah, dihapus, atau dipindahkan:
+
+- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, dan `.cursorrules` pada kedalaman mana pun.
+- Direktori `.cursor/rules/`, `.claude/skills/`, dan `.agents/skills/` pada kedalaman mana pun.
+- `.github/copilot-instructions.md` dan direktori `.github/instructions/`, `.github/agents/`, `.github/skills/`, serta `.github/prompts/`.
+- `docs/agents/` dan `docs/roadmap/EXECUTION.md`.
+
+Dokumentasi biasa tetap mengikuti klasifikasi sebelumnya. Jalankan `bun run promotion:risk <base-ref> <head-ref>` untuk memeriksa commit yang sudah tercatat; classifier tidak memeriksa perubahan worktree yang belum committed. Workflow `.github/workflows/ci.yml` saat ini belum memanggil classifier atau approval checker, sehingga hasil lokal bukan gate CI yang aktif.
+
+Pola CODEOWNERS meminta review untuk ejaan path yang tercantum, tetapi GitHub memakai CODEOWNERS dari base branch PR. Required approval juga membutuhkan aturan branch yang aktif dan reviewer CODEOWNER berwenang yang bukan author PR. Perubahan lokal ini tidak membuktikan konfigurasi atau enforcement hosted.
+
 ### Serialisasi Actions issue writer
 
 - Sebelum push, periksa apakah workflow Roadmap issue sync pada `dev` sedang berada di job apply. Jika ya, jangan push atau dispatch run lain yang menulis issue sampai job itu terminal; audit dan coding lokal tetap boleh berjalan.
@@ -56,18 +79,18 @@ Verifikasi `package.json` sebelum memakai daftar ini karena implementasi berikut
 
 ```powershell
 git status --short --branch
-pnpm lint
-pnpm format:check
-pnpm build
-pnpm test
-pnpm --filter @moonwitness/board typecheck
-pnpm --filter @moonwitness/board lint
-pnpm --filter @moonwitness/api exec vitest run tests/auth.test.ts
-pnpm --filter @moonwitness/orm-base test
+bun run lint
+bun run format:check
+bun run build
+bun run test
+bun --filter @moonwitness/board typecheck
+bun --filter @moonwitness/board lint
+bun --filter @moonwitness/api test -- tests\auth.test.ts
+bun --filter @moonwitness/orm-base test
 git diff --check
 ```
 
-Perintah root di atas sudah tersedia pada checkout saat ini. Pilih tes paling sempit yang membuktikan perilaku berubah dan jalankan typecheck/lint pada package terdampak. Jangan menjalankan `pnpm verify`, semua browser, atau semua integration berulang kali untuk perubahan docs-only/test-only; gunakan sekali pada kandidat rilis exact-SHA atau saat shared runtime/build/dependency berubah. PostgreSQL test yang skipped tidak membuktikan integration lolos. Strategi lengkap dan kondisi pembukaan ulang ada di [jalur aktif](ACTIVE-PLAN.md) dan [backlog](EXECUTION-BACKLOG.md).
+Perintah root di atas sudah tersedia pada checkout saat ini. Pilih tes paling sempit yang membuktikan perilaku berubah dan jalankan typecheck/lint pada package terdampak. Jangan menjalankan `bun run verify`, semua browser, atau semua integration berulang kali untuk perubahan docs-only/test-only; gunakan sekali pada kandidat rilis exact-SHA atau saat shared runtime/build/dependency berubah. PostgreSQL test yang skipped tidak membuktikan integration lolos. Strategi lengkap dan kondisi pembukaan ulang ada di [jalur aktif](ACTIVE-PLAN.md) dan [backlog](EXECUTION-BACKLOG.md).
 
 Jangan mencetak `.env`. Baca schema konfigurasi dan nama variable yang diperlukan; gunakan fixture credential sintetis. DB test harus terisolasi dan ditentukan eksplisit. Jangan menjalankan reset password terhadap akun pengguna saat menguji CLI.
 

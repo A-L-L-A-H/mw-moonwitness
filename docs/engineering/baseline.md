@@ -1,13 +1,14 @@
 ---
-title: "Baseline kualitas MoonWitness"
-description: "Baseline awal direkam pada 2026-10-04 dari Windows developer workspace. Nilainya di bawah dipertahankan sebagai snapshot historis, bukan kondisi terkini atau release threshold. Snapshot hosted terbaru yang bisa diverifikasi tercatat di bagian akhir untuk source 2d872862510096732f52f7ec3cd4779ec00445"
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "baseline", "workflow", "release", "security", "addon", "api", "model"]
+title: 'Baseline kualitas MoonWitness'
+description: 'Baseline awal direkam pada 2026-10-04 dari Windows developer workspace. Nilainya di bawah dipertahankan sebagai snapshot historis, bukan kondisi terkini atau release threshold. Snapshot hosted terbaru yang bisa diverifikasi tercatat di bagian akhir untuk source 2d872862510096732f52f7ec3cd4779ec00445'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'baseline', 'workflow', 'release', 'security', 'addon', 'api', 'model']
 generated: false
 ---
+
 # Baseline kualitas MoonWitness
 
 Baseline awal direkam pada 2026-10-04 dari Windows developer workspace. Nilainya di bawah dipertahankan sebagai snapshot historis, bukan kondisi terkini atau release threshold. Snapshot hosted terbaru yang bisa diverifikasi tercatat di bagian akhir untuk source `2d872862510096732f52f7ec3cd4779ec0044539` pada branch `dev`.

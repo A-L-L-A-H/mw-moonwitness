@@ -20,6 +20,7 @@ COPY packages/jobs/package.json ./packages/jobs/package.json
 COPY packages/knowledge/package.json ./packages/knowledge/package.json
 COPY packages/local-ai/package.json ./packages/local-ai/package.json
 COPY packages/logger/package.json ./packages/logger/package.json
+COPY packages/orm-ai-gateway/package.json ./packages/orm-ai-gateway/package.json
 COPY packages/orm-ai-routing/package.json ./packages/orm-ai-routing/package.json
 COPY packages/orm-ai-usage/package.json ./packages/orm-ai-usage/package.json
 COPY packages/orm-base/package.json ./packages/orm-base/package.json

@@ -1,11 +1,11 @@
 ---
-title: "WhatsApp gateway"
-description: "GoWA REST service boundary, API proxy, company-scoped access, local development, outbox, media, and operational limits."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["whatsapp", "gateway", "gowa", "api", "outbox", "media"]
+title: 'WhatsApp gateway'
+description: 'GoWA REST service boundary, API proxy, company-scoped access, local development, outbox, media, and operational limits.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['whatsapp', 'gateway', 'gowa', 'api', 'outbox', 'media']
 generated: false
 ---
 

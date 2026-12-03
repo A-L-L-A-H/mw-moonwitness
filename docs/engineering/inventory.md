@@ -1,13 +1,14 @@
 ---
-title: "Inventory MoonWitness"
-description: "Source audit refreshed on dev at 4f1d29eb4866c1c780aeeafa4897aa871b59c601 (2026-10-23). This is a source inventory, not proof that every route/role/data combination behaves correctly. The generated package/model references are maintained by bun run docs:generate and checked in CI."
-audience: "developer"
-status: "active"
-owner: "engineering"
-lastVerified: "2026-12-03"
-tags: ["engineering", "inventory", "workflow", "release", "security", "addon", "api", "model"]
+title: 'Inventory MoonWitness'
+description: 'Source audit refreshed on dev at 4f1d29eb4866c1c780aeeafa4897aa871b59c601 (2026-10-23). This is a source inventory, not proof that every route/role/data combination behaves correctly. The generated package/model references are maintained by bun run docs:generate and checked in CI.'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'inventory', 'workflow', 'release', 'security', 'addon', 'api', 'model']
 generated: false
 ---
+
 # Inventory MoonWitness
 
 Source audit refreshed on `dev` at `4f1d29eb4866c1c780aeeafa4897aa871b59c601` (2026-10-23). This is a source inventory, not proof that every route/role/data combination behaves correctly. The generated package/model references are maintained by `bun run docs:generate` and checked in CI.

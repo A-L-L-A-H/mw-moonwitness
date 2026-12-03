@@ -1,11 +1,11 @@
 ---
-title: "Quickstart lingkungan lokal"
-description: "Jalankan PostgreSQL, API, dan Board dengan seed contoh untuk development lokal."
-audience: "developer"
-status: "active"
-owner: "guide"
-lastVerified: "2026-12-03"
-tags: ["quickstart", "local-dev", "postgresql", "docker"]
+title: 'Quickstart lingkungan lokal'
+description: 'Jalankan PostgreSQL, API, dan Board dengan seed contoh untuk development lokal.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['quickstart', 'local-dev', 'postgresql', 'docker']
 generated: false
 ---
 

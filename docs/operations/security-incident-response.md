@@ -1,11 +1,11 @@
 ---
-title: "Security incident response and credential rotation"
-description: "Roles, severity, containment, credential-specific rotation (PAT, App, JWT, DB, metrics), release correction, tabletop, and activation gaps."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["security", "incident", "response", "rotation", "jwt", "database", "release"]
+title: 'Security incident response and credential rotation'
+description: 'Roles, severity, containment, credential-specific rotation (PAT, App, JWT, DB, metrics), release correction, tabletop, and activation gaps.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['security', 'incident', 'response', 'rotation', 'jwt', 'database', 'release']
 generated: false
 ---
 

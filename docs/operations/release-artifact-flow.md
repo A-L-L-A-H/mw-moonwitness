@@ -1,11 +1,11 @@
 ---
-title: "Release artifact flow"
-description: "Verify and publish phases, image build once, attestations, SBOMs, orchestrated lifecycle, consumer verification, and current limits."
-audience: "operator"
-status: "active"
-owner: "operations"
-lastVerified: "2026-12-03"
-tags: ["release", "artifact", "verify", "publish", "attestation", "sbom", "orchestration"]
+title: 'Release artifact flow'
+description: 'Verify and publish phases, image build once, attestations, SBOMs, orchestrated lifecycle, consumer verification, and current limits.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['release', 'artifact', 'verify', 'publish', 'attestation', 'sbom', 'orchestration']
 generated: false
 ---
 

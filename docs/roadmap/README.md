@@ -1,3 +1,13 @@
+---
+title: "Panduan Roadmap MoonWitness"
+description: "Roadmap ini terdiri dari 148 kartu M-series dan 65 kartu K-series (213 task). Checklist ROADMAP.md tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di kartu AI lokal. Mulai dari jalur rilis aktif untuk melihat gate yang benar-benar menahan rilis dan backlog tertunda untuk item "
+audience: "developer"
+status: "active"
+owner: "roadmap"
+lastVerified: "2026-12-03"
+tags: ["roadmap", "readme", "workflow", "release", "security", "addon", "api", "storage"]
+generated: false
+---
 # Panduan Roadmap MoonWitness
 
 Roadmap ini terdiri dari 148 kartu M-series dan 65 kartu K-series (213 task). Checklist `ROADMAP.md` tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di [kartu AI lokal](12-local-ai-rebuild.md). Mulai dari [jalur rilis aktif](ACTIVE-PLAN.md) untuk melihat gate yang benar-benar menahan rilis dan [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang tetap dilacak tetapi tidak perlu menghambat rilis pertama. Riwayat batch lama ada di [arsip eksekusi](EXECUTION-HISTORY-2026-10-15.md).
