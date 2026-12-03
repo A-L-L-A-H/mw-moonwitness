@@ -28,7 +28,6 @@ COPY packages/orm-integration/package.json ./packages/orm-integration/package.js
 COPY packages/orm-knowledge/package.json ./packages/orm-knowledge/package.json
 COPY packages/orm-notification/package.json ./packages/orm-notification/package.json
 COPY packages/orm-organization/package.json ./packages/orm-organization/package.json
-COPY packages/orm-project/package.json ./packages/orm-project/package.json
 COPY packages/orm/package.json ./packages/orm/package.json
 COPY packages/orm-request/package.json ./packages/orm-request/package.json
 COPY packages/orm-storage/package.json ./packages/orm-storage/package.json

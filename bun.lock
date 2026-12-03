@@ -429,22 +429,6 @@
         "vitest": "5.0.3",
       },
     },
-    "packages/orm-project": {
-      "name": "@moonwitness/orm-project",
-      "version": "1.0.0-rc.1",
-      "dependencies": {
-        "@moonwitness/orm": "workspace:*",
-        "@moonwitness/orm-base": "workspace:*",
-        "objection": "^3.1.5",
-      },
-      "devDependencies": {
-        "@vitest/coverage-v8": "5.0.3",
-        "better-sqlite3": "^13.0.3",
-        "knex": "^3.3.0",
-        "typescript": "~5.7.3",
-        "vitest": "^5.0.3",
-      },
-    },
     "packages/orm-request": {
       "name": "@moonwitness/orm-request",
       "version": "1.0.0-rc.1",
@@ -801,8 +785,6 @@
     "@moonwitness/orm-notification": ["@moonwitness/orm-notification@workspace:packages/orm-notification"],
 
     "@moonwitness/orm-organization": ["@moonwitness/orm-organization@workspace:packages/orm-organization"],
-
-    "@moonwitness/orm-project": ["@moonwitness/orm-project@workspace:packages/orm-project"],
 
     "@moonwitness/orm-request": ["@moonwitness/orm-request@workspace:packages/orm-request"],
 
