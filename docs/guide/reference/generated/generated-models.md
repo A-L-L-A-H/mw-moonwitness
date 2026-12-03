@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `d94e876d82dc68cf772af19e923267d8a02c3c2d15cfe875c59a5aab66a3e928`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `14fc758e4b3bf3aeb587a1b4ececa23983a89daf0c01db6af86f7c9e7fa697d8`. Seed values and field defaults are intentionally omitted.
 
 ## Addon `ai-routing`
 
