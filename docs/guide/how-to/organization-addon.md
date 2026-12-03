@@ -19,4 +19,4 @@ Saat addon dipasang bersama `base`, ia menambahkan dua department, dua team, dua
 
 Menu Departments, Teams, Positions, dan Organization Members tersedia dalam grup Organization. Model sensitif organisasi hanya memberi akses baca ke group user biasa; penulisan tetap memerlukan grant akses yang eksplisit. Tidak ada SQL migration manual: tabel dan seed dikelola melalui manifest programatis addon.
 
-Referensi nama model, field, view, menu, akses, dan jumlah seed aktual dihasilkan dari manifest pada [referensi model dan addon](../reference/generated-models.md). Endpoint generic mengikuti kontrak di [referensi API](../reference/api.md).
+Referensi nama model, field, view, menu, akses, dan jumlah seed aktual dihasilkan dari manifest pada [referensi model dan addon](../reference/generated/generated-models.md). Endpoint generic mengikuti kontrak di [referensi API](../reference/api.md).
