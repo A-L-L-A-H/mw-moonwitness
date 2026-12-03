@@ -47,7 +47,7 @@ Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — 
 - **Rilis & Operasi:** [Release Activation Checklist](operations/release-activation-checklist.md) • [Security Incident Response](operations/security-incident-response.md)
 - **Keputusan Arsitektur:** [ADR Index](decisions/INDEX.md)
 - **Roadmap & Delivery:** [Roadmap Overview](roadmap/README.md) • [M6 Dokumentasi](roadmap/06-documentation.md)
-- **Planner aktif:** [UI](planning/todo-ui.md) • [WhatsApp](planning/todo-wa.md) • [Storage](planning/todo-minio-orm.md)
+- **Planner aktif:** [Planner index](planning/INDEX.md) • [Cara baca planner](planning/README.md) • [UI](planning/todo-ui.md) • [WhatsApp](planning/todo-wa.md) • [Storage](planning/todo-minio-orm.md)
 
 ---
 
