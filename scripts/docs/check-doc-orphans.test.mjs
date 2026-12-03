@@ -107,10 +107,7 @@ test('a markdown link into a document clears it from the orphan list', async () 
   };
   await withRepository(files, async (root) => {
     assert.deepEqual(await findOrphanDocuments(listFiles(root, files), root), ['docs/index.md']);
-    await writeFile(
-      path.join(root, 'README.md'),
-      '[index](docs/index.md)\n[page](docs/page.md)\n'
-    );
+    await writeFile(path.join(root, 'README.md'), '[index](docs/index.md)\n[page](docs/page.md)\n');
     assert.deepEqual(await findOrphanDocuments(listFiles(root, files), root), []);
   });
 });

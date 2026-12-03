@@ -34,11 +34,7 @@ export function extractBunRunTargets(source) {
   return targets;
 }
 
-export async function collectUnknownScriptReferences(
-  markdownFiles,
-  repositoryRoot,
-  knownScripts
-) {
+export async function collectUnknownScriptReferences(markdownFiles, repositoryRoot, knownScripts) {
   const known = new Set(knownScripts);
   const findings = [];
   for (const file of markdownFiles) {

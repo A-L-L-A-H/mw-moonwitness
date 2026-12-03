@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { evaluateBudget, evaluateBaseline, formatBytes, measureGuidePages, rankPages } from './check-guide-budget.mjs';
+import {
+  evaluateBudget,
+  evaluateBaseline,
+  formatBytes,
+  measureGuidePages,
+  rankPages,
+} from './check-guide-budget.mjs';
 
 test('formatBytes renders KiB with one decimal', () => {
   assert.equal(formatBytes(1024), '1.0 KiB');
@@ -14,7 +20,10 @@ test('rankPages sorts descending by bytes', () => {
     { path: 'b.md', bytes: 300 },
     { path: 'c.md', bytes: 200 },
   ];
-  assert.deepEqual(rankPages(pages).map((p) => p.path), ['b.md', 'c.md', 'a.md']);
+  assert.deepEqual(
+    rankPages(pages).map((p) => p.path),
+    ['b.md', 'c.md', 'a.md']
+  );
 });
 
 test('evaluateBudget fails when total exceeds target', () => {

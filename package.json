@@ -59,7 +59,7 @@
     "readme:generate": "bun run docs:generate",
     "readme:check": "bun scripts/docs/update-readme.mjs --check",
     "docs:links": "bun scripts/check-docs.mjs && bun scripts/check-doc-navigation.mjs && bun test scripts/check-docs.test.mjs scripts/check-doc-navigation.test.mjs scripts/check-external-doc-links.test.mjs",
-  "docs:gate": "bun scripts/docs/check-doc-orphans.mjs && bun scripts/docs/check-doc-scripts.mjs && bun scripts/docs/check-guide-budget.mjs",
+    "docs:gate": "bun scripts/docs/check-doc-orphans.mjs && bun scripts/docs/check-doc-scripts.mjs && bun scripts/docs/check-guide-budget.mjs",
     "docs:examples:check": "bun --filter @moonwitness/orm build && bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
     "docs:examples:check:built": "bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
     "docs:links:external": "bun scripts/check-external-doc-links.mjs",
