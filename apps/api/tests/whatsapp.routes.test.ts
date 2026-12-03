@@ -1,6 +1,6 @@
 import Fastify from 'fastify';
 import rateLimit from '@fastify/rate-limit';
-import { installAddons, installAppendOnlyTriggers } from '@moonwitness/orm';
+import { installAddons } from '@moonwitness/orm';
 import { manifest as baseManifest } from '@moonwitness/orm-base';
 import { Model } from 'objection';
 import knex, { type Knex } from 'knex';
@@ -795,11 +795,9 @@ describe('WhatsApp API GoWA bridge', () => {
       'whatsapp_conversations',
       'whatsapp_accounts',
       'whatsapp_labels',
+      'audit_logs',
     ])
       await db(table).delete();
-    // `audit_logs` is append-only at the database level, so resetting it between cases needs
-    // the guard lifted rather than an exemption granted in production code.
-    await clearAppendOnlyTable('audit_logs');
     if (loadFixtureCompanyIds.length)
       await db('companies').whereIn('id', loadFixtureCompanyIds).delete();
     loadFixtureCompanyIds = [];
@@ -865,31 +863,6 @@ describe('WhatsApp API GoWA bridge', () => {
       return;
     }
     await db.raw(`DROP TRIGGER ${name}`);
-  }
-
-  /**
-   * Empties an append-only table between cases.
-   *
-   * Production code deliberately cannot delete audit history, so the suite lifts the guard,
-   * truncates, and reinstalls the very same guard the add-on installed. The alternative -- an
-   * exemption inside `installAppendOnlyTriggers` -- would weaken the contract the add-on exists
-   * to provide.
-   */
-  async function clearAppendOnlyTable(table: string) {
-    await dropAppendOnlyGuard(table);
-    await db(table).delete();
-    await installAppendOnlyTriggers(db, 'moonwitness_reject_base_append_only_mutation', [
-      { table, message: 'Audit log records are append-only' },
-    ]);
-  }
-
-  async function dropAppendOnlyGuard(table: string) {
-    if (postgres) {
-      await db.raw(`DROP TRIGGER IF EXISTS ${table}_append_only ON ${table}`);
-      return;
-    }
-    await db.raw(`DROP TRIGGER IF EXISTS ${table}_reject_update`);
-    await db.raw(`DROP TRIGGER IF EXISTS ${table}_reject_delete`);
   }
 
   it('creates a company-scoped group idempotently and keeps ambiguous provider results from being retried blindly', async () => {

@@ -2,36 +2,23 @@ import { Model, type Transaction } from 'objection';
 import type { Knex } from 'knex';
 import { transaction } from 'objection';
 import type { BaseModel } from './base.model.js';
-import { ModelRegistry, Registry } from './registry.js';
-import { ViewRegistry, resolveViewsWithRegistry } from './view.js';
-import type { ModelContext, ResolvedViews } from './types.js';
-
-export interface EnvironmentOptions {
-  context?: ModelContext;
-  trx?: Transaction;
-  registry?: ModelRegistry;
-  views?: ViewRegistry;
-}
+import { Registry } from './registry.js';
+import type { ModelContext } from './types.js';
 
 export class Environment {
   readonly context: ModelContext;
   readonly trx?: Transaction;
-  readonly registry: ModelRegistry;
-  readonly views: ViewRegistry;
 
-  constructor(options: EnvironmentOptions = {}) {
-    const { context = {}, trx, registry, views } = options;
+  constructor(context: ModelContext = {}, trx?: Transaction) {
     this.context = {
       activeTest: true,
       ...context,
     };
     this.trx = trx;
-    this.registry = registry ?? Registry.getDefault();
-    this.views = views ?? new ViewRegistry();
 
     return new Proxy(this, {
       get: (target, prop, receiver) => {
-        if (typeof prop === 'string' && !(prop in target) && this.registry.has(prop)) {
+        if (typeof prop === 'string' && !(prop in target) && Registry.has(prop)) {
           return target.get(prop);
         }
         return Reflect.get(target, prop, receiver);
@@ -43,7 +30,7 @@ export class Environment {
    * Get a registered model bound to this environment (transaction & context).
    */
   get<T extends typeof BaseModel = typeof BaseModel>(modelName: string): T {
-    const RawModelClass = this.registry.get<T>(modelName);
+    const RawModelClass = Registry.get<T>(modelName);
     return this.bindModel(RawModelClass);
   }
 
@@ -70,45 +57,24 @@ export class Environment {
   }
 
   /**
-   * Resolve views for a model using this environment's view registry.
-   */
-  resolveViews(model: typeof BaseModel): ResolvedViews {
-    return resolveViewsWithRegistry(model, this.views);
-  }
-
-  /**
    * Create a new Environment with a specific user ID.
    */
   withUser(userId: number): Environment {
-    return new Environment({ ...this, context: { ...this.context, userId } });
+    return new Environment({ ...this.context, userId }, this.trx);
   }
 
   /**
    * Create a new Environment with merged context.
    */
   withContext(extraContext: ModelContext): Environment {
-    return new Environment({ ...this, context: { ...this.context, ...extraContext } });
+    return new Environment({ ...this.context, ...extraContext }, this.trx);
   }
 
   /**
    * Create a new Environment bound to a database transaction.
    */
   withTransaction(trx: Transaction): Environment {
-    return new Environment({ ...this, trx });
-  }
-
-  /**
-   * Create a new Environment with a custom model registry.
-   */
-  withRegistry(registry: ModelRegistry): Environment {
-    return new Environment({ ...this, registry });
-  }
-
-  /**
-   * Create a new Environment with a custom view registry.
-   */
-  withViews(views: ViewRegistry): Environment {
-    return new Environment({ ...this, views });
+    return new Environment(this.context, trx);
   }
 
   /**

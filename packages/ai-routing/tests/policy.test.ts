@@ -85,8 +85,8 @@ describe('endpoint normalisation', () => {
   });
 
   it('names the provider when the endpoint is unusable', () => {
-    expect(() => toEndpoint('not-a-url', 'openai-compatible')).toThrow(/openai-compatible/);
-    expect(() => toEndpoint('not-a-url', 'openai-compatible')).toThrow(TypeError);
-    expect(() => toEndpoint('', 'openai-compatible')).toThrow(/openai-compatible/);
+    expect(() => toEndpoint('not-a-url', 'magpie-openai')).toThrow(/magpie-openai/);
+    expect(() => toEndpoint('not-a-url', 'magpie-openai')).toThrow(TypeError);
+    expect(() => toEndpoint('', 'magpie-openai')).toThrow(/magpie-openai/);
   });
 });

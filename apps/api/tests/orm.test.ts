@@ -801,7 +801,7 @@ describe('Enterprise BaseModel & Fastify Integration', () => {
   });
 
   it('should create and search records with BaseModel', async () => {
-    const env = new Environment({ context: { userId: 1 } });
+    const env = new Environment({ userId: 1 });
     const Items = env.get<typeof TestItem>('test.item');
 
     const item = await Items.create({

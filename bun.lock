@@ -35,7 +35,6 @@
         "@moonwitness/local-ai": "workspace:*",
         "@moonwitness/logger": "workspace:*",
         "@moonwitness/orm": "workspace:*",
-        "@moonwitness/orm-ai-gateway": "workspace:*",
         "@moonwitness/orm-ai-routing": "workspace:*",
         "@moonwitness/orm-ai-usage": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -43,7 +42,6 @@
         "@moonwitness/orm-knowledge": "workspace:*",
         "@moonwitness/orm-notification": "workspace:*",
         "@moonwitness/orm-organization": "workspace:*",
-        "@moonwitness/orm-project": "workspace:*",
         "@moonwitness/orm-request": "workspace:*",
         "@moonwitness/orm-storage": "workspace:*",
         "@moonwitness/orm-workflow": "workspace:*",
@@ -280,33 +278,9 @@
         "objection": "^3.1.5",
       },
       "devDependencies": {
-        "@moonwitness/jobs": "workspace:*",
-        "@moonwitness/orm-base": "workspace:*",
-        "@moonwitness/orm-integration": "workspace:*",
-        "@moonwitness/orm-notification": "workspace:*",
-        "@moonwitness/orm-project": "workspace:*",
-        "@moonwitness/orm-workflow": "workspace:*",
         "@vitest/coverage-v8": "5.0.3",
-        "better-sqlite3": "^13.0.3",
         "typescript": "~5.7.3",
         "vitest": "^5.0.3",
-      },
-    },
-    "packages/orm-ai-gateway": {
-      "name": "@moonwitness/orm-ai-gateway",
-      "version": "0.1.0",
-      "dependencies": {
-        "@moonwitness/orm": "workspace:*",
-        "@moonwitness/orm-base": "workspace:*",
-      },
-      "devDependencies": {
-        "@types/better-sqlite3": "^9.6.0",
-        "@vitest/coverage-v8": "5.0.3",
-        "better-sqlite3": "^13.0.3",
-        "knex": "^3.3.0",
-        "objection": "^3.1.5",
-        "typescript": "~5.7.3",
-        "vitest": "5.0.3",
       },
     },
     "packages/orm-ai-routing": {
@@ -434,22 +408,6 @@
         "knex": "^3.3.0",
         "typescript": "~5.7.3",
         "vitest": "5.0.3",
-      },
-    },
-    "packages/orm-project": {
-      "name": "@moonwitness/orm-project",
-      "version": "1.0.0-rc.1",
-      "dependencies": {
-        "@moonwitness/orm": "workspace:*",
-        "@moonwitness/orm-base": "workspace:*",
-        "objection": "^3.1.5",
-      },
-      "devDependencies": {
-        "@vitest/coverage-v8": "5.0.3",
-        "better-sqlite3": "^13.0.3",
-        "knex": "^3.3.0",
-        "typescript": "~5.7.3",
-        "vitest": "^5.0.3",
       },
     },
     "packages/orm-request": {
@@ -793,8 +751,6 @@
 
     "@moonwitness/orm": ["@moonwitness/orm@workspace:packages/orm"],
 
-    "@moonwitness/orm-ai-gateway": ["@moonwitness/orm-ai-gateway@workspace:packages/orm-ai-gateway"],
-
     "@moonwitness/orm-ai-routing": ["@moonwitness/orm-ai-routing@workspace:packages/orm-ai-routing"],
 
     "@moonwitness/orm-ai-usage": ["@moonwitness/orm-ai-usage@workspace:packages/orm-ai-usage"],
@@ -808,8 +764,6 @@
     "@moonwitness/orm-notification": ["@moonwitness/orm-notification@workspace:packages/orm-notification"],
 
     "@moonwitness/orm-organization": ["@moonwitness/orm-organization@workspace:packages/orm-organization"],
-
-    "@moonwitness/orm-project": ["@moonwitness/orm-project@workspace:packages/orm-project"],
 
     "@moonwitness/orm-request": ["@moonwitness/orm-request@workspace:packages/orm-request"],
 

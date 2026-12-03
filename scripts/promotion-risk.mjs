@@ -1,8 +1,9 @@
 import { classifyCommits } from './release-classification.mjs';
 import { isDocumentationContent } from './docs-change-policy.mjs';
 
-// Ordered from the widest blast radius down. Test-only scripts and ordinary
-// documentation are excluded, but agent policy files are evaluated separately.
+// Ordered from the widest blast radius down. A tier only counts when the diff can
+// change behaviour that reaches main, which is why test-only scripts and
+// documentation content are absent from the path tiers.
 const riskTiers = [
   {
     tier: 'release-surface',
@@ -35,30 +36,23 @@ const riskTiers = [
 // diff `commit-signal`, the weakest tier: a workflow change still outranks it.
 const nonShippingScript = /(?:^|\/)(?:tests?\/|[^/]+\.test\.mjs$)/;
 
-const agentPolicyPaths = [
-  /(?:^|\/)(?:agents|claude|gemini)\.md$/,
-  /(?:^|\/)\.cursorrules$/,
-  /(?:^|\/)\.(?:cursor\/rules|claude\/skills|agents\/skills)\//,
-  /^\.github\/(?:copilot-instructions\.md|(?:instructions|agents|skills|prompts)\/)/,
-  /^docs\/agents\//,
-  /^docs\/roadmap\/execution\.md$/,
-];
-
 function normalizedPath(value) {
   return value.replaceAll('\\', '/').replace(/^\.\//, '');
 }
 
 function pathRiskTier(value) {
   const filePath = normalizedPath(value ?? '').toLowerCase();
-  if (!filePath) return undefined;
-  if (agentPolicyPaths.some((pattern) => pattern.test(filePath))) return 'release-surface';
-  if (isDocumentationContent(filePath)) return undefined;
+  if (!filePath || isDocumentationContent(filePath)) return undefined;
   return riskTiers.find(({ patterns }) =>
     patterns.some((pattern) => {
       if (!pattern.test(filePath)) return false;
       return !(filePath.startsWith('scripts/') && nonShippingScript.test(filePath));
     })
   )?.tier;
+}
+
+function changeRiskTier(change) {
+  return pathRiskTier(change.path) ?? pathRiskTier(change.previousPath);
 }
 
 function tierRank(tier) {
@@ -94,12 +88,10 @@ export function classifyPromotionRisk({ commits, changes }) {
       reasons.add(`file-deletion:${normalizedPath(change.path)}`);
       elevate('commit-signal');
     }
-    for (const filePath of [change.path, change.previousPath]) {
-      const tier = pathRiskTier(filePath);
-      if (tier !== undefined) {
-        reasons.add(`sensitive-path:${normalizedPath(filePath)}`);
-        elevate(tier);
-      }
+    const tier = changeRiskTier(change);
+    if (tier !== undefined) {
+      reasons.add(`sensitive-path:${normalizedPath(change.path)}`);
+      elevate(tier);
     }
   }
 

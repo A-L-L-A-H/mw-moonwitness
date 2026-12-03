@@ -148,7 +148,7 @@ describe('routing against real loopback servers', () => {
       })
     );
 
-    await expect(runtime.generate({ prompt: 'halo dunia' })).resolves.toMatchObject({
+    await expect(runtime.generate({ prompt: 'halo dunia' })).resolves.toEqual({
       status: 'generated',
       text: 'test-model|halo dunia|Bearer sk-from-env',
     });
@@ -179,7 +179,7 @@ describe('routing against real loopback servers', () => {
       })
     );
 
-    await expect(runtime.generate({ prompt: 'halo' })).resolves.toMatchObject({
+    await expect(runtime.generate({ prompt: 'halo' })).resolves.toEqual({
       status: 'generated',
       text: 'local:halo',
     });
@@ -214,7 +214,7 @@ describe('routing against real loopback servers', () => {
       })
     );
 
-    await expect(runtime.generate({ prompt: 'fallback' })).resolves.toMatchObject({
+    await expect(runtime.generate({ prompt: 'fallback' })).resolves.toEqual({
       status: 'generated',
       text: 'local:fallback',
     });

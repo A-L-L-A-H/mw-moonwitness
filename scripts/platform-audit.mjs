@@ -69,80 +69,6 @@ export function auditWorkflowArtifactRetention(workflows, maximumRetentionDays =
   };
 }
 
-const rawTriggerSqlPattern = /\bCREATE\s+(?:OR\s+REPLACE\s+FUNCTION|TRIGGER)\b/iu;
-
-export function auditOrmAppendOnlyManifests(manifests) {
-  if (!Array.isArray(manifests) || manifests.length === 0) {
-    return {
-      status: 'unknown',
-      manifestCount: 0,
-      entries: [],
-      violations: ['No ORM manifest files were supplied.'],
-    };
-  }
-
-  const entries = [];
-  const violations = [];
-  for (const manifest of manifests) {
-    const content = typeof manifest?.content === 'string' ? manifest.content : '';
-    const valid = !rawTriggerSqlPattern.test(content);
-    entries.push({ manifest: manifest.path, valid });
-    if (!valid) {
-      violations.push(
-        `${manifest.path}: must use installAppendOnlyTriggers from @moonwitness/orm instead of raw CREATE TRIGGER or CREATE OR REPLACE FUNCTION SQL.`
-      );
-    }
-  }
-
-  return {
-    status: violations.length === 0 ? 'compliant' : 'noncompliant',
-    manifestCount: entries.length,
-    entries,
-    violations,
-  };
-}
-
-export function auditAddonMenuViews(manifests) {
-  if (!Array.isArray(manifests) || manifests.length === 0) {
-    return {
-      status: 'unknown',
-      addonCount: 0,
-      menuCount: 0,
-      entries: [],
-      violations: ['No addon manifests were supplied.'],
-    };
-  }
-
-  const entries = [];
-  const violations = [];
-  for (const entry of manifests) {
-    const addon = entry?.manifest ?? entry;
-    const addonName = addon?.name ?? entry?.path ?? 'unknown';
-    const menus = Array.isArray(addon?.menus) ? addon.menus : [];
-    const views = Array.isArray(addon?.views) ? addon.views : [];
-    const viewModels = new Set(
-      views.map((view) => view?.model).filter((model) => typeof model === 'string')
-    );
-
-    for (const menu of menus) {
-      const model = menu?.model;
-      const valid = typeof model === 'string' && viewModels.has(model);
-      entries.push({ addon: addonName, model: model ?? null, valid });
-      if (!valid) {
-        violations.push(`${addonName}: menu model ${model ?? '(missing)'} has no matching view.`);
-      }
-    }
-  }
-
-  return {
-    status: violations.length === 0 ? 'compliant' : 'noncompliant',
-    addonCount: manifests.length,
-    menuCount: entries.length,
-    entries,
-    violations,
-  };
-}
-
 function knownApiFailure(error) {
   const output = `${error.stderr ?? ''} ${error.message ?? ''}`;
   const invalidCollection = /GitHub API response did not contain a ([a-z_]+) collection\./u.exec(
@@ -371,8 +297,6 @@ export function buildPlatformAudit(input) {
     previous,
     supportReviewPolicy,
     workflowArtifactRetention,
-    ormAppendOnlyManifests,
-    addonMenuViews,
   } = input;
   const generatedTime = Date.parse(generatedAt);
   if (!repo || !/^[a-f0-9]{40}$/u.test(sourceSha) || !Number.isFinite(generatedTime)) {
@@ -449,8 +373,6 @@ export function buildPlatformAudit(input) {
         );
   const supportReviews = evaluateRuntimeSupportReviews(supportReviewPolicy, generatedAt);
   const retentionPolicy = workflowArtifactRetention ?? auditWorkflowArtifactRetention([], 90);
-  const ormAppendOnlyPolicy = ormAppendOnlyManifests ?? auditOrmAppendOnlyManifests([]);
-  const addonMenuViewsPolicy = addonMenuViews ?? auditAddonMenuViews([]);
 
   return {
     schemaVersion: 1,
@@ -464,8 +386,6 @@ export function buildPlatformAudit(input) {
       workflowPermissionStatus === 'available' &&
       actionPermissionStatus === 'available' &&
       retentionPolicy.status === 'compliant' &&
-      ormAppendOnlyPolicy.status === 'compliant' &&
-      addonMenuViewsPolicy.status === 'compliant' &&
       packages?.status === 'available' &&
       billing?.status === 'available' &&
       supportReviews.every((review) => review.reviewStatus === 'current')
@@ -474,8 +394,6 @@ export function buildPlatformAudit(input) {
     generatedAt,
     source: { repository: repo, sha: sourceSha, dirty: sourceDirty },
     workflowArtifactRetention: retentionPolicy,
-    ormAppendOnlyManifests: ormAppendOnlyPolicy,
-    addonMenuViews: addonMenuViewsPolicy,
     coverage: {
       workflowRunWindowDays: 90,
       artifactInventoryStatus: artifactInventory.status,
@@ -611,14 +529,6 @@ export function buildPlatformAudit(input) {
               'Workflow artifact retention policy is unknown because workflow source was unavailable.',
             ]
           : []),
-      ...(ormAppendOnlyPolicy.status === 'noncompliant'
-        ? ormAppendOnlyPolicy.violations.map(
-            (violation) => `ORM append-only manifests: ${violation}`
-          )
-        : []),
-      ...(addonMenuViewsPolicy.status === 'noncompliant'
-        ? addonMenuViewsPolicy.violations.map((violation) => `Addon menu views: ${violation}`)
-        : []),
       ...(!repository
         ? [
             'Repository metadata and retention settings are unknown because the repository API was unavailable.',
@@ -794,39 +704,6 @@ function findRateLimitReason(...sources) {
     ?.reason;
 }
 
-export async function readOrmManifestFiles(rootDir = repositoryRoot) {
-  const packagesDir = path.join(rootDir, 'packages');
-  const dirs = (await readdir(packagesDir, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory() && entry.name.startsWith('orm-'))
-    .map((entry) => entry.name)
-    .sort();
-  const manifests = [];
-  for (const dir of dirs) {
-    const relativePath = `packages/${dir}/src/manifest.ts`;
-    const fullPath = path.join(rootDir, relativePath);
-    try {
-      const content = await readFile(fullPath, 'utf8');
-      manifests.push({ path: relativePath, fullPath, content });
-    } catch (error) {
-      if (error?.code !== 'ENOENT') throw error;
-    }
-  }
-  return manifests;
-}
-
-export async function loadAddonManifests(rootDir = repositoryRoot) {
-  const ormManifestFiles = await readOrmManifestFiles(rootDir);
-  const loaded = [];
-  for (const entry of ormManifestFiles) {
-    const mod = await import(pathToFileURL(entry.fullPath).href);
-    const manifest = mod.manifest ?? mod.default;
-    if (manifest) {
-      loaded.push({ path: entry.path, manifest });
-    }
-  }
-  return loaded;
-}
-
 function argumentValue(name) {
   const index = process.argv.indexOf(name);
   return index >= 0 ? process.argv[index + 1] : undefined;
@@ -869,9 +746,6 @@ async function main() {
       }))
     )
   );
-  const ormManifestFiles = await readOrmManifestFiles();
-  const ormAppendOnlyManifests = auditOrmAppendOnlyManifests(ormManifestFiles);
-  const addonMenuViews = auditAddonMenuViews(await loadAddonManifests());
   const [artifacts, workflowRuns] = await Promise.all([
     readApiInventory(`repos/${repo}/actions/artifacts?per_page=100`, 'artifacts'),
     readApiInventory(
@@ -929,8 +803,6 @@ async function main() {
     previous,
     supportReviewPolicy,
     workflowArtifactRetention,
-    ormAppendOnlyManifests,
-    addonMenuViews,
   });
   const output = `${JSON.stringify(audit, null, 2)}\n`;
   if (outputPath) await writeFile(path.resolve(outputPath), output, 'utf8');

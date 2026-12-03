@@ -34,10 +34,8 @@ export async function resolveUserPreferences(userId: number): Promise<UserPrefer
     .withGraphFetched('[language, partner.company.language]')
     .throwIfNotFound();
   return {
-    language:
-      (user.language as { code?: string } | undefined)?.code ??
-      (user.partner?.company?.language as { code?: string } | undefined)?.code ??
-      'en-US',    timezone: user.timezone || user.partner?.company?.timezone || 'UTC',
+    language: user.language?.code ?? user.partner?.company?.language?.code ?? 'en-US',
+    timezone: user.timezone || user.partner?.company?.timezone || 'UTC',
   };
 }
 

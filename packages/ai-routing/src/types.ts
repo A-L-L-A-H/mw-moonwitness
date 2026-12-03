@@ -90,54 +90,11 @@ export interface RoutedRequest {
 export type RoutedResult =
   | { status: 'disabled' }
   | { status: 'unavailable'; reason: UnavailableReason }
-  | {
-      status: 'generated';
-      text: string;
-      /** Provider that actually served the request, which may differ from the first choice. */
-      providerId?: string;
-      /** SHA-256 of the prompt, computed once by the router for telemetry correlation. */
-      requestDigest?: string;
-      /** Copied from the provider when it reported token counts; absent otherwise. */
-      usage?: {
-        readonly prompt_tokens?: number;
-        readonly completion_tokens?: number;
-        readonly total_tokens?: number;
-      };
-    };
+  | { status: 'generated'; text: string };
 
 export interface RoutedRuntime {
   generate(request: RoutedRequest): Promise<RoutedResult>;
-  /**
-   * Streams one provider's output. Unlike `generate`, there is no fallback after the first
-   * chunk: a client that has already received tokens cannot be silently switched to a different
-   * model. A pre-stream failure follows the same fallback rules as `generate`.
-   */
-  generateStream?(
-    request: RoutedRequest,
-    signal?: AbortSignal
-  ): Promise<
-    | { status: 'disabled' }
-    | { status: 'unavailable'; reason: UnavailableReason }
-    | {
-        status: 'stream';
-        events: AsyncIterable<StreamEvent>;
-        providerId?: string;
-        requestDigest?: string;
-      }
-  >;
   stats(): readonly ProviderStats[];
-}
-
-/** One item from a provider's SSE stream, after framing has been parsed. */
-export type StreamEvent =
-  | { readonly type: 'delta'; readonly text: string; readonly model?: string }
-  | { readonly type: 'usage'; readonly usage: StreamUsage }
-  | { readonly type: 'done' };
-
-export interface StreamUsage {
-  readonly prompt_tokens?: number;
-  readonly completion_tokens?: number;
-  readonly total_tokens?: number;
 }
 
 export const DEFAULT_TIMEOUT_MS = 15_000;

@@ -68,20 +68,9 @@ export interface RoutedAiRuntime {
   generate(request: { readonly prompt: string }): Promise<RoutedResult>;
   /** Generates inside one company's scope, so breakers and budgets stay per tenant. */
   generateForCompany(
-    companyId: number | null,
+    companyId: number,
     request: { readonly prompt: string }
   ): Promise<RoutedResult>;
-  /** Streaming counterpart of `generate`, for a runtime with a pre-scoped provider query. */
-  generateStream(
-    request: { readonly prompt: string },
-    signal?: AbortSignal
-  ): ReturnType<NonNullable<RoutedRuntime['generateStream']>>;
-  /** Streaming counterpart of `generateForCompany`; see the router for fallback semantics. */
-  generateStreamForCompany(
-    companyId: number | null,
-    request: { readonly prompt: string },
-    signal?: AbortSignal
-  ): ReturnType<NonNullable<RoutedRuntime['generateStream']>>;
   stats(companyId?: number | null): readonly ProviderStats[];
   status(): AiRuntimeStatus;
   /** Re-reads the catalog for the global scope and every company already in use. */
@@ -110,13 +99,6 @@ export interface AiRuntimeOptions {
     companyId: number,
     rows: readonly AiProviderRow[]
   ) => { readonly record: (event: RouteEvent) => void } | null;
-  /**
-   * Creates the opt-in request-log recorder for one tenant. Returning null means that tenant has
-   * not enabled request logs, so no routing metadata is retained for it.
-   */
-  readonly requestLogs?: (companyId: number) => Promise<{
-    readonly record: (event: RouteEvent) => void;
-  } | null>;
   readonly logger?: Pick<FastifyBaseLogger, 'warn' | 'error'>;
   readonly now?: () => number;
   readonly fetch?: typeof fetch;
@@ -249,10 +231,6 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
     // A failed usage write must not change the request outcome. The recorder swallows its own
     // insert errors, and the runtime already isolates reporter exceptions.
     const recorder = companyId === null ? null : (options.usage?.(companyId, rows) ?? null);
-    const requestLogger =
-      companyId === null || options.requestLogs === undefined
-        ? null
-        : await options.requestLogs(companyId);
     runtimes.set(
       companyId,
       createRoutedRuntime(
@@ -261,7 +239,6 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
           onRoute: (event) => {
             report(event, companyId);
             recorder?.record(event);
-            requestLogger?.record(event);
           },
         },
         {
@@ -285,29 +262,12 @@ export function createRoutedAiRuntime(options: AiRuntimeOptions): RoutedAiRuntim
     return rebuilt ? rebuilt.generate(request) : disabledResult;
   }
 
-  async function streamScoped(
-    companyId: number | null,
-    request: { readonly prompt: string },
-    signal?: AbortSignal
-  ) {
-    const runtime = runtimes.get(companyId) ?? (await rebuild(companyId), runtimes.get(companyId));
-    const stream = runtime?.generateStream;
-    if (!stream) return { status: 'disabled' as const };
-    return stream.call(runtime, request, signal);
-  }
-
   return {
     generate(request) {
       return generateScoped(null, request);
     },
     generateForCompany(companyId, request) {
       return generateScoped(companyId, request);
-    },
-    generateStream(request, signal) {
-      return streamScoped(null, request, signal);
-    },
-    generateStreamForCompany(companyId, request, signal) {
-      return streamScoped(companyId, request, signal);
     },
     stats(companyId = null) {
       return runtimes.get(companyId)?.stats() ?? [];
