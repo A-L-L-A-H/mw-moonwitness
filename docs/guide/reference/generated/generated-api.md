@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `14fc758e4b3bf3aeb587a1b4ececa23983a89daf0c01db6af86f7c9e7fa697d8`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `fb82898f8babe177787c9b8f444c0773cb9b51cdf459d05d052033b5dcf7c96a`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -26,17 +26,11 @@ Extracted from literal Fastify route declarations. Source fingerprint: `14fc758e
 | GET    | `/api/:model/fields`                                     |
 | GET    | `/api/:model/group-count`                                |
 | GET    | `/api/:model/views`                                      |
-| GET    | `/api/ai/gateway/costs`                                  |
-| GET    | `/api/ai/gateway/keys`                                   |
-| POST   | `/api/ai/gateway/keys`                                   |
-| DELETE | `/api/ai/gateway/keys/:id`                               |
-| GET    | `/api/ai/gateway/usage/export.csv`                       |
 | GET    | `/api/ai/providers`                                      |
 | POST   | `/api/ai/providers`                                      |
 | DELETE | `/api/ai/providers/:code`                                |
 | GET    | `/api/ai/providers/:code`                                |
 | PATCH  | `/api/ai/providers/:code`                                |
-| GET    | `/api/ai/providers/health`                               |
 | GET    | `/api/base.attachment/:id/download`                      |
 | POST   | `/api/base.attachment/upload`                            |
 | GET    | `/api/corpus/passages/:editionId/:locator`               |
@@ -77,9 +71,6 @@ Extracted from literal Fastify route declarations. Source fingerprint: `14fc758e
 | GET    | `/notifications/preferences`                             |
 | PUT    | `/notifications/preferences/:channel`                    |
 | GET    | `/readyz`                                                |
-| POST   | `/v1/chat/completions`                                   |
-| GET    | `/v1/models`                                             |
-| GET    | `/v1/usage`                                              |
 | GET    | `/whatsapp/account`                                      |
 | GET    | `/whatsapp/agents`                                       |
 | POST   | `/whatsapp/connect`                                      |

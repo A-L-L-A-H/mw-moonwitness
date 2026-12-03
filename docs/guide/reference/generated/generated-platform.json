@@ -14,6 +14,7 @@
       "version": "1.0.0-rc.1",
       "directory": "apps/api",
       "scripts": [
+        "ai:import-providers",
         "attachments:migrate-to-s3",
         "attachments:reconcile",
         "build",
@@ -118,12 +119,6 @@
       "scripts": ["build", "test"]
     },
     {
-      "name": "@moonwitness/orm-ai-gateway",
-      "version": "0.1.0",
-      "directory": "packages/orm-ai-gateway",
-      "scripts": ["build", "test"]
-    },
-    {
       "name": "@moonwitness/orm-ai-routing",
       "version": "0.1.0",
       "directory": "packages/orm-ai-routing",
@@ -166,12 +161,6 @@
       "scripts": ["build", "test"]
     },
     {
-      "name": "@moonwitness/orm-project",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/orm-project",
-      "scripts": ["build", "test"]
-    },
-    {
       "name": "@moonwitness/orm-request",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-request",
@@ -210,6 +199,7 @@
   ],
   "scripts": {
     "@moonwitness/api": {
+      "ai:import-providers": "bun src/commands/import-ai-providers.ts",
       "attachments:migrate-to-s3": "bun src/commands/attachments-migrate-to-s3.ts",
       "attachments:reconcile": "bun src/commands/attachments-reconcile.ts",
       "build": "tsc",
@@ -295,11 +285,7 @@
     },
     "@moonwitness/orm": {
       "build": "tsc",
-      "test": "tsc -p tsconfig.check.json && vitest run"
-    },
-    "@moonwitness/orm-ai-gateway": {
-      "build": "tsc",
-      "test": "tsc -p tsconfig.check.json && vitest run"
+      "test": "vitest run"
     },
     "@moonwitness/orm-ai-routing": {
       "build": "tsc",
@@ -327,10 +313,6 @@
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
     "@moonwitness/orm-organization": {
-      "build": "tsc",
-      "test": "tsc -p tsconfig.check.json && vitest run"
-    },
-    "@moonwitness/orm-project": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
@@ -745,6 +727,12 @@
       "valueType": "string"
     },
     {
+      "name": "MW_AI_PROVIDERS_FILE",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
       "name": "NODE_ENV",
       "configuredInExample": true,
       "secret": false,
@@ -1068,16 +1056,6 @@
           "table": "ai_usage_events",
           "fields": [
             {
-              "name": "api_key_id",
-              "kind": "integer",
-              "column": "api_key_id",
-              "declaredRequired": false,
-              "required": false,
-              "unique": false,
-              "optional": true,
-              "hasDefault": false
-            },
-            {
               "name": "company",
               "kind": "belongsTo",
               "column": "company_id",
@@ -1087,27 +1065,6 @@
               "optional": false,
               "hasDefault": false,
               "relation": "base.company"
-            },
-            {
-              "name": "completion_tokens",
-              "kind": "integer",
-              "column": "completion_tokens",
-              "declaredRequired": false,
-              "required": false,
-              "unique": false,
-              "optional": true,
-              "hasDefault": false
-            },
-            {
-              "name": "cost_micros",
-              "kind": "integer",
-              "column": "cost_micros",
-              "declaredRequired": false,
-              "required": false,
-              "unique": false,
-              "optional": true,
-              "hasDefault": true,
-              "default": "[redacted]"
             },
             {
               "name": "cost_unit",
@@ -1159,16 +1116,6 @@
               ]
             },
             {
-              "name": "prompt_tokens",
-              "kind": "integer",
-              "column": "prompt_tokens",
-              "declaredRequired": false,
-              "required": false,
-              "unique": false,
-              "optional": true,
-              "hasDefault": false
-            },
-            {
               "name": "provider_slug",
               "kind": "string",
               "column": "provider_slug",
@@ -1182,16 +1129,6 @@
               "name": "request_digest",
               "kind": "string",
               "column": "request_digest",
-              "declaredRequired": false,
-              "required": false,
-              "unique": false,
-              "optional": true,
-              "hasDefault": false
-            },
-            {
-              "name": "request_id",
-              "kind": "string",
-              "column": "request_id",
               "declaredRequired": false,
               "required": false,
               "unique": false,
@@ -1309,7 +1246,7 @@
     },
     {
       "name": "base",
-      "version": "1.1.0",
+      "version": "1.0.0",
       "depends": [],
       "models": [
         {
@@ -8699,26 +8636,6 @@
     },
     {
       "method": "GET",
-      "path": "/api/ai/gateway/costs"
-    },
-    {
-      "method": "GET",
-      "path": "/api/ai/gateway/keys"
-    },
-    {
-      "method": "POST",
-      "path": "/api/ai/gateway/keys"
-    },
-    {
-      "method": "DELETE",
-      "path": "/api/ai/gateway/keys/:id"
-    },
-    {
-      "method": "GET",
-      "path": "/api/ai/gateway/usage/export.csv"
-    },
-    {
-      "method": "GET",
       "path": "/api/ai/providers"
     },
     {
@@ -8736,10 +8653,6 @@
     {
       "method": "PATCH",
       "path": "/api/ai/providers/:code"
-    },
-    {
-      "method": "GET",
-      "path": "/api/ai/providers/health"
     },
     {
       "method": "GET",
@@ -8900,18 +8813,6 @@
     {
       "method": "GET",
       "path": "/readyz"
-    },
-    {
-      "method": "POST",
-      "path": "/v1/chat/completions"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/models"
-    },
-    {
-      "method": "GET",
-      "path": "/v1/usage"
     },
     {
       "method": "GET",
@@ -9110,5 +9011,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "14fc758e4b3bf3aeb587a1b4ececa23983a89daf0c01db6af86f7c9e7fa697d8"
+  "generatedFromSha256": "fb82898f8babe177787c9b8f444c0773cb9b51cdf459d05d052033b5dcf7c96a"
 }
