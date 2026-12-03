@@ -2,7 +2,7 @@
 
 **Status:** approved planning track under [ADR 0004](../decisions/0004-knowledge-rebuild-centralization.md). Task execution remains gated by dependencies, rights/privacy approvals, and the existing delivery contract. This track does not authorize application deployment or create GitHub issues by itself.
 
-The source planning bundle is `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`. Its machine-readable task DAG is projected into `docs/roadmap/tasks.json`; `ROADMAP.md` owns the checkbox status. Review the source bundle before changing acceptance or scope. Do not import private archives or corpus bytes from the plan alone.
+The source planning bundle was `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`. Its accepted scope is consolidated in [local AI rebuild track](12-local-ai-rebuild.md); the machine-readable task DAG is projected into [tasks.json](tasks.json), and `ROADMAP.md` owns the checkbox status. Review those canonical documents before changing acceptance or scope. Do not import private archives or corpus bytes from the retired bundle.
 
 ## Execution boundary
 
