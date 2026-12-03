@@ -151,7 +151,7 @@ Setiap fase: **Tujuan → Deliverable → File → Selesai bila → Verifikasi �
 
 **Selesai bila.** Halaman terbesar ≤ 40 KB; total bundel ≤ 300 KB; muat awal portal < 50 KB; seluruh 21 (lalu 107) halaman tetap terbangun.
 
-**Verifikasi.** `bun test scripts/docs/*.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/build-guide.mjs && bun run --filter @moonwitness/docs test`.
+**Verifikasi.** `bun test scripts/docs/*.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/build-guide.mjs && bun run test:docs-portal`.
 
 **Risiko.** Perubahan format bundel menyentuh kontrak portal dan `versioned-site.mjs`. Mitigasi: jaga `schemaVersion` bundel; publikasikan sebagai versi baru dan pertahankan pembaca lama satu rilis.
 
@@ -193,7 +193,7 @@ Tambahan: `.gitattributes` dengan pola LFS + dokumentasi pemulihan di `docs/oper
 
 **Selesai bila.** 0 sebutan `pnpm` di dokumen hidup; 0 target `bun run` yang tidak ada; workflow mingguan berjalan sekali dan menghasilkan laporan.
 
-**Verifikasi.** `bun run docs:commands:check && bun run docs:links`.
+**Verifikasi.** `bun run docs:gate && bun run docs:links`.
 
 **Risiko.** Memblokir `pnpm` bisa memerahkan dokumen sejarah. Mitigasi: allowlist berbasis path, bukan berbasis pengecualian manual.
 

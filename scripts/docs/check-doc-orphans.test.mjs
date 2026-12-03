@@ -68,6 +68,7 @@ test('implicit entry points never need an inbound link', () => {
   for (const file of [
     'README.md',
     'docs/README.md',
+    'docs/operations/README.md',
     'apps/board/README.md',
     'packages/orm/README.md',
     'apps/api/AGENTS.md',

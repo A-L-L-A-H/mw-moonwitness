@@ -12,7 +12,12 @@ const linkPattern = /!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+"[^"]*")?\)/gu;
 // from one of them, so requiring a link into them would be circular. A workspace
 // unit's README/AGENTS file is read from the package directory itself, never
 // from another page.
-export const implicitRoots = [/^README\.md$/u, /^docs\/README\.md$/u, /(?:^|\/)AGENTS\.md$/u];
+export const implicitRoots = [
+  /^README\.md$/u,
+  /^docs\/README\.md$/u,
+  /^docs\/operations\/README\.md$/u,
+  /(?:^|\/)AGENTS\.md$/u,
+];
 export const implicitRootPatterns = [
   /^apps\/[^/]+\/README\.md$/u,
   /^packages\/[^/]+\/README\.md$/u,
