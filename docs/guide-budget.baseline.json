@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 209562,
+  "totalBytes": 209681,
   "pages": [
     {
       "path": "docs/guide/index.md",
@@ -81,7 +81,7 @@
     },
     {
       "path": "docs/guide/reference/generated/generated-platform.md",
-      "bytes": 23665
+      "bytes": 23784
     },
     {
       "path": "docs/guide/reference/integrations.md",
