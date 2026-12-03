@@ -9,10 +9,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const outputs = new Map([
-  ['docs/guide/reference/generated-platform.json', renderPlatformJson],
-  ['docs/guide/reference/generated-platform.md', renderPlatformMarkdown],
-  ['docs/guide/reference/generated-models.md', renderModelsMarkdown],
-  ['docs/guide/reference/generated-api.md', renderApiMarkdown],
+  ['docs/guide/reference/generated/generated-platform.json', renderPlatformJson],
+  ['docs/guide/reference/generated/generated-platform.md', renderPlatformMarkdown],
+  ['docs/guide/reference/generated/generated-models.md', renderModelsMarkdown],
+  ['docs/guide/reference/generated/generated-api.md', renderApiMarkdown],
 ]);
 
 const compare = (left, right) => left.localeCompare(right, 'en');

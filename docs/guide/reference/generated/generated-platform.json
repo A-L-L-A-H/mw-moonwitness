@@ -14,7 +14,6 @@
       "version": "1.0.0-rc.1",
       "directory": "apps/api",
       "scripts": [
-        "ai:import-providers",
         "attachments:migrate-to-s3",
         "attachments:reconcile",
         "build",
@@ -119,6 +118,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-ai-gateway",
+      "version": "0.1.0",
+      "directory": "packages/orm-ai-gateway",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-ai-routing",
       "version": "0.1.0",
       "directory": "packages/orm-ai-routing",
@@ -161,6 +166,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-project",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-project",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-request",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-request",
@@ -199,7 +210,6 @@
   ],
   "scripts": {
     "@moonwitness/api": {
-      "ai:import-providers": "bun src/commands/import-ai-providers.ts",
       "attachments:migrate-to-s3": "bun src/commands/attachments-migrate-to-s3.ts",
       "attachments:reconcile": "bun src/commands/attachments-reconcile.ts",
       "build": "tsc",
@@ -285,7 +295,11 @@
     },
     "@moonwitness/orm": {
       "build": "tsc",
-      "test": "vitest run"
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@moonwitness/orm-ai-gateway": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
     },
     "@moonwitness/orm-ai-routing": {
       "build": "tsc",
@@ -313,6 +327,10 @@
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
     "@moonwitness/orm-organization": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@moonwitness/orm-project": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
@@ -353,6 +371,7 @@
       "assets:render": "bun packages/assets/scripts/render-social.mjs",
       "assets:validate": "bun packages/assets/scripts/validate.mjs",
       "attachments:migrate-to-s3": "bun --filter @moonwitness/api attachments:migrate-to-s3",
+      "attachments:production-preflight": "bun scripts/verify-attachment-storage-production-env.mjs .env.production",
       "attachments:reconcile": "bun --filter @moonwitness/api attachments:reconcile",
       "audit:workspace": "bun scripts/audit-workspace.mjs",
       "automation:check:action-pins": "bun scripts/check-action-pins.mjs",
@@ -438,7 +457,6 @@
       "test:integration": "bun scripts/run-postgres-tests.mjs",
       "test:integration:built": "bun scripts/run-postgres-tests.mjs --built",
       "test:knowledge-cli:built": "bun test scripts/knowledge/validate.test.mjs scripts/knowledge/snapshot.test.mjs scripts/knowledge/legacy-inventory.test.mjs scripts/knowledge/ingest.test.mjs scripts/knowledge/revelation-identity.test.mjs scripts/knowledge/rebuild.test.mjs scripts/knowledge/offline-isolation.test.mjs",
-      "test:magpie": "bun test scripts/magpie/*.test.mjs",
       "test:maintenance-incidents": "bun test scripts/maintenance-incident.test.mjs",
       "test:package-manager": "bun test scripts/package-manager.test.mjs",
       "test:platform-audit": "bun test scripts/platform-audit.test.mjs",
@@ -465,7 +483,7 @@
       "test:ui-catalog": "bun --filter @moonwitness/ui-catalog build && bun --filter @moonwitness/ui-catalog test",
       "test:unit": "bun run build && bun run test:unit:built",
       "test:unit-runner-policy": "bun test scripts/unit-runner-policy.test.mjs",
-      "test:unit:built": "bun --filter @moonwitness/types test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun run test:magpie && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
+      "test:unit:built": "bun --filter @moonwitness/types test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
       "test:unit:ci": "bun scripts/run-unit-tests.mjs",
       "test:versioned-docs": "bun test scripts/docs/versioned-site.test.mjs",
       "test:whatsapp": "bun test scripts/whatsapp-compose-env.test.mjs scripts/whatsapp-monitoring.test.mjs scripts/whatsapp-ci-runner.test.mjs scripts/verify-whatsapp-production-deployment.test.mjs && bun --filter @moonwitness/api test -- tests/whatsapp.config.test.ts tests/whatsapp.media.test.ts tests/whatsapp.routes.test.ts tests/whatsapp-attachment-references.test.ts tests/whatsapp-attachments-job.test.ts tests/whatsapp-attachments-job.postgres.integration.test.ts tests/whatsapp.version-guard.test.ts",
@@ -721,12 +739,6 @@
     },
     {
       "name": "MOONWITNESS_CORPUS_ROOT",
-      "configuredInExample": false,
-      "secret": false,
-      "valueType": "string"
-    },
-    {
-      "name": "MW_AI_PROVIDERS_FILE",
       "configuredInExample": false,
       "secret": false,
       "valueType": "string"
@@ -1055,6 +1067,16 @@
           "table": "ai_usage_events",
           "fields": [
             {
+              "name": "api_key_id",
+              "kind": "integer",
+              "column": "api_key_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
               "name": "company",
               "kind": "belongsTo",
               "column": "company_id",
@@ -1064,6 +1086,27 @@
               "optional": false,
               "hasDefault": false,
               "relation": "base.company"
+            },
+            {
+              "name": "completion_tokens",
+              "kind": "integer",
+              "column": "completion_tokens",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "cost_micros",
+              "kind": "integer",
+              "column": "cost_micros",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
             },
             {
               "name": "cost_unit",
@@ -1115,6 +1158,16 @@
               ]
             },
             {
+              "name": "prompt_tokens",
+              "kind": "integer",
+              "column": "prompt_tokens",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
               "name": "provider_slug",
               "kind": "string",
               "column": "provider_slug",
@@ -1128,6 +1181,16 @@
               "name": "request_digest",
               "kind": "string",
               "column": "request_digest",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "request_id",
+              "kind": "string",
+              "column": "request_id",
               "declaredRequired": false,
               "required": false,
               "unique": false,
@@ -1245,7 +1308,7 @@
     },
     {
       "name": "base",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "depends": [],
       "models": [
         {
@@ -8635,6 +8698,26 @@
     },
     {
       "method": "GET",
+      "path": "/api/ai/gateway/costs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/keys"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/gateway/keys"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/ai/gateway/keys/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/usage/export.csv"
+    },
+    {
+      "method": "GET",
       "path": "/api/ai/providers"
     },
     {
@@ -8652,6 +8735,10 @@
     {
       "method": "PATCH",
       "path": "/api/ai/providers/:code"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/providers/health"
     },
     {
       "method": "GET",
@@ -8812,6 +8899,18 @@
     {
       "method": "GET",
       "path": "/readyz"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/usage"
     },
     {
       "method": "GET",
@@ -9010,5 +9109,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "99707a42464c1e54f593d18207ce9b9eb043297d11a80da7455d2c8ba5ea338e"
+  "generatedFromSha256": "d94e876d82dc68cf772af19e923267d8a02c3c2d15cfe875c59a5aab66a3e928"
 }

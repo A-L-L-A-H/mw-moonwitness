@@ -6,6 +6,11 @@
       "title": "Mulai",
       "items": [
         {
+          "title": "Ringkasan panduan",
+          "kind": "reference",
+          "path": "docs/guide/index.md"
+        },
+        {
           "title": "Quickstart lokal",
           "kind": "tutorial",
           "path": "docs/guide/tutorials/quickstart.md"
@@ -14,6 +19,11 @@
           "title": "Arsitektur",
           "kind": "explanation",
           "path": "docs/guide/explanations/architecture.md"
+        },
+        {
+          "title": "Workflow dan approval",
+          "kind": "explanation",
+          "path": "docs/guide/explanations/workflow-engine.md"
         }
       ]
     },
@@ -34,11 +44,6 @@
           "title": "Contoh addon request/approval",
           "kind": "how-to",
           "path": "docs/guide/how-to/request-approval-addon.md"
-        },
-        {
-          "title": "Addon workflow dan approval",
-          "kind": "how-to",
-          "path": "docs/guide/explanations/workflow-engine.md"
         },
         { "title": "Menjalankan Board", "kind": "how-to", "path": "docs/guide/how-to/board.md" },
         {
@@ -78,17 +83,17 @@
         {
           "title": "API routes yang diekstrak",
           "kind": "reference",
-          "path": "docs/guide/reference/generated-api.md"
+          "path": "docs/guide/reference/generated/generated-api.md"
         },
         {
           "title": "Model, addon, menu, dan akses",
           "kind": "reference",
-          "path": "docs/guide/reference/generated-models.md"
+          "path": "docs/guide/reference/generated/generated-models.md"
         },
         {
           "title": "Paket, perintah, dan konfigurasi",
           "kind": "reference",
-          "path": "docs/guide/reference/generated-platform.md"
+          "path": "docs/guide/reference/generated/generated-platform.md"
         },
         {
           "title": "Integrasi webhook",

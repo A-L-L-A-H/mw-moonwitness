@@ -46,10 +46,10 @@ test('stale generated output fails and reports every changed or missing path det
 
 test('reference check mode compares rendered output without changing tracked files', async () => {
   const paths = [
-    'docs/guide/reference/generated-platform.json',
-    'docs/guide/reference/generated-platform.md',
-    'docs/guide/reference/generated-models.md',
-    'docs/guide/reference/generated-api.md',
+    'docs/guide/reference/generated/generated-platform.json',
+    'docs/guide/reference/generated/generated-platform.md',
+    'docs/guide/reference/generated/generated-models.md',
+    'docs/guide/reference/generated/generated-api.md',
   ];
   const before = await Promise.all(
     paths.map((relativePath) => readFile(path.join(root, relativePath), 'utf8'))

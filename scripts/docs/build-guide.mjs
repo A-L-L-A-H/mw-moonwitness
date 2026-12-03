@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const navigationPath = path.join(root, 'docs/guide/navigation.json');
-const metadataPath = path.join(root, 'docs/guide/reference/generated-platform.json');
+const metadataPath = path.join(root, 'docs/guide/reference/generated/generated-platform.json');
 const outputPath = path.join(root, 'dist/docs/guide.bundle.json');
 export function createGuideBundle(navigation, pageContents, sourceFingerprint) {
   if (

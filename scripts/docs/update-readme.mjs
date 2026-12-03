@@ -6,7 +6,7 @@ import prettier from 'prettier';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readmePath = path.join(root, 'README.md');
-const metadataPath = path.join(root, 'docs/guide/reference/generated-platform.json');
+const metadataPath = path.join(root, 'docs/guide/reference/generated/generated-platform.json');
 export const beginMarker = '<!-- BEGIN GENERATED WORKSPACE REFERENCE -->';
 export const endMarker = '<!-- END GENERATED WORKSPACE REFERENCE -->';
 
