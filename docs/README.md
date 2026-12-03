@@ -8,23 +8,23 @@ Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — 
 
 ## 15 Area Dokumentasi
 
-| Area | Tujuan | Titik Masuk | Bahasa | Pemilik |
-|------|--------|-------------|--------|---------|
-| [`guide/`](guide/) | Panduan pengguna & pengembang: tutorial, how-to, referensi, penjelasan | [`guide/index.md`](guide/index.md) | Indonesia | `guide` |
-| [`engineering/`](engineering/) | Desain teknis, arsitektur, migrasi, baseline performa | [`engineering/README.md`](engineering/README.md) | Inggris | `engineering` |
-| [`operations/`](operations/) | Runbook, checklist rilis, insiden, sinkronisasi roadmap | [`operations/README.md`](operations/README.md) | Campur (mayoritas Inggris) | `operations` |
-| [`roadmap/`](roadmap/) | Perencanaan, bukti delivery, kontrak otomatisasi, baseline | [`roadmap/README.md`](roadmap/README.md) | Indonesia | `roadmap` |
-| [`design/`](design/) | Sistem desain: token, komponen, ikon, ilustrasi, mockup | [`design/README.md`](design/README.md) | Inggris | `design` |
-| [`decisions/`](decisions/) | Architecture Decision Records (ADR) bernomor | [`decisions/README.md`](decisions/README.md) | Inggris | `decisions` |
-| [`testing/`](testing/) | Strategi tes, flaky tests, verifikasi WhatsApp | [`testing/README.md`](testing/README.md) | Inggris | `testing` |
-| [`architecture/`](architecture/) | Diagram arsitektur & kepemilikan domain pengetahuan | [`architecture/README.md`](architecture/README.md) | Inggris | `architecture` |
-| [`knowledge/`](knowledge/) | Narasi domain, skema versi, hak sumber, identitas | [`knowledge/README.md`](knowledge/README.md) | Campur | `knowledge` |
-| [`addons/`](addons/) | Panduan pengembangan addon (ORM, request, workflow) | [`addons/README.md`](addons/README.md) | Inggris | `addons` |
-| [`agents/`](agents/) | Dokumentasi khusus agen AI (knowledge retrieval) | [`agents/README.md`](agents/README.md) | Inggris | `agents` |
-| [`governance/`](governance/) | Kebijakan privasi, perlindungan pengetahuan | [`governance/README.md`](governance/README.md) | Inggris | `governance` |
-| [`planning/`](planning/) | Planner berumur panjang (todo-*, brainstorming) | [`planning/README.md`](planning/README.md) | Campur | `planning` |
-| [`schema/`](schema/) | Skema validasi (front matter, navigasi, dll.) | [`schema/README.md`](schema/README.md) | Inggris | `schema` |
-| [`archive/`](archive/) | Dokumen historis dengan prefix tanggal | [`archive/README.md`](archive/README.md) | Campur | `archive` |
+| Area                             | Tujuan                                                                 | Titik Masuk                                        | Bahasa                     | Pemilik        |
+| -------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------- | -------------------------- | -------------- |
+| [`guide/`](guide/)               | Panduan pengguna & pengembang: tutorial, how-to, referensi, penjelasan | [`guide/index.md`](guide/index.md)                 | Indonesia                  | `guide`        |
+| [`engineering/`](engineering/)   | Desain teknis, arsitektur, migrasi, baseline performa                  | [`engineering/README.md`](engineering/README.md)   | Inggris                    | `engineering`  |
+| [`operations/`](operations/)     | Runbook, checklist rilis, insiden, sinkronisasi roadmap                | [`operations/README.md`](operations/README.md)     | Campur (mayoritas Inggris) | `operations`   |
+| [`roadmap/`](roadmap/)           | Perencanaan, bukti delivery, kontrak otomatisasi, baseline             | [`roadmap/README.md`](roadmap/README.md)           | Indonesia                  | `roadmap`      |
+| [`design/`](design/)             | Sistem desain: token, komponen, ikon, ilustrasi, mockup                | [`design/README.md`](design/README.md)             | Inggris                    | `design`       |
+| [`decisions/`](decisions/)       | Architecture Decision Records (ADR) bernomor                           | [`decisions/README.md`](decisions/README.md)       | Inggris                    | `decisions`    |
+| [`testing/`](testing/)           | Strategi tes, flaky tests, verifikasi WhatsApp                         | [`testing/README.md`](testing/README.md)           | Inggris                    | `testing`      |
+| [`architecture/`](architecture/) | Diagram arsitektur & kepemilikan domain pengetahuan                    | [`architecture/README.md`](architecture/README.md) | Inggris                    | `architecture` |
+| [`knowledge/`](knowledge/)       | Narasi domain, skema versi, hak sumber, identitas                      | [`knowledge/README.md`](knowledge/README.md)       | Campur                     | `knowledge`    |
+| [`addons/`](addons/)             | Panduan pengembangan addon (ORM, request, workflow)                    | [`addons/README.md`](addons/README.md)             | Inggris                    | `addons`       |
+| [`agents/`](agents/)             | Dokumentasi khusus agen AI (knowledge retrieval)                       | [`agents/README.md`](agents/README.md)             | Inggris                    | `agents`       |
+| [`governance/`](governance/)     | Kebijakan privasi, perlindungan pengetahuan                            | [`governance/README.md`](governance/README.md)     | Inggris                    | `governance`   |
+| [`planning/`](planning/)         | Planner berumur panjang (todo-*, brainstorming)                        | [`planning/README.md`](planning/README.md)         | Campur                     | `planning`     |
+| [`schema/`](schema/)             | Skema validasi (front matter, navigasi, dll.)                          | [`schema/README.md`](schema/README.md)             | Inggris                    | `schema`       |
+| [`archive/`](archive/)           | Dokumen historis dengan prefix tanggal                                 | [`archive/README.md`](archive/README.md)           | Campur                     | `archive`      |
 
 ---
 

@@ -5,44 +5,44 @@
  * Usage: bun scripts/docs/backfill-front-matter.mjs [--dry-run]
  */
 
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
-import { join, extname, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, "..", "..", "docs");
-const DRY_RUN = process.argv.includes("--dry-run");
+const ROOT = join(__dirname, '..', '..', 'docs');
+const DRY_RUN = process.argv.includes('--dry-run');
 
 const AUDIENCE_BY_AREA = {
-  guide: "user",
-  engineering: "developer",
-  operations: "operator",
-  roadmap: "developer",
-  design: "developer",
-  decisions: "developer",
-  testing: "developer",
-  architecture: "developer",
-  knowledge: "developer",
-  addons: "developer",
-  agents: "agent",
-  governance: "developer",
-  planning: "developer",
-  schema: "developer",
-  archive: "developer",
+  guide: 'user',
+  engineering: 'developer',
+  operations: 'operator',
+  roadmap: 'developer',
+  design: 'developer',
+  decisions: 'developer',
+  testing: 'developer',
+  architecture: 'developer',
+  knowledge: 'developer',
+  addons: 'developer',
+  agents: 'agent',
+  governance: 'developer',
+  planning: 'developer',
+  schema: 'developer',
+  archive: 'developer',
 };
 
 const STATUS_BY_AREA = {
-  archive: "frozen",
+  archive: 'frozen',
 };
 
-function walkDir(dir, base = "") {
+function walkDir(dir, base = '') {
   const files = [];
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
     const rel = join(base, entry);
     if (statSync(full).isDirectory()) {
       files.push(...walkDir(full, rel));
-    } else if (extname(entry) === ".md") {
+    } else if (extname(entry) === '.md') {
       files.push(rel);
     }
   }
@@ -54,18 +54,18 @@ function hasFrontMatter(content) {
 }
 
 function normalizeRel(rel) {
-  return rel.replace(/\\/g, "/");
+  return rel.replace(/\\/g, '/');
 }
 
 function getArea(rel) {
-  const parts = normalizeRel(rel).split("/");
-  return parts.length === 1 ? "root" : parts[0];
+  const parts = normalizeRel(rel).split('/');
+  return parts.length === 1 ? 'root' : parts[0];
 }
 
 function getTitle(content, rel) {
   const h1 = content.match(/^#\s+(.+)$/m);
   if (h1) return h1[1].trim().slice(0, 120);
-  return normalizeRel(rel).replace(/\.md$/, "").split("/").pop().replace(/[-_]/g, " ");
+  return normalizeRel(rel).replace(/\.md$/, '').split('/').pop().replace(/[-_]/g, ' ');
 }
 
 function getDescription(content, title) {
@@ -79,7 +79,7 @@ function getDescription(content, title) {
       continue;
     }
     const trimmed = line.trim();
-    if (trimmed === "") {
+    if (trimmed === '') {
       if (paragraph.length) break;
       continue;
     }
@@ -88,9 +88,15 @@ function getDescription(content, title) {
       continue;
     }
     paragraph.push(trimmed);
-    if (paragraph.join(" ").length > 260) break;
+    if (paragraph.join(' ').length > 260) break;
   }
-  let desc = paragraph.join(" ").replace(/\*\*/g, "").replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  let desc = paragraph
+    .join(' ')
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (desc.length < 10) {
     desc = `Dokumentasi ${title}: panduan, kontrak, dan catatan teknis terkait.`;
   }
@@ -99,13 +105,25 @@ function getDescription(content, title) {
 
 function getTags(rel, content) {
   const area = getArea(rel);
-  const name = normalizeRel(rel).split("/").pop().replace(/\.md$/, "").toLowerCase();
-  const tags = new Set([area === "root" ? "docs" : area]);
+  const name = normalizeRel(rel).split('/').pop().replace(/\.md$/, '').toLowerCase();
+  const tags = new Set([area === 'root' ? 'docs' : area]);
   for (const part of name.split(/[-_]/)) {
     if (part.length >= 3 && /^[a-z0-9]+$/.test(part)) tags.add(part);
   }
   // Add a few domain tags from common terms
-  for (const term of ["workflow", "release", "security", "addon", "api", "model", "storage", "whatsapp", "roadmap", "test", "docs"]) {
+  for (const term of [
+    'workflow',
+    'release',
+    'security',
+    'addon',
+    'api',
+    'model',
+    'storage',
+    'whatsapp',
+    'roadmap',
+    'test',
+    'docs',
+  ]) {
     if (content.toLowerCase().includes(term) && tags.size < 8) tags.add(term);
   }
   return [...tags].slice(0, 8);
@@ -122,12 +140,16 @@ function main() {
 
   for (const rel of files) {
     const norm = normalizeRel(rel);
-    if (norm.includes("/evidence/") || norm.startsWith("guide/reference/generated/") || norm === "README.md") {
+    if (
+      norm.includes('/evidence/') ||
+      norm.startsWith('guide/reference/generated/') ||
+      norm === 'README.md'
+    ) {
       skipped++;
       continue;
     }
     const full = join(ROOT, rel);
-    const content = readFileSync(full, "utf8");
+    const content = readFileSync(full, 'utf8');
     if (hasFrontMatter(content)) {
       skipped++;
       continue;
@@ -136,25 +158,25 @@ function main() {
     const area = getArea(rel);
     const title = getTitle(content, rel);
     const description = getDescription(content, title);
-    const audience = AUDIENCE_BY_AREA[area] || "developer";
-    const status = STATUS_BY_AREA[area] || "active";
-    const owner = area === "root" ? "engineering" : area;
+    const audience = AUDIENCE_BY_AREA[area] || 'developer';
+    const status = STATUS_BY_AREA[area] || 'active';
+    const owner = area === 'root' ? 'engineering' : area;
     const tags = getTags(rel, content);
-    const generated = norm.startsWith("guide/reference/generated/");
+    const generated = norm.startsWith('guide/reference/generated/');
 
     const fm = [
-      "---",
+      '---',
       `title: ${quote(title)}`,
       `description: ${quote(description)}`,
       `audience: ${quote(audience)}`,
       `status: ${quote(status)}`,
       `owner: ${quote(owner)}`,
       `lastVerified: "2026-12-03"`,
-      `tags: [${tags.map(quote).join(", ")}]`,
+      `tags: [${tags.map(quote).join(', ')}]`,
       `generated: ${generated}`,
-      "---",
-      "",
-    ].join("\n");
+      '---',
+      '',
+    ].join('\n');
 
     if (DRY_RUN) {
       console.log(`[dry-run] ${norm}`);
@@ -165,7 +187,7 @@ function main() {
     changed++;
   }
 
-  console.log(`\n${DRY_RUN ? "Would update" : "Updated"} ${changed} file(s), skipped ${skipped}.`);
+  console.log(`\n${DRY_RUN ? 'Would update' : 'Updated'} ${changed} file(s), skipped ${skipped}.`);
 }
 
 main();
