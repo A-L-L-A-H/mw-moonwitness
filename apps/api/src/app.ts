@@ -38,6 +38,7 @@ import { aiGatewayKeyRoutes } from './routes/ai-gateway-key.routes.js';
 import { aiGatewayPricingRoutes } from './routes/ai-gateway-pricing.routes.js';
 import { aiGatewayQuotaRoutes } from './routes/ai-gateway-quota.routes.js';
 import { aiGatewaySettingsRoutes } from './routes/ai-gateway-settings.routes.js';
+import { aiGatewayDashboardRoutes } from './routes/ai-gateway-dashboard.routes.js';
 import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
@@ -389,6 +390,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(aiGatewayPricingRoutes);
   await app.register(aiGatewayQuotaRoutes);
   await app.register(aiGatewaySettingsRoutes);
+  await app.register(aiGatewayDashboardRoutes);
 
   // Operator/superadmin routes
   await app.register(aiProviderHealthRoutes);

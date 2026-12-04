@@ -1,5 +1,13 @@
 import { defineAddon, type Addon } from '@moonwitness/orm';
-import { AiApiKey, AiGatewaySetting, AiModelPrice, AiQuotaPeriod, AiRequestLog } from './models.js';
+import {
+  AiApiKey,
+  AiConcurrencySlot,
+  AiGatewaySetting,
+  AiModelPrice,
+  AiQuotaPeriod,
+  AiRateLimitWindow,
+  AiRequestLog,
+} from './models.js';
 
 /**
  * The quota counter is guarded twice: the code clamps in one statement, and the database refuses
@@ -50,8 +58,16 @@ const installQuotaBalanceGuards: NonNullable<Addon['setup']> = async (trx) => {
  */
 export const manifest = defineAddon({
   name: 'ai-gateway',
-  version: '0.1.0',
+  version: '0.2.0',
   depends: ['base'],
-  models: [AiApiKey, AiQuotaPeriod, AiModelPrice, AiGatewaySetting, AiRequestLog],
+  models: [
+    AiApiKey,
+    AiQuotaPeriod,
+    AiModelPrice,
+    AiGatewaySetting,
+    AiRequestLog,
+    AiRateLimitWindow,
+    AiConcurrencySlot,
+  ],
   setup: installQuotaBalanceGuards,
 });

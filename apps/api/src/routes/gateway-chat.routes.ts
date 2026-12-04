@@ -134,7 +134,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
       const key = await requireGatewayKey(request, reply);
       if (!key) return reply;
 
-      const releaseSlot = acquireKeySlot(fastify.db, key.keyId, key.concurrencyLimit);
+      const releaseSlot = await acquireKeySlot(fastify.db, key.keyId, key.concurrencyLimit);
       if (!releaseSlot) {
         return reply
           .code(429)
@@ -146,9 +146,16 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
             },
           });
       }
-      // Ensure the slot is released when the HTTP response finishes (JSON) or the client disconnects
-      reply.raw.once('finish', releaseSlot);
-      reply.raw.once('close', releaseSlot);
+      // Ensure the slot is released when the HTTP response finishes (JSON) or the client disconnects.
+      // The release is one-shot and async: a raw Node event cannot await a rejected promise, so a
+      // failed DELETE is logged rather than silently discarded.
+      const release = () => {
+        void releaseSlot().catch((error: unknown) => {
+          fastify.log.error({ error }, 'Failed to release gateway concurrency slot');
+        });
+      };
+      reply.raw.once('finish', release);
+      reply.raw.once('close', release);
 
       // A client-supplied Idempotency-Key makes retries safe: two requests with the same key
       // produce one usage row and one charge. The value is bounded and checked before use.

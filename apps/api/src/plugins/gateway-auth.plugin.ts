@@ -1,6 +1,7 @@
 import fp from 'fastify-plugin';
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import type { Knex } from 'knex';
+import { takeRateWindow } from '@moonwitness/orm-ai-gateway';
 import { verifyGatewayKey } from '../ai/gateway-keys.js';
 
 /**
@@ -24,38 +25,10 @@ export interface GatewayKeyContext {
 }
 
 /**
- * Per-key request windows, held per database instance so two isolated test apps with the same
- * key id cannot borrow each other's budget. A process restart clears the window, which is the
- * same trade-off the deployment-wide limiter already makes.
+ * Request windows live in the same database as the keys and the ledger; see `takeRateWindow`.
+ * A process-local map would reset on restart and multiply the configured ceiling by the number
+ * of API replicas, so it cannot enforce a tenant's purchased budget.
  */
-const windows = new WeakMap<Knex, Map<number, number[]>>();
-
-function takeSlot(
-  db: Knex,
-  keyId: number,
-  limit: number,
-  now: number
-): { allowed: boolean; reset: number; remaining: number } {
-  let byKey = windows.get(db);
-  if (!byKey) {
-    byKey = new Map();
-    windows.set(db, byKey);
-  }
-  const windowStart = now - 60_000;
-  const stamps = (byKey.get(keyId) ?? []).filter((stamp) => stamp > windowStart);
-  if (stamps.length >= limit) {
-    const reset = Math.ceil(((stamps[0] ?? now) + 60_000) / 1000);
-    byKey.set(keyId, stamps);
-    return { allowed: false, reset, remaining: 0 };
-  }
-  stamps.push(now);
-  byKey.set(keyId, stamps);
-  return {
-    allowed: true,
-    reset: Math.ceil((now + 60_000) / 1000),
-    remaining: Math.max(0, limit - stamps.length),
-  };
-}
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -101,7 +74,8 @@ export async function requireGatewayKey(
   }
 
   const limit = verified.rateLimitRpm;
-  const window = limit === null || limit <= 0 ? null : takeSlot(db, verified.id, limit, Date.now());
+  const window =
+    limit === null || limit <= 0 ? null : await takeRateWindow(db, verified.id, limit, Date.now());
   if (window && !window.allowed) {
     // Set the headers on the raw response: streaming handlers hijack the reply and never run
     // Fastify's header serialisation, so reply.header() alone would lose them on /v1/chat.

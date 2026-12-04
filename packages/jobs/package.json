@@ -19,7 +19,8 @@
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
     "cron-parser": "^5.4.0",
-    "objection": "^3.1.5"
+    "objection": "^3.1.5",
+    "@moonwitness/orm-ai-gateway": "workspace:*"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.0.3",

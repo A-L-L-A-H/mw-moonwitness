@@ -187,3 +187,41 @@ export const AiRequestLog = defineModel('ai.request_log', {
     latency_ms: fields.integer({ required: true, default: 0, label: 'Latency (ms)' }),
   },
 });
+
+/**
+ * One fixed 60-second request window for an API key.
+ *
+ * The row is shared by every API replica. A `Map` in the gateway process would multiply the
+ * limit by the replica count and reset it on every restart; this row does neither. `company_id`
+ * is kept for parity with the other gateway tables and for a future admin view, but enforcement
+ * is by `key_id` alone.
+ */
+export const AiRateLimitWindow = defineModel('ai.rate_limit_window', {
+  table: 'ai_rate_limit_windows',
+  order: 'window_start desc',
+  unique: [['key', 'window_start']],
+  fields: {
+    key: fields.belongsTo(AiApiKey, { required: true, label: 'API key' }),
+    company: fields.belongsTo(Company, { required: true, label: 'Company' }),
+    window_start: fields.string({ required: true, label: 'Window start' }),
+    request_count: fields.integer({ required: true, default: 0, label: 'Request count' }),
+  },
+});
+
+/**
+ * One live in-flight request holding a concurrency slot.
+ *
+ * Slots are deleted on release, so the table is normally empty. A pod killed mid-request cannot
+ * release its row, so `acquired_at` gives the cleanup job a deterministic cutoff for stale slots.
+ */
+export const AiConcurrencySlot = defineModel('ai.concurrency_slot', {
+  table: 'ai_concurrency_slots',
+  order: 'acquired_at desc',
+  unique: [['key', 'slot_id']],
+  fields: {
+    key: fields.belongsTo(AiApiKey, { required: true, label: 'API key' }),
+    company: fields.belongsTo(Company, { required: true, label: 'Company' }),
+    slot_id: fields.string({ required: true, label: 'Slot id' }),
+    acquired_at: fields.string({ required: true, label: 'Acquired at' }),
+  },
+});

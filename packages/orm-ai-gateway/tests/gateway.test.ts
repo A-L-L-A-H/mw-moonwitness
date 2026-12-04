@@ -62,7 +62,7 @@ describe('ai-gateway addon', () => {
     await db.destroy();
   });
 
-  it('installs five models with no seed rows', () => {
+  it('installs the gateway models with no seed rows', () => {
     expect(gatewayManifest.name).toBe('ai-gateway');
     expect(gatewayManifest.depends).toEqual(['base']);
     expect(gatewayManifest.models.map((model) => model.modelName)).toEqual([
@@ -71,6 +71,8 @@ describe('ai-gateway addon', () => {
       AiModelPrice.modelName,
       AiGatewaySetting.modelName,
       AiRequestLog.modelName,
+      'ai.rate_limit_window',
+      'ai.concurrency_slot',
     ]);
     expect(gatewayManifest.data ?? []).toEqual([]);
   });
