@@ -113,6 +113,15 @@ const suites = [
   { name: 'client', packageName: '@moonwitness/client', typecheck: true },
   { name: 'jobs', packageName: '@moonwitness/jobs', typecheck: true, coverage: ['src/runtime.ts'] },
   { name: 'logger', packageName: '@moonwitness/logger' },
+  {
+    name: 'ai-routing',
+    packageName: '@moonwitness/ai-routing',
+    typecheck: true,
+    typecheckConfig: 'tsconfig.test.json',
+  },
+  { name: 'orm-ai-routing', packageName: '@moonwitness/orm-ai-routing', typecheck: true },
+  { name: 'orm-ai-gateway', packageName: '@moonwitness/orm-ai-gateway', typecheck: true },
+  { name: 'orm-ai-usage', packageName: '@moonwitness/orm-ai-usage', typecheck: true },
   { name: 'orm', packageName: '@moonwitness/orm', coverage: ['src/addon.ts'] },
   {
     name: 'orm-base',

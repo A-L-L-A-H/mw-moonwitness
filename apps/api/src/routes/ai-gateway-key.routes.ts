@@ -38,6 +38,15 @@ function requireCompany(request: FastifyRequest, reply: FastifyReply): number | 
   return companyId;
 }
 
+function requireBillingAdmin(request: FastifyRequest, reply: FastifyReply): boolean {
+  const role = request.auth?.role;
+  if (role !== 'superadmin' && role !== 'billing_admin') {
+    reply.code(403).send({ success: false, error: 'Billing admin role required' });
+    return false;
+  }
+  return true;
+}
+
 function present(row: Record<string, unknown>): Record<string, unknown> {
   return {
     id: Number(row.id),
@@ -131,6 +140,7 @@ export const aiGatewayKeyRoutes: FastifyPluginAsync = async (fastify) => {
     noStore(reply);
     const companyId = requireCompany(request, reply);
     if (companyId === null) return reply;
+    if (!requireBillingAdmin(request, reply)) return reply;
     const parsed = readCreate(request.body);
     if (parsed.error !== undefined) return invalid(reply, parsed.error);
     const values = parsed.values as Record<string, unknown>;
@@ -160,6 +170,7 @@ export const aiGatewayKeyRoutes: FastifyPluginAsync = async (fastify) => {
     noStore(reply);
     const companyId = requireCompany(request, reply);
     if (companyId === null) return reply;
+    if (!requireBillingAdmin(request, reply)) return reply;
     const id = Number(request.params.id);
     if (!Number.isInteger(id) || id <= 0) return invalid(reply, 'id must be a positive integer');
 

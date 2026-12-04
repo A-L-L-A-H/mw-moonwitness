@@ -6,6 +6,7 @@ import { Company, manifest as baseManifest } from '@moonwitness/orm-base';
 import { AiProvider, manifest as routingManifest } from '@moonwitness/orm-ai-routing';
 import { AiModelPrice, setLimit, manifest as gatewayManifest } from '@moonwitness/orm-ai-gateway';
 import gatewayAuthPlugin from '../src/plugins/gateway-auth.plugin.js';
+import aiRoutingPlugin from '../src/plugins/ai-routing.fastify.js';
 import { gatewayChatRoutes } from '../src/routes/gateway-chat.routes.js';
 import { issueGatewayKey } from '../src/ai/gateway-keys.js';
 import type { AiRoutingEnvConfig } from '../src/config/ai-routing.js';
@@ -108,6 +109,11 @@ describe('client disconnect cancels the upstream stream', () => {
     const app = Fastify();
     app.decorate('db', db);
     await app.register(gatewayAuthPlugin);
+    await app.register(aiRoutingPlugin, {
+      config,
+      mode: 'routed',
+      fetch: (...args: Parameters<typeof fetch>) => globalThis.fetch(...args),
+    });
     app.addHook('onRequest', async (request) => {
       requestRaw = request.raw as unknown as NodeJS.EventEmitter;
     });

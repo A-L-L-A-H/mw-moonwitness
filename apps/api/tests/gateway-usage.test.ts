@@ -124,4 +124,42 @@ describe('gateway usage recorder', () => {
     await recorder.flush();
     expect((await db('ai_usage_events').first())?.outcome).toBe('budget_exhausted');
   });
+
+  it('deduplicates identical request IDs: one row, one charge', async () => {
+    const errors: unknown[] = [];
+    const recorder = createGatewayUsageRecorder({ db, companyId, onError: (e) => errors.push(e) });
+    recorder.record(event({ apiKeyId: keyId, requestId: 'idem-key-1', costMicros: 4_200 }));
+    recorder.record(event({ apiKeyId: keyId, requestId: 'idem-key-1', costMicros: 4_200 }));
+    await recorder.flush();
+
+    const rows = await db('ai_usage_events').select();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.cost_micros).toBe(4_200);
+    expect(errors).toHaveLength(1);
+    expect(String((errors[0] as Error).message)).toContain('Duplicate request_id');
+  });
+
+  it('logs usage_missing and estimated cost when provider omits usage', async () => {
+    const missing: { requestId: string; estimatedCostMicros: number }[] = [];
+    const recorder = createGatewayUsageRecorder({
+      db,
+      companyId,
+      onUsageMissing: (e) => missing.push(e),
+    });
+    recorder.record(
+      event({
+        apiKeyId: keyId,
+        requestId: 'missing-usage-1',
+        promptTokens: null,
+        completionTokens: null,
+        costMicros: 3_000,
+        usageMissing: true,
+      })
+    );
+    await recorder.flush();
+
+    const row = await db('ai_usage_events').where({ request_id: 'missing-usage-1' }).first();
+    expect(row).toMatchObject({ usage_missing: 1, cost_micros: 3_000 });
+    expect(missing).toEqual([{ requestId: 'missing-usage-1', estimatedCostMicros: 3_000 }]);
+  });
 });

@@ -3,7 +3,13 @@ import type { UnavailableReason } from '@moonwitness/ai-routing';
 
 /** Router failure reasons plus the three that short-circuit before any request is sent. */
 type RouteOutcomeReason =
-  UnavailableReason | 'budget_exhausted' | 'breaker_open' | 'pricing_unavailable';
+  UnavailableReason
+  | 'budget_exhausted'
+  | 'breaker_open'
+  | 'pricing_unavailable'
+  | 'quota_exceeded'
+  | 'rate_limit_exceeded'
+  | 'concurrency_limit_exceeded';
 
 /**
  * Writes one ledger row per gateway completion.
@@ -13,9 +19,10 @@ type RouteOutcomeReason =
  * Second, this layer is the only place where the gateway's identifiers (key id, request id, micros)
  * are mapped onto the shared usage table, so a future column rename has one place to change.
  *
- * A provider that omits `usage` produces a row with null token counts and a bill of zero. That is
- * intentional: the row says "this request succeeded, but the amount could not be determined".
- * Faking token counts here would make an invoice look precise while being wrong.
+ * Idempotency is enforced by the unique index on (company_id, request_id). The insert uses
+ * ON CONFLICT DO NOTHING so duplicate requests (same Idempotency-Key) produce one row and one
+ * charge. A provider that omits `usage` produces a row with null token counts, an estimated
+ * cost based on pricing, and `usage_missing = true`.
  */
 
 export interface GatewayUsageInput {
@@ -23,6 +30,8 @@ export interface GatewayUsageInput {
   readonly companyId: number;
   /** Called with a description of a failed insert, never with the prompt or a credential. */
   readonly onError?: (error: unknown) => void;
+  /** Called when provider usage is missing and cost is estimated. */
+  readonly onUsageMissing?: (event: { requestId: string; estimatedCostMicros: number }) => void;
 }
 
 export interface GatewayUsageEvent {
@@ -33,9 +42,16 @@ export interface GatewayUsageEvent {
   readonly promptTokens: number | null;
   readonly completionTokens: number | null;
   readonly costMicros: number;
-  readonly outcome: 'generated' | RouteOutcomeReason;
+  readonly outcome:
+    | 'generated'
+    | RouteOutcomeReason
+    | 'quota_exceeded'
+    | 'rate_limit_exceeded'
+    | 'concurrency_limit_exceeded';
   readonly durationMs: number;
   readonly requestDigest: string;
+  /** True when provider didn't return usage and cost was estimated from pricing. */
+  readonly usageMissing?: boolean;
 }
 
 export interface GatewayUsageRecorder {
@@ -62,20 +78,44 @@ export function createGatewayUsageRecorder(input: GatewayUsageInput): GatewayUsa
         const event = pending.shift();
         if (!event) break;
         try {
-          await input.db('ai_usage_events').insert({
-            company_id: input.companyId,
-            provider_slug: event.providerCode,
-            model_key: event.model,
-            outcome: event.outcome,
-            duration_ms: Math.max(0, Math.round(event.durationMs)),
-            cost_unit: 0,
-            api_key_id: event.apiKeyId,
-            request_id: event.requestId,
-            prompt_tokens: event.promptTokens,
-            completion_tokens: event.completionTokens,
-            cost_micros: event.costMicros,
-            request_digest: event.requestDigest,
-          });
+          const usageMissing = event.usageMissing === true;
+          const costMicros = usageMissing
+            ? event.costMicros // already estimated by caller
+            : event.costMicros;
+
+          // ON CONFLICT DO NOTHING on (company_id, request_id) ensures idempotency.
+          // If the row already exists, the insert is a no-op and we log it as a duplicate.
+          const result = await input.db.raw(
+            `INSERT INTO ai_usage_events
+               (company_id, provider_slug, model_key, outcome, duration_ms, cost_unit,
+                api_key_id, request_id, prompt_tokens, completion_tokens, cost_micros,
+                request_digest, usage_missing)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT (company_id, request_id) DO NOTHING`,
+            [
+              input.companyId,
+              event.providerCode,
+              event.model,
+              event.outcome,
+              Math.max(0, Math.round(event.durationMs)),
+              0,
+              event.apiKeyId,
+              event.requestId,
+              event.promptTokens,
+              event.completionTokens,
+              costMicros,
+              event.requestDigest,
+              usageMissing ? 1 : 0,
+            ]
+          );
+
+          // Check if a row was inserted (better-sqlite3 returns changes, pg returns rowCount)
+          const inserted = (result.changes ?? result.rowCount ?? 0) > 0;
+          if (!inserted) {
+            input.onError?.(new Error(`Duplicate request_id ${event.requestId} for company ${input.companyId}`));
+          } else if (usageMissing && input.onUsageMissing) {
+            input.onUsageMissing({ requestId: event.requestId, estimatedCostMicros: costMicros });
+          }
         } catch (error) {
           input.onError?.(error);
         }

@@ -33,6 +33,7 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
     'bun run format:check',
     'bun run typecheck',
     'bun run test:unit:ci',
+    'bun run test:integration',
     'bun run docs:links',
     'bun run readme:check',
   ]) {

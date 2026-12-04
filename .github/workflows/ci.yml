@@ -63,6 +63,8 @@ jobs:
           sudo bash -c 'echo "runner ALL=(ALL) NOPASSWD: /usr/bin/unshare" > /etc/sudoers.d/unshare'
       - name: Run unit tests
         run: bun run test:unit:ci
+      - name: Run Postgres integration tests
+        run: bun run test:integration
       - name: Check documentation links and navigation
         run: bun run docs:links
       - name: Check generated README block

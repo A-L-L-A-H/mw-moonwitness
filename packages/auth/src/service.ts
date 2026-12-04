@@ -14,7 +14,7 @@ import { RefreshToken } from './refresh-token.js';
  * The single source of truth for roles. `Role` is derived from this tuple so the runtime
  * allow-list and the compile-time type cannot drift apart.
  */
-export const ROLES = ['system', 'superadmin', 'user'] as const;
+export const ROLES = ['system', 'superadmin', 'billing_admin', 'user'] as const;
 
 export type Role = (typeof ROLES)[number];
 

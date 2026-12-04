@@ -1,5 +1,12 @@
 import type { Knex } from 'knex';
 import type { RouteEvent } from '@moonwitness/ai-routing';
+import {
+  recordAiGatewayRequest,
+  recordAiGatewayRequestDuration,
+  recordAiGatewayTokens,
+  recordAiGatewayQuotaUtilization,
+  recordAiGatewayBreakerState,
+} from '../observability/metrics.js';
 
 /**
  * Opt-in routing telemetry.
@@ -68,6 +75,69 @@ export async function createRouteEventLogger(
     async flush() {
       drain();
       await chain;
+    },
+  };
+}
+
+/**
+ * GenAI Semantic Convention metrics recording.
+ *
+ * These functions record metrics that follow OpenTelemetry GenAI semantic conventions:
+ * - gen_ai.server.time_to_first_token
+ * - gen_ai.server.time_per_output_token
+ * - gen_ai.client.token.usage
+ *
+ * They also record the custom gateway_* metrics defined in metrics.ts.
+ */
+
+interface TokenUsage {
+  promptTokens: number;
+  completionTokens: number;
+}
+
+export function createAiGatewayMetricsRecorder(companyId: number, provider: string, model: string) {
+  const startTime = Date.now();
+  let firstTokenRecorded = false;
+  let firstTokenTimeMs: number | null = null;
+  let tokenCount = 0;
+
+  return {
+    recordFirstToken() {
+      if (!firstTokenRecorded) {
+        firstTokenRecorded = true;
+        firstTokenTimeMs = Date.now() - startTime;
+        // GenAI semconv: time_to_first_token in milliseconds
+        recordAiGatewayRequestDuration(companyId, provider, model, firstTokenTimeMs / 1000);
+      }
+    },
+    recordToken() {
+      tokenCount += 1;
+      // GenAI semconv: time_per_output_token - record duration per token
+      if (firstTokenTimeMs !== null) {
+        const now = Date.now();
+        const perTokenMs = (now - startTime - firstTokenTimeMs) / Math.max(1, tokenCount);
+        recordAiGatewayRequestDuration(companyId, provider, model, perTokenMs / 1000);
+      }
+    },
+    recordCompletion(outcome: string, usage?: TokenUsage) {
+      const totalDurationSec = (Date.now() - startTime) / 1000;
+      recordAiGatewayRequest(companyId, provider, model, outcome);
+      recordAiGatewayRequestDuration(companyId, provider, model, totalDurationSec);
+
+      if (usage) {
+        if (usage.promptTokens > 0) {
+          recordAiGatewayTokens(companyId, provider, model, 'input', usage.promptTokens);
+        }
+        if (usage.completionTokens > 0) {
+          recordAiGatewayTokens(companyId, provider, model, 'output', usage.completionTokens);
+        }
+      }
+    },
+    recordQuotaUtilization(ratio: number) {
+      recordAiGatewayQuotaUtilization(companyId, ratio);
+    },
+    recordBreakerState(state: 'closed' | 'open' | 'half_open') {
+      recordAiGatewayBreakerState(provider, state);
     },
   };
 }

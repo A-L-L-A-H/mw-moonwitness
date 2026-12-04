@@ -31,6 +31,158 @@ const pollMetrics = new Map<string, HttpMetric>();
 const mediaMetrics = new Map<string, { transfers: number; bytes: number }>();
 let gatewayRequestsInFlight = 0;
 
+// === AI Gateway GenAI Semantic Convention Metrics ===
+// Label cardinality bounds: max 100 models, 20 providers, 10 companies per label set
+const MAX_MODELS = 100;
+const MAX_PROVIDERS = 20;
+const MAX_COMPANIES = 10;
+
+const modelCache = new Map<string, string>(); // provider:model -> sanitized
+const providerCache = new Map<string, string>(); // provider -> sanitized
+const companyCache = new Map<string, string>(); // companyId -> sanitized
+
+function sanitizeLabel(value: string, maxLen = 63): string {
+  return value.replaceAll(/[^a-zA-Z0-9_:.-]/g, '_').slice(0, maxLen);
+}
+
+function getOrCacheLabel(cache: Map<string, string>, key: string, maxSize: number): string {
+  if (!cache.has(key)) {
+    if (cache.size >= maxSize) return 'other';
+    const sanitized = sanitizeLabel(key);
+    cache.set(key, sanitized);
+  }
+  return cache.get(key)!;
+}
+
+interface AiGatewayMetricsState {
+  requestsTotal: Map<string, number>;
+  requestDuration: Map<string, HttpMetric>;
+  tokensTotal: Map<string, number>;
+  quotaUtilization: Map<string, number>;
+  breakerState: Map<string, number>;
+}
+
+const aiGatewayMetrics = new Map<number, AiGatewayMetricsState>();
+
+function getCompanyMetrics(companyId: number): AiGatewayMetricsState {
+  if (!aiGatewayMetrics.has(companyId)) {
+    aiGatewayMetrics.set(companyId, {
+      requestsTotal: new Map(),
+      requestDuration: new Map(),
+      tokensTotal: new Map(),
+      quotaUtilization: new Map(),
+      breakerState: new Map(),
+    });
+  }
+  return aiGatewayMetrics.get(companyId)!;
+}
+
+export function recordAiGatewayRequest(companyId: number, provider: string, model: string, outcome: string) {
+  const state = getCompanyMetrics(companyId);
+  const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
+  const m = getOrCacheLabel(modelCache, `${provider}:${model}`, MAX_MODELS);
+  const c = getOrCacheLabel(companyCache, String(companyId), MAX_COMPANIES);
+  const key = `${c}|${p}|${m}|${outcome}`;
+  const current = state.requestsTotal.get(key) ?? 0;
+  state.requestsTotal.set(key, current + 1);
+}
+
+export function recordAiGatewayRequestDuration(companyId: number, provider: string, model: string, seconds: number) {
+  const state = getCompanyMetrics(companyId);
+  const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
+  const m = getOrCacheLabel(modelCache, `${provider}:${model}`, MAX_MODELS);
+  const c = getOrCacheLabel(companyCache, String(companyId), MAX_COMPANIES);
+  const key = `${c}|${p}|${m}`;
+  addDurationSample(state.requestDuration, key, seconds);
+}
+
+export function recordAiGatewayTokens(companyId: number, provider: string, model: string, type: 'input' | 'output', count: number) {
+  if (count <= 0) return;
+  const state = getCompanyMetrics(companyId);
+  const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
+  const m = getOrCacheLabel(modelCache, `${provider}:${model}`, MAX_MODELS);
+  const c = getOrCacheLabel(companyCache, String(companyId), MAX_COMPANIES);
+  const key = `${c}|${p}|${m}|${type}`;
+  const current = state.tokensTotal.get(key) ?? 0;
+  state.tokensTotal.set(key, current + count);
+}
+
+export function recordAiGatewayQuotaUtilization(companyId: number, ratio: number) {
+  const state = getCompanyMetrics(companyId);
+  const c = getOrCacheLabel(companyCache, String(companyId), MAX_COMPANIES);
+  state.quotaUtilization.set(c, Math.max(0, Math.min(1, ratio)));
+}
+
+export function recordAiGatewayBreakerState(provider: string, state: 'closed' | 'open' | 'half_open') {
+  const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
+  const stateMap = new Map<string, number>([
+    ['closed', 0],
+    ['open', 1],
+    ['half_open', 2],
+  ]);
+  const numeric = stateMap.get(state) ?? 0;
+  // Store globally (not per-company)
+  const globalKey = `global|${p}|breaker`;
+  const globalState = getCompanyMetrics(0); // use companyId 0 for global
+  globalState.breakerState.set(globalKey, numeric);
+}
+
+function appendAiGatewayMetrics(lines: string[]): void {
+  lines.push(
+    '# HELP gateway_requests_total Total number of AI gateway requests by company, provider, model, outcome.',
+    '# TYPE gateway_requests_total counter'
+  );
+  for (const [companyId, state] of aiGatewayMetrics) {
+    for (const [key, count] of state.requestsTotal) {
+      const [c, p, m, outcome] = key.split('|');
+      lines.push(`gateway_requests_total{company="${c}",provider="${p}",model="${m}",outcome="${outcome}"} ${count}`);
+    }
+    lines.push(
+      '# HELP gateway_request_duration_seconds_sum AI gateway request duration sum by company, provider, model.',
+      '# TYPE gateway_request_duration_seconds_sum counter'
+    );
+    for (const [key, metric] of state.requestDuration) {
+      const [c, p, m] = key.split('|');
+      lines.push(`gateway_request_duration_seconds_sum{company="${c}",provider="${p}",model="${m}"} ${metric.seconds}`);
+    }
+    lines.push(
+      '# HELP gateway_request_duration_seconds_count AI gateway request duration count by company, provider, model.',
+      '# TYPE gateway_request_duration_seconds_count counter'
+    );
+    for (const [key, metric] of state.requestDuration) {
+      const [c, p, m] = key.split('|');
+      lines.push(`gateway_request_duration_seconds_count{company="${c}",provider="${p}",model="${m}"} ${metric.count}`);
+    }
+    lines.push(
+      '# HELP gateway_tokens_total Total tokens processed by AI gateway by company, provider, model, type (input|output).',
+      '# TYPE gateway_tokens_total counter'
+    );
+    for (const [key, count] of state.tokensTotal) {
+      const [c, p, m, type] = key.split('|');
+      lines.push(`gateway_tokens_total{company="${c}",provider="${p}",model="${m}",type="${type}"} ${count}`);
+    }
+    lines.push(
+      '# HELP gateway_quota_utilization Current quota utilization ratio (0-1) by company.',
+      '# TYPE gateway_quota_utilization gauge'
+    );
+    for (const [c, ratio] of state.quotaUtilization) {
+      lines.push(`gateway_quota_utilization{company="${c}"} ${ratio}`);
+    }
+  }
+  // Breaker state (global, not per-company)
+  const globalState = aiGatewayMetrics.get(0);
+  if (globalState) {
+    lines.push(
+      '# HELP gateway_breaker_state Circuit breaker state by provider (0=closed,1=open,2=half_open).',
+      '# TYPE gateway_breaker_state gauge'
+    );
+    for (const [key, state] of globalState.breakerState) {
+      const [_, p, _type] = key.split('|');
+      lines.push(`gateway_breaker_state{provider="${p}"} ${state}`);
+    }
+  }
+}
+
 export async function readJobDatabaseMetrics(db: Knex): Promise<string[]> {
   try {
     const lines: string[] = [];
@@ -517,6 +669,7 @@ export function renderMetrics(
       return `definition_code="${escapeLabel(definitionCode ?? '')}",action="${escapeLabel(action ?? '')}",from_state="${escapeLabel(fromState ?? '')}",to_state="${escapeLabel(toState ?? '')}"`;
     }
   );
+  appendAiGatewayMetrics(lines);
   return `${lines.join('\n')}\n`;
 }
 

@@ -13,6 +13,9 @@ describe('gateway error mapping', () => {
     const expected: Record<string, number> = {
       budget_exhausted: 402,
       breaker_open: 503,
+      quota_exceeded: 402,
+      rate_limit_exceeded: 429,
+      concurrency_limit_exceeded: 429,
       timeout: 504,
       invalid_response: 502,
       provider_unreachable: 502,
@@ -34,10 +37,13 @@ describe('gateway error mapping', () => {
   });
 
   it('never emits an unmapped status', () => {
-    const allowed = new Set([400, 402, 502, 503, 504]);
+    const allowed = new Set([400, 402, 429, 502, 503, 504]);
     for (const reason of [
       'budget_exhausted',
       'breaker_open',
+      'quota_exceeded',
+      'rate_limit_exceeded',
+      'concurrency_limit_exceeded',
       'timeout',
       'invalid_response',
       'provider_unreachable',
@@ -48,8 +54,11 @@ describe('gateway error mapping', () => {
   });
 
   it('attaches Retry-After only where a retry is meaningful', () => {
-    expect(reasonToHttpError('budget_exhausted').retryAfterSeconds).toBeUndefined();
+    expect(reasonToHttpError('budget_exhausted').retryAfterSeconds).toBeGreaterThan(0);
     expect(reasonToHttpError('breaker_open').retryAfterSeconds).toBeGreaterThan(0);
+    expect(reasonToHttpError('quota_exceeded').retryAfterSeconds).toBeGreaterThan(0);
+    expect(reasonToHttpError('rate_limit_exceeded').retryAfterSeconds).toBeGreaterThan(0);
+    expect(reasonToHttpError('concurrency_limit_exceeded').retryAfterSeconds).toBeGreaterThan(0);
     expect(reasonToHttpError('timeout').retryAfterSeconds).toBeUndefined();
     expect(reasonToHttpError('provider_unreachable').retryAfterSeconds).toBeUndefined();
     expect(reasonToHttpError('pricing_unavailable').retryAfterSeconds).toBeUndefined();
@@ -60,6 +69,9 @@ describe('gateway error mapping', () => {
     for (const reason of [
       'budget_exhausted',
       'breaker_open',
+      'quota_exceeded',
+      'rate_limit_exceeded',
+      'concurrency_limit_exceeded',
       'timeout',
       'invalid_response',
       'provider_unreachable',

@@ -2,7 +2,13 @@ import type { UnavailableReason, RoutedResult } from '@moonwitness/ai-routing';
 
 /** All reasons the router can report, including the two that short-circuit before a request. */
 type RouteOutcomeReason =
-  UnavailableReason | 'budget_exhausted' | 'breaker_open' | 'pricing_unavailable';
+  UnavailableReason
+  | 'budget_exhausted'
+  | 'breaker_open'
+  | 'pricing_unavailable'
+  | 'quota_exceeded'
+  | 'rate_limit_exceeded'
+  | 'concurrency_limit_exceeded';
 
 /**
  * Maps router outcomes onto the public gateway's HTTP contract.
@@ -28,12 +34,31 @@ const REASONS: Record<RouteOutcomeReason, GatewayHttpError> = {
     status: 402,
     code: 'quota_exceeded',
     message: 'The billing period quota has been exhausted.',
+    retryAfterSeconds: 3600, // 1 hour until period reset
   },
   breaker_open: {
     status: 503,
     code: 'provider_unavailable',
     message: 'No provider is currently available.',
     retryAfterSeconds: 30,
+  },
+  quota_exceeded: {
+    status: 402,
+    code: 'quota_exceeded',
+    message: 'The billing period quota has been exhausted.',
+    retryAfterSeconds: 3600, // 1 hour until period reset
+  },
+  rate_limit_exceeded: {
+    status: 429,
+    code: 'rate_limit_exceeded',
+    message: 'Rate limit exceeded. Please slow down.',
+    retryAfterSeconds: 60,
+  },
+  concurrency_limit_exceeded: {
+    status: 429,
+    code: 'concurrency_limit_exceeded',
+    message: 'Concurrent request limit exceeded.',
+    retryAfterSeconds: 1,
   },
   timeout: {
     status: 504,

@@ -8,20 +8,17 @@ import type {
   UnavailableReason,
 } from '@moonwitness/ai-routing';
 import { costMicros, correct, reserve, resolvePrice } from '@moonwitness/orm-ai-gateway';
-import type { FastifyInstance, FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import type { AiProviderRow } from '@moonwitness/orm-ai-routing';
 import { createCatalogProviderQuery } from '../ai/catalog.js';
-import {
-  createRoutedAiRuntime,
-  type AiProviderQuery,
-  type RoutedAiRuntime,
-} from '../plugins/ai-routing.plugin.js';
+import type { AiProviderQuery } from '../plugins/ai-routing.plugin.js';
 import type { AiRoutingEnvConfig } from '../config/ai-routing.js';
 import { requireGatewayKey } from '../plugins/gateway-auth.plugin.js';
 import { noStore } from '../http/headers.js';
-import { clientError, errorBody, reasonToHttpError, toHttpError } from '../ai/gateway-errors.js';
+import { clientError, errorBody, reasonToHttpError } from '../ai/gateway-errors.js';
 import { createGatewayUsageRecorder, type GatewayUsageEvent } from '../ai/gateway-usage.js';
-import { createRouteEventLogger } from '../ai/gateway-observability.js';
+import { createAiGatewayMetricsRecorder } from '../ai/gateway-observability.js';
+import { recordAiGatewayQuotaUtilization } from '../observability/metrics.js';
 import { acquireKeySlot } from '../ai/gateway-limits.js';
 
 /**
@@ -126,52 +123,8 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
 ) => {
   const catalog = options.providers ?? createCatalogProviderQuery(fastify.db);
 
-  // The bare test apps register this route WITHOUT the ai-routing plugin, so `fastify.ai`
-  // is not decorated. In production it IS decorated. Build a late-bound fallback runtime
-  // that mirrors production behaviour but keeps the test seam: `vi.stubGlobal('fetch', ...)`
-  // still intercepts the call because the wrapper reads `globalThis.fetch` at call time.
-  const getAiRuntime = (): {
-    generateForCompany: (companyId: number, request: RoutedRequest) => Promise<RoutedResult>;
-    generateStreamForCompany: (
-      companyId: number,
-      request: RoutedRequest,
-      options?: { readonly signal?: AbortSignal }
-    ) => Promise<RoutedStreamResult>;
-  } => {
-    // Production decorates `fastify.ai` with the shared runtime: one breaker and one budget per
-    // tenant, surviving across requests. A runtime rebuilt per request would reset the breaker
-    // after every failure, so a dead provider would be retried forever.
-    const decorated = (fastify as FastifyInstance & { ai?: RoutedAiRuntime }).ai;
-    if (decorated !== undefined) return decorated;
-
-    // Fallback for bare test apps that register this route without the ai-routing plugin.
-    // The runtime is created once per app (not once per request) and reads `globalThis.fetch`
-    // at call time, so `vi.stubGlobal('fetch', ...)` still intercepts the outbound call.
-    let fallbackRuntime: RoutedAiRuntime | undefined;
-    const fallback = (): RoutedAiRuntime => {
-      if (fallbackRuntime === undefined) {
-        fallbackRuntime = createRoutedAiRuntime({
-          config: options.config,
-          mode: 'routed',
-          providers: {
-            rows: async (companyId: number | null) => {
-              const scoped = await catalog.rows(companyId);
-              return scoped.filter((row) => row.enabled);
-            },
-          },
-          logger: fastify.log,
-          fetch: (...args: Parameters<typeof fetch>) => globalThis.fetch(...args),
-          requestLogs: (companyId) => createRouteEventLogger(fastify.db, companyId),
-        });
-      }
-      return fallbackRuntime;
-    };
-    return {
-      generateForCompany: (companyId, request) => fallback().generateForCompany(companyId, request),
-      generateStreamForCompany: (companyId, request, streamOptions) =>
-        fallback().generateStreamForCompany(companyId, request, streamOptions),
-    };
-  };
+  // Only the ai-routing Fastify plugin creates the runtime. Tests that register this route
+  // directly must decorate `fastify.ai` themselves (see gateway-* test setup).
 
   fastify.post(
     '/v1/chat/completions',
@@ -197,9 +150,30 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
       reply.raw.once('finish', releaseSlot);
       reply.raw.once('close', releaseSlot);
 
-      const requestId = `chatcmpl-${randomUUID()}`;
+      // A client-supplied Idempotency-Key makes retries safe: two requests with the same key
+      // produce one usage row and one charge. The value is bounded and checked before use.
+      const headerKey = request.headers['idempotency-key'];
+      const suppliedKey = Array.isArray(headerKey) ? headerKey[0] : headerKey;
+      const idempotencyKey =
+        suppliedKey !== undefined && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/u.test(suppliedKey)
+          ? suppliedKey
+          : undefined;
+      const requestId = idempotencyKey ?? `chatcmpl-${randomUUID()}`;
       const startedAt = Date.now();
-      const recorder = createGatewayUsageRecorder({ db: fastify.db, companyId: key.companyId });
+      const recorder = createGatewayUsageRecorder({
+        db: fastify.db,
+        companyId: key.companyId,
+        onError: (error) =>
+          fastify.log.warn(
+            { requestId, companyId: key.companyId, error: error instanceof Error ? error.message : 'unknown' },
+            'Gateway usage insert failed or was a duplicate'
+          ),
+        onUsageMissing: ({ requestId: id, estimatedCostMicros }) =>
+          fastify.log.warn(
+            { requestId: id, companyId: key.companyId, estimatedCostMicros },
+            'Provider omitted usage; cost was estimated and flagged'
+          ),
+      });
 
       const parsed = parse(request.body);
       if (parsed.error !== undefined) {
@@ -225,6 +199,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         readonly completionTokens?: number | null;
         readonly providerCode?: string;
         readonly requestDigest?: string;
+        readonly usageMissing?: boolean;
       }): Promise<void> => {
         recorder.record({
           apiKeyId: key.keyId,
@@ -237,6 +212,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
           outcome: input.outcome,
           durationMs: Math.max(0, Date.now() - startedAt),
           requestDigest: input.requestDigest ?? '',
+          usageMissing: input.usageMissing ?? false,
         });
         await recorder.flush();
       };
@@ -268,15 +244,24 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
       const estimate = costMicros(price, estimateTokens, 0);
       const held = await reserve(fastify.db, { companyId: key.companyId }, estimate);
       if (!held) {
-        await recordUsage({ outcome: 'budget_exhausted', costMicros: 0 });
-        return reply.code(402).send(
-          errorBody({
-            status: 402,
-            code: 'quota_exceeded',
-            message: 'The billing period quota has been exhausted.',
-          })
-        );
+        await recordUsage({ outcome: 'quota_exceeded', costMicros: 0 });
+        const mapped = reasonToHttpError('quota_exceeded');
+        return reply
+          .code(mapped.status)
+          .header('Retry-After', String(mapped.retryAfterSeconds ?? 3600))
+          .send(errorBody(mapped));
       }
+
+      // Record quota utilization (reserved / limit)
+      const quotaRatio = held.remainingMicros / (held.limitMicros || 1);
+      recordAiGatewayQuotaUtilization(key.companyId, 1 - quotaRatio);
+
+      // GenAI semconv metrics recorder
+      const metricsRecorder = createAiGatewayMetricsRecorder(
+        key.companyId,
+        selected.code,
+        selected.model ?? parsed.model
+      );
 
       const settleQuota = async (actual: number): Promise<void> => {
         await correct(
@@ -287,7 +272,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         );
       };
 
-      const runtime = getAiRuntime();
+      const runtime = fastify.ai;
 
       if (parsed.stream) {
         // Headers go out before the first token. From this point on an upstream failure can only be
@@ -319,7 +304,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         try {
           streamed = await runtime.generateStreamForCompany(
             key.companyId,
-            { prompt: parsed.prompt, requestId },
+            { prompt: parsed.prompt, requestId, providerCode: selected.code },
             { signal: abort.signal }
           );
         } catch {
@@ -340,13 +325,13 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
 
         if (streamed.status !== 'stream') {
           await settleQuota(0);
-          await recordUsage({
-            outcome: streamed.status === 'unavailable' ? streamed.reason : 'provider_unreachable',
-            costMicros: 0,
-          });
-          const mapped = reasonToHttpError(
-            streamed.status === 'unavailable' ? streamed.reason : 'provider_unreachable'
-          );
+          const failureReason =
+            streamed.status === 'unavailable' ? streamed.reason : 'provider_unreachable';
+          await recordUsage({ outcome: failureReason, costMicros: 0 });
+          const mapped = reasonToHttpError(failureReason);
+          if (mapped.retryAfterSeconds !== undefined) {
+            reply.raw.setHeader('Retry-After', String(mapped.retryAfterSeconds));
+          }
           reply.raw.setHeader('X-MW-Provider', 'none');
           reply.raw.flushHeaders?.();
           reply.raw.write(
@@ -363,15 +348,28 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         const created = Math.floor(Date.now() / 1000);
         let usage: StreamUsage | undefined;
         let streamFailure: UnavailableReason | undefined;
+        let writeError: Error | undefined;
+        let firstTokenSent = false;
+
+        // Listen for write errors (client disconnect during stream)
+        reply.raw.on('error', (err) => {
+          writeError = err;
+        });
+
         try {
           for await (const event of streamed.events) {
             if (event.type === 'delta') {
+              if (!firstTokenSent) {
+                firstTokenSent = true;
+                metricsRecorder.recordFirstToken();
+              }
+              metricsRecorder.recordToken();
               reply.raw.write(
                 encodeSseFrame({
                   id: completionId,
                   object: 'chat.completion.chunk',
                   created,
-                  model: parsed.model,
+                  model: selected.model ?? parsed.model,
                   choices: [{ index: 0, delta: { content: event.text }, finish_reason: null }],
                 })
               );
@@ -396,48 +394,75 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
             encodeSseFrame({ error: { code: mapped.code, message: mapped.message } })
           );
           reply.raw.write(encodeSseDone());
-          reply.raw.end();
-          return;
+          // Don't return here - let finally handle settleQuota and recordUsage
+        } finally {
+          // Always settle quota and record usage, even on mid-stream error or client disconnect
+          const streamCost =
+            price === null || usage === undefined
+              ? 0
+              : costMicros(price, usage.prompt_tokens ?? null, usage.completion_tokens ?? null);
+          await settleQuota(streamCost);
+
+          // Use streamFailure if set, otherwise 'generated'
+          const outcome = streamFailure ?? (writeError ? 'provider_unreachable' : 'generated');
+          await recordUsage({
+            outcome,
+            costMicros: streamCost,
+            promptTokens: usage?.prompt_tokens ?? null,
+            completionTokens: usage?.completion_tokens ?? null,
+            providerCode: streamed.providerId ?? selected.code,
+            requestDigest: streamed.requestDigest ?? '',
+            usageMissing: usage === undefined && outcome === 'generated',
+          });
+          if (!reply.raw.writableEnded) {
+            reply.raw.end();
+          }
         }
-        const streamCost =
-          price === null || usage === undefined
-            ? 0
-            : costMicros(price, usage.prompt_tokens ?? null, usage.completion_tokens ?? null);
-        await settleQuota(streamCost);
-        await recordUsage({
-          outcome: 'generated',
-          costMicros: streamCost,
-          promptTokens: usage?.prompt_tokens ?? null,
-          completionTokens: usage?.completion_tokens ?? null,
-          providerCode: streamed.providerId ?? selected.code,
-          requestDigest: streamed.requestDigest ?? '',
-        });
-        reply.raw.end();
         return;
       }
 
       let result;
+      const nonStreamMetrics = createAiGatewayMetricsRecorder(
+        key.companyId,
+        selected.code,
+        selected.model ?? parsed.model
+      );
       try {
         result = await runtime.generateForCompany(key.companyId, {
           prompt: parsed.prompt,
           requestId,
+          providerCode: selected.code,
         });
+        if (result.status === 'generated' && result.usage) {
+          nonStreamMetrics.recordCompletion('generated', {
+            promptTokens: result.usage.prompt_tokens ?? 0,
+            completionTokens: result.usage.completion_tokens ?? 0,
+          });
+        } else {
+          nonStreamMetrics.recordCompletion('generated');
+        }
       } catch (error) {
         // Validation errors from the router are client errors (for example an over-long prompt);
         // everything else is an upstream failure. The message never includes the prompt.
+        nonStreamMetrics.recordCompletion('provider_unreachable');
         if (error instanceof TypeError) {
           await settleQuota(0);
           await recordUsage({ outcome: 'invalid_response', costMicros: 0 });
           return reply.code(400).send(errorBody(clientError(error.message)));
         }
         await settleQuota(0);
-        await recordUsage({ outcome: 'invalid_response', costMicros: 0 });
-        return reply.code(502).send(errorBody(reasonToHttpError('invalid_response')));
+        await recordUsage({ outcome: 'provider_unreachable', costMicros: 0 });
+        const mapped = reasonToHttpError('provider_unreachable');
+        if (mapped.retryAfterSeconds !== undefined) {
+          reply.header('Retry-After', String(mapped.retryAfterSeconds));
+        }
+        return reply.code(mapped.status).send(errorBody(mapped));
       }
       if (result.status !== 'generated') {
         await settleQuota(0);
         const failureReason =
           result.status === 'unavailable' ? result.reason : 'provider_unreachable';
+        nonStreamMetrics.recordCompletion(failureReason);
         await recordUsage({
           outcome: failureReason,
           costMicros: 0,
@@ -448,6 +473,11 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         }
         return reply.code(mapped.status).send(errorBody(mapped));
       }
+
+      nonStreamMetrics.recordCompletion('generated', result.usage ? {
+        promptTokens: result.usage.prompt_tokens ?? 0,
+        completionTokens: result.usage.completion_tokens ?? 0,
+      } : undefined);
 
       const actual =
         price === null || result.usage === undefined
@@ -465,6 +495,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         completionTokens: result.usage?.completion_tokens ?? null,
         providerCode: result.providerId ?? selected.code,
         requestDigest: result.requestDigest ?? '',
+        usageMissing: result.usage === undefined,
       });
       reply.header('X-MW-Cost-Micros', String(actual));
       reply.header('X-MW-Provider', result.providerId ?? selected.code);
@@ -472,7 +503,7 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         id: requestId,
         object: 'chat.completion',
         created: Math.floor(Date.now() / 1000),
-        model: parsed.model,
+        model: 'model' in result && typeof result.model === 'string' ? result.model : parsed.model,
         choices: [
           {
             index: 0,

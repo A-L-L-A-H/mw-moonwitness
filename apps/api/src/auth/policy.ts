@@ -38,7 +38,7 @@ const ADMIN_ONLY_MODELS = new Set([
   'base.partner_bank',
 ]);
 
-const ADMIN_ROLES = new Set(['system', 'superadmin']);
+const ADMIN_ROLES = new Set(['system', 'superadmin', 'billing_admin']);
 
 /**
  * Central authorization rule. Default deny: unknown roles and unknown operations get nothing.
@@ -61,9 +61,6 @@ export function canAccess(
   op: Operation,
   groupGrants: readonly GroupModelGrant[] = []
 ): boolean {
-  // Exception: ai.usage_event is readable by users (audit trail for their own spend)
-  if (modelName === 'ai.usage_event' && op === 'read')
-    return role === 'user' || role === 'superadmin' || role === 'system';
   if (INTERNAL_PREFIXES.some((prefix) => modelName.startsWith(prefix))) return false;
   if (NON_GENERIC_MODELS.has(modelName)) return false;
   // WhatsApp mutations must pass the dedicated company-scoped queue/control routes.

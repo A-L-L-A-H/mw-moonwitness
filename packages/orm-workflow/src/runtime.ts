@@ -6,7 +6,7 @@ import { enqueueNotification } from '@moonwitness/orm-notification';
 import { WorkflowApproval, WorkflowDefinition, WorkflowEvent, WorkflowInstance } from './models.js';
 import { recordWorkflowTransition } from './metrics.js';
 
-export type WorkflowRole = 'system' | 'superadmin' | 'user';
+export type WorkflowRole = 'system' | 'superadmin' | 'billing_admin' | 'user';
 export interface WorkflowTransitionDefinition {
   readonly action: string;
   readonly from: string;
