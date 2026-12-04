@@ -15,6 +15,7 @@ export default [
         fetch: 'readonly',
         AbortSignal: 'readonly',
         TextDecoder: 'readonly',
+        Bun: 'readonly',
       },
     },
   },
