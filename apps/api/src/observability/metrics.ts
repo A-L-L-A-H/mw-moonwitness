@@ -77,7 +77,12 @@ function getCompanyMetrics(companyId: number): AiGatewayMetricsState {
   return aiGatewayMetrics.get(companyId)!;
 }
 
-export function recordAiGatewayRequest(companyId: number, provider: string, model: string, outcome: string) {
+export function recordAiGatewayRequest(
+  companyId: number,
+  provider: string,
+  model: string,
+  outcome: string
+) {
   const state = getCompanyMetrics(companyId);
   const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
   const m = getOrCacheLabel(modelCache, `${provider}:${model}`, MAX_MODELS);
@@ -87,7 +92,12 @@ export function recordAiGatewayRequest(companyId: number, provider: string, mode
   state.requestsTotal.set(key, current + 1);
 }
 
-export function recordAiGatewayRequestDuration(companyId: number, provider: string, model: string, seconds: number) {
+export function recordAiGatewayRequestDuration(
+  companyId: number,
+  provider: string,
+  model: string,
+  seconds: number
+) {
   const state = getCompanyMetrics(companyId);
   const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
   const m = getOrCacheLabel(modelCache, `${provider}:${model}`, MAX_MODELS);
@@ -96,7 +106,13 @@ export function recordAiGatewayRequestDuration(companyId: number, provider: stri
   addDurationSample(state.requestDuration, key, seconds);
 }
 
-export function recordAiGatewayTokens(companyId: number, provider: string, model: string, type: 'input' | 'output', count: number) {
+export function recordAiGatewayTokens(
+  companyId: number,
+  provider: string,
+  model: string,
+  type: 'input' | 'output',
+  count: number
+) {
   if (count <= 0) return;
   const state = getCompanyMetrics(companyId);
   const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
@@ -113,7 +129,10 @@ export function recordAiGatewayQuotaUtilization(companyId: number, ratio: number
   state.quotaUtilization.set(c, Math.max(0, Math.min(1, ratio)));
 }
 
-export function recordAiGatewayBreakerState(provider: string, state: 'closed' | 'open' | 'half_open') {
+export function recordAiGatewayBreakerState(
+  provider: string,
+  state: 'closed' | 'open' | 'half_open'
+) {
   const p = getOrCacheLabel(providerCache, provider, MAX_PROVIDERS);
   const stateMap = new Map<string, number>([
     ['closed', 0],
@@ -135,7 +154,9 @@ function appendAiGatewayMetrics(lines: string[]): void {
   for (const [companyId, state] of aiGatewayMetrics) {
     for (const [key, count] of state.requestsTotal) {
       const [c, p, m, outcome] = key.split('|');
-      lines.push(`gateway_requests_total{company="${c}",provider="${p}",model="${m}",outcome="${outcome}"} ${count}`);
+      lines.push(
+        `gateway_requests_total{company="${c}",provider="${p}",model="${m}",outcome="${outcome}"} ${count}`
+      );
     }
     lines.push(
       '# HELP gateway_request_duration_seconds_sum AI gateway request duration sum by company, provider, model.',
@@ -143,7 +164,9 @@ function appendAiGatewayMetrics(lines: string[]): void {
     );
     for (const [key, metric] of state.requestDuration) {
       const [c, p, m] = key.split('|');
-      lines.push(`gateway_request_duration_seconds_sum{company="${c}",provider="${p}",model="${m}"} ${metric.seconds}`);
+      lines.push(
+        `gateway_request_duration_seconds_sum{company="${c}",provider="${p}",model="${m}"} ${metric.seconds}`
+      );
     }
     lines.push(
       '# HELP gateway_request_duration_seconds_count AI gateway request duration count by company, provider, model.',
@@ -151,7 +174,9 @@ function appendAiGatewayMetrics(lines: string[]): void {
     );
     for (const [key, metric] of state.requestDuration) {
       const [c, p, m] = key.split('|');
-      lines.push(`gateway_request_duration_seconds_count{company="${c}",provider="${p}",model="${m}"} ${metric.count}`);
+      lines.push(
+        `gateway_request_duration_seconds_count{company="${c}",provider="${p}",model="${m}"} ${metric.count}`
+      );
     }
     lines.push(
       '# HELP gateway_tokens_total Total tokens processed by AI gateway by company, provider, model, type (input|output).',
@@ -159,7 +184,9 @@ function appendAiGatewayMetrics(lines: string[]): void {
     );
     for (const [key, count] of state.tokensTotal) {
       const [c, p, m, type] = key.split('|');
-      lines.push(`gateway_tokens_total{company="${c}",provider="${p}",model="${m}",type="${type}"} ${count}`);
+      lines.push(
+        `gateway_tokens_total{company="${c}",provider="${p}",model="${m}",type="${type}"} ${count}`
+      );
     }
     lines.push(
       '# HELP gateway_quota_utilization Current quota utilization ratio (0-1) by company.',

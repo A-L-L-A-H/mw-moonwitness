@@ -3,7 +3,7 @@ import type { UnavailableReason } from '@moonwitness/ai-routing';
 
 /** Router failure reasons plus the three that short-circuit before any request is sent. */
 type RouteOutcomeReason =
-  UnavailableReason
+  | UnavailableReason
   | 'budget_exhausted'
   | 'breaker_open'
   | 'pricing_unavailable'
@@ -112,7 +112,9 @@ export function createGatewayUsageRecorder(input: GatewayUsageInput): GatewayUsa
           // Check if a row was inserted (better-sqlite3 returns changes, pg returns rowCount)
           const inserted = (result.changes ?? result.rowCount ?? 0) > 0;
           if (!inserted) {
-            input.onError?.(new Error(`Duplicate request_id ${event.requestId} for company ${input.companyId}`));
+            input.onError?.(
+              new Error(`Duplicate request_id ${event.requestId} for company ${input.companyId}`)
+            );
           } else if (usageMissing && input.onUsageMissing) {
             input.onUsageMissing({ requestId: event.requestId, estimatedCostMicros: costMicros });
           }

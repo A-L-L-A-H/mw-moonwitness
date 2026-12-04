@@ -40,19 +40,22 @@ function readPrice(body: unknown): { values?: Record<string, unknown>; error?: s
     return { error: 'model_key must match model pattern' };
   }
 
-  const inputMicros = typeof body.input_micros_per_1k === 'number' ? body.input_micros_per_1k : undefined;
+  const inputMicros =
+    typeof body.input_micros_per_1k === 'number' ? body.input_micros_per_1k : undefined;
   if (inputMicros === undefined || !Number.isInteger(inputMicros) || inputMicros < 0) {
     return { error: 'input_micros_per_1k must be a non-negative integer' };
   }
 
-  const outputMicros = typeof body.output_micros_per_1k === 'number' ? body.output_micros_per_1k : undefined;
+  const outputMicros =
+    typeof body.output_micros_per_1k === 'number' ? body.output_micros_per_1k : undefined;
   if (outputMicros === undefined || !Number.isInteger(outputMicros) || outputMicros < 0) {
     return { error: 'output_micros_per_1k must be a non-negative integer' };
   }
 
-  const markupBps = typeof body.markup_bps === 'number' && Number.isInteger(body.markup_bps) && body.markup_bps >= 0
-    ? body.markup_bps
-    : 0;
+  const markupBps =
+    typeof body.markup_bps === 'number' && Number.isInteger(body.markup_bps) && body.markup_bps >= 0
+      ? body.markup_bps
+      : 0;
 
   let effectiveFrom: string | undefined;
   if (body.effective_from !== undefined) {
@@ -84,14 +87,16 @@ export const aiGatewayPricingRoutes: FastifyPluginAsync = async (fastify) => {
     if (parsed.error !== undefined) return invalid(reply, parsed.error);
     const values = parsed.values as Record<string, unknown>;
 
-    const [row] = await table().insert({
-      provider_code: String(values.provider_code),
-      model: String(values.model),
-      input_micros_per_1k: values.input_micros_per_1k,
-      output_micros_per_1k: values.output_micros_per_1k,
-      markup_bps: values.markup_bps,
-      effective_from: values.effective_from ?? new Date().toISOString(),
-    }).returning('*');
+    const [row] = await table()
+      .insert({
+        provider_code: String(values.provider_code),
+        model: String(values.model),
+        input_micros_per_1k: values.input_micros_per_1k,
+        output_micros_per_1k: values.output_micros_per_1k,
+        markup_bps: values.markup_bps,
+        effective_from: values.effective_from ?? new Date().toISOString(),
+      })
+      .returning('*');
 
     return reply.code(201).send({ success: true, data: row });
   });

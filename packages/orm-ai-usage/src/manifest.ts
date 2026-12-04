@@ -78,7 +78,11 @@ const upgradeOutcomeEnum: NonNullable<Addon['upgrade']>['0.1.0'] = async (trx) =
     t.timestamp('write_date').notNullable().defaultTo(trx.fn.now());
     t.integer('create_uid').nullable();
     t.integer('write_uid').nullable();
-    t.integer('company_id').notNullable().references('id').inTable('companies').onDelete('RESTRICT');
+    t.integer('company_id')
+      .notNullable()
+      .references('id')
+      .inTable('companies')
+      .onDelete('RESTRICT');
     t.string('provider_slug').notNullable();
     t.string('model_key').nullable();
     t.string('outcome').notNullable().checkIn(enumValues);

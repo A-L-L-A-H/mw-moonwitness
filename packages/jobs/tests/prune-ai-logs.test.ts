@@ -49,7 +49,11 @@ describe('prune-ai-logs job', () => {
     const daysAgo = (d: number) => new Date(now - d * 24 * 60 * 60 * 1000).toISOString();
 
     // Company 1 has 7-day retention; Company 2 has no settings row (defaults to 30 days).
-    await db('ai_gateway_settings').insert({ company_id: 1, request_logs_enabled: true, retention_days: 7 });
+    await db('ai_gateway_settings').insert({
+      company_id: 1,
+      request_logs_enabled: true,
+      retention_days: 7,
+    });
 
     await db('ai_request_logs').insert([
       { company_id: 1, request_digest: 'old-1', created_at: daysAgo(10) },
@@ -71,7 +75,9 @@ describe('prune-ai-logs job', () => {
     const remainingLogs = await db('ai_request_logs').select('request_digest').orderBy('id');
     expect(remainingLogs.map((r) => r.request_digest)).toEqual(['fresh-1', 'fresh-2']);
 
-    const usageRows = await db('ai_usage_events').select('cost_micros', 'request_digest').orderBy('id');
+    const usageRows = await db('ai_usage_events')
+      .select('cost_micros', 'request_digest')
+      .orderBy('id');
     expect(usageRows).toEqual([
       { cost_micros: 500, request_digest: null },
       { cost_micros: 250, request_digest: 'u-fresh-1' },

@@ -52,7 +52,10 @@ export function createPruneAiLogsHandler(db: Knex) {
       const byCompany = new Map<number, number>();
       for (const row of settings) {
         const days = Number(row.retention_days ?? DEFAULT_AI_LOG_RETENTION_DAYS);
-        byCompany.set(Number(row.company_id), Number.isFinite(days) && days >= 1 ? days : DEFAULT_AI_LOG_RETENTION_DAYS);
+        byCompany.set(
+          Number(row.company_id),
+          Number.isFinite(days) && days >= 1 ? days : DEFAULT_AI_LOG_RETENTION_DAYS
+        );
       }
       for (const id of [...logCompanyIds, ...usageCompanyIds]) {
         if (!byCompany.has(Number(id))) byCompany.set(Number(id), DEFAULT_AI_LOG_RETENTION_DAYS);

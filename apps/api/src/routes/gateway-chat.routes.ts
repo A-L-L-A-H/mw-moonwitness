@@ -165,7 +165,11 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         companyId: key.companyId,
         onError: (error) =>
           fastify.log.warn(
-            { requestId, companyId: key.companyId, error: error instanceof Error ? error.message : 'unknown' },
+            {
+              requestId,
+              companyId: key.companyId,
+              error: error instanceof Error ? error.message : 'unknown',
+            },
             'Gateway usage insert failed or was a duplicate'
           ),
         onUsageMissing: ({ requestId: id, estimatedCostMicros }) =>
@@ -474,10 +478,15 @@ export const gatewayChatRoutes: FastifyPluginAsync<GatewayChatRoutesOptions> = a
         return reply.code(mapped.status).send(errorBody(mapped));
       }
 
-      nonStreamMetrics.recordCompletion('generated', result.usage ? {
-        promptTokens: result.usage.prompt_tokens ?? 0,
-        completionTokens: result.usage.completion_tokens ?? 0,
-      } : undefined);
+      nonStreamMetrics.recordCompletion(
+        'generated',
+        result.usage
+          ? {
+              promptTokens: result.usage.prompt_tokens ?? 0,
+              completionTokens: result.usage.completion_tokens ?? 0,
+            }
+          : undefined
+      );
 
       const actual =
         price === null || result.usage === undefined

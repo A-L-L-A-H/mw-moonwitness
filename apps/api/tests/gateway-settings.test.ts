@@ -13,7 +13,11 @@ describe('billing admin gateway settings', () => {
   let app: ReturnType<typeof Fastify>;
 
   beforeEach(async () => {
-    db = knex({ client: 'better-sqlite3', connection: { filename: ':memory:' }, useNullAsDefault: true });
+    db = knex({
+      client: 'better-sqlite3',
+      connection: { filename: ':memory:' },
+      useNullAsDefault: true,
+    });
     await installAddons(db, [baseManifest, gatewayManifest]);
     const inserted = await Company.query(db).insertAndFetch({ name: 'Settings Co' });
     companyId = Number(inserted.id);
@@ -27,7 +31,8 @@ describe('billing admin gateway settings', () => {
       request.auth = {
         userId: 11,
         companyId,
-        role: (role === 'billing_admin' || role === 'superadmin' ? role : 'user') as 'user' | 'billing_admin' | 'superadmin',
+        role: (role === 'billing_admin' || role === 'superadmin' ? role : 'user') as
+          'user' | 'billing_admin' | 'superadmin',
       };
     });
     await app.register(aiGatewaySettingsRoutes);
@@ -42,13 +47,28 @@ describe('billing admin gateway settings', () => {
 
   it('rejects ordinary users on GET and PATCH', async () => {
     const h = headers('user');
-    expect((await app.inject({ method: 'GET', url: '/api/ai/gateway/settings', headers: h })).statusCode).toBe(403);
-    expect((await app.inject({ method: 'PATCH', url: '/api/ai/gateway/settings', headers: h, payload: {} })).statusCode).toBe(403);
+    expect(
+      (await app.inject({ method: 'GET', url: '/api/ai/gateway/settings', headers: h })).statusCode
+    ).toBe(403);
+    expect(
+      (
+        await app.inject({
+          method: 'PATCH',
+          url: '/api/ai/gateway/settings',
+          headers: h,
+          payload: {},
+        })
+      ).statusCode
+    ).toBe(403);
   });
 
   it('returns defaults and updates settings with a billing admin key', async () => {
     const h = headers('billing_admin');
-    const initial = await app.inject({ method: 'GET', url: '/api/ai/gateway/settings', headers: h });
+    const initial = await app.inject({
+      method: 'GET',
+      url: '/api/ai/gateway/settings',
+      headers: h,
+    });
     expect(initial.statusCode).toBe(200);
     expect(initial.json().data).toEqual({
       company_id: companyId,
@@ -64,8 +84,9 @@ describe('billing admin gateway settings', () => {
     });
     expect(patch.statusCode).toBe(200);
     expect(patch.json().data).toMatchObject({ request_logs_enabled: true, retention_days: 7 });
-    expect((await app.inject({ method: 'GET', url: '/api/ai/gateway/settings', headers: h })).json().data)
-      .toMatchObject({ request_logs_enabled: true, retention_days: 7 });
+    expect(
+      (await app.inject({ method: 'GET', url: '/api/ai/gateway/settings', headers: h })).json().data
+    ).toMatchObject({ request_logs_enabled: true, retention_days: 7 });
   });
 
   it('validates retention_days bounds', async () => {

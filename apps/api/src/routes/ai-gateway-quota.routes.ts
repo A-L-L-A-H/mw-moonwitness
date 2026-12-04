@@ -34,7 +34,10 @@ interface SetLimitBody {
   [key: string]: unknown;
 }
 
-function readSetLimit(body: unknown): { values?: { limitMicros: number; periodStart?: string }; error?: string } {
+function readSetLimit(body: unknown): {
+  values?: { limitMicros: number; periodStart?: string };
+  error?: string;
+} {
   if (!isRecord(body)) return { error: 'body must be an object' };
 
   const limitMicros = typeof body.limit_micros === 'number' ? body.limit_micros : undefined;
@@ -66,6 +69,9 @@ export const aiGatewayQuotaRoutes: FastifyPluginAsync = async (fastify) => {
 
     await setLimit(fastify.db, { companyId, periodStart }, limitMicros);
 
-    return reply.send({ success: true, data: { company_id: companyId, limit_micros: limitMicros } });
+    return reply.send({
+      success: true,
+      data: { company_id: companyId, limit_micros: limitMicros },
+    });
   });
 };

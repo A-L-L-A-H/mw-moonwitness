@@ -45,7 +45,9 @@ export const aiGatewaySettingsRoutes: FastifyPluginAsync = async (fastify) => {
     const values: Record<string, unknown> = {};
     if ('request_logs_enabled' in body) {
       if (typeof body.request_logs_enabled !== 'boolean') {
-        return reply.code(400).send({ success: false, error: 'request_logs_enabled must be boolean' });
+        return reply
+          .code(400)
+          .send({ success: false, error: 'request_logs_enabled must be boolean' });
       }
       values.request_logs_enabled = body.request_logs_enabled;
     }

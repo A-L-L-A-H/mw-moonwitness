@@ -25,9 +25,42 @@ describe('cost consolidation upgrade', () => {
   it('backfills cost_micros from cost_unit on upgrade from 0.2.0', async () => {
     // Simulate v0.2.0 data: cost_unit = 5, cost_micros = 0
     await db('ai_usage_events').insert([
-      { company_id: 1, provider_slug: 'openai', model_key: 'gpt-4', outcome: 'generated', duration_ms: 100, cost_unit: 5, cost_micros: 0, request_id: 'req-1', request_digest: 'a'.repeat(64), usage_missing: false },
-      { company_id: 1, provider_slug: 'anthropic', model_key: 'claude-3', outcome: 'generated', duration_ms: 200, cost_unit: 0, cost_micros: 2500000, request_id: 'req-2', request_digest: 'b'.repeat(64), usage_missing: false },
-      { company_id: 1, provider_slug: 'openai', model_key: 'gpt-3.5', outcome: 'generated', duration_ms: 50, cost_unit: 0, cost_micros: 0, request_id: 'req-3', request_digest: 'c'.repeat(64), usage_missing: false },
+      {
+        company_id: 1,
+        provider_slug: 'openai',
+        model_key: 'gpt-4',
+        outcome: 'generated',
+        duration_ms: 100,
+        cost_unit: 5,
+        cost_micros: 0,
+        request_id: 'req-1',
+        request_digest: 'a'.repeat(64),
+        usage_missing: false,
+      },
+      {
+        company_id: 1,
+        provider_slug: 'anthropic',
+        model_key: 'claude-3',
+        outcome: 'generated',
+        duration_ms: 200,
+        cost_unit: 0,
+        cost_micros: 2500000,
+        request_id: 'req-2',
+        request_digest: 'b'.repeat(64),
+        usage_missing: false,
+      },
+      {
+        company_id: 1,
+        provider_slug: 'openai',
+        model_key: 'gpt-3.5',
+        outcome: 'generated',
+        duration_ms: 50,
+        cost_unit: 0,
+        cost_micros: 0,
+        request_id: 'req-3',
+        request_digest: 'c'.repeat(64),
+        usage_missing: false,
+      },
     ]);
 
     // Import and run the upgrade hook

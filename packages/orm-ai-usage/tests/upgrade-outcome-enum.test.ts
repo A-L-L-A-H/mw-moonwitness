@@ -44,11 +44,7 @@ async function seedCompany(db: Knex): Promise<number> {
   return Number((await Company.query(db).insertAndFetch({ name: 'Acme' })).id);
 }
 
-async function insertUsage(
-  db: Knex,
-  companyId: number,
-  outcome: string
-): Promise<void> {
+async function insertUsage(db: Knex, companyId: number, outcome: string): Promise<void> {
   await db('ai_usage_events').insert({
     company_id: companyId,
     provider_slug: 'test',

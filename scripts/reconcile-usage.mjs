@@ -89,9 +89,11 @@ for (const line of lines.slice(1)) {
   if (id && Number.isFinite(cost)) provider.set(id, Math.round(cost));
 }
 
-const db = knex(values.db.includes(':memory:')
-  ? { client: 'better-sqlite3', connection: { filename: values.db }, useNullAsDefault: true }
-  : { client: 'pg', connection: values.db });
+const db = knex(
+  values.db.includes(':memory:')
+    ? { client: 'better-sqlite3', connection: { filename: values.db }, useNullAsDefault: true }
+    : { client: 'pg', connection: values.db }
+);
 const ledger = await db('ai_usage_events')
   .select('request_id', 'cost_micros', 'usage_missing')
   .whereNotNull('request_id');
@@ -104,26 +106,38 @@ for (const row of ledger) {
   seen.add(id);
   const providerCost = provider.get(id);
   if (providerCost === undefined) {
-    rows.push({ request_id: id, issue: 'missing_in_provider', ledger: row.cost_micros, provider: '' });
+    rows.push({
+      request_id: id,
+      issue: 'missing_in_provider',
+      ledger: row.cost_micros,
+      provider: '',
+    });
   } else {
     const diff = Math.abs(Number(row.cost_micros) - providerCost);
     if (diff > tolerance) {
-      rows.push({ request_id: id, issue: 'cost_mismatch', ledger: row.cost_micros, provider: providerCost });
+      rows.push({
+        request_id: id,
+        issue: 'cost_mismatch',
+        ledger: row.cost_micros,
+        provider: providerCost,
+      });
     }
   }
 }
 for (const [id, cost] of provider) {
-  if (!seen.has(id)) rows.push({ request_id: id, issue: 'missing_in_ledger', ledger: '', provider: cost });
+  if (!seen.has(id))
+    rows.push({ request_id: id, issue: 'missing_in_ledger', ledger: '', provider: cost });
 }
 
-const output = [
-  'request_id,issue,ledger_cost_micros,provider_cost_micros',
-  ...rows.map((r) =>
-    [r.request_id, r.issue, r.ledger, r.provider]
-      .map((v) => (String(v).includes(',') ? `"${String(v).replaceAll('"', '""')}"` : String(v)))
-      .join(',')
-  ),
-].join('\n') + '\n';
+const output =
+  [
+    'request_id,issue,ledger_cost_micros,provider_cost_micros',
+    ...rows.map((r) =>
+      [r.request_id, r.issue, r.ledger, r.provider]
+        .map((v) => (String(v).includes(',') ? `"${String(v).replaceAll('"', '""')}"` : String(v)))
+        .join(',')
+    ),
+  ].join('\n') + '\n';
 
 if (values.out === '-') {
   process.stdout.write(output);

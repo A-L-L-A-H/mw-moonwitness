@@ -2,7 +2,7 @@ import type { UnavailableReason, RoutedResult } from '@moonwitness/ai-routing';
 
 /** All reasons the router can report, including the two that short-circuit before a request. */
 type RouteOutcomeReason =
-  UnavailableReason
+  | UnavailableReason
   | 'budget_exhausted'
   | 'breaker_open'
   | 'pricing_unavailable'
