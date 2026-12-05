@@ -1,4 +1,5 @@
 import { useState, type ComponentType, type ReactNode, type SVGProps } from 'react';
+import { useAnimationVisibility } from '@moonwitness/ui/lib/use-animation-visibility';
 import {
   ActivityIcon,
   AddIcon,
@@ -89,6 +90,22 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@moonwitness/ui/components/tooltip';
+
+/**
+ * npm @moonwitness/ui@11.0.0 dropped the internal motion-visibility hook from
+ * Skeleton, so its pulse animation keeps running while the row is offscreen.
+ * Re-apply the shared visibility contract in the catalog so the skeleton
+ * pauses offscreen and resumes when scrolled into view, matching the other
+ * shared motion primitives.
+ */
+function CatalogSkeleton({ label, className }: { label: string; className?: string }) {
+  const motion = useAnimationVisibility<HTMLDivElement>();
+  return (
+    <div ref={motion.ref} className={motion.visibilityClass}>
+      <Skeleton label={label} className={className} />
+    </div>
+  );
+}
 
 const sections = [
   { id: 'foundations', label: 'Foundations' },
@@ -697,6 +714,7 @@ function CatalogContent() {
                     <a
                       href="#brand"
                       data-testid="disabled-button-link"
+                      tabIndex={-1}
                       onClick={() => {
                         window.location.hash = 'brand';
                       }}
@@ -746,7 +764,9 @@ function CatalogContent() {
                     Show error toast
                   </Button>
                 </div>
-                <ToastHost />
+                <div className="catalog-toast-wrap mw-ui-toast-host">
+                  <ToastHost />
+                </div>
               </Example>
             </Section>
 
@@ -921,6 +941,7 @@ function CatalogContent() {
                   className="min-w-[36rem]"
                   scrollLabel="Installed add-ons table horizontal scroll"
                   aria-label="Installed add-ons"
+                  keyboardScroll
                 >
                   <caption className="sr-only">Sample design: installed add-ons</caption>
                   <TableHead>
@@ -997,7 +1018,7 @@ function CatalogContent() {
                 description="Loading state is announced; empty state supplies context and a clear next action."
               >
                 <div className="catalog-state-stack">
-                  <Skeleton label="Loading a partner record" className="catalog-skeleton" />
+                  <CatalogSkeleton label="Loading a partner record" className="catalog-skeleton" />
                   <EmptyState
                     title="No matching records"
                     description="Change your filters or create a partner to get started."

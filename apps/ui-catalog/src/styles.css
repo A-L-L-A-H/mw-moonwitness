@@ -4,7 +4,6 @@
 @import '@moonwitness/ui/components.css';
 @import '@moonwitness/assets/fonts.css';
 
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
@@ -826,6 +825,14 @@ a:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+/* npm @moonwitness/ui@11.0.0 mw-ui-line-chart keeps min-width: 20rem;
+   at 320px viewport the 2-col grid forces scrollWidth > innerWidth.
+   Override min-width to 0 inside the catalog grid only. */
+.catalog-chart-grid .mw-ui-line-chart,
+.catalog-chart-grid .mw-ui-bar-chart {
+  min-width: 0;
 }
 .catalog-footer {
   display: flex;
