@@ -224,7 +224,7 @@ Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Deta
 - [x] M12.19 Create ACS conformance fixture schema and bootstrap inform. [Bukti](docs/roadmap/evidence/M12.19.md)
 - [x] M12.20 Create telemetry conformance fixture schema and enrichment. [Bukti](docs/roadmap/evidence/M12.20.md)
 - [x] M12.21 Add contract generation CI validation. [Bukti](docs/roadmap/evidence/M12.21.md)
-- [ ] M12.22 Add TS conformance runner.
+- [x] M12.22 Add TS conformance runner.
 - [x] M12.23 Add Go conformance runner skeleton. [Bukti](docs/roadmap/evidence/M12.23.md)
 - [x] M12.24 Create universal swarm execution packet. [Bukti](docs/roadmap/evidence/M12.24.md)
 

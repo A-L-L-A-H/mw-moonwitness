@@ -262,7 +262,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "conformance", "typescript"],
       "priority": "p1",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.23",
