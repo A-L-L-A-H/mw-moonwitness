@@ -258,7 +258,7 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [x] K3-002 Evidence links & exact source selectors. [Bukti](docs/roadmap/evidence/K3-002.md)
 - [x] K3-003 Alias/identity reconciliation with human decision. [Bukti](docs/roadmap/evidence/K3-003.md)
 - [x] K3-004 Typed reviewed relation graph projection. [Bukti](docs/roadmap/evidence/K3-004.md)
-- [ ] K3-005 Research review & immutable decision event flow. [Bukti](docs/roadmap/evidence/K3-005.md)
+- [x] K3-005 Research review & immutable decision event flow. [Bukti](docs/roadmap/evidence/K3-005.md)
 - [ ] K3-006 Cross-domain explanation & alternative hypothesis API. [Bukti](docs/roadmap/evidence/K3-006.md)
 - [ ] K3-007 Evidence-aware duplicate scoring candidates (scorer & API lokal ada; tenant isolation shared-release & old-ID map terbuka). [Bukti](docs/roadmap/evidence/K3-007.md)
 - [x] K4-001 Text segmentation & lexical metadata with offsets. [Bukti](docs/roadmap/evidence/K4-001.md)
