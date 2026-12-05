@@ -205,7 +205,7 @@ Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Deta
 
 - [x] M12.01 ISP contract manifest and milestone skeleton. [Bukti](docs/roadmap/evidence/M12.01.md)
 - [x] M12.02 Create protobuf directory and Buf workspace files. [Bukti](docs/roadmap/evidence/M12.02.md)
-- [ ] M12.03 Define base identity and revision contract.
+- [x] M12.03 Define base identity and revision contract. [Bukti](docs/roadmap/evidence/M12.03.md)
 - [ ] M12.04 Define cloud service contract extension.
 - [ ] M12.05 Define RADIUS protocol enum contract.
 - [ ] M12.06 Define RADIUS desired-state contract.
