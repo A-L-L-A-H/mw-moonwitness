@@ -271,30 +271,16 @@ jobs:
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-base
       - name: Build documentation package auth
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/auth
+      - name: Build documentation package AI gateway billing
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-gateway
+      - name: Build documentation package AI usage ledger
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-usage
       - name: Build documentation package jobs
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/jobs
       - name: Build documentation package integration
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-integration
       - name: Build documentation package notifications
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-notification
-      - name: Build documentation package organization
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-organization
-      - name: Build documentation package workflow
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-workflow
-      - name: Build documentation package requests
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-request
-      - name: Build documentation package storage
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-storage
-      - name: Build documentation package knowledge
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-knowledge
-      - name: Build documentation package AI routing (dependency)
-        run: bun --filter @moonwitness/ai-routing build
-      - name: Build documentation package AI routing
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-routing
-      - name: Build documentation package AI gateway billing
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-gateway
-      - name: Build documentation package AI usage ledger
-        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-usage
       - name: Build documentation package local AI
         run: bun --filter @moonwitness/local-ai build
       - name: Build documentation package logger

@@ -14,6 +14,7 @@ COPY packages/ai-routing/package.json ./packages/ai-routing/package.json
 COPY packages/assets/package.json ./packages/assets/package.json
 COPY packages/auth/package.json ./packages/auth/package.json
 COPY packages/client/package.json ./packages/client/package.json
+COPY packages/cloud-contract/package.json ./packages/cloud-contract/package.json
 COPY packages/corpus/package.json ./packages/corpus/package.json
 COPY packages/eslint-config/package.json ./packages/eslint-config/package.json
 COPY packages/jobs/package.json ./packages/jobs/package.json
