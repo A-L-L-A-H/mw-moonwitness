@@ -12,8 +12,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@moonwitness/assets": "10.1.0",
-    "@moonwitness/ui": "10.1.0",
+    "@moonwitness/assets": "11.0.0",
+    "@moonwitness/ui": "11.0.0",
     "radix-ui": "^1.6.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

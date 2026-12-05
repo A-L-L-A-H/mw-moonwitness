@@ -14,10 +14,10 @@
     "preview": "bun ../../scripts/prepare-board-standalone.mjs && bun .next/standalone/apps/board/server.js"
   },
   "dependencies": {
-    "@moonwitness/assets": "10.1.0",
+    "@moonwitness/assets": "11.0.0",
     "@moonwitness/client": "workspace:*",
     "@moonwitness/types": "workspace:*",
-    "@moonwitness/ui": "10.1.0",
+    "@moonwitness/ui": "11.0.0",
     "@tanstack/react-query": "^5.104.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

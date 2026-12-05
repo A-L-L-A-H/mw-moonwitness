@@ -27,7 +27,7 @@ test('workspace graph keeps only known internal dependencies and records their s
       manifest: {
         name: '@moonwitness/ui-catalog',
         version: '1.0.0',
-        dependencies: { '@moonwitness/ui': '10.1.0', react: '^19.0.0' },
+        dependencies: { '@moonwitness/ui': 'workspace:*', react: '^19.0.0' },
       },
     },
   ]);

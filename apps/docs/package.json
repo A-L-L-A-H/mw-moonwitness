@@ -12,13 +12,13 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@moonwitness/assets": "10.1.0",
-    "@moonwitness/ui": "10.1.0",
+    "@moonwitness/assets": "11.0.0",
+    "@moonwitness/ui": "11.0.0",
     "@scalar/api-reference-react": "0.9.102",
     "radix-ui": "^1.6.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-markdown": "^10.1.0",
+    "react-markdown": "^11.0.0",
     "react-router": "^8.4.0",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1"

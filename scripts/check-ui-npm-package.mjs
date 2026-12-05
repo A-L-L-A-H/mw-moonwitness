@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const root = process.cwd();
-const expectedVersion = '10.1.0';
+const expectedVersion = '11.0.0';
 const consumers = [
   'apps/board/package.json',
   'apps/docs/package.json',
