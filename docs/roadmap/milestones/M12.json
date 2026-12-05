@@ -70,7 +70,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.06.md"
     },
     {
       "id": "M12.07",

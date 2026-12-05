@@ -1,0 +1,306 @@
+syntax = "proto3";
+package moonwitness.isp.radius.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/radius/v1;radiusv1";
+
+import "google/protobuf/duration.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/radius/v1/protocol.proto";
+
+// ============================================================
+// RADIUS Server Configuration (Desired State)
+// ============================================================
+
+// RADIUSServerSpec defines the desired configuration of a RADIUS server instance.
+message RADIUSServerSpec {
+  // Unique server identifier (UUIDv7).
+  string server_id = 1;
+  // Human-readable server name.
+  string name = 2;
+  // Primary authentication listen address (e.g., "0.0.0.0:1812").
+  string listen_address = 3;
+  // Accounting listen address (e.g., "0.0.0.0:1813").
+  string listen_address_acct = 4;
+  // Change of Authorization (CoA) listen address (e.g., "0.0.0.0:3799").
+  string listen_address_coa = 5;
+  // Transport protocol and TLS/RadSec configuration.
+  TransportConfig transport = 6;
+  // Enabled authentication methods.
+  repeated AuthMethod auth_methods = 7;
+  // References to Realm resources served by this server.
+  repeated string realm_names = 8;
+  // Configured RADIUS clients (NAS devices).
+  repeated RADIUSClientRef clients = 9;
+  // Authorization and routing policies.
+  repeated PolicyRef policies = 10;
+  // Accounting ingestion and forwarding settings.
+  AccountingConfig accounting = 11;
+  // High availability and session synchronization settings.
+  HAConfig ha = 12;
+  // Observability, metrics, and tracing configuration.
+  ObservabilityConfig observability = 13;
+}
+
+// TransportType defines the network transport protocol for RADIUS traffic.
+enum TransportType {
+  // Unspecified transport type (default).
+  TRANSPORT_TYPE_UNSPECIFIED = 0;
+  // Standard UDP transport (RFC 2865).
+  TRANSPORT_TYPE_UDP = 1;
+  // TCP transport for RadSec without TLS (RFC 6614).
+  TRANSPORT_TYPE_TCP = 2;
+  // RadSec over TLS (RFC 6614).
+  TRANSPORT_TYPE_TLS = 3;
+  // Datagram Transport Layer Security (DTLS).
+  TRANSPORT_TYPE_DTLS = 4;
+}
+
+// TransportConfig specifies transport parameters and TLS certificates.
+message TransportConfig {
+  // Underlying network transport protocol.
+  TransportType type = 1;
+  // Server TLS certificate reference for RadSec/TLS/DTLS.
+  moonwitness.base.v1.CertificateRef tls_cert = 2;
+  // CA certificate reference for verifying connecting clients.
+  moonwitness.base.v1.CertificateRef ca_cert = 3;
+  // Whether client certificate validation is enforced.
+  bool require_client_cert = 4;
+  // Comma-separated list of allowed TLS cipher suites.
+  string cipher_suites = 5;
+  // Maximum Transmission Unit for DTLS transport.
+  uint32 mtu = 6;
+}
+
+// AuthMethodType represents supported RADIUS and EAP authentication mechanisms.
+enum AuthMethodType {
+  // Unspecified authentication method (default).
+  AUTH_METHOD_TYPE_UNSPECIFIED = 0;
+  // Password Authentication Protocol (RFC 1334).
+  AUTH_METHOD_TYPE_PAP = 1;
+  // Challenge Handshake Authentication Protocol (RFC 1994).
+  AUTH_METHOD_TYPE_CHAP = 2;
+  // Microsoft CHAP version 1 (RFC 2433).
+  AUTH_METHOD_TYPE_MSCHAP = 3;
+  // Microsoft CHAP version 2 (RFC 2759).
+  AUTH_METHOD_TYPE_MSCHAPV2 = 4;
+  // EAP Transport Layer Security (RFC 5216).
+  AUTH_METHOD_TYPE_EAP_TLS = 5;
+  // EAP Tunneled Transport Layer Security (RFC 5281).
+  AUTH_METHOD_TYPE_EAP_TTLS = 6;
+  // EAP Protected Extensible Authentication Protocol (PEAP).
+  AUTH_METHOD_TYPE_EAP_PEAP = 7;
+  // EAP Subscriber Identity Module (RFC 4186).
+  AUTH_METHOD_TYPE_EAP_SIM = 8;
+  // EAP Authentication and Key Agreement (RFC 4187).
+  AUTH_METHOD_TYPE_EAP_AKA = 9;
+  // EAP Authentication and Key Agreement Prime (RFC 5448).
+  AUTH_METHOD_TYPE_EAP_AKA_PRIME = 10;
+}
+
+// AuthMethod configures a single authentication mechanism.
+message AuthMethod {
+  // Authentication method type.
+  AuthMethodType type = 1;
+  // Descriptive name for the configured method.
+  string name = 2;
+  // Method-specific key-value parameters.
+  map<string, string> config = 3;
+  // Certificate reference for TLS-based EAP methods.
+  moonwitness.base.v1.CertificateRef cert_ref = 4;
+}
+
+// RADIUSClientRef references a Network Access Server (NAS) client.
+message RADIUSClientRef {
+  // Unique client identifier.
+  string client_id = 1;
+  // Human-readable client / NAS name.
+  string name = 2;
+  // IP address or CIDR range of the client.
+  string ip_address = 3;
+  // Secret reference for the shared secret between NAS and server.
+  moonwitness.base.v1.SecretRef shared_secret = 4;
+  // Optional NAS-Identifier attribute value expected from client.
+  string nas_identifier = 5;
+  // Default realm assigned to requests from this client.
+  string realm_name = 6;
+  // Whether this is a dynamic client per RFC 3576.
+  bool dynamic = 7;
+  // Vendor-specific attribute overrides or defaults.
+  map<string, string> attributes = 8;
+}
+
+// PolicyRef references an authorization or routing policy.
+message PolicyRef {
+  // Unique policy identifier.
+  string policy_id = 1;
+  // Descriptive policy name.
+  string name = 2;
+  // Execution priority (lower values evaluate earlier).
+  int32 priority = 3;
+}
+
+// AccountingMode defines how accounting records are processed.
+enum AccountingMode {
+  // Unspecified accounting mode (default).
+  ACCOUNTING_MODE_UNSPECIFIED = 0;
+  // Stream records in real time to message outbox or telemetry pipeline.
+  ACCOUNTING_MODE_STREAM = 1;
+  // Batch records periodically before flushing.
+  ACCOUNTING_MODE_BATCH = 2;
+  // Both stream in real time and maintain batch aggregations.
+  ACCOUNTING_MODE_BOTH = 3;
+}
+
+// AccountingConfig specifies RADIUS accounting ingestion settings.
+message AccountingConfig {
+  // Whether accounting ingestion is enabled.
+  bool enabled = 1;
+  // Dedicated accounting listen address if different from server default.
+  string listen_address = 2;
+  // Processing mode for incoming accounting packets.
+  AccountingMode mode = 3;
+  // Batch size for batched accounting ingestion.
+  uint32 batch_size = 4;
+  // Maximum duration before flushing an incomplete batch.
+  google.protobuf.Duration batch_timeout = 5;
+  // External billing or accounting targets to forward records to.
+  repeated string forward_targets = 6;
+  // Whether EAP-specific attributes are retained in accounting logs.
+  bool include_eap_attributes = 7;
+  // Whether credentials and sensitive attributes are redacted.
+  bool redact_pii = 8;
+}
+
+// HAConfig specifies high availability and inter-node session replication.
+message HAConfig {
+  // Whether high availability mode is enabled.
+  bool enabled = 1;
+  // Virtual IP address managed by VRRP or keepalived.
+  string virtual_ip = 2;
+  // Address of the secondary / peer RADIUS server.
+  string peer_address = 3;
+  // TCP port used for inter-node session synchronization.
+  uint32 sync_port = 4;
+  // Inactivity timeout before purging replicated sessions.
+  google.protobuf.Duration session_timeout = 5;
+  // Whether active session state is replicated to the peer.
+  bool replicate_sessions = 6;
+  // Secret reference for authenticating inter-node synchronization.
+  moonwitness.base.v1.SecretRef sync_secret = 7;
+}
+
+// ObservabilityConfig configures metrics, tracing, and access logging.
+message ObservabilityConfig {
+  // Whether Prometheus metrics collection is enabled.
+  bool enable_metrics = 1;
+  // Whether distributed OpenTelemetry tracing is enabled.
+  bool enable_tracing = 2;
+  // Whether structured access logging is enabled.
+  bool enable_access_log = 3;
+  // HTTP path for metrics endpoint (e.g., "/metrics").
+  string metrics_path = 4;
+  // Sampling rate per mille (0-1000) for distributed tracing.
+  uint32 sample_rate = 5;
+}
+
+// ============================================================
+// Realm & Policy Configuration
+// ============================================================
+
+// RealmSpec defines an authentication and authorization domain.
+message RealmSpec {
+  // Unique realm identifier.
+  string realm_id = 1;
+  // Domain name for the realm (e.g., "isp.example.com").
+  string name = 2;
+  // Human-readable display name.
+  string display_name = 3;
+  // Identity backend used for authentication.
+  AuthBackend backend = 4;
+  // Authorization rules evaluated in priority order.
+  repeated AuthorizationRule rules = 5;
+  // Rate limiting policy for authentication requests in this realm.
+  RateLimitConfig rate_limit = 6;
+  // Concurrent session and duration constraints.
+  SessionLimits session_limits = 7;
+  // Roaming and federation configuration.
+  RoamingConfig roaming = 8;
+}
+
+// AuthBackendType represents supported identity provider backends.
+enum AuthBackendType {
+  // Unspecified authentication backend (default).
+  AUTH_BACKEND_TYPE_UNSPECIFIED = 0;
+  // Lightweight Directory Access Protocol (LDAP).
+  AUTH_BACKEND_TYPE_LDAP = 1;
+  // Relational database (SQL).
+  AUTH_BACKEND_TYPE_SQL = 2;
+  // Moonwitness control plane REST API.
+  AUTH_BACKEND_TYPE_REST = 3;
+  // Local agent embedded credential store.
+  AUTH_BACKEND_TYPE_INTERNAL = 4;
+  // Upstream RADIUS proxy.
+  AUTH_BACKEND_TYPE_RADIUS_PROXY = 5;
+}
+
+// AuthBackend configures the user identity source.
+message AuthBackend {
+  // Type of authentication backend.
+  AuthBackendType type = 1;
+  // Reference to backend-specific credential or connection config.
+  string config_ref = 2;
+  // Arbitrary backend tuning parameters.
+  map<string, string> parameters = 3;
+}
+
+// AuthorizationRule evaluates attributes and injects response attributes.
+message AuthorizationRule {
+  // Unique rule identifier.
+  string rule_id = 1;
+  // Priority for rule evaluation order.
+  int32 priority = 2;
+  // Common Expression Language (CEL) condition expression.
+  string condition = 3;
+  // RADIUS attributes injected into the response upon match.
+  repeated RadiusAttribute reply_attributes = 4;
+  // User groups assigned to the session upon match.
+  repeated string group_names = 5;
+  // Whether rule processing stops immediately on this match.
+  bool stop_on_match = 6;
+}
+
+// RateLimitConfig configures request throttling.
+message RateLimitConfig {
+  // Maximum sustained requests allowed per second.
+  uint32 requests_per_second = 1;
+  // Maximum burst allowed above sustained rate.
+  uint32 burst = 2;
+  // RADIUS attribute name used as the rate limit key.
+  string key_attribute = 3;
+}
+
+// SessionLimits sets session concurrency and duration bounds.
+message SessionLimits {
+  // Maximum concurrent sessions per subscriber account.
+  uint32 max_sessions_per_user = 1;
+  // Maximum concurrent sessions per NAS device.
+  uint32 max_sessions_per_nas = 2;
+  // Maximum allowed session duration in seconds.
+  uint32 max_session_duration_sec = 3;
+  // Idle timeout in seconds before session termination.
+  uint32 idle_timeout_sec = 4;
+  // Whether concurrent session enforcement is enabled.
+  bool concurrent_session_control = 5;
+}
+
+// RoamingConfig configures inter-realm federation and proxy routing.
+message RoamingConfig {
+  // Whether roaming federation is enabled.
+  bool enabled = 1;
+  // Upstream realm names to proxy unknown user realms to.
+  repeated string upstream_realms = 2;
+  // Downstream realm names permitted to authenticate through this server.
+  repeated string downstream_realms = 3;
+  // Default proxy realm when domain cannot be mapped.
+  string proxy_realm = 4;
+}

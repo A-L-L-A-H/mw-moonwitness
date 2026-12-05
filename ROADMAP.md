@@ -208,7 +208,7 @@ Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Deta
 - [x] M12.03 Define base identity and revision contract. [Bukti](docs/roadmap/evidence/M12.03.md)
 - [x] M12.04 Define cloud service contract extension. [Bukti](docs/roadmap/evidence/M12.04.md)
 - [x] M12.05 Define RADIUS protocol enum contract. [Bukti](docs/roadmap/evidence/M12.05.md)
-- [ ] M12.06 Define RADIUS desired-state contract.
+- [x] M12.06 Define RADIUS desired-state contract. [Bukti](docs/roadmap/evidence/M12.06.md)
 - [ ] M12.07 Define RADIUS observed-state contract.
 - [ ] M12.08 Define RADIUS control service.
 - [ ] M12.09 Define CWMP envelope contract.
