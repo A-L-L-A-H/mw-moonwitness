@@ -1,0 +1,164 @@
+syntax = "proto3";
+package moonwitness.isp.radius.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/radius/v1;radiusv1";
+
+import "google/protobuf/timestamp.proto";
+
+// ============================================================
+// RADIUS Protocol Mapping (RFC 2865, 2866, 3579, 5176)
+// ============================================================
+
+// RadiusCode represents RADIUS packet codes per RFC 2865, 2866, 3579, 5176.
+enum RadiusCode {
+  // Unspecified code (default).
+  RADIUS_CODE_UNSPECIFIED = 0;
+  // Access-Request (1) - RFC 2865.
+  RADIUS_CODE_ACCESS_REQUEST = 1;
+  // Access-Accept (2) - RFC 2865.
+  RADIUS_CODE_ACCESS_ACCEPT = 2;
+  // Access-Reject (3) - RFC 2865.
+  RADIUS_CODE_ACCESS_REJECT = 3;
+  // Accounting-Request (4) - RFC 2866.
+  RADIUS_CODE_ACCOUNTING_REQUEST = 4;
+  // Accounting-Response (5) - RFC 2866.
+  RADIUS_CODE_ACCOUNTING_RESPONSE = 5;
+  // Access-Challenge (11) - RFC 2865.
+  RADIUS_CODE_ACCESS_CHALLENGE = 11;
+  // CoA-Request (43) - RFC 5176.
+  RADIUS_CODE_COA_REQUEST = 43;
+  // CoA-ACK (44) - RFC 5176.
+  RADIUS_CODE_COA_ACK = 44;
+  // CoA-NAK (45) - RFC 5176.
+  RADIUS_CODE_COA_NAK = 45;
+  // Disconnect-Request (40) - RFC 5176.
+  RADIUS_CODE_DISCONNECT_REQUEST = 40;
+  // Disconnect-ACK (41) - RFC 5176.
+  RADIUS_CODE_DISCONNECT_ACK = 41;
+  // Disconnect-NAK (42) - RFC 5176.
+  RADIUS_CODE_DISCONNECT_NAK = 42;
+}
+
+// RadiusAttributeType represents RADIUS attribute types per RFC 2865, 2866, 3579.
+enum RadiusAttributeType {
+  // Unspecified attribute type (default).
+  RADIUS_ATTRIBUTE_TYPE_UNSPECIFIED = 0;
+  // User-Name (1) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_USER_NAME = 1;
+  // User-Password (2) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_USER_PASSWORD = 2;
+  // CHAP-Password (3) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_CHAP_PASSWORD = 3;
+  // NAS-IP-Address (4) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_NAS_IP_ADDRESS = 4;
+  // NAS-Port (5) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_NAS_PORT = 5;
+  // Service-Type (6) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_SERVICE_TYPE = 6;
+  // Framed-Protocol (7) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_FRAMED_PROTOCOL = 7;
+  // Framed-IP-Address (8) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_ADDRESS = 8;
+  // Framed-IP-Netmask (9) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_NETMASK = 9;
+  // Filter-Id (11) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_FILTER_ID = 11;
+  // Calling-Station-Id (31) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_CALLING_STATION_ID = 31;
+  // Called-Station-Id (30) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_CALLED_STATION_ID = 30;
+  // NAS-Identifier (32) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_NAS_IDENTIFIER = 32;
+  // Proxy-State (33) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_PROXY_STATE = 33;
+  // Acct-Status-Type (40) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_STATUS_TYPE = 40;
+  // Acct-Delay-Time (41) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_DELAY_TIME = 41;
+  // Acct-Input-Octets (42) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_INPUT_OCTETS = 42;
+  // Acct-Output-Octets (43) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_OUTPUT_OCTETS = 43;
+  // Acct-Session-Id (44) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_SESSION_ID = 44;
+  // Acct-Authentic (45) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_AUTHENTIC = 45;
+  // Acct-Session-Time (46) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_SESSION_TIME = 46;
+  // Acct-Input-Packets (47) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_INPUT_PACKETS = 47;
+  // Acct-Output-Packets (48) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_OUTPUT_PACKETS = 48;
+  // Acct-Terminate-Cause (49) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_TERMINATE_CAUSE = 49;
+  // Acct-Multi-Session-Id (50) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_MULTI_SESSION_ID = 50;
+  // Acct-Link-Count (51) - RFC 2866.
+  RADIUS_ATTRIBUTE_TYPE_ACCT_LINK_COUNT = 51;
+  // CHAP-Challenge (60) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_CHAP_CHALLENGE = 60;
+  // NAS-Port-Type (61) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_NAS_PORT_TYPE = 61;
+  // Port-Limit (62) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_PORT_LIMIT = 62;
+  // Login-LAT-Port (63) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_LOGIN_LAT_PORT = 63;
+  // EAP-Message (79) - RFC 3579.
+  RADIUS_ATTRIBUTE_TYPE_EAP_MESSAGE = 79;
+  // Message-Authenticator (80) - RFC 3579.
+  RADIUS_ATTRIBUTE_TYPE_MESSAGE_AUTHENTICATOR = 80;
+  // Tunnel-Type (64) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_TYPE = 64;
+  // Tunnel-Medium-Type (65) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_MEDIUM_TYPE = 65;
+  // Tunnel-Client-Endpoint (66) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_CLIENT_ENDPOINT = 66;
+  // Tunnel-Server-Endpoint (67) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_SERVER_ENDPOINT = 67;
+  // Tunnel-Password (69) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_PASSWORD = 69;
+  // Tunnel-Private-Group-ID (81) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_PRIVATE_GROUP_ID = 81;
+  // Tunnel-Assignment-ID (82) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_ASSIGNMENT_ID = 82;
+  // Tunnel-Preference (83) - RFC 2868.
+  RADIUS_ATTRIBUTE_TYPE_TUNNEL_PREFERENCE = 83;
+  // Vendor-Specific (26) - RFC 2865.
+  RADIUS_ATTRIBUTE_TYPE_VENDOR_SPECIFIC = 26;
+}
+
+// RadiusAttribute represents a single RADIUS attribute with type, vendor info, and value.
+message RadiusAttribute {
+  // The attribute type (standard or vendor-specific).
+  RadiusAttributeType type = 1;
+  // Vendor ID (0 = standard IETF, else IANA enterprise number).
+  uint32 vendor_id = 2;
+  // Vendor-specific attribute sub-type.
+  uint32 vendor_type = 3;
+  // Raw attribute value as bytes.
+  bytes value = 4;
+  // Human-readable display value for logging/debugging.
+  string display_value = 5;
+}
+
+// RadiusPacket represents a complete RADIUS packet with code, identifier, attributes, and metadata.
+message RadiusPacket {
+  // RADIUS packet code (Access-Request, Access-Accept, etc.).
+  RadiusCode code = 1;
+  // RADIUS packet identifier (0-255).
+  uint32 identifier = 2;
+  // List of RADIUS attributes in the packet.
+  repeated RadiusAttribute attributes = 3;
+  // 16-byte request/response authenticator.
+  bytes authenticator = 4;
+  // Timestamp when the packet was received.
+  google.protobuf.Timestamp received_at = 5;
+  // Source IP address.
+  string src_ip = 6;
+  // Source UDP port.
+  uint32 src_port = 7;
+  // Destination IP address.
+  string dst_ip = 8;
+  // Destination UDP port.
+  uint32 dst_port = 9;
+}
