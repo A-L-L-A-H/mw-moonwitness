@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './global.css';
 import { SoundProvider } from '@moonwitness/ui/components/audio';
-import { createSkinInitScript } from '@moonwitness/ui/themes';
+import { createSkinInitScriptSsr } from '@moonwitness/ui/themes';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'http://localhost:5173';
 
@@ -39,7 +39,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: createSkinInitScript({ defaultMode: 'dark', storageKey: 'mw-board-theme' }) }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: createSkinInitScriptSsr({
+              serverState: { theme_mode: 'dark' },
+              storageKey: 'mw-board-theme',
+            }),
+          }}
+        />
       </head>
       <body>
         <SoundProvider>{children}</SoundProvider>

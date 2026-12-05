@@ -1,10 +1,45 @@
 import AxeBuilder from '@axe-core/playwright';
 import { readFile, readdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+// Resolve npm package asset directories. `createRequire.resolve` returns an exported
+// entrypoint inside the package, so walk up to the directory that owns the matching
+// package.json to get a stable package root regardless of Bun's .bun layout.
+const requireFromCatalog = createRequire(import.meta.url);
+
+function packageRootFrom(anchor: string, expectedName: string): string {
+  let directory = resolve(anchor, '..');
+  while (true) {
+    try {
+      const manifest = JSON.parse(
+        readFileSync(resolve(directory, 'package.json'), 'utf8')
+      );
+      if (manifest?.name === expectedName) return directory;
+    } catch {
+      // keep walking
+    }
+    const parent = resolve(directory, '..');
+    if (parent === directory) {
+      throw new Error(`Could not locate ${expectedName} package root from ${anchor}`);
+    }
+    directory = parent;
+  }
+}
+
+const assetsManifestPath = requireFromCatalog.resolve('@moonwitness/assets/manifest.json');
+const assetsRoot = packageRootFrom(assetsManifestPath, '@moonwitness/assets');
+const iconsDir = resolve(assetsRoot, 'icons');
+const soundsDir = resolve(assetsRoot, 'sounds');
+
+const uiIndexPath = requireFromCatalog.resolve('@moonwitness/ui');
+const uiRoot = packageRootFrom(uiIndexPath, '@moonwitness/ui');
+const wrapperDir = resolve(uiRoot, 'dist/icons');
 
 test('static catalog loads under the repository Pages subpath with its shared UI assets', async ({
   page,
@@ -253,8 +288,8 @@ test('shared animated effects pause offscreen and resume when visible', async ({
 test('canonical icon SVGs match generated React wrappers in a browser contact sheet', async ({
   page,
 }, testInfo) => {
-  const iconDirectory = resolve(process.cwd(), '../../packages/assets/icons');
-  const wrapperDirectory = resolve(process.cwd(), '../../packages/ui/dist/icons');
+  const iconDirectory = iconsDir;
+  const wrapperDirectory = wrapperDir;
   const iconFiles = (await readdir(iconDirectory)).filter((file) => file.endsWith('.svg')).sort();
   const cards = await Promise.all(
     iconFiles.map(async (file) => {
@@ -454,7 +489,7 @@ test('sound toggle persists preference and cues load only after explicit enabled
   await page.route('**/sounds/ui-success.wav', async (route) => {
     cueRequests += 1;
     await route.fulfill({
-      path: resolve(process.cwd(), '../../packages/assets/sounds/ui-success.wav'),
+      path: resolve(soundsDir, 'ui-success.wav'),
       contentType: 'audio/wav',
     });
   });

@@ -8,7 +8,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // through the Board's dependency tree instead of the removed workspace copy.
 const requireFromBoard = createRequire(path.join(root, 'apps/board/package.json'));
 const assetsManifestPath = requireFromBoard.resolve('@moonwitness/assets/manifest.json');
-const source = path.resolve(path.dirname(assetsManifestPath), '..');
+// Bun's linked store keeps the package root at the manifest's directory; walking up one
+// level would land on the `@moonwitness` scope folder, which has no asset trees.
+const source = path.dirname(assetsManifestPath);
 const target = path.join(root, 'apps/board/public');
 for (const directory of ['brand', 'illustrations', 'sounds']) {
   await mkdir(path.join(target, directory), { recursive: true });

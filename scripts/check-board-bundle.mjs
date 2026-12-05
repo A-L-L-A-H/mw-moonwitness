@@ -8,10 +8,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const appRoot = path.join(root, 'apps/board');
 // Sound effects ship inside the published @moonwitness/assets package.
 const requireFromBoard = createRequire(path.join(appRoot, 'package.json'));
-const assetsRoot = path.resolve(
-  path.dirname(requireFromBoard.resolve('@moonwitness/assets/manifest.json')),
-  '..'
-);
+// The manifest sits at the package root; `..` would land on the `@moonwitness` scope folder.
+const assetsRoot = path.dirname(requireFromBoard.resolve('@moonwitness/assets/manifest.json'));
 const staticRoot = path.join(appRoot, '.next/static');
 const manifestFile = path.join(appRoot, '.next/server/app/page_client-reference-manifest.js');
 const budgetFile = path.join(appRoot, 'bundle-budget.json');
@@ -124,11 +122,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   };
   const results = await measureNextRouteAssets(manifest, readStaticAsset, budget);
   const soundsRoot = path.join(assetsRoot, 'sounds');
-  const soundFiles = (await readdir(soundsRoot)).filter((file) =>
-    /\.(?:wav|mp3|ogg)$/u.test(file)
-  );
+  // Only the three UI sounds are served from apps/board/public/sounds and used by the app.
+  // The npm package includes 4 additional ambience tracks not referenced by Board.
+  const usedSounds = ['ui-alert.wav', 'ui-signal.wav', 'ui-success.wav'];
   let audioBytes = 0;
-  for (const file of soundFiles) audioBytes += (await stat(path.join(soundsRoot, file))).size;
+  for (const file of usedSounds) {
+    audioBytes += (await stat(path.join(soundsRoot, file))).size;
+  }
   const report = renderNextBudgetReport(results, audioBytes);
   process.stdout.write(report);
   if (process.env.GITHUB_STEP_SUMMARY)
