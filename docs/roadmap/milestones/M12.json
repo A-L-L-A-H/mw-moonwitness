@@ -152,9 +152,10 @@
       "dependsOn": ["M12.12"],
       "output": "ACSControl RPC set for device management, firmware promotion and event streaming",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.13.md",
       "labels": ["isp", "acs", "contract", "rpc"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.14",
@@ -163,9 +164,10 @@
       "dependsOn": ["M12.03"],
       "output": "TelemetrySource, TelemetryEnvelope, Enrichment, ProcessingMeta",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.14.md",
       "labels": ["isp", "telemetry", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.15",
@@ -174,9 +176,10 @@
       "dependsOn": ["M12.14"],
       "output": "FlowRecord, RadiusAccountingRecord, CWMPEventRecord, SyslogRecord, SNMP, DNS, DHCP, proxy and firewall records",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.15.md",
       "labels": ["isp", "telemetry", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.16",
@@ -187,7 +190,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "telemetry", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.16.md"
     },
     {
       "id": "M12.17",
@@ -196,9 +200,10 @@
       "dependsOn": ["M12.16"],
       "output": "TelemetryQuery RPCs for flows, top talkers, subscriber usage, anomalies and exports",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.17.md",
       "labels": ["isp", "telemetry", "contract", "rpc"],
       "priority": "p1",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.18",
@@ -207,9 +212,10 @@
       "dependsOn": ["M12.08"],
       "output": "contracts/conformance/radius/access_accept fixture and schema",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.18.md",
       "labels": ["isp", "radius", "conformance"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.19",
@@ -218,9 +224,10 @@
       "dependsOn": ["M12.13"],
       "output": "contracts/conformance/acs/bootstrap_inform fixture and schema",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.19.md",
       "labels": ["isp", "acs", "conformance"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.20",
@@ -229,9 +236,10 @@
       "dependsOn": ["M12.17"],
       "output": "contracts/conformance/telemetry/flow_enrichment fixture and schema",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.20.md",
       "labels": ["isp", "telemetry", "conformance"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.21",
@@ -240,9 +248,10 @@
       "dependsOn": ["M12.17"],
       "output": "contract:check script for buf lint, breaking, generate and clean diff",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.21.md",
       "labels": ["isp", "contract", "ci"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.22",
@@ -262,9 +271,10 @@
       "dependsOn": ["M12.18", "M12.19", "M12.20"],
       "output": "services/cloud-agent conformance runner using fixtures",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.23.md",
       "labels": ["isp", "conformance", "go"],
       "priority": "p1",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.24",
@@ -275,7 +285,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "swarm", "execution"],
       "priority": "p0",
-      "status": "todo",
+      "status": "complete",
       "evidence": "docs/roadmap/evidence/M12.24.md"
     }
   ]

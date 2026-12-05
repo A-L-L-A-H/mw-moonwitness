@@ -215,18 +215,18 @@ Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Deta
 - [x] M12.10 Define CWMP inform and parameter messages.
 - [x] M12.11 Define ACS desired-state contract.
 - [x] M12.12 Define ACS observed-state contract.
-- [ ] M12.13 Define ACS control service.
-- [ ] M12.14 Define telemetry envelope contract.
-- [ ] M12.15 Define flow and protocol telemetry payloads.
-- [ ] M12.16 Define telemetry collector desired-state contract.
-- [ ] M12.17 Define telemetry query service.
-- [ ] M12.18 Create RADIUS conformance fixture schema and happy path.
-- [ ] M12.19 Create ACS conformance fixture schema and bootstrap inform.
-- [ ] M12.20 Create telemetry conformance fixture schema and enrichment.
-- [ ] M12.21 Add contract generation CI validation.
+- [x] M12.13 Define ACS control service. [Bukti](docs/roadmap/evidence/M12.13.md)
+- [x] M12.14 Define telemetry envelope contract. [Bukti](docs/roadmap/evidence/M12.14.md)
+- [x] M12.15 Define flow and protocol telemetry payloads. [Bukti](docs/roadmap/evidence/M12.15.md)
+- [x] M12.16 Define telemetry collector desired-state contract.
+- [x] M12.17 Define telemetry query service. [Bukti](docs/roadmap/evidence/M12.17.md)
+- [x] M12.18 Create RADIUS conformance fixture schema and happy path.
+- [x] M12.19 Create ACS conformance fixture schema and bootstrap inform. [Bukti](docs/roadmap/evidence/M12.19.md)
+- [x] M12.20 Create telemetry conformance fixture schema and enrichment. [Bukti](docs/roadmap/evidence/M12.20.md)
+- [x] M12.21 Add contract generation CI validation. [Bukti](docs/roadmap/evidence/M12.21.md)
 - [ ] M12.22 Add TS conformance runner.
-- [ ] M12.23 Add Go conformance runner skeleton.
-- [ ] M12.24 Create universal swarm execution packet.
+- [x] M12.23 Add Go conformance runner skeleton. [Bukti](docs/roadmap/evidence/M12.23.md)
+- [x] M12.24 Create universal swarm execution packet. [Bukti](docs/roadmap/evidence/M12.24.md)
 
 ## K — Local AI Knowledge Rebuild (K0–K9)
 
