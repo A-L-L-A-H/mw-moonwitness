@@ -169,6 +169,8 @@
     "protobufjs"
   ],
   "overrides": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "cross-spawn": "7.1.0",
     "fast-jwt": "6.3.4",
     "ip-address": "^10.7.4",
