@@ -106,7 +106,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.09.md"
     },
     {
       "id": "M12.10",
@@ -117,7 +118,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.10.md"
     },
     {
       "id": "M12.11",
@@ -128,7 +130,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.11.md"
     },
     {
       "id": "M12.12",
@@ -139,7 +142,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.12.md"
     },
     {
       "id": "M12.13",

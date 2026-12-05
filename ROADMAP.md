@@ -211,10 +211,10 @@ Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Deta
 - [x] M12.06 Define RADIUS desired-state contract. [Bukti](docs/roadmap/evidence/M12.06.md)
 - [x] M12.07 Define RADIUS observed-state contract. [Bukti](docs/roadmap/evidence/M12.07.md)
 - [x] M12.08 Define RADIUS control service. [Bukti](docs/roadmap/evidence/M12.08.md)
-- [ ] M12.09 Define CWMP envelope contract.
-- [ ] M12.10 Define CWMP inform and parameter messages.
-- [ ] M12.11 Define ACS desired-state contract.
-- [ ] M12.12 Define ACS observed-state contract.
+- [x] M12.09 Define CWMP envelope contract.
+- [x] M12.10 Define CWMP inform and parameter messages.
+- [x] M12.11 Define ACS desired-state contract.
+- [x] M12.12 Define ACS observed-state contract.
 - [ ] M12.13 Define ACS control service.
 - [ ] M12.14 Define telemetry envelope contract.
 - [ ] M12.15 Define flow and protocol telemetry payloads.
@@ -259,7 +259,7 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [x] K3-003 Alias/identity reconciliation with human decision. [Bukti](docs/roadmap/evidence/K3-003.md)
 - [x] K3-004 Typed reviewed relation graph projection. [Bukti](docs/roadmap/evidence/K3-004.md)
 - [x] K3-005 Research review & immutable decision event flow. [Bukti](docs/roadmap/evidence/K3-005.md)
-- [ ] K3-006 Cross-domain explanation & alternative hypothesis API. [Bukti](docs/roadmap/evidence/K3-006.md)
+- [x] K3-006 Cross-domain explanation & alternative hypothesis API. [Bukti](docs/roadmap/evidence/K3-006.md)
 - [ ] K3-007 Evidence-aware duplicate scoring candidates (scorer & API lokal ada; tenant isolation shared-release & old-ID map terbuka). [Bukti](docs/roadmap/evidence/K3-007.md)
 - [x] K4-001 Text segmentation & lexical metadata with offsets. [Bukti](docs/roadmap/evidence/K4-001.md)
 - [x] K4-002 Polarity/speaker/quotation semantic annotation. [Bukti](docs/roadmap/evidence/K4-002.md)
