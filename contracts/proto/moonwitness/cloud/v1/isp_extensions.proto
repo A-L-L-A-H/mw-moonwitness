@@ -1,0 +1,54 @@
+syntax = "proto3";
+package moonwitness.cloud.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/cloud/v1;cloudv1";
+
+import "google/protobuf/descriptor.proto";
+
+extend google.protobuf.FieldOptions {
+  // Custom option to mark fields as deprecated without using standard protobuf option
+  optional bool deprecated = 51234;
+}
+
+// ISP service extensions for ServiceSpec and ObservedState.
+// These are additive extensions that don't renumber existing fields.
+// The actual ISP service types will be defined in later tasks (M12.05-M12.17).
+// Field numbers 100-102 are reserved for ISP service extensions.
+
+// ServiceSpec defines the desired state of a cloud service.
+// Extended with ISP service placeholders at field numbers 100-102.
+message ServiceSpec {
+  // ISP service extensions (oneof)
+  // Reserved for future RADIUS, ACS, and Telemetry service specs
+  // oneof isp_service {
+  //   moonwitness.isp.radius.v1.RADIUSServerSpec radius_server = 100;
+  //   moonwitness.isp.acs.v1.ACSServerSpec acs_server = 101;
+  //   moonwitness.isp.telemetry.v1.CollectorSpec telemetry_collector = 102;
+  // }
+  // Placeholder to reserve field numbers without requiring imports
+  // Reserved for RADIUS server spec
+  string isp_service_reserved_100 = 100 [(deprecated) = true];
+  // Reserved for ACS server spec
+  string isp_service_reserved_101 = 101 [(deprecated) = true];
+  // Reserved for Telemetry collector spec
+  string isp_service_reserved_102 = 102 [(deprecated) = true];
+}
+
+// ObservedState defines the observed state of a cloud service.
+// Extended with ISP service status placeholders at field numbers 100-102.
+message ObservedState {
+  // ISP service status extensions (oneof)
+  // Reserved for future RADIUS, ACS, and Telemetry service statuses
+  // oneof isp_status {
+  //   moonwitness.isp.radius.v1.RADIUSServerStatus radius_status = 100;
+  //   moonwitness.isp.acs.v1.ACSServerStatus acs_status = 101;
+  //   moonwitness.isp.telemetry.v1.CollectorStatus telemetry_status = 102;
+  // }
+  // Placeholder to reserve field numbers without requiring imports
+  // Reserved for RADIUS server status
+  string isp_status_reserved_100 = 100 [(deprecated) = true];
+  // Reserved for ACS server status
+  string isp_status_reserved_101 = 101 [(deprecated) = true];
+  // Reserved for Telemetry collector status
+  string isp_status_reserved_102 = 102 [(deprecated) = true];
+}
