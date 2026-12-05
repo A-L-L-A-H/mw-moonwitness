@@ -20,7 +20,8 @@ bun run docs:build
 bun --filter @moonwitness/docs preview
 ```
 
-Buka base path lokal yang ditampilkan oleh Vite, biasanya `http://localhost:4173/moonwitness-xiv/`.
+Buka base path lokal yang ditampilkan oleh Vite, biasanya `http://localhost:5175/moonwitness-xiv/`
+(dev dan preview sama-sama di 5175, `strictPort` aktif sehingga tidak pernah geser port).
 Untuk development mode jalankan `bun --filter @moonwitness/docs dev`; bundle panduan harus dibuat
 dengan `bun run docs:build` terlebih dahulu.
 
@@ -31,7 +32,7 @@ dibuat oleh `bun run docs:build`. Tekan `/` untuk fokus ke search, lalu gunakan 
 keyboard-accessible. Menu sidebar dapat dibuka pada viewport sempit. Konten menggunakan parser
 Markdown aman dengan tabel/task-list GitHub; raw HTML tidak dieksekusi.
 
-Build menggunakan base path `/moonwitness-xiv/`. File `404.html` adalah fallback client router untuk
+Build menggunakan base path `/moonwitness-xiv/` (dapat disesuaikan via `MW_DOCS_BASE_PATH`). File `404.html` adalah fallback client router untuk
 reload deep link GitHub Pages. `bun run test:docs-portal` memeriksa nested reload, search, keyboard,
 sidebar responsif, 404 dan tidak adanya overflow horizontal pada layar kecil.
 

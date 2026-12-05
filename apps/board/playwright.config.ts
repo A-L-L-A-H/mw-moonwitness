@@ -6,7 +6,7 @@ import { E2E_JWT_SECRET, E2E_SUPERADMIN_PASSWORD } from './e2e/constants.js';
 
 const repositoryRoot = resolve(import.meta.dirname, '../..');
 const apiPort = env.MW_E2E_API_PORT ?? '3010';
-const boardPort = env.MW_E2E_BOARD_PORT ?? '5174';
+const boardPort = env.MW_E2E_BOARD_PORT ?? '5173';
 const outboxPort = env.MW_E2E_OUTBOX_PORT ?? '3011';
 const clamavPort = env.MW_E2E_CLAMAV_PORT ?? '3312';
 const clamavHealthPort = env.MW_E2E_CLAMAV_HEALTH_PORT ?? '3313';
