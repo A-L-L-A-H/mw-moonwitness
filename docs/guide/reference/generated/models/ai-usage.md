@@ -1,10 +1,10 @@
 # Addon `ai-usage`
 
-Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab66d28`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `6dd8917944b10dbd24b1d56b0b191ca507a2301e485b34c3992e249c5465960d`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 
-Version: `0.1.0`; dependencies: `ai-gateway`, `base`.
+Version: `0.3.0`; dependencies: `ai-gateway`, `base`.
 
 Models: 1; declared views: 0; menu entries: 0; seed rows: 0.
 
@@ -22,6 +22,7 @@ Models: 1; declared views: 0; menu entries: 0; seed rows: 0.
 | `ai.usage_event` | `ai_usage_events` | `provider_slug`     | string    | Yes      | No       | No         | —              |
 | `ai.usage_event` | `ai_usage_events` | `request_digest`    | string    | No       | Yes      | No         | —              |
 | `ai.usage_event` | `ai_usage_events` | `request_id`        | string    | No       | Yes      | No         | —              |
+| `ai.usage_event` | `ai_usage_events` | `usage_missing`     | boolean   | No       | Yes      | [redacted] | —              |
 
 ## Menus and seed coverage
 

@@ -1,14 +1,14 @@
 # Generated model and addon reference
 
-Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab66d28`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `6dd8917944b10dbd24b1d56b0b191ca507a2301e485b34c3992e249c5465960d`. Seed values and field defaults are intentionally omitted.
 
 Each addon has a dedicated page. The table below is generated from the same manifest catalog and stays in addon-name order.
 
 | Addon             | Version | Models | Views | Menus | Seed rows | Page                            |
 | ----------------- | ------- | -----: | ----: | ----: | --------: | ------------------------------- |
-| `ai-gateway`      | 0.1.0   |      5 |     0 |     0 |         0 | [Details](./ai-gateway.md)      |
+| `ai-gateway`      | 0.2.0   |      7 |     0 |     0 |         0 | [Details](./ai-gateway.md)      |
 | `ai-routing`      | 0.1.0   |      1 |     1 |     1 |         2 | [Details](./ai-routing.md)      |
-| `ai-usage`        | 0.1.0   |      1 |     0 |     0 |         0 | [Details](./ai-usage.md)        |
+| `ai-usage`        | 0.3.0   |      1 |     0 |     0 |         0 | [Details](./ai-usage.md)        |
 | `auth`            | 1.0.0   |      1 |     0 |     0 |         0 | [Details](./auth.md)            |
 | `base`            | 1.0.0   |     22 |    22 |    22 |       736 | [Details](./base.md)            |
 | `jobs`            | 1.0.0   |      4 |     0 |     0 |         1 | [Details](./jobs.md)            |

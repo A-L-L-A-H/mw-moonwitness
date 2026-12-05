@@ -77,6 +77,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/cloud-contract",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/cloud-contract",
+      "scripts": ["build", "conformance", "test", "test:watch", "typecheck"]
+    },
+    {
       "name": "@moonwitness/corpus",
       "version": "1.0.0-rc.1",
       "directory": "packages/corpus",
@@ -120,19 +126,19 @@
     },
     {
       "name": "@moonwitness/orm-ai-gateway",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "directory": "packages/orm-ai-gateway",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-routing",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "directory": "packages/orm-ai-routing",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-usage",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "directory": "packages/orm-ai-usage",
       "scripts": ["build", "test"]
     },
@@ -266,6 +272,13 @@
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
+    "@moonwitness/cloud-contract": {
+      "build": "tsc -p tsconfig.json",
+      "conformance": "bun run src/index.ts",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "typecheck": "tsc --noEmit -p tsconfig.json"
+    },
     "@moonwitness/corpus": {
       "build": "tsc -p tsconfig.json",
       "test": "vitest run",
@@ -376,6 +389,7 @@
       "board:visual:update": "bun run test:e2e --grep 'responsive screen audit|responsive protected screens' --update-snapshots",
       "build": "bun --filter @moonwitness/client build && bun scripts/ci/build-workspace.mjs",
       "ci:affected": "bun scripts/select-affected.mjs",
+      "contract:check": "bun scripts/contracts/check-contract-generation.mjs",
       "db:test:prepare": "bun scripts/prepare-postgres-test-db.mjs",
       "dependency:candidate": "bun scripts/dependency-candidate.mjs",
       "dependency:plan": "bun scripts/dependency-update-plan.mjs",
@@ -628,6 +642,12 @@
       "valueType": "integer"
     },
     {
+      "name": "CLAMAV_PORT",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
+    },
+    {
       "name": "DATABASE_URL",
       "configuredInExample": true,
       "secret": true,
@@ -653,6 +673,12 @@
     },
     {
       "name": "DB_STATEMENT_TIMEOUT_MS",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
+    },
+    {
+      "name": "DOCS_PORT",
       "configuredInExample": true,
       "secret": false,
       "valueType": "integer"
@@ -754,6 +780,12 @@
       "valueType": "string"
     },
     {
+      "name": "OMNIROUTE_PORT",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
+    },
+    {
       "name": "OUTBOX_HANDLERS_MODULE",
       "configuredInExample": true,
       "secret": false,
@@ -768,6 +800,12 @@
     {
       "name": "PORT",
       "configuredInExample": false,
+      "secret": false,
+      "valueType": "integer"
+    },
+    {
+      "name": "POSTGRES_PORT",
+      "configuredInExample": true,
       "secret": false,
       "valueType": "integer"
     },
@@ -800,6 +838,18 @@
       "configuredInExample": true,
       "secret": true,
       "valueType": "secret"
+    },
+    {
+      "name": "UI_CATALOG_PORT",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
+    },
+    {
+      "name": "WEB_AVATAR_PORT",
+      "configuredInExample": true,
+      "secret": false,
+      "valueType": "integer"
     },
     {
       "name": "WHATSAPP_CLAMAV_URL",
@@ -865,7 +915,7 @@
   "addons": [
     {
       "name": "ai-gateway",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "depends": ["base"],
       "models": [
         {
@@ -985,6 +1035,55 @@
             }
           ],
           "uniqueConstraints": [["hash"]]
+        },
+        {
+          "name": "ai.concurrency_slot",
+          "table": "ai_concurrency_slots",
+          "fields": [
+            {
+              "name": "acquired_at",
+              "kind": "string",
+              "column": "acquired_at",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "key",
+              "kind": "belongsTo",
+              "column": "key_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "ai.api_key"
+            },
+            {
+              "name": "slot_id",
+              "kind": "string",
+              "column": "slot_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": [["key", "slot_id"]]
         },
         {
           "name": "ai.gateway_setting",
@@ -1178,6 +1277,56 @@
             }
           ],
           "uniqueConstraints": [["company", "period_start"]]
+        },
+        {
+          "name": "ai.rate_limit_window",
+          "table": "ai_rate_limit_windows",
+          "fields": [
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "key",
+              "kind": "belongsTo",
+              "column": "key_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "ai.api_key"
+            },
+            {
+              "name": "request_count",
+              "kind": "integer",
+              "column": "request_count",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "window_start",
+              "kind": "string",
+              "column": "window_start",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": [["key", "window_start"]]
         },
         {
           "name": "ai.request_log",
@@ -1493,7 +1642,7 @@
     },
     {
       "name": "ai-usage",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "depends": ["ai-gateway", "base"],
       "models": [
         {
@@ -1632,9 +1781,20 @@
               "unique": false,
               "optional": true,
               "hasDefault": false
+            },
+            {
+              "name": "usage_missing",
+              "kind": "boolean",
+              "column": "usage_missing",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
             }
           ],
-          "uniqueConstraints": []
+          "uniqueConstraints": [["company", "request_id"]]
         }
       ],
       "menus": [],
@@ -9138,6 +9298,22 @@
     },
     {
       "method": "GET",
+      "path": "/api/ai/gateway/dashboard/by-day"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/dashboard/by-key"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/dashboard/by-model"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/dashboard/summary"
+    },
+    {
+      "method": "GET",
       "path": "/api/ai/gateway/keys"
     },
     {
@@ -9147,6 +9323,30 @@
     {
       "method": "DELETE",
       "path": "/api/ai/gateway/keys/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/pricing"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/gateway/pricing"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/ai/gateway/pricing/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/gateway/quota/setLimit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/gateway/settings"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/ai/gateway/settings"
     },
     {
       "method": "GET",
@@ -9191,6 +9391,58 @@
     {
       "method": "GET",
       "path": "/api/corpus/sources/:sourceId"
+    },
+    {
+      "method": "GET",
+      "path": "/api/isp/agents"
+    },
+    {
+      "method": "POST",
+      "path": "/api/isp/agents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/isp/agents/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/isp/agents/:id"
+    },
+    {
+      "method": "GET",
+      "path": "/api/isp/agents/:id/commands/:commandId"
+    },
+    {
+      "method": "POST",
+      "path": "/api/isp/agents/:id/drain"
+    },
+    {
+      "method": "POST",
+      "path": "/api/isp/agents/:id/heartbeat"
+    },
+    {
+      "method": "GET",
+      "path": "/api/isp/services"
+    },
+    {
+      "method": "POST",
+      "path": "/api/isp/services"
+    },
+    {
+      "method": "GET",
+      "path": "/api/isp/services/:id"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/isp/services/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/isp/services/:id/error"
+    },
+    {
+      "method": "POST",
+      "path": "/api/isp/services/:id/observed"
     },
     {
       "method": "GET",
@@ -9545,5 +9797,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab66d28"
+  "generatedFromSha256": "6dd8917944b10dbd24b1d56b0b191ca507a2301e485b34c3992e249c5465960d"
 }

@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab66d28`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `6dd8917944b10dbd24b1d56b0b191ca507a2301e485b34c3992e249c5465960d`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -14,6 +14,7 @@ Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab
 | `@moonwitness/assets`           | Package | 1.0.0-rc.1 | `artwork:prepare`, `brand:prepare`, `fonts:prepare`                                                                                                                                                                                                                                                                                            |
 | `@moonwitness/auth`             | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/client`           | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/cloud-contract`   | Package | 1.0.0-rc.1 | `build`, `conformance`, `test`, `test:watch`, `typecheck`                                                                                                                                                                                                                                                                                      |
 | `@moonwitness/corpus`           | Package | 1.0.0-rc.1 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
 | `@moonwitness/eslint-config`    | Package | 1.0.0-rc.1 | —                                                                                                                                                                                                                                                                                                                                              |
 | `@moonwitness/jobs`             | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
@@ -21,9 +22,9 @@ Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab
 | `@moonwitness/local-ai`         | Package | 1.0.0-rc.1 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
 | `@moonwitness/logger`           | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm`              | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
-| `@moonwitness/orm-ai-gateway`   | Package | 0.1.0      | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
-| `@moonwitness/orm-ai-routing`   | Package | 0.1.0      | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
-| `@moonwitness/orm-ai-usage`     | Package | 0.1.0      | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-ai-gateway`   | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-ai-routing`   | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-ai-usage`     | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-base`         | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-integration`  | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-knowledge`    | Package | 1.0.0-rc.1 | `build`, `test`, `test:postgres`                                                                                                                                                                                                                                                                                                               |
@@ -62,11 +63,13 @@ Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab
 | `AUTH_LOGIN_RATE_MAX`               | integer        | Yes                       | No                       |
 | `BOARD_HOST`                        | string         | Yes                       | No                       |
 | `BOARD_PORT`                        | integer        | Yes                       | No                       |
+| `CLAMAV_PORT`                       | integer        | Yes                       | No                       |
 | `DATABASE_URL`                      | url            | Yes                       | Yes                      |
 | `DB_ACQUIRE_TIMEOUT_MS`             | integer        | Yes                       | No                       |
 | `DB_POOL_MAX`                       | integer        | Yes                       | No                       |
 | `DB_POOL_MIN`                       | integer        | Yes                       | No                       |
 | `DB_STATEMENT_TIMEOUT_MS`           | integer        | Yes                       | No                       |
+| `DOCS_PORT`                         | integer        | Yes                       | No                       |
 | `HOST`                              | string         | No                        | No                       |
 | `JOB_HANDLERS_MODULE`               | string         | Yes                       | No                       |
 | `JOBS_SCHEDULER_HEALTH_PORT`        | integer        | Yes                       | No                       |
@@ -83,14 +86,18 @@ Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab
 | `MOONWITNESS_CORPUS_ROOT`           | string         | No                        | No                       |
 | `MW_AI_PROVIDERS_FILE`              | string         | No                        | No                       |
 | `NODE_ENV`                          | string         | Yes                       | No                       |
+| `OMNIROUTE_PORT`                    | integer        | Yes                       | No                       |
 | `OUTBOX_HANDLERS_MODULE`            | string         | Yes                       | No                       |
 | `OUTBOX_WORKER_HEALTH_PORT`         | integer        | Yes                       | No                       |
 | `PORT`                              | integer        | No                        | No                       |
+| `POSTGRES_PORT`                     | integer        | Yes                       | No                       |
 | `POSTGRES_TEST_URL`                 | url            | Yes                       | No                       |
 | `PRINT_ROUTES`                      | boolean        | Yes                       | No                       |
 | `REFRESH_TOKEN_TTL_SECONDS`         | secret         | Yes                       | Yes                      |
 | `RESTORE_DRILL_SCHEMA`              | string         | No                        | No                       |
 | `SUPERADMIN_PASSWORD`               | secret         | Yes                       | Yes                      |
+| `UI_CATALOG_PORT`                   | integer        | Yes                       | No                       |
+| `WEB_AVATAR_PORT`                   | integer        | Yes                       | No                       |
 | `WHATSAPP_CLAMAV_URL`               | string         | Yes                       | No                       |
 | `WHATSAPP_FFMPEG_PATH`              | string         | Yes                       | No                       |
 | `WHATSAPP_GATEWAY_EXPECTED_VERSION` | string         | Yes                       | No                       |
@@ -132,6 +139,7 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run board:visual:update`
 - `bun run build`
 - `bun run ci:affected`
+- `bun run contract:check`
 - `bun run db:test:prepare`
 - `bun run dependency:candidate`
 - `bun run dependency:plan`

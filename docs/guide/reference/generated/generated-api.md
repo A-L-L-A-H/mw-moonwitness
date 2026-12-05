@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `969bb8db8e222768ee3765a89d1ea47b8897a445eb3ed2dbb71989511ab66d28`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `6dd8917944b10dbd24b1d56b0b191ca507a2301e485b34c3992e249c5465960d`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -27,9 +27,19 @@ Extracted from literal Fastify route declarations. Source fingerprint: `969bb8db
 | GET    | `/api/:model/group-count`                                |
 | GET    | `/api/:model/views`                                      |
 | GET    | `/api/ai/gateway/costs`                                  |
+| GET    | `/api/ai/gateway/dashboard/by-day`                       |
+| GET    | `/api/ai/gateway/dashboard/by-key`                       |
+| GET    | `/api/ai/gateway/dashboard/by-model`                     |
+| GET    | `/api/ai/gateway/dashboard/summary`                      |
 | GET    | `/api/ai/gateway/keys`                                   |
 | POST   | `/api/ai/gateway/keys`                                   |
 | DELETE | `/api/ai/gateway/keys/:id`                               |
+| GET    | `/api/ai/gateway/pricing`                                |
+| POST   | `/api/ai/gateway/pricing`                                |
+| PATCH  | `/api/ai/gateway/pricing/:id`                            |
+| POST   | `/api/ai/gateway/quota/setLimit`                         |
+| GET    | `/api/ai/gateway/settings`                               |
+| PATCH  | `/api/ai/gateway/settings`                               |
 | GET    | `/api/ai/gateway/usage/export.csv`                       |
 | GET    | `/api/ai/providers`                                      |
 | POST   | `/api/ai/providers`                                      |
@@ -41,6 +51,19 @@ Extracted from literal Fastify route declarations. Source fingerprint: `969bb8db
 | POST   | `/api/base.attachment/upload`                            |
 | GET    | `/api/corpus/passages/:editionId/:locator`               |
 | GET    | `/api/corpus/sources/:sourceId`                          |
+| GET    | `/api/isp/agents`                                        |
+| POST   | `/api/isp/agents`                                        |
+| GET    | `/api/isp/agents/:id`                                    |
+| PATCH  | `/api/isp/agents/:id`                                    |
+| GET    | `/api/isp/agents/:id/commands/:commandId`                |
+| POST   | `/api/isp/agents/:id/drain`                              |
+| POST   | `/api/isp/agents/:id/heartbeat`                          |
+| GET    | `/api/isp/services`                                      |
+| POST   | `/api/isp/services`                                      |
+| GET    | `/api/isp/services/:id`                                  |
+| PATCH  | `/api/isp/services/:id`                                  |
+| POST   | `/api/isp/services/:id/error`                            |
+| POST   | `/api/isp/services/:id/observed`                         |
 | GET    | `/api/models`                                            |
 | POST   | `/api/research/actor-identities`                         |
 | GET    | `/api/research/concept-profiles/:profileId`              |
