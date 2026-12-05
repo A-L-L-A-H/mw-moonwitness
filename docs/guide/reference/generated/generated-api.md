@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `6dd8917944b10dbd24b1d56b0b191ca507a2301e485b34c3992e249c5465960d`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `0f40e84e960dc8b702f85f6127b4780b25ad3e3bb600aaef6c2078bd0cf35d67`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -51,19 +51,6 @@ Extracted from literal Fastify route declarations. Source fingerprint: `6dd89179
 | POST   | `/api/base.attachment/upload`                            |
 | GET    | `/api/corpus/passages/:editionId/:locator`               |
 | GET    | `/api/corpus/sources/:sourceId`                          |
-| GET    | `/api/isp/agents`                                        |
-| POST   | `/api/isp/agents`                                        |
-| GET    | `/api/isp/agents/:id`                                    |
-| PATCH  | `/api/isp/agents/:id`                                    |
-| GET    | `/api/isp/agents/:id/commands/:commandId`                |
-| POST   | `/api/isp/agents/:id/drain`                              |
-| POST   | `/api/isp/agents/:id/heartbeat`                          |
-| GET    | `/api/isp/services`                                      |
-| POST   | `/api/isp/services`                                      |
-| GET    | `/api/isp/services/:id`                                  |
-| PATCH  | `/api/isp/services/:id`                                  |
-| POST   | `/api/isp/services/:id/error`                            |
-| POST   | `/api/isp/services/:id/observed`                         |
 | GET    | `/api/models`                                            |
 | POST   | `/api/research/actor-identities`                         |
 | GET    | `/api/research/concept-profiles/:profileId`              |

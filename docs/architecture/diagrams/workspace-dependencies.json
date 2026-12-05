@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "8591f22463e1d42c4c1273db8d506cf01a14e1523ac89583a87b6dca24c93351",
+  "sourceSha256": "506cde38e8f9aea0ee289aa2071fe1b32268339730c86a4f788c270bf9327297",
   "packages": [
     {
       "name": "@moonwitness/ai-routing",
@@ -38,6 +38,12 @@
       "kind": "package",
       "version": "1.0.0-rc.1",
       "manifest": "packages/client"
+    },
+    {
+      "name": "@moonwitness/cloud-contract",
+      "kind": "package",
+      "version": "1.0.0-rc.1",
+      "manifest": "packages/cloud-contract"
     },
     {
       "name": "@moonwitness/corpus",
@@ -88,15 +94,21 @@
       "manifest": "packages/orm"
     },
     {
+      "name": "@moonwitness/orm-ai-gateway",
+      "kind": "package",
+      "version": "1.0.0-rc.1",
+      "manifest": "packages/orm-ai-gateway"
+    },
+    {
       "name": "@moonwitness/orm-ai-routing",
       "kind": "package",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "manifest": "packages/orm-ai-routing"
     },
     {
       "name": "@moonwitness/orm-ai-usage",
       "kind": "package",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "manifest": "packages/orm-ai-usage"
     },
     {
@@ -104,6 +116,12 @@
       "kind": "package",
       "version": "1.0.0-rc.1",
       "manifest": "packages/orm-base"
+    },
+    {
+      "name": "@moonwitness/orm-cloud-agent",
+      "kind": "package",
+      "version": "1.0.0-rc.1",
+      "manifest": "packages/orm-cloud-agent"
     },
     {
       "name": "@moonwitness/orm-integration",
@@ -224,6 +242,12 @@
     {
       "from": "@moonwitness/api",
       "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "apps/api"
+    },
+    {
+      "from": "@moonwitness/api",
+      "to": "@moonwitness/orm-ai-gateway",
       "kind": "runtime",
       "manifest": "apps/api"
     },
@@ -361,6 +385,12 @@
     },
     {
       "from": "@moonwitness/jobs",
+      "to": "@moonwitness/orm-ai-gateway",
+      "kind": "runtime",
+      "manifest": "packages/jobs"
+    },
+    {
+      "from": "@moonwitness/jobs",
       "to": "@moonwitness/orm-base",
       "kind": "runtime",
       "manifest": "packages/jobs"
@@ -370,6 +400,18 @@
       "to": "@moonwitness/types",
       "kind": "runtime",
       "manifest": "packages/orm"
+    },
+    {
+      "from": "@moonwitness/orm-ai-gateway",
+      "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-gateway"
+    },
+    {
+      "from": "@moonwitness/orm-ai-gateway",
+      "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-gateway"
     },
     {
       "from": "@moonwitness/orm-ai-routing",
@@ -404,6 +446,12 @@
     {
       "from": "@moonwitness/orm-ai-usage",
       "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-ai-usage"
+    },
+    {
+      "from": "@moonwitness/orm-ai-usage",
+      "to": "@moonwitness/orm-ai-gateway",
       "kind": "runtime",
       "manifest": "packages/orm-ai-usage"
     },
@@ -418,6 +466,18 @@
       "to": "@moonwitness/orm",
       "kind": "runtime",
       "manifest": "packages/orm-base"
+    },
+    {
+      "from": "@moonwitness/orm-cloud-agent",
+      "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-cloud-agent"
+    },
+    {
+      "from": "@moonwitness/orm-cloud-agent",
+      "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-cloud-agent"
     },
     {
       "from": "@moonwitness/orm-integration",
