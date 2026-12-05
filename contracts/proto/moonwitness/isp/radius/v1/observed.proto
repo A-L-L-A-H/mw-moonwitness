@@ -1,0 +1,117 @@
+syntax = "proto3";
+package moonwitness.isp.radius.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/radius/v1;radiusv1";
+
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/radius/v1/desired.proto";
+
+// ============================================================
+// RADIUS Server Observed State (Agent -> Control Plane)
+// ============================================================
+
+// RADIUSServerStatus is the observed state of one RADIUS server instance.
+message RADIUSServerStatus {
+  // server_id matches the desired-state RADIUSServerSpec.server_id.
+  string server_id = 1;
+  // node_id is the agent node that reported this status.
+  string node_id = 2;
+  // applied_revision is the last desired-state revision fully applied.
+  moonwitness.base.v1.Revision applied_revision = 3;
+  // health is the aggregate health of the server instance.
+  moonwitness.base.v1.HealthStatus health = 4;
+  // checks are the individual health checks backing the aggregate health.
+  repeated moonwitness.base.v1.HealthCheck checks = 5;
+  // stats are cumulative counters and latency summaries since process start.
+  ServerStatistics stats = 6;
+  // sessions is a bounded sample of active sessions, never the full table.
+  repeated ActiveSession sessions = 7;
+  // peers is the observed state of each configured HA peer.
+  repeated PeerStatus peers = 8;
+  // config_drift lists desired-state fields that could not be applied.
+  repeated string config_drift = 9;
+  // reported_at is when the agent produced this status.
+  google.protobuf.Timestamp reported_at = 10;
+}
+
+// ServerStatistics holds cumulative RADIUS counters and latency summaries.
+message ServerStatistics {
+  // access_requests_total counts received Access-Request packets.
+  uint64 access_requests_total = 1;
+  // access_accepts_total counts emitted Access-Accept packets.
+  uint64 access_accepts_total = 2;
+  // access_rejects_total counts emitted Access-Reject packets.
+  uint64 access_rejects_total = 3;
+  // access_challenges_total counts emitted Access-Challenge packets.
+  uint64 access_challenges_total = 4;
+  // accounting_requests_total counts received Accounting-Request packets.
+  uint64 accounting_requests_total = 5;
+  // accounting_responses_total counts emitted Accounting-Response packets.
+  uint64 accounting_responses_total = 6;
+  // coa_requests_total counts received CoA-Request packets.
+  uint64 coa_requests_total = 7;
+  // coa_acks_total counts emitted CoA-ACK packets.
+  uint64 coa_acks_total = 8;
+  // coa_naks_total counts emitted CoA-NAK packets.
+  uint64 coa_naks_total = 9;
+  // disconnect_requests_total counts received Disconnect-Request packets.
+  uint64 disconnect_requests_total = 10;
+  // errors_total counts internal errors and malformed packets.
+  uint64 errors_total = 11;
+  // auth_latency_p50_us is the median authentication latency in microseconds.
+  uint64 auth_latency_p50_us = 12;
+  // auth_latency_p99_us is the 99th percentile authentication latency in microseconds.
+  uint64 auth_latency_p99_us = 13;
+  // active_sessions is the current number of tracked sessions.
+  uint64 active_sessions = 14;
+  // dropped_requests_total counts requests dropped by rate limiting or overload.
+  uint64 dropped_requests_total = 15;
+}
+
+// ActiveSession is a redacted summary of one authenticated session.
+// Raw credentials, EAP payloads, and full subscriber PII are never transmitted.
+message ActiveSession {
+  // session_id is the Acct-Session-Id value.
+  string session_id = 1;
+  // user_name is the pseudonymized or hashed subscriber identifier.
+  string user_name = 2;
+  // nas_ip is the NAS-IP-Address value of the serving NAS.
+  string nas_ip = 3;
+  // nas_port is the NAS-Port value of the session.
+  string nas_port = 4;
+  // framed_ip is the assigned Framed-IP-Address value.
+  string framed_ip = 5;
+  // calling_station_id is the redacted or hashed Calling-Station-Id value.
+  string calling_station_id = 6;
+  // started_at is when the session was first authenticated.
+  google.protobuf.Timestamp started_at = 7;
+  // input_octets is the Acct-Input-Octets counter.
+  uint64 input_octets = 8;
+  // output_octets is the Acct-Output-Octets counter.
+  uint64 output_octets = 9;
+  // session_time_sec is the Acct-Session-Time value in seconds.
+  uint32 session_time_sec = 10;
+  // realm is the authentication realm that accepted the session.
+  string realm = 11;
+  // auth_method is the authentication method that succeeded.
+  AuthMethodType auth_method = 12;
+  // redacted marks sessions whose identifying fields were masked before export.
+  bool redacted = 13;
+}
+
+// PeerStatus is the observed state of one HA peer.
+message PeerStatus {
+  // peer_id identifies the peer RADIUS server.
+  string peer_id = 1;
+  // address is the peer transport address.
+  string address = 2;
+  // synced reports whether session state is currently in sync.
+  bool synced = 3;
+  // last_sync is the timestamp of the last successful synchronization.
+  google.protobuf.Timestamp last_sync = 4;
+  // sessions_replicated is the number of sessions replicated to the peer.
+  uint64 sessions_replicated = 5;
+  // health is the peer health as observed by this node.
+  moonwitness.base.v1.HealthStatus health = 6;
+}
