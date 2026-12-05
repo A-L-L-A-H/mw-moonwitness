@@ -44,8 +44,9 @@ async function snapshotTree(root) {
       if (entry.isDirectory()) await walk(absolutePath);
       else if (entry.isFile()) {
         const relativePath = path.relative(root, absolutePath).split(path.sep).join('/');
-        const content = await readFile(absolutePath);
-        files.set(relativePath, createHash('sha256').update(content).digest('hex'));
+        const content = await readFile(absolutePath, 'utf8');
+        const normalized = content.replaceAll('\r\n', '\n');
+        files.set(relativePath, createHash('sha256').update(normalized).digest('hex'));
       }
     }
   }
