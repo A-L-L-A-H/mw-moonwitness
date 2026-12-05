@@ -46,8 +46,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "contract", "cloud"],
       "priority": "p1",
-          "status": "complete",
-          "evidence": "docs/roadmap/evidence/M12.04.md"
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M12.04.md"
     },
     {
       "id": "M12.05",
