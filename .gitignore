@@ -8,7 +8,8 @@ dist
 # even without key values, it is their account inventory, not repository content.
 .env.ai.local
 config/ai-providers.local.json
-services/
+services/*
+!services/cloud-agent/
 backups/
 storage/attachments/
 *.log
