@@ -10,6 +10,75 @@ const contractsRoot = path.join(repoRoot, 'contracts');
 const generatedRoot = path.join(contractsRoot, 'generated');
 const conformanceRoot = path.join(contractsRoot, 'conformance');
 
+/**
+ * Guard: ensure contracts/buf.lock is a valid, non-empty, UTF-8 YAML with pinned BSR deps.
+ * This prevents the class of bug where an empty or mis-encoded buf.lock causes buf
+ * to resolve BSR deps to LATEST at build time, producing non-deterministic output.
+ */
+function validateBufLock() {
+  const bufLockPath = path.join(contractsRoot, 'buf.lock');
+  let content;
+  try {
+    content = readFileSync(bufLockPath, 'utf8');
+  } catch (e) {
+    throw new Error('contracts/buf.lock is missing; run `buf dep update` to regenerate');
+  }
+
+  // Reject UTF-16/BOM files (PowerShell redirection artifact)
+  const raw = readFileSync(bufLockPath);
+  if (raw.length >= 2 && (raw[0] === 0xFF && raw[1] === 0xFE || raw[0] === 0xFE && raw[1] === 0xFF)) {
+    throw new Error('contracts/buf.lock is UTF-16 (BOM detected); must be UTF-8 LF. Restore from a clean commit (e.g., git show 0a492f08:contracts/buf.lock > contracts/buf.lock)');
+  }
+
+  // Reject CRLF line endings (should be LF per .gitattributes)
+  if (raw.includes('\r\n')) {
+    throw new Error('contracts/buf.lock contains CRLF line endings; must be LF only. Fix with: dos2unix contracts/buf.lock');
+  }
+
+  // Parse YAML and verify structure
+  let parsed;
+  try {
+    parsed = yamlParse(content);
+  } catch (e) {
+    throw new Error('contracts/buf.lock is not valid YAML: ' + e.message);
+  }
+
+  if (!parsed || parsed.version !== 'v2' || !Array.isArray(parsed.deps) || parsed.deps.length === 0) {
+    throw new Error('contracts/buf.lock is empty or malformed (missing version:v2 or deps array); must pin BSR deps');
+  }
+
+  // Verify each dep has commit + digest (pinned)
+  for (const dep of parsed.deps) {
+    if (!dep.name || !dep.commit || !dep.digest) {
+      throw new Error('contracts/buf.lock dep missing commit/digest: ' + JSON.stringify(dep) + '; run `buf dep update` to regenerate');
+    }
+  }
+}
+
+// Minimal YAML parser for the buf.lock format (subset needed)
+const yamlParse = (src) => {
+  const lines = src.split('\n');
+  const obj = { deps: [] };
+  let current = null;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (trimmed.startsWith('version:')) obj.version = trimmed.split(':')[1].trim();
+    else if (trimmed === 'deps:') continue;
+    else if (trimmed.startsWith('- name:')) {
+      current = { name: trimmed.slice(7).trim() };
+      obj.deps.push(current);
+    } else if (current && trimmed.startsWith('commit:')) current.commit = trimmed.slice(7).trim();
+    else if (current && trimmed.startsWith('digest:')) current.digest = trimmed.slice(7).trim();
+  }
+  return obj;
+};
+
+const { readFileSync } = require('node:fs');
+
+// Run validation immediately
+validateBufLock();
+
 function gitRefExists(ref) {
   const result = spawnSync('git', ['show-ref', '--verify', '--quiet', ref], {
     cwd: repoRoot,

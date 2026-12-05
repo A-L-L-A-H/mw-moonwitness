@@ -40,8 +40,6 @@ import { aiGatewayQuotaRoutes } from './routes/ai-gateway-quota.routes.js';
 import { aiGatewaySettingsRoutes } from './routes/ai-gateway-settings.routes.js';
 import { aiGatewayDashboardRoutes } from './routes/ai-gateway-dashboard.routes.js';
 import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
-import { cloudAgentRoutes } from './routes/isp/cloud-agent.routes.js';
-import { cloudServiceRoutes } from './routes/isp/cloud-service.routes.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
 import { readAiRoutingConfig } from './config/ai-routing.js';
@@ -396,10 +394,6 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   // Operator/superadmin routes
   await app.register(aiProviderHealthRoutes);
-
-  // ISP control plane: agents register here, the API drives their desired state.
-  await app.register(cloudAgentRoutes);
-  await app.register(cloudServiceRoutes);
 
   return app;
 }
