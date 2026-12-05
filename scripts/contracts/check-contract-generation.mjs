@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
@@ -20,8 +21,8 @@ function validateBufLock() {
   let content;
   try {
     content = readFileSync(bufLockPath, 'utf8');
-  } catch (e) {
-    throw new Error('contracts/buf.lock is missing; run `buf dep update` to regenerate');
+  } catch (cause) {
+    throw new Error('contracts/buf.lock is missing; run `buf dep update` to regenerate', { cause });
   }
 
   // Reject UTF-16/BOM files (PowerShell redirection artifact)
@@ -30,17 +31,22 @@ function validateBufLock() {
     throw new Error('contracts/buf.lock is UTF-16 (BOM detected); must be UTF-8 LF. Restore from a clean commit (e.g., git show 0a492f08:contracts/buf.lock > contracts/buf.lock)');
   }
 
-  // Reject CRLF line endings (should be LF per .gitattributes)
+  // Reject CRLF line endings. YAML tolerates CRLF, but buf's lockfile writer emits LF and a
+  // CRLF checkout makes the working copy diverge from the committed blob for no functional reason.
+  // contracts/buf.lock is pinned to LF in .gitattributes; this check catches a missing entry.
   if (raw.includes('\r\n')) {
-    throw new Error('contracts/buf.lock contains CRLF line endings; must be LF only. Fix with: dos2unix contracts/buf.lock');
+    throw new Error(
+      'contracts/buf.lock contains CRLF line endings; it must be LF. ' +
+        'Add "contracts/buf.lock text eol=lf" to .gitattributes, then run: git add --renormalize contracts/buf.lock',
+    );
   }
 
   // Parse YAML and verify structure
   let parsed;
   try {
     parsed = yamlParse(content);
-  } catch (e) {
-    throw new Error('contracts/buf.lock is not valid YAML: ' + e.message);
+  } catch (cause) {
+    throw new Error('contracts/buf.lock is not valid YAML: ' + cause.message, { cause });
   }
 
   if (!parsed || parsed.version !== 'v2' || !Array.isArray(parsed.deps) || parsed.deps.length === 0) {
@@ -73,8 +79,6 @@ const yamlParse = (src) => {
   }
   return obj;
 };
-
-const { readFileSync } = require('node:fs');
 
 // Run validation immediately
 validateBufLock();

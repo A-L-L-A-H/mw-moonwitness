@@ -21,3 +21,6 @@ apps/board/public/favicon.svg text eol=lf
 # `buf generate` emits LF and `bun run contract:check` compares the generated tree byte-for-byte
 # before and after generation, so a CRLF checkout reports every generated file as stale.
 contracts/generated/** text eol=lf
+# `buf` writes buf.lock as LF. A CRLF checkout still parses, but it diverges from the committed
+# blob and the lockfile guard in scripts/contracts/check-contract-generation.mjs rejects it.
+contracts/buf.lock text eol=lf
