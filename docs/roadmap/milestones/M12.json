@@ -94,7 +94,8 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "contract", "rpc"],
       "priority": "p0",
-      "status": "todo"
+          "status": "complete",
+          "evidence": "docs/roadmap/evidence/M12.08.md"
     },
     {
       "id": "M12.09",

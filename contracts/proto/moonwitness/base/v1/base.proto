@@ -165,6 +165,18 @@ message ResourceLimits {
   map<string, string> extended = 5;
 }
 
+// Ack is the generic acknowledgement returned by mutating control RPCs.
+message Ack {
+  // accepted reports whether the control plane accepted the request.
+  bool accepted = 1;
+  // message is a human-readable explanation when accepted is false.
+  string message = 2;
+  // applied_revision is the revision created by the accepted request.
+  Revision applied_revision = 3;
+  // command_id echoes the idempotency key of the original command.
+  CommandId command_id = 4;
+}
+
 // ============================================================
 // Event Envelope (CloudEvents-compatible)
 // ============================================================

@@ -15,3 +15,6 @@ lint:
     - PACKAGE_VERSION_SUFFIX
   except:
     - FIELD_NOT_REQUIRED
+    # The M12 contract fixes service names (RADIUSControl, ACSControl,
+    # TelemetryQuery) as public API, so the "Service" suffix rule is waived.
+    - SERVICE_SUFFIX
