@@ -49,13 +49,35 @@
     "telemetryEnvelope": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["eventId", "identity", "tenant", "revision", "commandId", "source", "payload", "enrichment", "processing", "observedAt", "receivedAt", "emittedAt", "schemaVersion"],
+      "required": [
+        "eventId",
+        "identity",
+        "tenant",
+        "revision",
+        "commandId",
+        "source",
+        "payload",
+        "enrichment",
+        "processing",
+        "observedAt",
+        "receivedAt",
+        "emittedAt",
+        "schemaVersion"
+      ],
       "properties": {
         "eventId": { "type": "string", "minLength": 1 },
         "identity": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["nodeId", "nodeType", "region", "zone", "labels", "registeredAt", "lastHeartbeat"],
+          "required": [
+            "nodeId",
+            "nodeType",
+            "region",
+            "zone",
+            "labels",
+            "registeredAt",
+            "lastHeartbeat"
+          ],
           "properties": {
             "nodeId": { "type": "string", "minLength": 1 },
             "nodeType": { "const": "telemetry-collector" },
@@ -114,7 +136,28 @@
         "payload": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["@type", "srcIp", "dstIp", "srcPort", "dstPort", "protocol", "tos", "vrfId", "packets", "bytes", "startMs", "endMs", "tcpFlags", "inputIfindex", "outputIfindex", "srcVlan", "dstVlan", "mplsLabels", "extensions", "direction"],
+          "required": [
+            "@type",
+            "srcIp",
+            "dstIp",
+            "srcPort",
+            "dstPort",
+            "protocol",
+            "tos",
+            "vrfId",
+            "packets",
+            "bytes",
+            "startMs",
+            "endMs",
+            "tcpFlags",
+            "inputIfindex",
+            "outputIfindex",
+            "srcVlan",
+            "dstVlan",
+            "mplsLabels",
+            "extensions",
+            "direction"
+          ],
           "properties": {
             "@type": { "const": "type.googleapis.com/moonwitness.isp.telemetry.v1.FlowRecord" },
             "srcIp": { "type": "string", "format": "ipv4", "const": "203.0.113.42" },
@@ -135,13 +178,30 @@
             "dstVlan": { "type": "integer", "minimum": 0, "maximum": 4095 },
             "mplsLabels": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
             "extensions": { "$ref": "#/$defs/stringMap" },
-            "direction": { "enum": ["FLOW_DIRECTION_UNSPECIFIED", "FLOW_DIRECTION_INGRESS", "FLOW_DIRECTION_EGRESS"] }
+            "direction": {
+              "enum": [
+                "FLOW_DIRECTION_UNSPECIFIED",
+                "FLOW_DIRECTION_INGRESS",
+                "FLOW_DIRECTION_EGRESS"
+              ]
+            }
           }
         },
         "enrichment": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["subscriberId", "subscriberRef", "subscriberLabel", "nasId", "nasRef", "nasLabel", "asn", "appName", "appMetadata", "enrichedAt"],
+          "required": [
+            "subscriberId",
+            "subscriberRef",
+            "subscriberLabel",
+            "nasId",
+            "nasRef",
+            "nasLabel",
+            "asn",
+            "appName",
+            "appMetadata",
+            "enrichedAt"
+          ],
           "properties": {
             "subscriberId": { "type": "string", "pattern": "^subscriber-example-[A-Za-z0-9-]+$" },
             "subscriberRef": { "$ref": "#/$defs/resourceRef" },
@@ -158,7 +218,14 @@
         "processing": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["stage", "processingLatencyUs", "partitionKey", "partitionId", "attempt", "labels"],
+          "required": [
+            "stage",
+            "processingLatencyUs",
+            "partitionKey",
+            "partitionId",
+            "attempt",
+            "labels"
+          ],
           "properties": {
             "stage": { "const": "enrichment" },
             "processingLatencyUs": { "type": "string", "pattern": "^[0-9]+$" },

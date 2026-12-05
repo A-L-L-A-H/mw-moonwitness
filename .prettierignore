@@ -26,3 +26,7 @@ Dockerfile
 docs/architecture/diagrams/**
 # Area indexes are generated verbatim by `build-index.mjs`; `docs:index:check` compares bytes.
 docs/*/INDEX.md
+# `buf generate` owns these bytes verbatim (including trailing spaces in doc comments) and
+# `bun run contract:check` compares the generated tree byte-for-byte, so Prettier must not
+# rewrite them or the two gates would contradict each other permanently.
+contracts/generated

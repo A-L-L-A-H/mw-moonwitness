@@ -49,6 +49,8 @@ jobs:
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
+      - name: Validate protobuf and conformance contracts
+        run: bun run contract:check
       - name: Verify CI and publication workflow contracts
         run: bun run test:ci-workflow
       - name: Lint

@@ -18,3 +18,6 @@ docs/architecture/diagrams/** text eol=lf
 # checkout marks every one of them dirty after any workspace build even though the content matches.
 packages/ui/src/icons/** text eol=lf
 apps/board/public/favicon.svg text eol=lf
+# `buf generate` emits LF and `bun run contract:check` compares the generated tree byte-for-byte
+# before and after generation, so a CRLF checkout reports every generated file as stale.
+contracts/generated/** text eol=lf

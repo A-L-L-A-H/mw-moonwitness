@@ -141,13 +141,7 @@
     "radiusAttribute": {
       "type": "object",
       "description": "Represents a single RADIUS attribute matching moonwitness.isp.radius.v1.RadiusAttribute",
-      "required": [
-        "type",
-        "vendor_id",
-        "vendor_type",
-        "value_b64",
-        "display_value"
-      ],
+      "required": ["type", "vendor_id", "vendor_type", "value_b64", "display_value"],
       "additionalProperties": false,
       "properties": {
         "type": {
@@ -223,11 +217,7 @@
         },
         "redaction_rule": {
           "type": "string",
-          "enum": [
-            "always_redact",
-            "redact_if_contains_credentials",
-            "never_redact"
-          ],
+          "enum": ["always_redact", "redact_if_contains_credentials", "never_redact"],
           "description": "Optional override of global redaction rule for this specific attribute instance"
         }
       }
@@ -303,10 +293,7 @@
           "description": "Human-readable rationale for this redaction rule"
         }
       },
-      "oneOf": [
-        {"required": ["attribute_type"]},
-        {"required": ["field"]}
-      ]
+      "oneOf": [{ "required": ["attribute_type"] }, { "required": ["field"] }]
     },
     "validationNotes": {
       "type": "object",
