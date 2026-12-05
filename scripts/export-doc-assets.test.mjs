@@ -49,7 +49,7 @@ test('static docs exports preserve manifest paths and record exact source hashes
   assert.equal(mapping.basePath, 'assets/moonwitness');
   assert.equal(mapping.assets[0].output, 'docs/assets/moonwitness/brand/readme-banner.svg');
   assert.equal(mapping.assets[0].sha256.length, 64);
-  assert.equal(mapping.stylesheets[0].source, 'packages/ui/src/styles/tokens.css');
+  assert.equal(mapping.stylesheets[0].source, 'npm:@moonwitness/ui/src/styles/tokens.css');
   assert.equal(mapping.sources.tokensSha256.length, 64);
 });
 
@@ -97,7 +97,7 @@ test('committed Pages assets match the public package manifest and shared UI tok
   ]);
   const mapping = JSON.parse(mappingSource);
   const packageManifest = JSON.parse(
-    await readFile(new URL('../packages/assets/manifest.json', import.meta.url), 'utf8')
+    await readFile(new URL('../node_modules/@moonwitness/assets/manifest.json', import.meta.url), 'utf8')
   );
   assert.equal(
     result.assetCount,
@@ -107,12 +107,12 @@ test('committed Pages assets match the public package manifest and shared UI tok
   assert.ok(mapping.assets.every(({ output }) => output.startsWith('docs/assets/moonwitness/')));
   assert.ok(mapping.assets.every(({ kind }) => kind !== 'source'));
   const banner = mapping.assets.find(
-    ({ source }) => source === 'packages/assets/brand/readme-banner.svg'
+    ({ source }) => /(?:^|\/)brand\/readme-banner\.svg$/u.test(source)
   );
   assert.equal(banner?.output, 'docs/assets/moonwitness/brand/readme-banner.svg');
   assert.match(
     readme,
-    /!\[MoonWitness — every model, one board\]\(packages\/assets\/brand\/readme-banner\.svg\)/u
+    /!\[MoonWitness — every model, one board\]\(https:\/\/unpkg\.com\/@moonwitness\/assets@[^/]+\/brand\/readme-banner\.svg\)/u
   );
   assert.match(
     documentationPage,
