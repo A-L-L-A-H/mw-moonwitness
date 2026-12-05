@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Empty star wall">
+<title>Empty Star Wall</title>
+<rect x="16" y="16" width="224" height="224" rx="16" fill="#ffe031" stroke="#0d0d0d" stroke-width="12"/>
+<line x1="16" y1="80" x2="240" y2="80" stroke="#0d0d0d" stroke-width="8"/>
+<line x1="16" y1="144" x2="240" y2="144" stroke="#0d0d0d" stroke-width="8"/>
+<line x1="128" y1="16" x2="128" y2="240" stroke="#0d0d0d" stroke-width="8"/>
+<polygon points="128,44 136,60 154,62 140,74 144,92 128,83 112,92 116,74 102,62 120,60" fill="none" stroke="#ff2e88" stroke-width="6"/>
+<polygon points="64,108 72,124 90,126 76,138 80,156 64,147 48,156 52,138 38,126 56,124" fill="none" stroke="#00e5ff" stroke-width="6"/>
+<polygon points="192,172 200,188 218,190 204,202 208,220 192,211 176,220 180,202 166,190 184,188" fill="none" stroke="#39ff88" stroke-width="6"/>
+</svg>

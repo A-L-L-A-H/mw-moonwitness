@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sticker on the easel">
+<title>Sticker on the Easel</title>
+<path d="M48 236 L104 76 M208 236 L152 76 M128 68 L128 236" fill="none" stroke="#0d0d0d" stroke-width="12"/>
+<rect x="64" y="32" width="128" height="104" rx="16" fill="#00e5ff" stroke="#0d0d0d" stroke-width="10"/>
+<path d="M176 120 L192 136 L160 136 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="8"/>
+<circle cx="100" cy="68" r="7" fill="#0d0d0d"/><circle cx="150" cy="68" r="7" fill="#0d0d0d"/>
+<path d="M98 96 Q128 116 158 96" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+<polygon points="128,38 136,54 154,55 140,67 144,84 128,75 112,84 116,67 102,55 120,54" fill="#ffe031" stroke="#0d0d0d" stroke-width="6"/>
+<path d="M96 236 L128 212 L160 236" fill="none" stroke="#39ff88" stroke-width="8"/>
+</svg>

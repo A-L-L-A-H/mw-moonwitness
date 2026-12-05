@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="King crayon mascot wearing a neon crown">
+  <title>King crayon mascot</title>
+  <desc>A regal crayon ruler with a spiky crown, cape, sceptre, and a confident smirk.</desc>
+  <path d="M80 178 L42 224 L78 220 M176 178 L214 224 L178 220" fill="#9b5cff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M102 206 L94 246 M154 206 L162 246" fill="none" stroke="#0d0d0d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M96 112 L58 88 L74 60 L118 92" fill="#ff2e88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M160 112 L204 86 L220 112 L176 136" fill="#ff2e88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="64" cy="74" r="14" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+  <circle cx="218" cy="110" r="14" fill="#00e5ff" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M128 44 L170 92 L170 198 Q170 222 148 228 L108 228 Q86 222 86 198 L86 92 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M128 44 L170 92 L148 102 L108 102 L86 92 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M82 88 L72 30 L102 60 L128 20 L154 60 L184 30 L174 88 Z" fill="#9b5cff" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="72" cy="30" r="8" fill="#39ff88" stroke="#0d0d0d" stroke-width="5"/>
+  <circle cx="128" cy="20" r="9" fill="#00e5ff" stroke="#0d0d0d" stroke-width="5"/>
+  <circle cx="184" cy="30" r="8" fill="#39ff88" stroke="#0d0d0d" stroke-width="5"/>
+  <path d="M82 82 L174 82" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M104 128 L118 128 M138 128 L152 128" fill="none" stroke="#0d0d0d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="112" cy="146" r="7" fill="#0d0d0d"/>
+  <circle cx="144" cy="146" r="7" fill="#0d0d0d"/>
+  <path d="M106 172 Q128 192 150 168" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M118 180 L126 188 L136 176" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M216 132 L216 208" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M216 118 L204 138 L216 130 L228 138 Z" fill="#39ff88" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M28 58 L40 42 M44 70 L62 64" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+</svg>

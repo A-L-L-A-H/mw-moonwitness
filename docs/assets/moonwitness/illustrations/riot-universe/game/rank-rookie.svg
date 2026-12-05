@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Rookie rank chevron"><title>Rookie rank chevron</title>
+    <polygon points="134,24 230,74 212,198 134,244 56,198 38,74" fill="#0d0d0d"/>
+    <polygon points="128,18 224,68 206,192 128,238 50,192 32,68" fill="#17171a" stroke="#0d0d0d" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="128,18 224,68 206,192 128,238" fill="#262833" fill-opacity="0.55"/>
+    <polygon points="128,34 208,76 192,182 128,220 64,182 48,76" fill="none" stroke="#00b8f0" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="128,34 208,76 192,182 128,220" fill="none" stroke="#007fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <circle cx="86" cy="150" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="104" cy="150" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="122" cy="150" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="140" cy="150" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="158" cy="150" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="95" cy="168" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="113" cy="168" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="131" cy="168" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="149" cy="168" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="167" cy="168" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="86" cy="186" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="104" cy="186" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="122" cy="186" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="140" cy="186" r="2" fill="#00b8f0" fill-opacity="0.2"/><circle cx="158" cy="186" r="2" fill="#00b8f0" fill-opacity="0.2"/>
+    
+        <path d="M 74 156 L 128 102 L 182 156 L 166 172 L 128 134 L 90 172 Z" fill="#0d0d0d"/>
+        <path d="M 70 150 L 128 92 L 186 150 L 168 168 L 128 128 L 88 168 Z" fill="#00b8f0" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M 128.0 56.0 L 131.5 66.5 L 142.0 70.0 L 131.5 73.5 L 128.0 84.0 L 124.5 73.5 L 114.0 70.0 L 124.5 66.5 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="3.5"/>
+      
+    <polygon points="128,18 224,68 206,192 128,238 50,192 32,68" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linejoin="round"/>
+  </svg>

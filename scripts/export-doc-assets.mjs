@@ -14,7 +14,22 @@ const assetsPackageName = '@moonwitness/assets';
 const assetsManifestSpecifier = `${assetsPackageName}/manifest.json`;
 const requireFromBoard = createRequire(path.join(rootDirectory, 'apps/board/package.json'));
 const assetsManifestPath = requireFromBoard.resolve(assetsManifestSpecifier);
-const packageRoot = path.resolve(path.dirname(assetsManifestPath), '..');
+// Bun resolves exports through .bun/<pkg>/node_modules/@moonwitness/...; walk up to the
+// directory that actually owns package.json instead of assuming a fixed parent depth.
+const packageRoot = (() => {
+  let directory = path.dirname(assetsManifestPath);
+  while (true) {
+    try {
+      const manifest = JSON.parse(readFileSync(path.join(directory, 'package.json'), 'utf8'));
+      if (manifest?.name === assetsPackageName) return directory;
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+    const parent = path.dirname(directory);
+    if (parent === directory) throw new Error(`Could not locate ${assetsPackageName} package root`);
+    directory = parent;
+  }
+})();
 const outputDirectory = path.join(rootDirectory, 'docs/assets/moonwitness');
 const outputDirectoryRelative = 'docs/assets/moonwitness';
 const assetManifestRelative = 'manifest.json';

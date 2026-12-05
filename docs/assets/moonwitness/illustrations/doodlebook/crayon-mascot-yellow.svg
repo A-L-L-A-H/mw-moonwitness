@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Yellow crayon mascot buzzing with excited energy">
+  <title>Yellow crayon mascot</title>
+  <desc>A hyper yellow crayon kid with lightning limbs, a missing tooth, and electric doodles.</desc>
+  <path d="M78 222 L62 244 M178 222 L194 244" fill="none" stroke="#0d0d0d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M94 108 L50 96 L30 120 L78 132" fill="#ffe031" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M162 108 L208 92 L226 116 L178 132" fill="#ffe031" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="32" cy="116" r="14" fill="#ff2e88" stroke="#0d0d0d" stroke-width="8"/>
+  <circle cx="224" cy="112" r="14" fill="#00e5ff" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M128 24 L170 76 L170 198 Q170 222 148 228 L108 228 Q86 222 86 198 L86 76 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M128 24 L170 76 L148 86 L108 86 L86 76 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M104 104 Q114 86 122 106 M134 106 Q144 86 154 104" fill="none" stroke="#0d0d0d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="112" cy="136" r="8" fill="#0d0d0d"/>
+  <circle cx="146" cy="136" r="8" fill="#0d0d0d"/>
+  <path d="M104 164 Q128 196 152 164" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M118 174 L118 184 L128 184" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 176 L144 176" fill="none" stroke="#0d0d0d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 46 L54 22 L54 44 L72 40 L48 72 L50 50 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M198 38 L210 58 L228 54 L214 76" fill="none" stroke="#ff2e88" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 166 L40 158 L34 180 L52 176" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="216" cy="176" r="8" fill="#39ff88" stroke="#0d0d0d" stroke-width="5"/>
+</svg>

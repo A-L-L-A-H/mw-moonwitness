@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Purple crayon mascot looking sleepy and dreamy">
+  <title>Purple crayon mascot</title>
+  <desc>A cool purple crayon kid with droopy eyes, a relaxed yawn, and floating dream bubbles.</desc>
+  <path d="M98 206 L88 244 M158 206 L168 244" fill="none" stroke="#0d0d0d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M96 112 L58 128 L64 156 L104 140" fill="#9b5cff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M160 112 L198 128 L192 156 L152 140" fill="#9b5cff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="62" cy="142" r="14" fill="#39ff88" stroke="#0d0d0d" stroke-width="8"/>
+  <circle cx="194" cy="142" r="14" fill="#00e5ff" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M128 26 L168 78 L168 198 Q168 222 148 228 L108 228 Q88 222 88 198 L88 78 Z" fill="#9b5cff" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M128 26 L168 78 L146 88 L110 88 L88 78 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M102 126 Q112 136 122 126 M134 126 Q144 136 154 126" fill="none" stroke="#0d0d0d" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="128" cy="164" rx="13" ry="10" fill="#0d0d0d"/>
+  <path d="M102 186 Q128 202 154 186" fill="none" stroke="#0d0d0d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="98" cy="158" r="7" fill="#ff2e88" stroke="#0d0d0d" stroke-width="4"/>
+  <circle cx="158" cy="158" r="7" fill="#ff2e88" stroke="#0d0d0d" stroke-width="4"/>
+  <circle cx="36" cy="60" r="10" fill="#00e5ff" stroke="#0d0d0d" stroke-width="6"/>
+  <circle cx="58" cy="38" r="6" fill="#ffe031" stroke="#0d0d0d" stroke-width="4"/>
+  <path d="M190 46 L202 30 M214 58 L232 50" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M32 194 L46 182 L60 194 L46 206 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+</svg>

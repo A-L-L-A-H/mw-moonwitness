@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Green crayon mascot skating with a cheeky grin">
+  <title>Green crayon mascot</title>
+  <desc>A neon green crayon kid mid-skate with one leg kicked out, thumbs up, and flying stars.</desc>
+  <path d="M88 194 L52 220 L70 238 M164 200 L196 218 L180 240" fill="none" stroke="#0d0d0d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 112 L58 106 L42 84 L94 88" fill="#39ff88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M156 112 L198 106 L214 84 L162 88" fill="#39ff88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="46" cy="86" r="14" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+  <circle cx="210" cy="86" r="14" fill="#ff2e88" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M128 26 L170 78 L170 196 Q170 222 148 228 L108 228 Q86 222 86 196 L86 78 Z" fill="#39ff88" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M128 26 L170 78 L148 88 L108 88 L86 78 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M104 126 L116 126 M140 126 L152 126" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="110" cy="144" r="7" fill="#0d0d0d"/>
+  <circle cx="146" cy="144" r="7" fill="#0d0d0d"/>
+  <path d="M104 166 Q128 192 152 166" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M120 176 L128 184 L136 176" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 50 L38 30 L44 48 L62 54 L44 60 L38 78 L32 60 L14 54 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M206 156 L216 140 L222 158 L240 164 L222 170 L216 188 L210 170 L192 164 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M24 210 L52 202 M204 234 L236 226" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+</svg>

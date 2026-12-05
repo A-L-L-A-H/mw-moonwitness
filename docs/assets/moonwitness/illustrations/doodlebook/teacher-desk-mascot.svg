@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Teacher desk mascot">
+<title>Teacher Desk Mascot</title>
+<rect x="16" y="16" width="224" height="224" rx="20" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+<path d="M40 140 L40 200 L216 200 L216 140 Z" fill="#0d0d0d"/>
+<circle cx="128" cy="80" r="50" fill="#ffffff" stroke="#0d0d0d" stroke-width="10"/>
+<circle cx="110" cy="68" r="8" fill="#0d0d0d"/><circle cx="146" cy="68" r="8" fill="#0d0d0d"/>
+<path d="M100 100 Q128 118 156 100" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+<ellipse cx="128" cy="20" rx="40" ry="18" fill="#ff2e88" stroke="#0d0d0d" stroke-width="6"/>
+<rect x="100" y="210" width="56" height="12" fill="#00e5ff" stroke="#0d0d0d" stroke-width="4"/>
+</svg>

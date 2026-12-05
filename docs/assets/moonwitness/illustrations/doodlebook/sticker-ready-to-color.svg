@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sticker ready to color">
+<title>Sticker Ready to Color</title>
+<rect x="20" y="20" width="216" height="216" rx="28" fill="#ffffff" stroke="#0d0d0d" stroke-width="10"/>
+<circle cx="128" cy="90" r="40" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+<circle cx="110" cy="78" r="6" fill="#0d0d0d"/><circle cx="146" cy="78" r="6" fill="#0d0d0d"/>
+<path d="M100 110 Q128 128 156 110" fill="none" stroke="#0d0d0d" stroke-width="6"/>
+<rect x="60" y="160" width="136" height="50" rx="12" fill="none" stroke="#00e5ff" stroke-width="6"/>
+<path d="M80 175 L100 185 L176 155" fill="none" stroke="#39ff88" stroke-width="8"/>
+</svg>

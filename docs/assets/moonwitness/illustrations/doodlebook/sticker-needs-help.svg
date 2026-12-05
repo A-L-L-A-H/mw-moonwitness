@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sticker needs help">
+<title>Sticker Needs Help</title>
+<path d="M44 40 L212 40 L204 200 L128 232 L52 200 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="12"/>
+<path d="M84 96 L112 96 M144 96 L172 96" fill="none" stroke="#0d0d0d" stroke-width="10"/>
+<path d="M90 150 Q128 116 166 150" fill="none" stroke="#0d0d0d" stroke-width="10"/>
+<path d="M128 60 L128 84 M128 188 L128 212" fill="none" stroke="#ffe031" stroke-width="8"/>
+<path d="M44 40 L28 20 M212 40 L228 20" fill="none" stroke="#00e5ff" stroke-width="7"/>
+</svg>

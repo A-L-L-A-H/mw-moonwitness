@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Signal reward crate"><title>Signal reward crate</title>
+      <rect x="50" y="94" width="168" height="130" rx="12" fill="#0d0d0d"/>
+      <rect x="44" y="88" width="168" height="130" rx="12" fill="#17171a" stroke="#0d0d0d" stroke-width="8"/>
+      <path d="M 44 134 H 212 M 44 178 H 212" stroke="#262833" stroke-width="5"/>
+      <rect x="34" y="62" width="188" height="38" rx="8" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+      <rect x="114" y="62" width="28" height="156" fill="#ff2e88" stroke="#0d0d0d" stroke-width="6"/>
+      <path d="M 102 62 C 80 30 118 20 128 56 C 138 20 176 30 154 62 Z" fill="#00b8f0" stroke="#0d0d0d" stroke-width="5.5"/>
+      <path d="M 192.0 26.0 L 195.9 38.1 L 208.0 42.0 L 195.9 45.9 L 192.0 58.0 L 188.1 45.9 L 176.0 42.0 L 188.1 38.1 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="3.5"/>
+    </svg>
