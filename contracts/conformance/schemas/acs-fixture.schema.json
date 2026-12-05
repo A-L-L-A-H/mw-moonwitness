@@ -1,0 +1,1110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moonwitness.example.com/schemas/acs-fixture.schema.json",
+  "title": "ACS Conformance Fixture Schema",
+  "description": "JSON Schema for ACS/CWMP conformance test fixtures. Models CPE bootstrap Inform and expected ACS responses using synthetic values only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case", "description", "input", "expect"],
+  "properties": {
+    "case": {
+      "type": "string",
+      "description": "Unique test case identifier (e.g., 'acs-bootstrap-inform-provisioning')",
+      "pattern": "^acs-[a-z0-9-]+$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the test scenario"
+    },
+    "input": {
+      "type": "object",
+      "required": ["inform", "desired_state"],
+      "additionalProperties": false,
+      "properties": {
+        "inform": {
+          "type": "object",
+          "description": "CPE Inform request as received by the ACS",
+          "required": ["base", "events", "identity", "tenant", "revision", "command_id", "cpe_id"],
+          "additionalProperties": false,
+          "properties": {
+            "identity": {
+              "type": "object",
+              "description": "Node identity of the ACS agent receiving the Inform",
+              "required": [
+                "node_id",
+                "node_type",
+                "region",
+                "zone",
+                "labels",
+                "registered_at",
+                "last_heartbeat"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "description": "UUIDv7 node identifier"
+                },
+                "node_type": {
+                  "type": "string",
+                  "enum": ["cloud-agent", "radius-server", "acs-server", "telemetry-collector"]
+                },
+                "region": {
+                  "type": "string"
+                },
+                "zone": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "registered_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "last_heartbeat": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            "tenant": {
+              "type": "object",
+              "description": "Tenant context scoping the device and parameters",
+              "required": ["tenant_id", "project_id", "environment_id", "permission_scopes"],
+              "additionalProperties": false,
+              "properties": {
+                "tenant_id": {
+                  "type": "string",
+                  "description": "ISP customer/reseller/enterprise identifier"
+                },
+                "project_id": {
+                  "type": "string",
+                  "description": "Logical grouping within the tenant"
+                },
+                "environment_id": {
+                  "type": "string",
+                  "enum": ["prod", "staging", "lab"]
+                },
+                "permission_scopes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "revision": {
+              "type": "object",
+              "description": "State revision for optimistic concurrency",
+              "required": ["value", "sequence", "issued_at", "issued_by"],
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Monotonic revision string"
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "issued_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "issued_by": {
+                  "type": "string"
+                }
+              }
+            },
+            "command_id": {
+              "type": "object",
+              "description": "Idempotency key for this Inform",
+              "required": ["value", "created_at", "actor", "correlation_id"],
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "UUIDv7 idempotency key"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "correlation_id": {
+                  "type": "string"
+                }
+              }
+            },
+            "cpe_id": {
+              "type": "string",
+              "description": "CPE-specific identifier (Manufacturer OUI + SerialNumber)"
+            },
+            "events": {
+              "type": "array",
+              "description": "CWMP EventStruct entries, each with its associated command key",
+              "items": {
+                "type": "object",
+                "required": ["eventCode", "commandKey"],
+                "additionalProperties": false,
+                "properties": {
+                  "eventCode": {
+                    "type": "string",
+                    "pattern": "^(0 BOOTSTRAP|1 BOOT|2 PERIODIC|3 SCHEDULED|4 VALUE CHANGE|5 KICKED|6 CONNECTION REQUEST|7 TRANSFER COMPLETE|8 AUTONOMOUS TRANSFER COMPLETE|9 DIAGNOSTICS COMPLETE|M .+)$"
+                  },
+                  "commandKey": {
+                    "type": "string"
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "base": {
+              "type": "object",
+              "description": "InformRequest base payload",
+              "required": ["device_id", "max_envelopes", "parameter_list"],
+              "additionalProperties": false,
+              "properties": {
+                "device_id": {
+                  "type": "string",
+                  "description": "CPE device identifier (synthetic, e.g., 'SYNTH-CPE-0001')",
+                  "pattern": "^SYNTH-CPE-[0-9]{4}$"
+                },
+                "max_envelopes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Maximum envelopes the CPE accepts per response"
+                },
+                "parameter_list": {
+                  "type": "array",
+                  "description": "Parameter values reported by the CPE in the Inform",
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "type", "sensitive"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "pattern": "^InternetGatewayDevice\\."
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "unsignedInt",
+                          "boolean",
+                          "int",
+                          "dateTime",
+                          "base64",
+                          "unsignedLong"
+                        ]
+                      },
+                      "sensitive": {
+                        "type": "boolean"
+                      },
+                      "value": {
+                        "type": "string"
+                      },
+                      "secretRef": {
+                        "type": "object",
+                        "required": ["name", "namespace", "version", "key"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "namespace": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "oneOf": [
+                      {
+                        "required": ["value"],
+                        "properties": {
+                          "sensitive": {
+                            "const": false
+                          }
+                        }
+                      },
+                      {
+                        "required": ["secretRef"],
+                        "properties": {
+                          "sensitive": {
+                            "const": true
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        },
+        "desired_state": {
+          "type": "object",
+          "description": "ACS desired-state configuration that should match the incoming Inform",
+          "required": [
+            "server_id",
+            "name",
+            "listen_address",
+            "acs_url",
+            "enabled",
+            "inform",
+            "devices",
+            "parameter_profiles",
+            "provisioning_policies",
+            "ha",
+            "observability",
+            "cwmp_extensions",
+            "bootstrap_secret"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "server_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "listen_address": {
+              "type": "string"
+            },
+            "acs_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "inform": {
+              "type": "object",
+              "required": [
+                "enabled",
+                "max_envelopes",
+                "periodic_inform_interval",
+                "bootstrap_timeout",
+                "session_idle_timeout",
+                "accept_value_change",
+                "denied_device_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "max_envelopes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "periodic_inform_interval": {
+                  "type": "string",
+                  "description": "Duration string (e.g., '86400s')"
+                },
+                "bootstrap_timeout": {
+                  "type": "string",
+                  "description": "Duration string"
+                },
+                "session_idle_timeout": {
+                  "type": "string",
+                  "description": "Duration string"
+                },
+                "accept_value_change": {
+                  "type": "boolean"
+                },
+                "denied_device_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "devices": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "device_id",
+                  "serial_number",
+                  "manufacturer",
+                  "model",
+                  "display_name",
+                  "enabled",
+                  "parameter_profile_ids",
+                  "provisioning_policy_id",
+                  "authentication_secret",
+                  "firmware",
+                  "labels",
+                  "force_reenrollment"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "device_id": {
+                    "type": "string"
+                  },
+                  "serial_number": {
+                    "type": "string",
+                    "pattern": "^SYNTH-CPE-[0-9]{4}$"
+                  },
+                  "manufacturer": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "display_name": {
+                    "type": "string"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "parameter_profile_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "provisioning_policy_id": {
+                    "type": "string"
+                  },
+                  "authentication_secret": {
+                    "type": "object",
+                    "required": ["name", "namespace", "version", "key"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "namespace": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "string"
+                      },
+                      "key": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "firmware": {
+                    "type": "object",
+                    "required": [
+                      "rule_id",
+                      "target_version",
+                      "artifact_url_template",
+                      "artifact_secret",
+                      "allow_upgrade",
+                      "require_approval",
+                      "rollout_percentage",
+                      "max_concurrent_upgrades",
+                      "retry_interval",
+                      "reboot_after_upgrade"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "rule_id": {
+                        "type": "string"
+                      },
+                      "target_version": {
+                        "type": "string"
+                      },
+                      "artifact_url_template": {
+                        "type": "string",
+                        "format": "uri-template"
+                      },
+                      "artifact_secret": {
+                        "type": "object",
+                        "required": ["name", "namespace", "version", "key"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "namespace": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "allow_upgrade": {
+                        "type": "boolean"
+                      },
+                      "require_approval": {
+                        "type": "boolean"
+                      },
+                      "rollout_percentage": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "max_concurrent_upgrades": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "retry_interval": {
+                        "type": "string"
+                      },
+                      "reboot_after_upgrade": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "force_reenrollment": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "parameter_profiles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "profile_id",
+                  "name",
+                  "revision",
+                  "parameter_values",
+                  "parameter_attributes",
+                  "data_model_paths",
+                  "priority",
+                  "enabled",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "profile_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "revision": {
+                    "type": "object",
+                    "required": ["value", "sequence", "issued_at", "issued_by"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "sequence": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "issued_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "issued_by": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "parameter_values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "type", "sensitive"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^InternetGatewayDevice\\."
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "string",
+                            "unsignedInt",
+                            "boolean",
+                            "int",
+                            "dateTime",
+                            "base64",
+                            "unsignedLong"
+                          ]
+                        },
+                        "sensitive": {
+                          "type": "boolean"
+                        },
+                        "literal_value": {
+                          "type": "string"
+                        },
+                        "secretRef": {
+                          "type": "object",
+                          "required": ["name", "namespace", "version", "key"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "namespace": {
+                              "type": "string"
+                            },
+                            "version": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "oneOf": [
+                        {
+                          "required": ["literal_value"],
+                          "properties": {
+                            "sensitive": {
+                              "const": false
+                            }
+                          }
+                        },
+                        {
+                          "required": ["secretRef"],
+                          "properties": {
+                            "sensitive": {
+                              "const": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "parameter_attributes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "notification", "change_notification"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^InternetGatewayDevice\\."
+                        },
+                        "notification": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 2
+                        },
+                        "change_notification": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      }
+                    }
+                  },
+                  "data_model_paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "provisioning_policies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "policy_id",
+                  "name",
+                  "priority",
+                  "enabled",
+                  "required_labels",
+                  "matchers",
+                  "parameter_profile_ids",
+                  "firmware",
+                  "inform",
+                  "active_from",
+                  "active_until"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "policy_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "required_labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "matchers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["attribute", "equals", "matches", "negate"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "attribute": {
+                          "type": "string"
+                        },
+                        "equals": {
+                          "type": "string"
+                        },
+                        "matches": {
+                          "type": "string"
+                        },
+                        "negate": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "parameter_profile_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "firmware": {
+                    "type": "object",
+                    "required": [
+                      "rule_id",
+                      "target_version",
+                      "artifact_url_template",
+                      "artifact_secret",
+                      "allow_upgrade",
+                      "require_approval",
+                      "rollout_percentage",
+                      "max_concurrent_upgrades",
+                      "retry_interval",
+                      "reboot_after_upgrade"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "rule_id": {
+                        "type": "string"
+                      },
+                      "target_version": {
+                        "type": "string"
+                      },
+                      "artifact_url_template": {
+                        "type": "string",
+                        "format": "uri-template"
+                      },
+                      "artifact_secret": {
+                        "type": "object",
+                        "required": ["name", "namespace", "version", "key"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "namespace": {
+                            "type": "string"
+                          },
+                          "version": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "allow_upgrade": {
+                        "type": "boolean"
+                      },
+                      "require_approval": {
+                        "type": "boolean"
+                      },
+                      "rollout_percentage": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "max_concurrent_upgrades": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "retry_interval": {
+                        "type": "string"
+                      },
+                      "reboot_after_upgrade": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "inform": {
+                    "type": "object",
+                    "required": [
+                      "enabled",
+                      "max_envelopes",
+                      "periodic_inform_interval",
+                      "bootstrap_timeout",
+                      "session_idle_timeout",
+                      "accept_value_change",
+                      "denied_device_ids"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "max_envelopes": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "periodic_inform_interval": {
+                        "type": "string"
+                      },
+                      "bootstrap_timeout": {
+                        "type": "string"
+                      },
+                      "session_idle_timeout": {
+                        "type": "string"
+                      },
+                      "accept_value_change": {
+                        "type": "boolean"
+                      },
+                      "denied_device_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "active_from": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "active_until": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            },
+            "ha": {
+              "type": "object",
+              "required": [
+                "enabled",
+                "mode",
+                "virtual_ip",
+                "peer_nodes",
+                "replicate_sessions",
+                "replicate_configuration",
+                "replication_secret",
+                "failover_timeout",
+                "automatic_failover"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": ["HA_MODE_ACTIVE_PASSIVE", "HA_MODE_ACTIVE_ACTIVE", "HA_MODE_EXTERNAL"]
+                },
+                "virtual_ip": {
+                  "type": "string"
+                },
+                "peer_nodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "replicate_sessions": {
+                  "type": "boolean"
+                },
+                "replicate_configuration": {
+                  "type": "boolean"
+                },
+                "replication_secret": {
+                  "type": "object",
+                  "required": ["name", "namespace", "version", "key"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "namespace": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "failover_timeout": {
+                  "type": "string"
+                },
+                "automatic_failover": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "observability": {
+              "type": "object",
+              "required": [
+                "enable_metrics",
+                "enable_tracing",
+                "enable_access_log",
+                "metrics_path",
+                "sample_rate",
+                "redact_device_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "enable_metrics": {
+                  "type": "boolean"
+                },
+                "enable_tracing": {
+                  "type": "boolean"
+                },
+                "enable_access_log": {
+                  "type": "boolean"
+                },
+                "metrics_path": {
+                  "type": "string"
+                },
+                "sample_rate": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "redact_device_ids": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "cwmp_extensions": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "bootstrap_secret": {
+              "type": "object",
+              "required": ["name", "namespace", "version", "key"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "description": "Expected ACS response and behavior",
+      "required": [
+        "inform_response",
+        "device_provisioned",
+        "firmware_check_triggered",
+        "provisioning_policy_matched",
+        "parameter_profile_applied",
+        "provisioning_rpcs_generated",
+        "forbidden_in_logs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "inform_response": {
+          "type": "object",
+          "required": ["max_envelopes", "queued_rpcs"],
+          "additionalProperties": false,
+          "properties": {
+            "max_envelopes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "queued_rpcs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["method", "parameters"],
+                "additionalProperties": false,
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "SetParameterValues",
+                      "GetParameterValues",
+                      "GetParameterNames",
+                      "SetParameterAttributes",
+                      "AddObject",
+                      "DeleteObject",
+                      "Reboot",
+                      "Download",
+                      "Upload",
+                      "FactoryReset"
+                    ]
+                  },
+                  "command_key": {
+                    "type": "string"
+                  },
+                  "parameters": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^InternetGatewayDevice\\."
+                    }
+                  },
+                  "parameter_values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "type", "sensitive"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^InternetGatewayDevice\\."
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "string",
+                            "unsignedInt",
+                            "boolean",
+                            "int",
+                            "dateTime",
+                            "base64",
+                            "unsignedLong"
+                          ]
+                        },
+                        "sensitive": {
+                          "type": "boolean"
+                        },
+                        "value": {
+                          "type": "string"
+                        },
+                        "secretRef": {
+                          "type": "object",
+                          "required": ["name", "namespace", "version", "key"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "namespace": {
+                              "type": "string"
+                            },
+                            "version": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "oneOf": [
+                        {
+                          "required": ["value"],
+                          "properties": {
+                            "sensitive": {
+                              "const": false
+                            }
+                          }
+                        },
+                        {
+                          "required": ["secretRef"],
+                          "properties": {
+                            "sensitive": {
+                              "const": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "device_provisioned": {
+          "type": "boolean"
+        },
+        "firmware_check_triggered": {
+          "type": "boolean"
+        },
+        "provisioning_policy_matched": {
+          "type": "string"
+        },
+        "parameter_profile_applied": {
+          "type": "string"
+        },
+        "provisioning_rpcs_generated": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "forbidden_in_logs": {
+          "type": "array",
+          "description": "Parameter names that must never appear in logs (PII/credentials)",
+          "items": {
+            "type": "string",
+            "pattern": "^InternetGatewayDevice\\."
+          }
+        }
+      }
+    }
+  }
+}

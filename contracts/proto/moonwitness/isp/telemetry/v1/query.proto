@@ -1,0 +1,363 @@
+syntax = "proto3";
+package moonwitness.isp.telemetry.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/telemetry/v1;telemetryv1";
+
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/telemetry/v1/envelope.proto";
+import "moonwitness/isp/telemetry/v1/payloads.proto";
+
+// ============================================================
+// Telemetry Query Service
+// ============================================================
+
+// TelemetryQuery exposes read-oriented access to telemetry stored by the
+// collector pipeline. Every query is tenant-scoped; mutating export requests
+// carry a CommandId so retries remain idempotent.
+service TelemetryQuery {
+  // SearchFlows returns flow records matching a filter and time window.
+  rpc SearchFlows(SearchFlowsRequest) returns (SearchFlowsResponse);
+  // GetTopTalkers ranks subscribers or addresses by transferred volume.
+  rpc GetTopTalkers(GetTopTalkersRequest) returns (GetTopTalkersResponse);
+  // GetSubscriberUsage returns aggregate usage for a subscriber.
+  rpc GetSubscriberUsage(GetSubscriberUsageRequest) returns (GetSubscriberUsageResponse);
+  // DetectAnomalies returns anomalous telemetry observations in a time window.
+  rpc DetectAnomalies(DetectAnomaliesRequest) returns (DetectAnomaliesResponse);
+  // StreamTelemetry streams telemetry envelopes as they arrive.
+  rpc StreamTelemetry(StreamTelemetryRequest) returns (stream StreamTelemetryResponse);
+  // ExportTelemetry starts an asynchronous export of query results.
+  rpc ExportTelemetry(ExportTelemetryRequest) returns (ExportTelemetryResponse);
+}
+
+// QueryWindow bounds a query by event time. The bounds are inclusive.
+message QueryWindow {
+  // start_time is the earliest event time to include.
+  google.protobuf.Timestamp start_time = 1;
+  // end_time is the latest event time to include.
+  google.protobuf.Timestamp end_time = 2;
+}
+
+// FlowFilter narrows a flow search. Empty fields do not restrict results.
+// source_ip and destination_ip are exact matches against their corresponding
+// FlowRecord endpoints. When multiple fields are set, all restrictions are ANDed.
+message FlowFilter {
+  // source_ip matches FlowRecord.src_ip exactly.
+  string source_ip = 1;
+  // destination_ip matches FlowRecord.dst_ip exactly.
+  string destination_ip = 2;
+  // subscriber_id restricts results to one enriched subscriber.
+  string subscriber_id = 3;
+  // nas_id restricts results to traffic observed by a network access server.
+  string nas_id = 4;
+  // source_ids restricts results to the listed telemetry collectors or sensors.
+  repeated string source_ids = 5;
+  // protocol restricts results to an IANA protocol number.
+  uint32 protocol = 6;
+  // minimum_bytes excludes flows below this transferred-byte threshold.
+  uint64 minimum_bytes = 7;
+  // maximum_bytes excludes flows above this transferred-byte threshold.
+  uint64 maximum_bytes = 8;
+  // application_name restricts results to an enriched application.
+  string application_name = 9;
+}
+
+// SearchFlowsRequest selects flow records for a tenant.
+message SearchFlowsRequest {
+  // identity identifies the node issuing the query.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes the query to one ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // revision identifies the query definition revision used by the caller.
+  moonwitness.base.v1.Revision revision = 3;
+  // window bounds the event time of returned flows.
+  QueryWindow window = 4;
+  // filter narrows the flow records; an empty filter matches all tenant flows.
+  FlowFilter filter = 5;
+  // page_size is the maximum number of flows to return in this page.
+  uint32 page_size = 6;
+  // page_token continues a previous page.
+  string page_token = 7;
+}
+
+// FlowResult pairs a flow record with its tenant-scoped enrichment.
+message FlowResult {
+  // record is the matched flow telemetry payload.
+  FlowRecord record = 1;
+  // event_id identifies the telemetry event represented by the record.
+  string event_id = 2;
+  // subscriber_id is the enriched subscriber identifier, when known.
+  string subscriber_id = 3;
+  // nas_id is the enriched network access server identifier, when known.
+  string nas_id = 4;
+  // observed_at is when the flow event occurred.
+  google.protobuf.Timestamp observed_at = 5;
+}
+
+// SearchFlowsResponse returns a page of matching flow records.
+message SearchFlowsResponse {
+  // flows are the matching flow records.
+  repeated FlowResult flows = 1;
+  // total_count is the estimated number of matching records.
+  uint64 total_count = 2;
+  // next_page_token continues the query; empty means no more pages.
+  string next_page_token = 3;
+  // revision identifies the telemetry snapshot used for the query.
+  moonwitness.base.v1.Revision revision = 4;
+}
+
+// TopTalkerMetric selects the value used to rank talkers.
+enum TopTalkerMetric {
+  // TOP_TALKER_METRIC_UNSPECIFIED means the metric is unknown.
+  TOP_TALKER_METRIC_UNSPECIFIED = 0;
+  // TOP_TALKER_METRIC_BYTES ranks talkers by transferred bytes.
+  TOP_TALKER_METRIC_BYTES = 1;
+  // TOP_TALKER_METRIC_PACKETS ranks talkers by transferred packets.
+  TOP_TALKER_METRIC_PACKETS = 2;
+}
+
+// GetTopTalkersRequest requests a volume ranking for a tenant.
+message GetTopTalkersRequest {
+  // identity identifies the node issuing the query.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes the query to one ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // revision identifies the query definition revision used by the caller.
+  moonwitness.base.v1.Revision revision = 3;
+  // window bounds the event time considered by the ranking.
+  QueryWindow window = 4;
+  // metric selects the ranking value; bytes is used when unspecified.
+  TopTalkerMetric metric = 5;
+  // limit is the maximum number of ranked talkers to return.
+  uint32 limit = 6;
+  // subscriber_scope restricts the ranking to one subscriber when set.
+  string subscriber_scope = 7;
+}
+
+// TopTalker is one ranked subscriber or address.
+message TopTalker {
+  // rank is the one-based position in the ranking.
+  uint32 rank = 1;
+  // subscriber_id is the enriched subscriber identifier, when known.
+  string subscriber_id = 2;
+  // address is the ranked IP address.
+  string address = 3;
+  // label is a non-sensitive display label.
+  string label = 4;
+  // total_bytes is the transferred byte count.
+  uint64 total_bytes = 5;
+  // total_packets is the transferred packet count.
+  uint64 total_packets = 6;
+}
+
+// GetTopTalkersResponse returns the requested volume ranking.
+message GetTopTalkersResponse {
+  // talkers are the ranked subscribers or addresses.
+  repeated TopTalker talkers = 1;
+  // revision identifies the telemetry snapshot used for the ranking.
+  moonwitness.base.v1.Revision revision = 2;
+}
+
+// GetSubscriberUsageRequest requests usage totals for one subscriber.
+message GetSubscriberUsageRequest {
+  // identity identifies the node issuing the query.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes the query to one ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // revision identifies the query definition revision used by the caller.
+  moonwitness.base.v1.Revision revision = 3;
+  // subscriber_id identifies the subscriber whose usage is requested.
+  string subscriber_id = 4;
+  // window bounds the event time considered by the aggregate.
+  QueryWindow window = 5;
+  // bucket_seconds groups usage into intervals of this many seconds.
+  uint32 bucket_seconds = 6;
+}
+
+// UsageBucket contains usage totals for one interval.
+message UsageBucket {
+  // start_time is the inclusive start of the interval.
+  google.protobuf.Timestamp start_time = 1;
+  // end_time is the inclusive end of the interval.
+  google.protobuf.Timestamp end_time = 2;
+  // input_bytes is the bytes received by the subscriber.
+  uint64 input_bytes = 3;
+  // output_bytes is the bytes sent by the subscriber.
+  uint64 output_bytes = 4;
+  // total_packets is the packet count in the interval.
+  uint64 total_packets = 5;
+  // active_seconds is the observed active time in the interval.
+  uint64 active_seconds = 6;
+}
+
+// GetSubscriberUsageResponse returns aggregate subscriber usage.
+message GetSubscriberUsageResponse {
+  // subscriber_id identifies the subscriber whose usage was aggregated.
+  string subscriber_id = 1;
+  // buckets are the usage intervals ordered by start time.
+  repeated UsageBucket buckets = 2;
+  // total_input_bytes is the aggregate received byte count.
+  uint64 total_input_bytes = 3;
+  // total_output_bytes is the aggregate sent byte count.
+  uint64 total_output_bytes = 4;
+  // total_packets is the aggregate packet count.
+  uint64 total_packets = 5;
+  // revision identifies the telemetry snapshot used for the aggregate.
+  moonwitness.base.v1.Revision revision = 6;
+}
+
+// AnomalySeverity classifies the operational severity of an anomaly.
+enum AnomalySeverity {
+  // ANOMALY_SEVERITY_UNSPECIFIED means the severity is unknown.
+  ANOMALY_SEVERITY_UNSPECIFIED = 0;
+  // ANOMALY_SEVERITY_INFO marks an informational anomaly.
+  ANOMALY_SEVERITY_INFO = 1;
+  // ANOMALY_SEVERITY_WARNING marks an anomaly requiring attention.
+  ANOMALY_SEVERITY_WARNING = 2;
+  // ANOMALY_SEVERITY_CRITICAL marks a critical anomaly.
+  ANOMALY_SEVERITY_CRITICAL = 3;
+}
+
+// DetectAnomaliesRequest requests anomaly detection over a tenant's telemetry.
+message DetectAnomaliesRequest {
+  // identity identifies the node issuing the query.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes the query to one ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // revision identifies the query definition revision used by the caller.
+  moonwitness.base.v1.Revision revision = 3;
+  // window bounds the event time considered by detection.
+  QueryWindow window = 4;
+  // subscriber_id restricts detection to one subscriber when set.
+  string subscriber_id = 5;
+  // source_types restricts detection to the listed telemetry source types.
+  repeated TelemetrySourceType source_types = 6;
+  // minimum_severity excludes anomalies below the requested severity.
+  AnomalySeverity minimum_severity = 7;
+  // limit is the maximum number of anomalies to return.
+  uint32 limit = 8;
+}
+
+// Anomaly describes one unusual telemetry observation.
+message Anomaly {
+  // anomaly_id is the stable identifier of the anomaly.
+  string anomaly_id = 1;
+  // anomaly_type identifies the detection rule or anomaly class.
+  string anomaly_type = 2;
+  // severity classifies the operational impact.
+  AnomalySeverity severity = 3;
+  // metric is the observed metric name.
+  string metric = 4;
+  // observed_value is the measured value.
+  double observed_value = 5;
+  // expected_value is the baseline value used by the detector.
+  double expected_value = 6;
+  // deviation_score is the normalized distance from the baseline.
+  double deviation_score = 7;
+  // detected_at is when the anomaly was detected.
+  google.protobuf.Timestamp detected_at = 8;
+  // labels are non-sensitive dimensions associated with the anomaly.
+  map<string, string> labels = 9;
+}
+
+// DetectAnomaliesResponse returns detected anomalies.
+message DetectAnomaliesResponse {
+  // anomalies are the detected anomalies ordered by severity and detection time.
+  repeated Anomaly anomalies = 1;
+  // revision identifies the telemetry snapshot used for detection.
+  moonwitness.base.v1.Revision revision = 2;
+}
+
+// StreamTelemetryRequest subscribes to a filtered live telemetry stream.
+message StreamTelemetryRequest {
+  // identity identifies the node issuing the query.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes the stream to one ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // revision identifies the query definition revision used by the caller.
+  moonwitness.base.v1.Revision revision = 3;
+  // source_types restricts the stream; an empty list includes every source type.
+  repeated TelemetrySourceType source_types = 4;
+  // source_ids restricts the stream to the listed collectors or sensors.
+  repeated string source_ids = 5;
+  // subscriber_ids restricts the stream to the listed enriched subscribers.
+  repeated string subscriber_ids = 6;
+  // resume_cursor is the opaque cursor returned by the previous stream message.
+  // It identifies a committed position in the tenant-scoped ordered stream and
+  // supports gap-free reconnects across partitions; an event_id alone is not a cursor.
+  string resume_cursor = 7;
+}
+
+// StreamTelemetryResponse carries one sanitized telemetry envelope in the stream.
+// Before delivery, implementations MUST apply schema-aware sanitization to every
+// supported payload, remove all credential/token/secret-bearing values (including
+// free-form fields such as proxy URLs and syslog messages), and report removed
+// paths in redacted_fields. Unsupported or unknown Any payload types MUST be
+// omitted from the stream (with an empty envelope payload); they must never pass
+// through unsanitized. This service-level rule applies regardless of collector
+// pipeline configuration.
+message StreamTelemetryResponse {
+  // envelope is the telemetry event delivered by the stream.
+  TelemetryEnvelope envelope = 1;
+  // revision identifies the telemetry snapshot at stream position.
+  moonwitness.base.v1.Revision revision = 2;
+  // resume_cursor is an opaque committed position usable to resume this stream.
+  string resume_cursor = 3;
+  // redacted_fields lists payload paths whose sensitive values were removed.
+  repeated string redacted_fields = 4;
+}
+
+// ExportFormat identifies the serialization used by an export.
+enum ExportFormat {
+  // EXPORT_FORMAT_UNSPECIFIED means the export format is unknown.
+  EXPORT_FORMAT_UNSPECIFIED = 0;
+  // EXPORT_FORMAT_CSV writes comma-separated values.
+  EXPORT_FORMAT_CSV = 1;
+  // EXPORT_FORMAT_JSON writes newline-delimited JSON.
+  EXPORT_FORMAT_JSON = 2;
+  // EXPORT_FORMAT_PARQUET writes Apache Parquet records.
+  EXPORT_FORMAT_PARQUET = 3;
+}
+
+// ExportTelemetryRequest starts an idempotent asynchronous export. The export
+// worker MUST schema-sanitize every supported payload, remove credential/token/
+// secret-bearing content (including free-form proxy URLs and syslog messages),
+// and omit unknown Any payload types rather than pass them through. This rule
+// applies regardless of collector pipeline configuration.
+message ExportTelemetryRequest {
+  // command_id is the idempotency key for the export request.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // identity identifies the node requesting the export.
+  moonwitness.base.v1.NodeIdentity identity = 2;
+  // tenant scopes the export to one ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 3;
+  // revision identifies the query definition revision used by the caller.
+  moonwitness.base.v1.Revision revision = 4;
+  // window bounds the event time included in the export.
+  QueryWindow window = 5;
+  // flow_filter narrows exported flow records; an empty filter exports all flows.
+  FlowFilter flow_filter = 6;
+  // source_types restricts the export; an empty list includes every source type.
+  repeated TelemetrySourceType source_types = 7;
+  // format selects the export serialization.
+  ExportFormat format = 8;
+  // destination_ref references the managed object-storage destination.
+  moonwitness.base.v1.ResourceRef destination_ref = 9;
+}
+
+// ExportTelemetryResponse acknowledges an asynchronous export request.
+message ExportTelemetryResponse {
+  // export_id is the stable identifier assigned to the export.
+  string export_id = 1;
+  // status is the initial export status, normally accepted or running.
+  string status = 2;
+  // created_at is when the export request was accepted.
+  google.protobuf.Timestamp created_at = 3;
+  // ack echoes the idempotency outcome of the export request.
+  moonwitness.base.v1.Ack ack = 4;
+  // revision identifies the accepted export definition.
+  moonwitness.base.v1.Revision revision = 5;
+  // sanitization_enforced confirms the accepted job will fail closed on unknown
+  // payloads and remove secret-bearing values from supported payloads before writing.
+  bool sanitization_enforced = 6;
+}

@@ -1,0 +1,287 @@
+syntax = "proto3";
+package moonwitness.isp.acs.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/acs/v1;acsv1";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/cwmp/v1/messages.proto";
+
+// ============================================================
+// ACS Desired-State Contract
+// ============================================================
+
+// ACSServerSpec defines the desired configuration of an ACS server instance.
+message ACSServerSpec {
+  // Unique server identifier (UUIDv7).
+  string server_id = 1;
+  // Human-readable server name.
+  string name = 2;
+  // CWMP listen address (e.g., "0.0.0.0:8080").
+  string listen_address = 3;
+  // HTTPS or ACS endpoint URL advertised to devices.
+  string acs_url = 4;
+  // Whether the ACS accepts new device sessions.
+  bool enabled = 5;
+  // TLS server certificate used by the CWMP endpoint.
+  moonwitness.base.v1.CertificateRef tls_certificate = 6;
+  // Trusted CA bundle used to validate client certificates.
+  moonwitness.base.v1.CertificateRef ca_certificate = 7;
+  // Whether mutual TLS client authentication is required.
+  bool require_client_certificate = 8;
+  // Session and inform behavior for connected devices.
+  InformConfig inform = 9;
+  // Desired device inventory managed by this ACS.
+  repeated DeviceSpec devices = 10;
+  // Reusable parameter profiles applied to devices.
+  repeated ParameterProfile parameter_profiles = 11;
+  // Provisioning policies evaluated when a device enrolls.
+  repeated ProvisioningPolicy provisioning_policies = 12;
+  // High-availability and failover configuration.
+  HAConfig ha = 13;
+  // Observability, metrics, and tracing configuration.
+  ObservabilityConfig observability = 14;
+  // Extension point for CWMP-specific server behavior.
+  repeated CWMPExtension cwmp_extensions = 15;
+  // Secret reference for server bootstrap or administrative credentials.
+  moonwitness.base.v1.SecretRef bootstrap_secret = 16;
+}
+
+// TransportType defines the ACS transport protocol used for CWMP sessions.
+enum TransportType {
+  // Unspecified transport type (default).
+  TRANSPORT_TYPE_UNSPECIFIED = 0;
+  // Plain HTTP transport.
+  TRANSPORT_TYPE_HTTP = 1;
+  // HTTPS transport.
+  TRANSPORT_TYPE_HTTPS = 2;
+  // HTTP over mutual TLS.
+  TRANSPORT_TYPE_MTLS = 3;
+}
+
+// InformConfig defines device session and periodic inform behavior.
+message InformConfig {
+  // Whether device sessions are accepted.
+  bool enabled = 1;
+  // Maximum number of envelopes exchanged in one session.
+  uint32 max_envelopes = 2;
+  // Interval between periodic informs requested from devices.
+  google.protobuf.Duration periodic_inform_interval = 3;
+  // Grace period allowed for a device to complete its bootstrap inform.
+  google.protobuf.Duration bootstrap_timeout = 4;
+  // Maximum idle duration before the ACS closes a device session.
+  google.protobuf.Duration session_idle_timeout = 5;
+  // Whether the ACS accepts and processes value-change informs.
+  bool accept_value_change = 6;
+  // Device identifiers excluded from all processing.
+  repeated string denied_device_ids = 7;
+}
+
+// DeviceSpec defines the desired configuration and enrollment state of a CPE.
+message DeviceSpec {
+  // Unique ACS-side device identifier (UUIDv7).
+  string device_id = 1;
+  // Stable hardware serial number reported by the CPE.
+  string serial_number = 2;
+  // Manufacturer OUI or vendor identifier.
+  string manufacturer = 3;
+  // Hardware model designation.
+  string model = 4;
+  // Optional marketing name of the device.
+  string display_name = 5;
+  // Whether this device is managed by the ACS.
+  bool enabled = 6;
+  // Parameter profiles applied to this device, in order.
+  repeated string parameter_profile_ids = 7;
+  // Provisioning policy selected for this device.
+  string provisioning_policy_id = 8;
+  // Desired credentials for this device; the value is never embedded.
+  moonwitness.base.v1.SecretRef authentication_secret = 9;
+  // Firmware rule applied to this device.
+  FirmwareRule firmware = 10;
+  // Desired parameter values applied directly to this device. Sensitive values
+  // must use SecretRef and must never be stored as literal_value.
+  repeated ACSParameterValue parameter_values = 11;
+  // Labels used by provisioning policy matchers.
+  map<string, string> labels = 12;
+  // CWMP extension payload scoped to this device.
+  repeated CWMPExtension cwmp_extensions = 13;
+  // Whether the device must re-enroll before accepting new sessions.
+  bool force_reenrollment = 14;
+}
+
+// ACSParameterValue defines a desired CWMP parameter and its sensitivity.
+// Values marked sensitive must use secret_ref; literal_value is only for
+// non-sensitive values. Consumers must redact sensitive values from logs and
+// observed state.
+message ACSParameterValue {
+  // Full CWMP data-model parameter path.
+  string name = 1;
+  // CWMP parameter type (e.g., string, boolean, unsignedInt, dateTime).
+  string type = 2;
+  // Marks the parameter as containing credentials or other sensitive data.
+  bool sensitive = 3;
+  // Exactly one source supplies the desired parameter value.
+  oneof value_source {
+    // Non-sensitive literal parameter value.
+    string literal_value = 4;
+    // Secret value resolved by the ACS at apply time.
+    moonwitness.base.v1.SecretRef secret_ref = 5;
+  }
+}
+
+// ParameterProfile defines a reusable set of CWMP parameters and attributes.
+message ParameterProfile {
+  // Unique profile identifier.
+  string profile_id = 1;
+  // Human-readable profile name.
+  string name = 2;
+  // Profile revision used for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 3;
+  // Parameter values applied when this profile is provisioned. Sensitive
+  // values must use SecretRef and must never be stored as literal_value.
+  repeated ACSParameterValue parameter_values = 4;
+  // Parameter attributes applied when this profile is provisioned.
+  repeated moonwitness.isp.cwmp.v1.ParameterAttributeStruct parameter_attributes = 5;
+  // Root data-model paths covered by this profile.
+  repeated string data_model_paths = 6;
+  // Priority for profile application (lower values apply first).
+  int32 priority = 7;
+  // Whether the profile is applied to matching devices.
+  bool enabled = 8;
+  // Description of the intended use of this profile.
+  string description = 9;
+}
+
+// ProvisioningPolicy defines how ACS matches devices to desired configuration.
+message ProvisioningPolicy {
+  // Unique policy identifier.
+  string policy_id = 1;
+  // Human-readable policy name.
+  string name = 2;
+  // Evaluation priority (lower values evaluate first).
+  int32 priority = 3;
+  // Whether the policy is active.
+  bool enabled = 4;
+  // Device labels that must match for this policy to apply.
+  map<string, string> required_labels = 5;
+  // Device attributes that must match for this policy to apply.
+  repeated DeviceMatcher matchers = 6;
+  // Parameter profiles applied by a matching policy.
+  repeated string parameter_profile_ids = 7;
+  // Firmware rule applied by a matching policy.
+  FirmwareRule firmware = 8;
+  // Session behavior applied by a matching policy.
+  InformConfig inform = 9;
+  // Time window during which the policy applies.
+  google.protobuf.Timestamp active_from = 10;
+  // Time window after which the policy stops applying.
+  google.protobuf.Timestamp active_until = 11;
+}
+
+// DeviceMatcher selects devices using a manufacturer/model expression.
+message DeviceMatcher {
+  // Attribute name used for matching (e.g., "manufacturer", "model").
+  string attribute = 1;
+  // Exact value required for a match.
+  string equals = 2;
+  // Regular expression used for a match when equals is empty.
+  string matches = 3;
+  // Whether the matcher is negated.
+  bool negate = 4;
+}
+
+// FirmwareRule defines desired firmware behavior and rollout constraints.
+message FirmwareRule {
+  // Unique firmware rule identifier.
+  string rule_id = 1;
+  // Target firmware version.
+  string target_version = 2;
+  // URL template used to resolve the firmware artifact.
+  string artifact_url_template = 3;
+  // Secret reference for artifact download credentials.
+  moonwitness.base.v1.SecretRef artifact_secret = 4;
+  // Whether firmware upgrades are permitted.
+  bool allow_upgrade = 5;
+  // Whether upgrades require an operator approval.
+  bool require_approval = 6;
+  // Rollout percentage applied to matching devices (0-100).
+  uint32 rollout_percentage = 7;
+  // Maximum number of concurrent upgrades.
+  uint32 max_concurrent_upgrades = 8;
+  // Minimum interval between upgrade attempts on one device.
+  google.protobuf.Duration retry_interval = 9;
+  // Whether the device reboots after a successful upgrade.
+  bool reboot_after_upgrade = 10;
+}
+
+// HAConfig specifies high-availability behavior for ACS nodes.
+message HAConfig {
+  // Whether high availability is enabled.
+  bool enabled = 1;
+  // Deployment mode used for coordination.
+  HAMode mode = 2;
+  // Virtual IP address advertised to devices.
+  string virtual_ip = 3;
+  // Peer ACS nodes participating in the HA group.
+  repeated string peer_nodes = 4;
+  // Whether device session state is replicated to peers.
+  bool replicate_sessions = 5;
+  // Whether desired configuration is replicated to peers.
+  bool replicate_configuration = 6;
+  // Secret reference used to authenticate inter-node replication.
+  moonwitness.base.v1.SecretRef replication_secret = 7;
+  // Time before an unresponsive primary is considered failed over.
+  google.protobuf.Duration failover_timeout = 8;
+  // Whether a peer may take leadership without operator approval.
+  bool automatic_failover = 9;
+}
+
+// HAMode enumerates ACS high-availability coordination modes.
+enum HAMode {
+  // Unspecified HA mode (default).
+  HA_MODE_UNSPECIFIED = 0;
+  // Active-passive deployment with a single leader.
+  HA_MODE_ACTIVE_PASSIVE = 1;
+  // Active-active deployment with distributed coordination.
+  HA_MODE_ACTIVE_ACTIVE = 2;
+  // External orchestrator owns leader election.
+  HA_MODE_EXTERNAL = 3;
+}
+
+// ObservabilityConfig configures metrics, tracing, and access logging.
+message ObservabilityConfig {
+  // Whether Prometheus metrics collection is enabled.
+  bool enable_metrics = 1;
+  // Whether distributed OpenTelemetry tracing is enabled.
+  bool enable_tracing = 2;
+  // Whether structured access logging is enabled.
+  bool enable_access_log = 3;
+  // HTTP path for the metrics endpoint (e.g., "/metrics").
+  string metrics_path = 4;
+  // Sampling rate per mille (0-1000) for distributed tracing.
+  uint32 sample_rate = 5;
+  // Whether device identifiers are redacted from logs.
+  bool redact_device_ids = 6;
+}
+
+// CWMPExtension is an extension point for CWMP message payloads from M12.10.
+// The typed payload keeps the contract forward-compatible without embedding
+// plaintext credentials; secrets remain referenced through SecretRef.
+message CWMPExtension {
+  // Extension name used by the ACS to dispatch the payload.
+  string name = 1;
+  // Concrete CWMP message type carried by the extension.
+  string message_type = 2;
+  // Serialized CWMP payload. Inform and parameter messages are modeled in
+  // moonwitness.isp.cwmp.v1.
+  google.protobuf.Any payload = 3;
+  // Inform payload used when the extension carries an inform event.
+  moonwitness.isp.cwmp.v1.InformRequestExtended inform = 4;
+  // Set-parameter payload used when the extension carries a parameter change.
+  moonwitness.isp.cwmp.v1.SetParameterValuesRequestExtended set_parameter_values = 5;
+  // Get-parameter payload used when the extension carries a parameter read.
+  moonwitness.isp.cwmp.v1.GetParameterValuesRequestExtended get_parameter_values = 6;
+}

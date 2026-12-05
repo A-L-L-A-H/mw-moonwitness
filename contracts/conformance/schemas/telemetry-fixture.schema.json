@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/telemetry-fixture.schema.json",
+  "title": "Telemetry flow enrichment conformance fixture",
+  "description": "Synthetic TelemetryEnvelope containing a protobuf JSON FlowRecord Any payload and resolved subscriber, NAS, ASN, and application identity. Redaction declarations are required; credentials and real subscriber data are forbidden by fixture policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fixtureId", "description", "redaction", "envelope"],
+  "properties": {
+    "fixtureId": {
+      "const": "telemetry.flow_enrichment.synthetic.v1"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["syntheticOnly", "realSubscriberData", "secretsPresent", "notes"],
+      "properties": {
+        "syntheticOnly": { "const": true },
+        "realSubscriberData": { "const": false },
+        "secretsPresent": { "const": false },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "envelope": {
+      "$ref": "#/$defs/telemetryEnvelope"
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiVersion", "kind", "name", "namespace", "uid"],
+      "properties": {
+        "apiVersion": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "namespace": { "type": "string", "minLength": 1 },
+        "uid": { "type": "string", "minLength": 1 }
+      }
+    },
+    "telemetryEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "identity", "tenant", "revision", "commandId", "source", "payload", "enrichment", "processing", "observedAt", "receivedAt", "emittedAt", "schemaVersion"],
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1 },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodeId", "nodeType", "region", "zone", "labels", "registeredAt", "lastHeartbeat"],
+          "properties": {
+            "nodeId": { "type": "string", "minLength": 1 },
+            "nodeType": { "const": "telemetry-collector" },
+            "region": { "type": "string", "minLength": 1 },
+            "zone": { "type": "string", "minLength": 1 },
+            "labels": { "$ref": "#/$defs/stringMap" },
+            "registeredAt": { "$ref": "#/$defs/timestamp" },
+            "lastHeartbeat": { "$ref": "#/$defs/timestamp" }
+          }
+        },
+        "tenant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tenantId", "projectId", "environmentId", "permissionScopes"],
+          "properties": {
+            "tenantId": { "type": "string", "minLength": 1 },
+            "projectId": { "type": "string", "minLength": 1 },
+            "environmentId": { "type": "string", "minLength": 1 },
+            "permissionScopes": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "revision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "sequence", "issuedAt", "issuedBy"],
+          "properties": {
+            "value": { "type": "string", "minLength": 1 },
+            "sequence": { "type": "string", "pattern": "^[0-9]+$" },
+            "issuedAt": { "$ref": "#/$defs/timestamp" },
+            "issuedBy": { "type": "string", "minLength": 1 }
+          }
+        },
+        "commandId": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "createdAt", "actor", "correlationId"],
+          "properties": {
+            "value": { "type": "string", "minLength": 1 },
+            "createdAt": { "$ref": "#/$defs/timestamp" },
+            "actor": { "type": "string", "minLength": 1 },
+            "correlationId": { "type": "string", "minLength": 1 }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "sourceId", "sourceRef", "observedAt", "labels"],
+          "properties": {
+            "type": { "const": "TELEMETRY_SOURCE_TYPE_FLOW" },
+            "sourceId": { "type": "string", "minLength": 1 },
+            "sourceRef": { "$ref": "#/$defs/resourceRef" },
+            "observedAt": { "$ref": "#/$defs/timestamp" },
+            "labels": { "$ref": "#/$defs/stringMap" }
+          }
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["@type", "srcIp", "dstIp", "srcPort", "dstPort", "protocol", "tos", "vrfId", "packets", "bytes", "startMs", "endMs", "tcpFlags", "inputIfindex", "outputIfindex", "srcVlan", "dstVlan", "mplsLabels", "extensions", "direction"],
+          "properties": {
+            "@type": { "const": "type.googleapis.com/moonwitness.isp.telemetry.v1.FlowRecord" },
+            "srcIp": { "type": "string", "format": "ipv4", "const": "203.0.113.42" },
+            "dstIp": { "type": "string", "format": "ipv4", "const": "198.51.100.80" },
+            "srcPort": { "type": "integer", "minimum": 0, "maximum": 65535 },
+            "dstPort": { "type": "integer", "minimum": 0, "maximum": 65535 },
+            "protocol": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "tos": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "vrfId": { "type": "integer", "minimum": 0 },
+            "packets": { "type": "string", "pattern": "^[0-9]+$" },
+            "bytes": { "type": "string", "pattern": "^[0-9]+$" },
+            "startMs": { "type": "string", "pattern": "^[0-9]+$" },
+            "endMs": { "type": "string", "pattern": "^[0-9]+$" },
+            "tcpFlags": { "type": "integer", "minimum": 0 },
+            "inputIfindex": { "type": "integer", "minimum": 0 },
+            "outputIfindex": { "type": "integer", "minimum": 0 },
+            "srcVlan": { "type": "integer", "minimum": 0, "maximum": 4095 },
+            "dstVlan": { "type": "integer", "minimum": 0, "maximum": 4095 },
+            "mplsLabels": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+            "extensions": { "$ref": "#/$defs/stringMap" },
+            "direction": { "enum": ["FLOW_DIRECTION_UNSPECIFIED", "FLOW_DIRECTION_INGRESS", "FLOW_DIRECTION_EGRESS"] }
+          }
+        },
+        "enrichment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["subscriberId", "subscriberRef", "subscriberLabel", "nasId", "nasRef", "nasLabel", "asn", "appName", "appMetadata", "enrichedAt"],
+          "properties": {
+            "subscriberId": { "type": "string", "pattern": "^subscriber-example-[A-Za-z0-9-]+$" },
+            "subscriberRef": { "$ref": "#/$defs/resourceRef" },
+            "subscriberLabel": { "type": "string", "pattern": "^Synthetic subscriber " },
+            "nasId": { "type": "string", "pattern": "^nas-example-[A-Za-z0-9-]+$" },
+            "nasRef": { "$ref": "#/$defs/resourceRef" },
+            "nasLabel": { "type": "string", "minLength": 1 },
+            "asn": { "type": "integer", "minimum": 64496, "maximum": 64511 },
+            "appName": { "type": "string", "pattern": "^example-" },
+            "appMetadata": { "$ref": "#/$defs/stringMap" },
+            "enrichedAt": { "$ref": "#/$defs/timestamp" }
+          }
+        },
+        "processing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stage", "processingLatencyUs", "partitionKey", "partitionId", "attempt", "labels"],
+          "properties": {
+            "stage": { "const": "enrichment" },
+            "processingLatencyUs": { "type": "string", "pattern": "^[0-9]+$" },
+            "partitionKey": { "type": "string", "minLength": 1 },
+            "partitionId": { "type": "string", "minLength": 1 },
+            "attempt": { "type": "integer", "minimum": 0 },
+            "labels": { "$ref": "#/$defs/stringMap" }
+          }
+        },
+        "observedAt": { "$ref": "#/$defs/timestamp" },
+        "receivedAt": { "$ref": "#/$defs/timestamp" },
+        "emittedAt": { "$ref": "#/$defs/timestamp" },
+        "schemaVersion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

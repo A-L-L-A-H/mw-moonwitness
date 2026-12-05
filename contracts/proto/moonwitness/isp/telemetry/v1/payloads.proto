@@ -1,0 +1,377 @@
+syntax = "proto3";
+
+package moonwitness.isp.telemetry.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/telemetry/v1;telemetryv1";
+
+import "moonwitness/isp/cwmp/v1/messages.proto";
+import "google/protobuf/timestamp.proto";
+
+// ============================================================
+// Flow Records (NetFlow v5/v9, IPFIX, sFlow)
+// ============================================================
+
+// FlowRecord represents a single flow record exported by NetFlow v5/v9,
+// IPFIX, or sFlow. It models the flow key, counters, timing, and the
+// optional enterprise-specific extensions shared by those protocols.
+message FlowRecord {
+  // src_ip is the source IPv4 or IPv6 address of the flow.
+  string src_ip = 1;
+  // dst_ip is the destination IPv4 or IPv6 address of the flow.
+  string dst_ip = 2;
+  // src_port is the source transport-layer port.
+  uint32 src_port = 3;
+  // dst_port is the destination transport-layer port.
+  uint32 dst_port = 4;
+  // protocol is the IANA IP protocol number (6=TCP, 17=UDP, 1=ICMP).
+  uint32 protocol = 5;
+  // tos is the Type of Service / DSCP value carried by the packets.
+  uint32 tos = 6;
+  // vrf_id is the VRF identifier the flow was observed in.
+  uint32 vrf_id = 7;
+  // packets is the total packet count for the flow.
+  uint64 packets = 8;
+  // bytes is the total byte count for the flow.
+  uint64 bytes = 9;
+  // start_ms is the flow start time in milliseconds since the Unix epoch.
+  uint64 start_ms = 10;
+  // end_ms is the flow end time in milliseconds since the Unix epoch.
+  uint64 end_ms = 11;
+  // tcp_flags is the bitwise OR of the TCP flags observed across the flow.
+  uint32 tcp_flags = 12;
+  // input_ifindex is the index of the ingress interface.
+  uint32 input_ifindex = 13;
+  // output_ifindex is the index of the egress interface.
+  uint32 output_ifindex = 14;
+  // src_vlan is the source VLAN identifier.
+  uint32 src_vlan = 15;
+  // dst_vlan is the destination VLAN identifier.
+  uint32 dst_vlan = 16;
+  // mpls_labels is the MPLS label stack, ordered from bottom to top.
+  repeated uint32 mpls_labels = 17;
+  // extensions carries IPFIX enterprise-specific extension fields.
+  map<string, string> extensions = 18;
+  // direction is the flow direction relative to the exporting device.
+  FlowDirection direction = 19;
+}
+
+// FlowDirection indicates the direction of a flow relative to the exporting device.
+enum FlowDirection {
+  // FLOW_DIRECTION_UNSPECIFIED means the direction is unknown.
+  FLOW_DIRECTION_UNSPECIFIED = 0;
+  // FLOW_DIRECTION_INGRESS means the flow entered the exporting device.
+  FLOW_DIRECTION_INGRESS = 1;
+  // FLOW_DIRECTION_EGRESS means the flow left the exporting device.
+  FLOW_DIRECTION_EGRESS = 2;
+}
+
+// ============================================================
+// RADIUS Accounting Record
+// ============================================================
+
+// RadiusAccountingRecord models a RADIUS Accounting-Request per RFC 2866,
+// including the session accounting attributes used for subscriber metering.
+message RadiusAccountingRecord {
+  // session_id is the Acct-Session-Id identifying the accounting session.
+  string session_id = 1;
+  // user_name is the User-Name of the authenticated subscriber.
+  string user_name = 2;
+  // nas_ip is the NAS-IP-Address of the network access server.
+  string nas_ip = 3;
+  // nas_port is the NAS-Port of the network access server.
+  string nas_port = 4;
+  // nas_id is the NAS-Identifier of the network access server.
+  string nas_id = 5;
+  // calling_station_id is the Calling-Station-Id (e.g., MAC address).
+  string calling_station_id = 6;
+  // called_station_id is the Called-Station-Id.
+  string called_station_id = 7;
+  // framed_ip is the Framed-IP-Address assigned to the session.
+  string framed_ip = 8;
+  // framed_ipv6_prefix is the Framed-IPv6-Prefix assigned to the session.
+  string framed_ipv6_prefix = 9;
+  // status_type is the Acct-Status-Type of the accounting packet.
+  AcctStatusType status_type = 10;
+  // auth_type is the Acct-Authentic method used for the session.
+  uint32 auth_type = 11;
+  // session_time is the Acct-Session-Time in seconds.
+  uint64 session_time = 12;
+  // input_octets is the Acct-Input-Octets counter.
+  uint64 input_octets = 13;
+  // output_octets is the Acct-Output-Octets counter.
+  uint64 output_octets = 14;
+  // input_packets is the Acct-Input-Packets counter.
+  uint64 input_packets = 15;
+  // output_packets is the Acct-Output-Packets counter.
+  uint64 output_packets = 16;
+  // terminate_cause is the Acct-Terminate-Cause value (RFC 2866).
+  uint32 terminate_cause = 17;
+  // acct_delay_time is the Acct-Delay-Time value.
+  string acct_delay_time = 18;
+  // eap_type is the EAP-Type carried inside the EAP-Message attribute.
+  string eap_type = 19;
+  // eap_identity is the EAP-Identity carried inside the EAP-Message attribute.
+  string eap_identity = 20;
+  // multi_session_id is the Acct-Multi-Session-Id for grouped sessions.
+  string multi_session_id = 21;
+  // link_count is the Acct-Link-Count for grouped sessions.
+  uint32 link_count = 22;
+  // vendor_attributes carries vendor-specific attributes keyed by vendor id.
+  map<string, string> vendor_attributes = 23;
+}
+
+// AcctStatusType represents the RADIUS accounting status types per RFC 2866.
+enum AcctStatusType {
+  // ACCT_STATUS_TYPE_UNSPECIFIED means the status type is unknown.
+  ACCT_STATUS_TYPE_UNSPECIFIED = 0;
+  // ACCT_STATUS_TYPE_START marks the beginning of an accounting session.
+  ACCT_STATUS_TYPE_START = 1;
+  // ACCT_STATUS_TYPE_STOP marks the end of an accounting session.
+  ACCT_STATUS_TYPE_STOP = 2;
+  // ACCT_STATUS_TYPE_INTERIM carries a periodic session update.
+  ACCT_STATUS_TYPE_INTERIM = 3;
+  // ACCT_STATUS_TYPE_ACCOUNTING_ON enables accounting for a NAS.
+  ACCT_STATUS_TYPE_ACCOUNTING_ON = 7;
+  // ACCT_STATUS_TYPE_ACCOUNTING_OFF disables accounting for a NAS.
+  ACCT_STATUS_TYPE_ACCOUNTING_OFF = 8;
+}
+
+// ============================================================
+// CWMP Event Record
+// ============================================================
+
+// CWMPEventRecord captures a CWMP/TR-069 event reported by a CPE through
+// an Inform message, together with the parameter values that changed.
+message CWMPEventRecord {
+  // device_id is the CPE identifier (e.g., serial number or MAC address).
+  string device_id = 1;
+  // event_code is the TR-069 event code (e.g., "0 BOOTSTRAP", "2 PERIODIC").
+  string event_code = 2;
+  // event_description is a human-readable description of the event.
+  string event_description = 3;
+  // changed_parameters are the parameter values reported with the event.
+  repeated moonwitness.isp.cwmp.v1.ParameterValueStruct changed_parameters = 4;
+  // device_time is the timestamp reported by the CPE.
+  google.protobuf.Timestamp device_time = 5;
+}
+
+// ============================================================
+// Syslog Record (RFC 5424)
+// ============================================================
+
+// SyslogRecord models a structured syslog message per RFC 5424.
+message SyslogRecord {
+  // version is the syslog protocol version carried by the message.
+  uint32 version = 1;
+  // facility is the numeric facility code (0-23).
+  uint32 facility = 2;
+  // severity is the numeric severity code (0=emergency .. 7=debug).
+  uint32 severity = 3;
+  // hostname is the originator hostname (HOSTNAME).
+  string hostname = 4;
+  // app_name is the originating application name (APP-NAME).
+  string app_name = 5;
+  // proc_id is the originating process identifier (PROCID).
+  string proc_id = 6;
+  // msg_id is the message identifier (MSGID).
+  string msg_id = 7;
+  // timestamp is the timestamp carried by the syslog message.
+  google.protobuf.Timestamp timestamp = 8;
+  // structured_data is the SD-ELEMENT payload serialized as JSON.
+  string structured_data = 9;
+  // message is the free-form message content (MSG).
+  string message = 10;
+}
+
+// ============================================================
+// SNMP Record
+// ============================================================
+
+// SNMPRecord models an SNMP trap or inform notification (v1/v2c/v3).
+message SNMPRecord {
+  // enterprise_oid is the enterprise OID of the notification.
+  string enterprise_oid = 1;
+  // agent_addr is the address of the agent that sent the notification.
+  string agent_addr = 2;
+  // generic_trap is the SNMPv1 generic trap type (0-6).
+  uint32 generic_trap = 3;
+  // specific_trap is the SNMPv1 enterprise-specific trap code.
+  uint32 specific_trap = 4;
+  // timestamp is the time the notification was generated or received.
+  google.protobuf.Timestamp timestamp = 5;
+  // varbinds are the variable bindings carried by the notification.
+  repeated VarBind varbinds = 6;
+}
+
+// VarBind represents a single variable binding in an SNMP notification.
+message VarBind {
+  // oid is the object identifier of the bound variable.
+  string oid = 1;
+  // value is the value of the bound variable in string representation.
+  string value = 2;
+  // type is the ASN.1 type name (e.g., "Integer", "OctetString", "Counter64").
+  string type = 3;
+}
+
+// ============================================================
+// DNS Record
+// ============================================================
+
+// DNSRecord captures a DNS query/response transaction.
+message DNSRecord {
+  // query_name is the queried domain name (QNAME).
+  string query_name = 1;
+  // query_type is the QTYPE value (A=1, MX=15, TXT=16, AAAA=28).
+  uint32 query_type = 2;
+  // query_class is the QCLASS value (IN=1 for Internet class).
+  uint32 query_class = 3;
+  // response_code is the RCODE name (NOERROR, NXDOMAIN, SERVFAIL, REFUSED).
+  string response_code = 4;
+  // answers are the answer records (RDATA) returned for the query.
+  repeated string answers = 5;
+  // response_time_ms is the query response time in milliseconds.
+  uint32 response_time_ms = 6;
+  // truncated reports whether the TC (truncated) flag was set.
+  bool truncated = 7;
+  // dnssec_validated reports whether the AD (authenticated data) flag was set.
+  bool dnssec_validated = 8;
+}
+
+// ============================================================
+// DHCP Record
+// ============================================================
+
+// DHCPRecord models a DHCP message (DISCOVER, OFFER, REQUEST, ACK, NAK,
+// RELEASE, INFORM) observed by the telemetry collector.
+message DHCPRecord {
+  // message_type is the DHCP message type of the exchange.
+  DHCPMessageType message_type = 1;
+  // client_mac is the client hardware address (chaddr).
+  string client_mac = 2;
+  // client_id is the client identifier option value (Option 61).
+  string client_id = 3;
+  // assigned_ip is the offered or assigned address (yiaddr).
+  string assigned_ip = 4;
+  // server_ip is the address of the DHCP server (siaddr).
+  string server_ip = 5;
+  // relay_ip is the address of the relay agent (giaddr).
+  string relay_ip = 6;
+  // lease_time is the IP address lease time in seconds (Option 51).
+  uint32 lease_time = 7;
+  // options are the DHCP options carried by the message.
+  repeated DHCPOption options = 8;
+}
+
+// DHCPMessageType enumerates the DHCP message types.
+enum DHCPMessageType {
+  // DHCP_MESSAGE_TYPE_UNSPECIFIED means the message type is unknown.
+  DHCP_MESSAGE_TYPE_UNSPECIFIED = 0;
+  // DHCP_MESSAGE_TYPE_DISCOVER is a client DHCP DISCOVER message.
+  DHCP_MESSAGE_TYPE_DISCOVER = 1;
+  // DHCP_MESSAGE_TYPE_OFFER is a server DHCP OFFER message.
+  DHCP_MESSAGE_TYPE_OFFER = 2;
+  // DHCP_MESSAGE_TYPE_REQUEST is a client DHCP REQUEST message.
+  DHCP_MESSAGE_TYPE_REQUEST = 3;
+  // DHCP_MESSAGE_TYPE_ACK is a server DHCP ACK message.
+  DHCP_MESSAGE_TYPE_ACK = 5;
+  // DHCP_MESSAGE_TYPE_NAK is a server DHCP NAK message.
+  DHCP_MESSAGE_TYPE_NAK = 6;
+  // DHCP_MESSAGE_TYPE_RELEASE is a client DHCP RELEASE message.
+  DHCP_MESSAGE_TYPE_RELEASE = 7;
+  // DHCP_MESSAGE_TYPE_INFORM is a client DHCP INFORM message.
+  DHCP_MESSAGE_TYPE_INFORM = 8;
+}
+
+// DHCPOption represents a single DHCP option.
+message DHCPOption {
+  // code is the DHCP option code (1-255).
+  uint32 code = 1;
+  // value is the DHCP option value in string representation.
+  string value = 2;
+}
+
+// ============================================================
+// Proxy Record
+// ============================================================
+
+// ProxyRecord captures a web proxy transaction log entry.
+message ProxyRecord {
+  // method is the HTTP request method (GET, POST, CONNECT, ...).
+  string method = 1;
+  // url is the full URL requested by the client.
+  string url = 2;
+  // host is the Host header value of the request.
+  string host = 3;
+  // path is the request path component of the URL.
+  string path = 4;
+  // status_code is the HTTP response status code.
+  uint32 status_code = 5;
+  // request_bytes is the size of the request body in bytes.
+  uint64 request_bytes = 6;
+  // response_bytes is the size of the response body in bytes.
+  uint64 response_bytes = 7;
+  // response_time_ms is the transaction duration in milliseconds.
+  uint32 response_time_ms = 8;
+  // user_agent is the User-Agent header of the request.
+  string user_agent = 9;
+  // referer is the Referer header of the request.
+  string referer = 10;
+  // mime_type is the Content-Type of the response.
+  string mime_type = 11;
+  // category is the classified content category (e.g., "social", "streaming").
+  string category = 12;
+  // blocked reports whether the request was blocked by policy.
+  bool blocked = 13;
+  // block_reason is the policy reason the request was blocked.
+  string block_reason = 14;
+}
+
+// ============================================================
+// Firewall Record
+// ============================================================
+
+// FirewallRecord models a firewall log entry describing a session decision.
+message FirewallRecord {
+  // action is the decision applied by the firewall to the traffic.
+  FirewallAction action = 1;
+  // rule_id is the identifier of the matched firewall rule.
+  string rule_id = 2;
+  // rule_name is the human-readable name of the matched firewall rule.
+  string rule_name = 3;
+  // src_ip is the source address of the traffic.
+  string src_ip = 4;
+  // dst_ip is the destination address of the traffic.
+  string dst_ip = 5;
+  // src_port is the source transport-layer port.
+  uint32 src_port = 6;
+  // dst_port is the destination transport-layer port.
+  uint32 dst_port = 7;
+  // protocol is the IANA IP protocol number.
+  uint32 protocol = 8;
+  // bytes is the total number of bytes in the logged session.
+  uint64 bytes = 9;
+  // packets is the total number of packets in the logged session.
+  uint64 packets = 10;
+  // interface_in is the ingress interface name.
+  string interface_in = 11;
+  // interface_out is the egress interface name.
+  string interface_out = 12;
+  // direction is the traffic direction ("in", "out", "internal").
+  string direction = 13;
+}
+
+// FirewallAction enumerates the decisions a firewall can log.
+enum FirewallAction {
+  // FIREWALL_ACTION_UNSPECIFIED means the action is unknown.
+  FIREWALL_ACTION_UNSPECIFIED = 0;
+  // FIREWALL_ACTION_ALLOW means the traffic was allowed.
+  FIREWALL_ACTION_ALLOW = 1;
+  // FIREWALL_ACTION_DENY means the traffic was silently denied.
+  FIREWALL_ACTION_DENY = 2;
+  // FIREWALL_ACTION_REJECT means the traffic was rejected with a response.
+  FIREWALL_ACTION_REJECT = 3;
+  // FIREWALL_ACTION_DROP means the traffic was dropped.
+  FIREWALL_ACTION_DROP = 4;
+  // FIREWALL_ACTION_LOG means the traffic was logged but permitted.
+  FIREWALL_ACTION_LOG = 5;
+}

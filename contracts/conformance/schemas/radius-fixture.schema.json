@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moonwitness.io/schemas/radius-fixture.schema.json",
+  "title": "RADIUS Conformance Fixture Schema",
+  "description": "JSON Schema for RADIUS conformance fixtures. Validates Access-Request → Access-Accept happy path fixtures using moonwitness.isp.radius.v1 contract message structure. Compliant with JSON Schema draft-07 and 2020-12.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "version",
+    "scenario",
+    "request",
+    "expected_response",
+    "redaction_rules",
+    "validation_notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "Reference to this schema for validation tooling"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the fixture scenario"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of this fixture"
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^radius-[a-z-]+$",
+      "description": "Unique scenario identifier (e.g., radius-access-accept-happy-path)"
+    },
+    "request": {
+      "$ref": "#/$defs/radiusPacket",
+      "description": "The RADIUS Access-Request packet"
+    },
+    "expected_response": {
+      "$ref": "#/$defs/radiusPacket",
+      "description": "The expected RADIUS Access-Accept response"
+    },
+    "redaction_rules": {
+      "type": "array",
+      "description": "Rules defining which fields/attributes must be redacted in logs and conformance output",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/redactionRule"
+      }
+    },
+    "validation_notes": {
+      "$ref": "#/$defs/validationNotes",
+      "description": "RFC-compliant validation expectations for this scenario"
+    }
+  },
+  "$defs": {
+    "radiusPacket": {
+      "type": "object",
+      "description": "Represents a RADIUS packet matching moonwitness.isp.radius.v1.RadiusPacket",
+      "required": [
+        "code",
+        "identifier",
+        "attributes",
+        "authenticator_b64",
+        "received_at",
+        "src_ip",
+        "src_port",
+        "dst_ip",
+        "dst_port"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "RADIUS_CODE_UNSPECIFIED",
+            "RADIUS_CODE_ACCESS_REQUEST",
+            "RADIUS_CODE_ACCESS_ACCEPT",
+            "RADIUS_CODE_ACCESS_REJECT",
+            "RADIUS_CODE_ACCOUNTING_REQUEST",
+            "RADIUS_CODE_ACCOUNTING_RESPONSE",
+            "RADIUS_CODE_ACCESS_CHALLENGE",
+            "RADIUS_CODE_COA_REQUEST",
+            "RADIUS_CODE_COA_ACK",
+            "RADIUS_CODE_COA_NAK",
+            "RADIUS_CODE_DISCONNECT_REQUEST",
+            "RADIUS_CODE_DISCONNECT_ACK",
+            "RADIUS_CODE_DISCONNECT_NAK"
+          ],
+          "description": "RADIUS packet code per RFC 2865, 2866, 3579, 5176"
+        },
+        "identifier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "RADIUS packet identifier (0-255) per RFC 2865 Section 3"
+        },
+        "attributes": {
+          "type": "array",
+          "description": "List of RADIUS attributes in the packet",
+          "items": {
+            "$ref": "#/$defs/radiusAttribute"
+          }
+        },
+        "authenticator_b64": {
+          "type": "string",
+          "pattern": "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)?$|^REDACTED$",
+          "description": "16-byte RADIUS authenticator as base64, or REDACTED placeholder"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the packet was received (RFC 3339)"
+        },
+        "src_ip": {
+          "type": "string",
+          "format": "ipv4",
+          "description": "Source IP address"
+        },
+        "src_port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Source UDP port"
+        },
+        "dst_ip": {
+          "type": "string",
+          "format": "ipv4",
+          "description": "Destination IP address"
+        },
+        "dst_port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Destination UDP port"
+        }
+      }
+    },
+    "radiusAttribute": {
+      "type": "object",
+      "description": "Represents a single RADIUS attribute matching moonwitness.isp.radius.v1.RadiusAttribute",
+      "required": [
+        "type",
+        "vendor_id",
+        "vendor_type",
+        "value_b64",
+        "display_value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "RADIUS_ATTRIBUTE_TYPE_UNSPECIFIED",
+            "RADIUS_ATTRIBUTE_TYPE_USER_NAME",
+            "RADIUS_ATTRIBUTE_TYPE_USER_PASSWORD",
+            "RADIUS_ATTRIBUTE_TYPE_CHAP_PASSWORD",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_IP_ADDRESS",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_PORT",
+            "RADIUS_ATTRIBUTE_TYPE_SERVICE_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_FRAMED_PROTOCOL",
+            "RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_ADDRESS",
+            "RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_NETMASK",
+            "RADIUS_ATTRIBUTE_TYPE_FILTER_ID",
+            "RADIUS_ATTRIBUTE_TYPE_CALLING_STATION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_CALLED_STATION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_IDENTIFIER",
+            "RADIUS_ATTRIBUTE_TYPE_PROXY_STATE",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_STATUS_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_DELAY_TIME",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_INPUT_OCTETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_OUTPUT_OCTETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_SESSION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_AUTHENTIC",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_SESSION_TIME",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_INPUT_PACKETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_OUTPUT_PACKETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_TERMINATE_CAUSE",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_MULTI_SESSION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_LINK_COUNT",
+            "RADIUS_ATTRIBUTE_TYPE_CHAP_CHALLENGE",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_PORT_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_PORT_LIMIT",
+            "RADIUS_ATTRIBUTE_TYPE_LOGIN_LAT_PORT",
+            "RADIUS_ATTRIBUTE_TYPE_EAP_MESSAGE",
+            "RADIUS_ATTRIBUTE_TYPE_MESSAGE_AUTHENTICATOR",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_MEDIUM_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_CLIENT_ENDPOINT",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_SERVER_ENDPOINT",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PASSWORD",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PRIVATE_GROUP_ID",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_ASSIGNMENT_ID",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PREFERENCE",
+            "RADIUS_ATTRIBUTE_TYPE_VENDOR_SPECIFIC",
+            "RADIUS_ATTRIBUTE_TYPE_SESSION_TIMEOUT",
+            "RADIUS_ATTRIBUTE_TYPE_TERMINATION_ACTION"
+          ],
+          "description": "RADIUS attribute type per RFC 2865, 2866, 2868, 3579"
+        },
+        "vendor_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Vendor ID (0 = standard IETF, else IANA enterprise number)"
+        },
+        "vendor_type": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "Vendor-specific attribute sub-type (0 for standard attributes)"
+        },
+        "value_b64": {
+          "type": "string",
+          "pattern": "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)?$|^REDACTED$",
+          "description": "Raw attribute value as base64, or REDACTED placeholder"
+        },
+        "display_value": {
+          "type": "string",
+          "description": "Human-readable display value for logging/debugging"
+        },
+        "redaction_rule": {
+          "type": "string",
+          "enum": [
+            "always_redact",
+            "redact_if_contains_credentials",
+            "never_redact"
+          ],
+          "description": "Optional override of global redaction rule for this specific attribute instance"
+        }
+      }
+    },
+    "redactionRule": {
+      "type": "object",
+      "description": "A single redaction rule for RADIUS fields or attributes",
+      "required": ["action", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "attribute_type": {
+          "type": "string",
+          "enum": [
+            "RADIUS_ATTRIBUTE_TYPE_UNSPECIFIED",
+            "RADIUS_ATTRIBUTE_TYPE_USER_NAME",
+            "RADIUS_ATTRIBUTE_TYPE_USER_PASSWORD",
+            "RADIUS_ATTRIBUTE_TYPE_CHAP_PASSWORD",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_IP_ADDRESS",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_PORT",
+            "RADIUS_ATTRIBUTE_TYPE_SERVICE_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_FRAMED_PROTOCOL",
+            "RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_ADDRESS",
+            "RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_NETMASK",
+            "RADIUS_ATTRIBUTE_TYPE_FILTER_ID",
+            "RADIUS_ATTRIBUTE_TYPE_CALLING_STATION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_CALLED_STATION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_IDENTIFIER",
+            "RADIUS_ATTRIBUTE_TYPE_PROXY_STATE",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_STATUS_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_DELAY_TIME",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_INPUT_OCTETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_OUTPUT_OCTETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_SESSION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_AUTHENTIC",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_SESSION_TIME",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_INPUT_PACKETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_OUTPUT_PACKETS",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_TERMINATE_CAUSE",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_MULTI_SESSION_ID",
+            "RADIUS_ATTRIBUTE_TYPE_ACCT_LINK_COUNT",
+            "RADIUS_ATTRIBUTE_TYPE_CHAP_CHALLENGE",
+            "RADIUS_ATTRIBUTE_TYPE_NAS_PORT_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_PORT_LIMIT",
+            "RADIUS_ATTRIBUTE_TYPE_LOGIN_LAT_PORT",
+            "RADIUS_ATTRIBUTE_TYPE_EAP_MESSAGE",
+            "RADIUS_ATTRIBUTE_TYPE_MESSAGE_AUTHENTICATOR",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_MEDIUM_TYPE",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_CLIENT_ENDPOINT",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_SERVER_ENDPOINT",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PASSWORD",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PRIVATE_GROUP_ID",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_ASSIGNMENT_ID",
+            "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PREFERENCE",
+            "RADIUS_ATTRIBUTE_TYPE_VENDOR_SPECIFIC",
+            "RADIUS_ATTRIBUTE_TYPE_SESSION_TIMEOUT",
+            "RADIUS_ATTRIBUTE_TYPE_TERMINATION_ACTION"
+          ],
+          "description": "RADIUS attribute type this rule applies to (mutually exclusive with field)"
+        },
+        "field": {
+          "type": "string",
+          "enum": ["authenticator"],
+          "description": "Packet field this rule applies to (mutually exclusive with attribute_type)"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["always_redact", "redact_if_contains_credentials", "never_redact"],
+          "description": "Redaction action for matching attributes or fields"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable rationale for this redaction rule"
+        }
+      },
+      "oneOf": [
+        {"required": ["attribute_type"]},
+        {"required": ["field"]}
+      ]
+    },
+    "validationNotes": {
+      "type": "object",
+      "description": "RFC-compliant validation expectations for this scenario",
+      "required": [
+        "identifier_must_match",
+        "code_transition",
+        "message_authenticator_required",
+        "eap_success_expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "identifier_must_match": {
+          "type": "string",
+          "description": "RFC 2865 Section 3: Response identifier MUST equal request identifier"
+        },
+        "code_transition": {
+          "type": "string",
+          "description": "Expected RADIUS code transition (e.g., Access-Request → Access-Accept)"
+        },
+        "message_authenticator_required": {
+          "type": "string",
+          "description": "RFC 3579: If request contains Message-Authenticator, response MUST include one"
+        },
+        "eap_success_expected": {
+          "type": "string",
+          "description": "When request contains EAP-Message with EAP-Start, response SHOULD include EAP-Success"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,702 @@
+syntax = "proto3";
+
+package moonwitness.isp.cwmp.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/cwmp/v1;cwmpv1";
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+
+// ============================================================
+// CWMP / TR-069 SOAP Envelope Contract
+// ============================================================
+//
+// This contract models the SOAP envelope exchanged between a CPE
+// (customer premises equipment) and an ACS (auto configuration server)
+// as defined by TR-069 and its Amendment 6.
+//
+// Invariants:
+//   - every envelope carries a correlation id in its header;
+//   - every body carries exactly one method payload (request or response);
+//   - faults are modelled explicitly and never carry a method payload;
+//   - credentials are only ever expressed as moonwitness.base.v1.SecretRef,
+//     never as inline plaintext values.
+
+// CWMPMethod enumerates the CWMP method names defined by TR-069.
+enum CWMPMethod {
+  // CWMP_METHOD_UNSPECIFIED is the default value for an unset method.
+  CWMP_METHOD_UNSPECIFIED = 0;
+  // CWMP_METHOD_INFORM is the CPE session-initiation method.
+  CWMP_METHOD_INFORM = 1;
+  // CWMP_METHOD_TRANSFER_COMPLETE reports a completed ACS-requested transfer.
+  CWMP_METHOD_TRANSFER_COMPLETE = 2;
+  // CWMP_METHOD_AUTONOMOUS_TRANSFER_COMPLETE reports a CPE-initiated transfer.
+  CWMP_METHOD_AUTONOMOUS_TRANSFER_COMPLETE = 3;
+  // CWMP_METHOD_KICKED terminates the current session.
+  CWMP_METHOD_KICKED = 4;
+  // CWMP_METHOD_REQUEST_DOWNLOAD asks the ACS for a download.
+  CWMP_METHOD_REQUEST_DOWNLOAD = 5;
+  // CWMP_METHOD_DIAGNOSTICS_COMPLETE reports a finished diagnostics run.
+  CWMP_METHOD_DIAGNOSTICS_COMPLETE = 6;
+  // CWMP_METHOD_GET_PARAMETER_VALUES reads parameter values from the CPE.
+  CWMP_METHOD_GET_PARAMETER_VALUES = 101;
+  // CWMP_METHOD_GET_PARAMETER_NAMES lists parameter names under a path.
+  CWMP_METHOD_GET_PARAMETER_NAMES = 102;
+  // CWMP_METHOD_SET_PARAMETER_VALUES writes parameter values on the CPE.
+  CWMP_METHOD_SET_PARAMETER_VALUES = 103;
+  // CWMP_METHOD_GET_PARAMETER_ATTRIBUTES reads parameter attributes.
+  CWMP_METHOD_GET_PARAMETER_ATTRIBUTES = 104;
+  // CWMP_METHOD_SET_PARAMETER_ATTRIBUTES writes parameter attributes.
+  CWMP_METHOD_SET_PARAMETER_ATTRIBUTES = 105;
+  // CWMP_METHOD_ADD_OBJECT creates a multi-instance object.
+  CWMP_METHOD_ADD_OBJECT = 106;
+  // CWMP_METHOD_DELETE_OBJECT removes a multi-instance object.
+  CWMP_METHOD_DELETE_OBJECT = 107;
+  // CWMP_METHOD_REBOOT reboots the CPE.
+  CWMP_METHOD_REBOOT = 108;
+  // CWMP_METHOD_DOWNLOAD instructs the CPE to download a file.
+  CWMP_METHOD_DOWNLOAD = 109;
+  // CWMP_METHOD_UPLOAD instructs the CPE to upload a file.
+  CWMP_METHOD_UPLOAD = 110;
+  // CWMP_METHOD_FACTORY_RESET restores CPE factory defaults.
+  CWMP_METHOD_FACTORY_RESET = 111;
+  // CWMP_METHOD_GET_QUEUED_TRANSFERS lists queued file transfers.
+  CWMP_METHOD_GET_QUEUED_TRANSFERS = 112;
+  // CWMP_METHOD_SCHEDULE_INFORM schedules a future CPE Inform.
+  CWMP_METHOD_SCHEDULE_INFORM = 113;
+  // CWMP_METHOD_SET_VOUCHERS sets anonymous-access vouchers on the CPE.
+  CWMP_METHOD_SET_VOUCHERS = 114;
+  // CWMP_METHOD_GET_OPTIONS lists the options supported by the CPE.
+  CWMP_METHOD_GET_OPTIONS = 115;
+}
+
+// CWMPFaultCode enumerates the standard TR-069 fault codes.
+enum CWMPFaultCode {
+  // CWMP_FAULT_CODE_UNSPECIFIED is the default value for an unset fault code.
+  CWMP_FAULT_CODE_UNSPECIFIED = 0;
+  // CWMP_FAULT_CODE_METHOD_NOT_SUPPORTED signals an unsupported method.
+  CWMP_FAULT_CODE_METHOD_NOT_SUPPORTED = 9000;
+  // CWMP_FAULT_CODE_REQUEST_DENIED signals a rejected request.
+  CWMP_FAULT_CODE_REQUEST_DENIED = 9001;
+  // CWMP_FAULT_CODE_INTERNAL_ERROR signals an unexpected internal failure.
+  CWMP_FAULT_CODE_INTERNAL_ERROR = 9002;
+  // CWMP_FAULT_CODE_INVALID_ARGUMENTS signals malformed arguments.
+  CWMP_FAULT_CODE_INVALID_ARGUMENTS = 9003;
+  // CWMP_FAULT_CODE_RESOURCES_EXCEEDED signals exhausted CPE resources.
+  CWMP_FAULT_CODE_RESOURCES_EXCEEDED = 9004;
+  // CWMP_FAULT_CODE_INVALID_PARAMETER_NAME signals an unknown parameter.
+  CWMP_FAULT_CODE_INVALID_PARAMETER_NAME = 9005;
+  // CWMP_FAULT_CODE_INVALID_PARAMETER_TYPE signals a type mismatch.
+  CWMP_FAULT_CODE_INVALID_PARAMETER_TYPE = 9006;
+  // CWMP_FAULT_CODE_INVALID_PARAMETER_VALUE signals an out-of-range value.
+  CWMP_FAULT_CODE_INVALID_PARAMETER_VALUE = 9007;
+  // CWMP_FAULT_CODE_ATTEMPT_TO_SET_NON_WRITABLE_PARAMETER signals a write to a read-only parameter.
+  CWMP_FAULT_CODE_ATTEMPT_TO_SET_NON_WRITABLE_PARAMETER = 9008;
+  // CWMP_FAULT_CODE_NOTIFICATION_REQUEST_REJECTED signals a rejected Inform.
+  CWMP_FAULT_CODE_NOTIFICATION_REQUEST_REJECTED = 9009;
+  // CWMP_FAULT_CODE_DOWNLOAD_FAILURE signals a failed download.
+  CWMP_FAULT_CODE_DOWNLOAD_FAILURE = 9010;
+  // CWMP_FAULT_CODE_UPLOAD_FAILURE signals a failed upload.
+  CWMP_FAULT_CODE_UPLOAD_FAILURE = 9011;
+  // CWMP_FAULT_CODE_FILE_TRANSFER_AUTHENTICATION_FAILURE signals bad transfer credentials.
+  CWMP_FAULT_CODE_FILE_TRANSFER_AUTHENTICATION_FAILURE = 9012;
+  // CWMP_FAULT_CODE_UNSUPPORTED_PROTOCOL signals an unsupported transfer protocol.
+  CWMP_FAULT_CODE_UNSUPPORTED_PROTOCOL = 9013;
+  // CWMP_FAULT_CODE_UNABLE_TO_JOIN_MULTICAST_GROUP signals a multicast join failure.
+  CWMP_FAULT_CODE_UNABLE_TO_JOIN_MULTICAST_GROUP = 9014;
+  // CWMP_FAULT_CODE_UNABLE_TO_CONTACT_FILE_SERVER signals an unreachable file server.
+  CWMP_FAULT_CODE_UNABLE_TO_CONTACT_FILE_SERVER = 9015;
+  // CWMP_FAULT_CODE_UNABLE_TO_ACCESS_FILE signals an inaccessible file.
+  CWMP_FAULT_CODE_UNABLE_TO_ACCESS_FILE = 9016;
+  // CWMP_FAULT_CODE_UNABLE_TO_COMPLETE_DOWNLOAD signals an interrupted download.
+  CWMP_FAULT_CODE_UNABLE_TO_COMPLETE_DOWNLOAD = 9017;
+  // CWMP_FAULT_CODE_UNABLE_TO_COMPLETE_UPLOAD signals an interrupted upload.
+  CWMP_FAULT_CODE_UNABLE_TO_COMPLETE_UPLOAD = 9018;
+  // CWMP_FAULT_CODE_FILE_TRANSFER_CANCELLED signals a cancelled transfer.
+  CWMP_FAULT_CODE_FILE_TRANSFER_CANCELLED = 9019;
+  // CWMP_FAULT_CODE_FILE_TRANSFER_TIMEOUT signals a timed-out transfer.
+  CWMP_FAULT_CODE_FILE_TRANSFER_TIMEOUT = 9020;
+}
+
+// ParameterValue represents a single CWMP parameter name/value/type triple.
+message ParameterValue {
+  // name is the fully qualified data model parameter path.
+  string name = 1;
+  // type is the CWMP scalar type (e.g. "string", "unsignedInt", "boolean", "dateTime").
+  string type = 2;
+  // value_source carries either a nonsensitive literal value or a SecretRef.
+  oneof value_source {
+    // value holds a nonsensitive parameter value; sensitive values must use secret_ref.
+    google.protobuf.Value value = 3;
+    // secret_ref references a sensitive value held outside the parameter payload.
+    moonwitness.base.v1.SecretRef secret_ref = 5;
+  }
+  // sensitive marks values that must be redacted from logs, fixtures, and telemetry.
+  bool sensitive = 4;
+}
+
+// ParameterAttribute represents the TR-069 attributes of a single parameter.
+message ParameterAttribute {
+  // name is the fully qualified data model parameter path.
+  string name = 1;
+  // notification is the notification setting (0 = off, 1 = passive, 2 = active).
+  int32 notification = 2;
+  // access_list lists the entities permitted to modify the parameter.
+  string access_list = 3;
+}
+
+// ParameterInfo describes a single parameter name and its writability.
+message ParameterInfo {
+  // name is the fully qualified data model parameter path.
+  string name = 1;
+  // writable reports whether the parameter may be set via SetParameterValues.
+  bool writable = 2;
+}
+
+// CWMPHeader represents the SOAP Header of a CWMP envelope.
+message CWMPHeader {
+  // id correlates a request with its response (UUIDv7 recommended).
+  string id = 1;
+  // hold_requests asks the peer to queue further requests until this one completes.
+  bool hold_requests = 2;
+  // no_more_requests marks the final request of a session.
+  bool no_more_requests = 3;
+  // session_token carries an opaque session continuity token.
+  string session_token = 4;
+}
+
+// CWMPBody represents the SOAP Body of a CWMP envelope.
+// Exactly one payload is set: either a request, a response, or a fault.
+message CWMPBody {
+  // payload holds the single method request, response, or fault of the envelope.
+  oneof payload {
+    // inform is a CPE session-initiation request.
+    InformRequest inform = 1;
+    // get_parameter_values is a parameter read request.
+    GetParameterValuesRequest get_parameter_values = 2;
+    // get_parameter_names is a parameter name listing request.
+    GetParameterNamesRequest get_parameter_names = 3;
+    // set_parameter_values is a parameter write request.
+    SetParameterValuesRequest set_parameter_values = 4;
+    // get_parameter_attributes is a parameter attribute read request.
+    GetParameterAttributesRequest get_parameter_attributes = 5;
+    // set_parameter_attributes is a parameter attribute write request.
+    SetParameterAttributesRequest set_parameter_attributes = 6;
+    // add_object is an object creation request.
+    AddObjectRequest add_object = 7;
+    // delete_object is an object removal request.
+    DeleteObjectRequest delete_object = 8;
+    // reboot is a reboot request.
+    RebootRequest reboot = 9;
+    // download is a file download request.
+    DownloadRequest download = 10;
+    // upload is a file upload request.
+    UploadRequest upload = 11;
+    // factory_reset is a factory reset request.
+    FactoryResetRequest factory_reset = 12;
+    // get_queued_transfers is a queued transfer listing request.
+    GetQueuedTransfersRequest get_queued_transfers = 13;
+    // schedule_inform is a scheduled Inform request.
+    ScheduleInformRequest schedule_inform = 14;
+    // set_vouchers is a voucher provisioning request.
+    SetVouchersRequest set_vouchers = 15;
+    // get_options is an options listing request.
+    GetOptionsRequest get_options = 16;
+    // transfer_complete reports a completed ACS-requested transfer.
+    TransferCompleteRequest transfer_complete = 17;
+    // autonomous_transfer_complete reports a completed CPE-initiated transfer.
+    AutonomousTransferCompleteRequest autonomous_transfer_complete = 18;
+    // kicked asks the CPE to end its current session.
+    KickedRequest kicked = 19;
+    // request_download asks the ACS to schedule a download.
+    RequestDownloadRequest request_download = 20;
+    // diagnostics_complete reports a completed diagnostics run.
+    DiagnosticsCompleteRequest diagnostics_complete = 21;
+    // inform_response is the response to an Inform request.
+    InformResponse inform_response = 101;
+    // get_parameter_values_response is the response to a parameter read request.
+    GetParameterValuesResponse get_parameter_values_response = 102;
+    // get_parameter_names_response is the response to a parameter name listing request.
+    GetParameterNamesResponse get_parameter_names_response = 103;
+    // set_parameter_values_response is the response to a parameter write request.
+    SetParameterValuesResponse set_parameter_values_response = 104;
+    // get_parameter_attributes_response is the response to an attribute read request.
+    GetParameterAttributesResponse get_parameter_attributes_response = 105;
+    // set_parameter_attributes_response is the response to an attribute write request.
+    SetParameterAttributesResponse set_parameter_attributes_response = 106;
+    // add_object_response is the response to an object creation request.
+    AddObjectResponse add_object_response = 107;
+    // delete_object_response is the response to an object removal request.
+    DeleteObjectResponse delete_object_response = 108;
+    // reboot_response is the response to a reboot request.
+    RebootResponse reboot_response = 109;
+    // download_response is the response to a download request.
+    DownloadResponse download_response = 110;
+    // upload_response is the response to an upload request.
+    UploadResponse upload_response = 111;
+    // factory_reset_response is the response to a factory reset request.
+    FactoryResetResponse factory_reset_response = 112;
+    // get_queued_transfers_response is the response to a queued transfer listing request.
+    GetQueuedTransfersResponse get_queued_transfers_response = 113;
+    // schedule_inform_response is the response to a scheduled Inform request.
+    ScheduleInformResponse schedule_inform_response = 114;
+    // set_vouchers_response is the response to a voucher provisioning request.
+    SetVouchersResponse set_vouchers_response = 115;
+    // get_options_response is the response to an options listing request.
+    GetOptionsResponse get_options_response = 116;
+    // transfer_complete_response acknowledges TransferComplete.
+    TransferCompleteResponse transfer_complete_response = 117;
+    // autonomous_transfer_complete_response acknowledges AutonomousTransferComplete.
+    AutonomousTransferCompleteResponse autonomous_transfer_complete_response = 118;
+    // kicked_response acknowledges Kicked.
+    KickedResponse kicked_response = 119;
+    // request_download_response acknowledges RequestDownload.
+    RequestDownloadResponse request_download_response = 120;
+    // diagnostics_complete_response acknowledges DiagnosticsComplete.
+    DiagnosticsCompleteResponse diagnostics_complete_response = 121;
+    // fault reports a failed method invocation.
+    CWMPFault fault = 900;
+  }
+}
+
+// CWMPEnvelope represents the complete SOAP Envelope exchanged over CWMP.
+message CWMPEnvelope {
+  // header carries the correlation id and session control flags.
+  CWMPHeader header = 1;
+  // body carries the method request, response, or fault.
+  CWMPBody body = 2;
+  // identity is the node identity of the envelope sender.
+  moonwitness.base.v1.NodeIdentity identity = 3;
+  // tenant scopes the envelope to a tenant, project, and environment.
+  moonwitness.base.v1.TenantContext tenant = 4;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 5;
+  // command_id is the idempotency key for mutating CWMP operations.
+  moonwitness.base.v1.CommandId command_id = 6;
+  // device_id is the CPE identifier reported by the device (serial or OUI based).
+  string device_id = 7;
+  // method is the CWMP method carried by the envelope body.
+  CWMPMethod method = 8;
+  // timestamp records when the envelope was produced.
+  google.protobuf.Timestamp timestamp = 9;
+}
+
+// ============================================================
+// Method Request and Response Messages
+// ============================================================
+
+// InformRequest is sent by the CPE to start or continue an ACS session.
+message InformRequest {
+  // device_id is the CPE identifier (typically the serial number).
+  string device_id = 1;
+  // events carries each TR-069 EventStruct with its associated CommandKey.
+  repeated EventStruct events = 2;
+  // max_envelopes is the maximum number of envelopes the CPE accepts per response.
+  int32 max_envelopes = 3;
+  // current_time is the CPE clock reading at Inform time.
+  google.protobuf.Timestamp current_time = 4;
+  // retry_count is the number of retries already performed for this Inform.
+  int32 retry_count = 5;
+  // parameter_list carries the parameter values reported by the CPE.
+  repeated ParameterValue parameter_list = 6;
+}
+
+// EventStruct carries a CWMP event code and its per-event CommandKey.
+message EventStruct {
+  // event_code is the TR-069 event token (e.g. "0 BOOTSTRAP", "M Reboot").
+  string event_code = 1;
+  // command_key is the CommandKey associated with this particular event.
+  string command_key = 2;
+}
+
+// InformResponse is the ACS reply to an Inform.
+message InformResponse {
+  // max_envelopes is the maximum number of envelopes the ACS accepts per request.
+  int32 max_envelopes = 1;
+}
+
+// GetParameterValuesRequest reads parameter values from the CPE.
+message GetParameterValuesRequest {
+  // parameter_names lists the parameters to read; empty means all parameters.
+  repeated string parameter_names = 1;
+}
+
+// GetParameterValuesResponse returns the requested parameter values.
+message GetParameterValuesResponse {
+  // parameter_list carries the requested parameter values.
+  repeated ParameterValue parameter_list = 1;
+}
+
+// GetParameterNamesRequest lists parameter names under a data model path.
+message GetParameterNamesRequest {
+  // parameter_path is the path to enumerate (e.g. "InternetGatewayDevice.").
+  string parameter_path = 1;
+  // next_level_only limits the result to immediate children of the path.
+  bool next_level_only = 2;
+}
+
+// GetParameterNamesResponse returns the enumerated parameter names.
+message GetParameterNamesResponse {
+  // parameter_info_list carries each parameter name and its writability.
+  repeated ParameterInfo parameter_info_list = 1;
+}
+
+// SetParameterValuesRequest writes parameter values on the CPE.
+message SetParameterValuesRequest {
+  // parameter_list carries the parameter values to apply.
+  repeated ParameterValue parameter_list = 1;
+  // parameter_key optionally correlates the write with its response.
+  string parameter_key = 2;
+}
+
+// SetParameterValuesResponse reports the outcome of a parameter write.
+// Per TR-069, status 0 means all changes were validated and applied; status 1
+// means changes were validated and committed but a reboot is required to apply
+// them (not a fault); CWMP faults use codes >= 9000 in fault_details.
+message SetParameterValuesResponse {
+  // status is 0 on applied success, 1 when committed pending reboot, or >= 9000 on fault.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 2;
+}
+
+// GetParameterAttributesRequest reads parameter attributes from the CPE.
+message GetParameterAttributesRequest {
+  // parameter_names lists the parameters whose attributes are requested.
+  repeated string parameter_names = 1;
+}
+
+// GetParameterAttributesResponse returns the requested parameter attributes.
+message GetParameterAttributesResponse {
+  // parameter_attribute_list carries the attributes of each parameter.
+  repeated ParameterAttribute parameter_attribute_list = 1;
+}
+
+// SetParameterAttributesRequest writes parameter attributes on the CPE.
+message SetParameterAttributesRequest {
+  // parameter_attribute_list carries the attributes to apply.
+  repeated ParameterAttribute parameter_attribute_list = 1;
+}
+
+// SetParameterAttributesResponse reports the outcome of an attribute write.
+message SetParameterAttributesResponse {
+  // status is 0 on success and a CWMP fault code otherwise.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is non-zero.
+  CWMPFault fault_details = 2;
+}
+
+// AddObjectRequest creates an instance of a multi-instance object.
+message AddObjectRequest {
+  // object_name is the object path to instantiate (e.g. "...WLANConfiguration.").
+  string object_name = 1;
+  // parameter_key optionally correlates the request with its response.
+  string parameter_key = 2;
+}
+
+// AddObjectResponse returns the instance number assigned to the new object.
+// Per TR-069, status 0 means created and applied; status 1 means committed
+// pending reboot (not a fault); CWMP faults use codes >= 9000 in fault_details.
+message AddObjectResponse {
+  // instance_number is the instance number of the created object.
+  int32 instance_number = 1;
+  // status is 0 on applied success, 1 when committed pending reboot, or >= 9000 on fault.
+  int32 status = 2;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 3;
+}
+
+// DeleteObjectRequest removes an instance of a multi-instance object.
+message DeleteObjectRequest {
+  // object_name is the full path of the object instance to remove.
+  string object_name = 1;
+  // parameter_key optionally correlates the request with its response.
+  string parameter_key = 2;
+}
+
+// DeleteObjectResponse reports the outcome of an object removal.
+// Per TR-069, status 0 means removed and applied; status 1 means committed
+// pending reboot (not a fault); CWMP faults use codes >= 9000 in fault_details.
+message DeleteObjectResponse {
+  // status is 0 on applied success, 1 when committed pending reboot, or >= 9000 on fault.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 2;
+}
+
+// RebootRequest instructs the CPE to reboot.
+message RebootRequest {
+  // command_key optionally correlates the request with its response.
+  string command_key = 1;
+}
+
+// RebootResponse acknowledges a reboot request.
+message RebootResponse {
+  // status is 0 on success and a CWMP fault code otherwise.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is non-zero.
+  CWMPFault fault_details = 2;
+}
+
+// DownloadRequest instructs the CPE to download a file.
+message DownloadRequest {
+  // command_key optionally correlates the request with its response.
+  string command_key = 1;
+  // file_type is the TR-069 file type (e.g. "1 Firmware Upgrade Image").
+  string file_type = 2;
+  // url is the source URL of the download.
+  string url = 3;
+  // username_ref references the transfer username; the value is never inlined.
+  moonwitness.base.v1.SecretRef username_ref = 4;
+  // password_ref references the transfer password; the value is never inlined.
+  moonwitness.base.v1.SecretRef password_ref = 5;
+  // file_size is the expected size of the downloaded file in bytes.
+  int64 file_size = 6;
+  // target_file_name is the optional file name used on the CPE.
+  string target_file_name = 7;
+  // delay_seconds is the delay before the transfer starts.
+  int32 delay_seconds = 8;
+  // success_url is notified when the transfer completes successfully.
+  string success_url = 9;
+  // failure_url is notified when the transfer fails.
+  string failure_url = 10;
+}
+
+// DownloadResponse acknowledges a download request.
+// Per TR-069, status 0 means completed and applied; status 1 means accepted for
+// asynchronous completion/reboot (not a fault); CWMP faults use codes >= 9000.
+message DownloadResponse {
+  // status is 0 when completed/applied, 1 when accepted pending completion, or >= 9000 on fault.
+  int32 status = 1;
+  // start_time is when the transfer will start.
+  google.protobuf.Timestamp start_time = 2;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 3;
+}
+
+// UploadRequest instructs the CPE to upload a file.
+message UploadRequest {
+  // command_key optionally correlates the request with its response.
+  string command_key = 1;
+  // file_type is the TR-069 file type (e.g. "4 Vendor Log File").
+  string file_type = 2;
+  // url is the destination URL of the upload.
+  string url = 3;
+  // username_ref references the transfer username; the value is never inlined.
+  moonwitness.base.v1.SecretRef username_ref = 4;
+  // password_ref references the transfer password; the value is never inlined.
+  moonwitness.base.v1.SecretRef password_ref = 5;
+  // delay_seconds is the delay before the transfer starts.
+  int32 delay_seconds = 6;
+}
+
+// UploadResponse acknowledges an upload request.
+// Per TR-069, status 0 means completed; status 1 means accepted for
+// asynchronous completion (not a fault); CWMP faults use codes >= 9000.
+message UploadResponse {
+  // status is 0 when completed, 1 when accepted pending completion, or >= 9000 on fault.
+  int32 status = 1;
+  // start_time is when the transfer will start.
+  google.protobuf.Timestamp start_time = 2;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 3;
+}
+
+// FactoryResetRequest instructs the CPE to restore factory defaults.
+message FactoryResetRequest {
+  // command_key optionally correlates the request with its response.
+  string command_key = 1;
+}
+
+// FactoryResetResponse acknowledges a factory reset request.
+// Per TR-069, status 0 means completed/applied; status 1 means accepted for
+// asynchronous reset (not a fault); CWMP faults use codes >= 9000.
+message FactoryResetResponse {
+  // status is 0 when completed, 1 when accepted pending reset, or >= 9000 on fault.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 2;
+}
+
+// GetQueuedTransfersRequest lists the transfers queued on the CPE.
+message GetQueuedTransfersRequest {
+  // command_key optionally correlates the request with its response.
+  string command_key = 1;
+}
+
+// GetQueuedTransfersResponse returns the transfers queued on the CPE.
+message GetQueuedTransfersResponse {
+  // transfer_list carries each queued transfer.
+  repeated TransferInfo transfer_list = 1;
+}
+
+// TransferInfo describes a single queued file transfer.
+message TransferInfo {
+  // command_key correlates the transfer with the request that created it.
+  string command_key = 1;
+  // state is the transfer state (e.g. "Requested", "InProgress", "Completed").
+  string state = 2;
+  // is_download reports whether the transfer is a download when true.
+  bool is_download = 3;
+  // file_type is the TR-069 file type of the transfer.
+  string file_type = 4;
+  // url is the transfer endpoint URL.
+  string url = 5;
+  // start_time is when the transfer started.
+  google.protobuf.Timestamp start_time = 6;
+  // complete_time is when the transfer finished.
+  google.protobuf.Timestamp complete_time = 7;
+}
+
+// ScheduleInformRequest schedules a future CPE Inform.
+message ScheduleInformRequest {
+  // delay_seconds is the delay before the CPE sends the Inform.
+  int32 delay_seconds = 1;
+  // command_key optionally correlates the request with its response.
+  string command_key = 2;
+}
+
+// ScheduleInformResponse acknowledges a scheduled Inform request.
+// Per TR-069, status 0 means scheduled; status 1 means accepted pending
+// rescheduling (not a fault); CWMP faults use codes >= 9000.
+message ScheduleInformResponse {
+  // status is 0 when scheduled, 1 when pending, or >= 9000 on fault.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 2;
+}
+
+// SetVouchersRequest provisions anonymous-access vouchers on the CPE.
+message SetVouchersRequest {
+  // voucher_list carries the vouchers to set on the CPE.
+  repeated Voucher voucher_list = 1;
+}
+
+// Voucher references a single anonymous-access token held outside the contract payload.
+message Voucher {
+  // voucher_ref references the opaque token supplied by the subscriber.
+  moonwitness.base.v1.SecretRef voucher_ref = 1;
+  // signature_ref references the vendor signature held outside the payload.
+  moonwitness.base.v1.SecretRef signature_ref = 2;
+}
+
+// SetVouchersResponse acknowledges a voucher provisioning request.
+// Per TR-069, status 0 means provisioned; status 1 means pending commit
+// (not a fault); CWMP faults use codes >= 9000.
+message SetVouchersResponse {
+  // status is 0 when provisioned, 1 when pending, or >= 9000 on fault.
+  int32 status = 1;
+  // fault_details carries the structured fault when status is a CWMP fault (>= 9000).
+  CWMPFault fault_details = 2;
+}
+
+// GetOptionsRequest lists the options supported by the CPE.
+message GetOptionsRequest {
+  // command_key optionally correlates the request with its response.
+  string command_key = 1;
+}
+
+// GetOptionsResponse returns the options supported by the CPE.
+message GetOptionsResponse {
+  // option_list carries each supported option name.
+  repeated string option_list = 1;
+}
+
+// TransferCompleteRequest reports an ACS-requested transfer result to the ACS.
+message TransferCompleteRequest {
+  // command_key echoes the CommandKey from the original Download or Upload.
+  string command_key = 1;
+  // fault_code is zero on success or the transfer fault code on failure.
+  uint32 fault_code = 2;
+  // fault_string describes the transfer failure when fault_code is non-zero.
+  string fault_string = 3;
+  // start_time is when the transfer began.
+  google.protobuf.Timestamp start_time = 4;
+  // complete_time is when the transfer completed.
+  google.protobuf.Timestamp complete_time = 5;
+}
+
+// TransferCompleteResponse acknowledges a TransferComplete request.
+message TransferCompleteResponse {}
+
+// AutonomousTransferCompleteRequest reports a CPE-initiated transfer result.
+message AutonomousTransferCompleteRequest {
+  // announce_url identifies the URL from the autonomous transfer notification.
+  string announce_url = 1;
+  // transfer_url identifies the URL used for the transfer.
+  string transfer_url = 2;
+  // fault_code is zero on success or the transfer fault code on failure.
+  uint32 fault_code = 3;
+  // fault_string describes the transfer failure when fault_code is non-zero.
+  string fault_string = 4;
+  // start_time is when the transfer began.
+  google.protobuf.Timestamp start_time = 5;
+  // complete_time is when the transfer completed.
+  google.protobuf.Timestamp complete_time = 6;
+}
+
+// AutonomousTransferCompleteResponse acknowledges an autonomous transfer report.
+message AutonomousTransferCompleteResponse {}
+
+// KickedRequest instructs the CPE to terminate the current session.
+message KickedRequest {
+  // command_key identifies the ACS-issued Kicked request.
+  string command_key = 1;
+}
+
+// KickedResponse acknowledges a Kicked request.
+message KickedResponse {}
+
+// RequestDownloadArgument is a name/value argument for a requested file type.
+message RequestDownloadArgument {
+  // name is the argument name defined by the requested file type.
+  string name = 1;
+  // value_source carries either a nonsensitive literal value or a SecretRef.
+  oneof value_source {
+    // value is the literal argument value; sensitive data must use secret_ref.
+    string value = 2;
+    // secret_ref references a sensitive argument held outside this message.
+    moonwitness.base.v1.SecretRef secret_ref = 4;
+  }
+  // sensitive marks values that must be redacted from logs and telemetry.
+  bool sensitive = 3;
+}
+
+// RequestDownloadRequest asks the ACS to schedule a file download.
+message RequestDownloadRequest {
+  // file_type identifies the requested TR-069 file type.
+  string file_type = 1;
+  // file_type_args carries arguments specific to the requested file type.
+  repeated RequestDownloadArgument file_type_args = 2;
+}
+
+// RequestDownloadResponse acknowledges a RequestDownload request.
+message RequestDownloadResponse {}
+
+// DiagnosticsCompleteRequest reports that a diagnostics operation has completed.
+message DiagnosticsCompleteRequest {
+  // diagnostics_name identifies the diagnostics operation that completed.
+  string diagnostics_name = 1;
+  // completed_at is when the CPE reported completion.
+  google.protobuf.Timestamp completed_at = 2;
+}
+
+// DiagnosticsCompleteResponse acknowledges a DiagnosticsComplete request.
+message DiagnosticsCompleteResponse {}
+
+// ============================================================
+// Fault Message
+// ============================================================
+
+// CWMPFault represents a TR-069 fault response.
+message CWMPFault {
+  // fault_code is the standard CWMP fault code.
+  CWMPFaultCode fault_code = 1;
+  // fault_string is a human-readable fault description.
+  string fault_string = 2;
+  // detail carries optional vendor-specific structured fault detail.
+  google.protobuf.Struct detail = 3;
+  // command_id is the idempotency key of the failed operation.
+  moonwitness.base.v1.CommandId command_id = 4;
+}

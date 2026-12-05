@@ -1,0 +1,124 @@
+{
+  "fixtureId": "telemetry.flow_enrichment.synthetic.v1",
+  "description": "Synthetic subscriber flow enriched with subscriber, NAS, ASN, and application identity.",
+  "redaction": {
+    "syntheticOnly": true,
+    "realSubscriberData": false,
+    "secretsPresent": false,
+    "notes": "All identities are invented. IPs are from RFC 5737 documentation ranges and ASN 64496 is reserved for documentation."
+  },
+  "envelope": {
+    "eventId": "evt-synthetic-flow-0001",
+    "identity": {
+      "nodeId": "00000000-0000-7000-8000-000000000001",
+      "nodeType": "telemetry-collector",
+      "region": "example-region-1",
+      "zone": "example-zone-a",
+      "labels": {
+        "fixture": "synthetic"
+      },
+      "registeredAt": "2026-01-15T10:00:00Z",
+      "lastHeartbeat": "2026-01-15T10:05:00Z"
+    },
+    "tenant": {
+      "tenantId": "tenant-example-001",
+      "projectId": "project-telemetry-fixture",
+      "environmentId": "test",
+      "permissionScopes": ["telemetry:read"]
+    },
+    "revision": {
+      "value": "rev-example-0001",
+      "sequence": "1",
+      "issuedAt": "2026-01-15T10:00:00Z",
+      "issuedBy": "fixture-generator"
+    },
+    "commandId": {
+      "value": "00000000-0000-7000-8000-000000000002",
+      "createdAt": "2026-01-15T10:00:00Z",
+      "actor": "fixture-generator",
+      "correlationId": "corr-synthetic-flow-0001"
+    },
+    "source": {
+      "type": "TELEMETRY_SOURCE_TYPE_FLOW",
+      "sourceId": "collector-example-001",
+      "sourceRef": {
+        "apiVersion": "moonwitness.isp.telemetry.v1",
+        "kind": "TelemetryCollector",
+        "name": "collector-example-001",
+        "namespace": "tenant-example-001/test",
+        "uid": "collector-uid-example-001"
+      },
+      "observedAt": "2026-01-15T10:04:59Z",
+      "labels": {
+        "exporter": "synthetic-ipfix-exporter",
+        "transport": "udp"
+      }
+    },
+    "payload": {
+      "@type": "type.googleapis.com/moonwitness.isp.telemetry.v1.FlowRecord",
+      "srcIp": "203.0.113.42",
+      "dstIp": "198.51.100.80",
+      "srcPort": 49152,
+      "dstPort": 443,
+      "protocol": 6,
+      "tos": 0,
+      "vrfId": 100,
+      "packets": "12",
+      "bytes": "8420",
+      "startMs": "1768471498000",
+      "endMs": "1768471499000",
+      "tcpFlags": 24,
+      "inputIfindex": 12,
+      "outputIfindex": 48,
+      "srcVlan": 120,
+      "dstVlan": 0,
+      "mplsLabels": [],
+      "extensions": {
+        "fixture": "synthetic"
+      },
+      "direction": "FLOW_DIRECTION_INGRESS"
+    },
+    "enrichment": {
+      "subscriberId": "subscriber-example-0001",
+      "subscriberRef": {
+        "apiVersion": "moonwitness.isp.subscriber.v1",
+        "kind": "Subscriber",
+        "name": "subscriber-example-0001",
+        "namespace": "tenant-example-001/test",
+        "uid": "subscriber-uid-example-0001"
+      },
+      "subscriberLabel": "Synthetic subscriber 0001",
+      "nasId": "nas-example-001",
+      "nasRef": {
+        "apiVersion": "moonwitness.isp.radius.v1",
+        "kind": "NAS",
+        "name": "nas-example-001",
+        "namespace": "tenant-example-001/test",
+        "uid": "nas-uid-example-001"
+      },
+      "nasLabel": "Example access concentrator",
+      "asn": 64496,
+      "appName": "example-https-service",
+      "appMetadata": {
+        "classification": "web",
+        "domain": "example.com",
+        "confidence": "fixture"
+      },
+      "enrichedAt": "2026-01-15T10:05:00Z"
+    },
+    "processing": {
+      "stage": "enrichment",
+      "processingLatencyUs": "1250",
+      "partitionKey": "tenant-example-001/subscriber-example-0001",
+      "partitionId": "partition-example-03",
+      "attempt": 0,
+      "labels": {
+        "pipeline": "synthetic-telemetry"
+      }
+    },
+    "observedAt": "2026-01-15T10:04:59Z",
+    "receivedAt": "2026-01-15T10:05:00Z",
+    "emittedAt": "2026-01-15T10:05:00Z",
+    "schemaVersion": "1"
+  }
+}

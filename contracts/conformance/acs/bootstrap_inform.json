@@ -1,0 +1,502 @@
+{
+  "case": "acs-bootstrap-inform-provisioning",
+  "description": "Device bootstrap inform triggers provisioning profile match and ACS responds with configuration RPCs",
+  "input": {
+    "inform": {
+      "identity": {
+        "node_id": "syn-acs-agent-01",
+        "node_type": "acs-server",
+        "region": "dc1",
+        "zone": "rack-a",
+        "labels": {
+          "environment": "lab",
+          "test": "conformance"
+        },
+        "registered_at": "2026-01-15T10:00:00Z",
+        "last_heartbeat": "2026-12-05T12:00:00Z"
+      },
+      "tenant": {
+        "tenant_id": "tenant-synth-001",
+        "project_id": "project-isp-lab",
+        "environment_id": "lab",
+        "permission_scopes": ["acs:read", "acs:write", "cwmp:manage"]
+      },
+      "revision": {
+        "value": "rev_01HX7K9Z3N",
+        "sequence": 42,
+        "issued_at": "2026-12-05T11:00:00Z",
+        "issued_by": "control-plane"
+      },
+      "command_id": {
+        "value": "cmd-bootstrap-inform-001",
+        "created_at": "2026-12-05T12:00:00Z",
+        "actor": "conformance-runner",
+        "correlation_id": "corr-bootstrap-001"
+      },
+      "cpe_id": "ExampleVendor-SYNTH-CPE-0001",
+      "events": [
+        {
+          "eventCode": "0 BOOTSTRAP",
+          "commandKey": ""
+        }
+      ],
+      "base": {
+        "device_id": "SYNTH-CPE-0001",
+        "max_envelopes": 1,
+        "parameter_list": [
+          {
+            "name": "InternetGatewayDevice.DeviceInfo.Manufacturer",
+            "type": "string",
+            "value": "ExampleVendor",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.DeviceInfo.ModelName",
+            "type": "string",
+            "value": "ExampleModel-A1",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.DeviceInfo.SerialNumber",
+            "type": "string",
+            "value": "SYNTH-CPE-0001",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.DeviceInfo.SoftwareVersion",
+            "type": "string",
+            "value": "1.0.0-synth",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.DeviceInfo.HardwareVersion",
+            "type": "string",
+            "value": "HW-1.0",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.DeviceInfo.ProvisioningCode",
+            "type": "string",
+            "value": "SYNTH-PROV-001",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.ManagementServer.URL",
+            "type": "string",
+            "value": "https://acs.example.com/cwmp",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.ManagementServer.Username",
+            "type": "string",
+            "sensitive": true,
+            "secretRef": {
+              "name": "SYNTH-acs-cpe-auth",
+              "namespace": "test",
+              "version": "1",
+              "key": "value"
+            }
+          },
+          {
+            "name": "InternetGatewayDevice.ManagementServer.Password",
+            "type": "string",
+            "sensitive": true,
+            "secretRef": {
+              "name": "SYNTH-acs-cpe-auth",
+              "namespace": "test",
+              "version": "1",
+              "key": "value"
+            }
+          },
+          {
+            "name": "InternetGatewayDevice.ManagementServer.PeriodicInformEnable",
+            "type": "boolean",
+            "value": "true",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
+            "type": "unsignedInt",
+            "value": "86400",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Enable",
+            "type": "boolean",
+            "value": "true",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.ConnectionType",
+            "type": "string",
+            "value": "IP_Routed",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Name",
+            "type": "string",
+            "value": "WAN-1",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPServerEnable",
+            "type": "boolean",
+            "value": "true",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.MinAddress",
+            "type": "string",
+            "value": "192.168.1.100",
+            "sensitive": false
+          },
+          {
+            "name": "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.MaxAddress",
+            "type": "string",
+            "value": "192.168.1.200",
+            "sensitive": false
+          }
+        ]
+      }
+    },
+    "desired_state": {
+      "server_id": "acs-server-lab-01",
+      "name": "ACS Lab Server",
+      "listen_address": "0.0.0.0:8080",
+      "acs_url": "https://acs.example.com/cwmp",
+      "enabled": true,
+      "inform": {
+        "enabled": true,
+        "max_envelopes": 1,
+        "periodic_inform_interval": "86400s",
+        "bootstrap_timeout": "300s",
+        "session_idle_timeout": "600s",
+        "accept_value_change": true,
+        "denied_device_ids": []
+      },
+      "devices": [
+        {
+          "device_id": "dev-synth-001",
+          "serial_number": "SYNTH-CPE-0001",
+          "manufacturer": "ExampleVendor",
+          "model": "ExampleModel-A1",
+          "display_name": "Synthetic CPE for Conformance Testing",
+          "enabled": true,
+          "parameter_profile_ids": ["profile-examplevendor-a1"],
+          "provisioning_policy_id": "policy-default-bootstrap",
+          "authentication_secret": {
+            "name": "acs-cpe-auth",
+            "namespace": "tenant-synth-001",
+            "version": "",
+            "key": ""
+          },
+          "firmware": {
+            "rule_id": "firmware-rule-a1",
+            "target_version": "1.0.1-synth",
+            "artifact_url_template": "https://firmware.example.com/{{.Model}}/{{.Version}}.bin",
+            "artifact_secret": {
+              "name": "firmware-download",
+              "namespace": "tenant-synth-001",
+              "version": "",
+              "key": ""
+            },
+            "allow_upgrade": true,
+            "require_approval": false,
+            "rollout_percentage": 100,
+            "max_concurrent_upgrades": 10,
+            "retry_interval": "3600s",
+            "reboot_after_upgrade": true
+          },
+          "labels": {
+            "vendor": "examplevendor",
+            "model": "examplemodel-a1",
+            "environment": "lab"
+          },
+          "force_reenrollment": false
+        }
+      ],
+      "parameter_profiles": [
+        {
+          "profile_id": "profile-examplevendor-a1",
+          "name": "ExampleVendor A1 Base Profile",
+          "revision": {
+            "value": "rev_01HX7K9Z3N",
+            "sequence": 10,
+            "issued_at": "2026-12-01T10:00:00Z",
+            "issued_by": "provisioning-admin"
+          },
+          "parameter_values": [
+            {
+              "name": "InternetGatewayDevice.ManagementServer.PeriodicInformEnable",
+              "type": "boolean",
+              "literal_value": "true",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
+              "type": "unsignedInt",
+              "literal_value": "86400",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Enable",
+              "type": "boolean",
+              "literal_value": "true",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.ConnectionType",
+              "type": "string",
+              "literal_value": "IP_Routed",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.DHCPServerEnable",
+              "type": "boolean",
+              "literal_value": "true",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.MinAddress",
+              "type": "string",
+              "literal_value": "192.168.1.100",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.MaxAddress",
+              "type": "string",
+              "literal_value": "192.168.1.200",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.Time.NTPServer1",
+              "type": "string",
+              "literal_value": "ntp.example.com",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.Time.NTPServer2",
+              "type": "string",
+              "literal_value": "ntp2.example.com",
+              "sensitive": false
+            }
+          ],
+          "parameter_attributes": [
+            {
+              "name": "InternetGatewayDevice.ManagementServer.PeriodicInformEnable",
+              "notification": 2,
+              "change_notification": 1
+            },
+            {
+              "name": "InternetGatewayDevice.ManagementServer.PeriodicInformInterval",
+              "notification": 2,
+              "change_notification": 1
+            }
+          ],
+          "data_model_paths": [
+            "InternetGatewayDevice.ManagementServer.",
+            "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.",
+            "InternetGatewayDevice.LANDevice.1.LANHostConfigManagement.",
+            "InternetGatewayDevice.Time."
+          ],
+          "priority": 100,
+          "enabled": true,
+          "description": "Base provisioning profile for ExampleVendor Model A1 devices"
+        }
+      ],
+      "provisioning_policies": [
+        {
+          "policy_id": "policy-default-bootstrap",
+          "name": "Default Bootstrap Provisioning Policy",
+          "priority": 10,
+          "enabled": true,
+          "required_labels": {
+            "environment": "lab"
+          },
+          "matchers": [
+            {
+              "attribute": "manufacturer",
+              "equals": "ExampleVendor",
+              "matches": "",
+              "negate": false
+            },
+            {
+              "attribute": "model",
+              "equals": "ExampleModel-A1",
+              "matches": "",
+              "negate": false
+            }
+          ],
+          "parameter_profile_ids": ["profile-examplevendor-a1"],
+          "firmware": {
+            "rule_id": "firmware-rule-a1",
+            "target_version": "1.0.1-synth",
+            "artifact_url_template": "https://firmware.example.com/{{.Model}}/{{.Version}}.bin",
+            "artifact_secret": {
+              "name": "firmware-download",
+              "namespace": "tenant-synth-001",
+              "version": "",
+              "key": ""
+            },
+            "allow_upgrade": true,
+            "require_approval": false,
+            "rollout_percentage": 100,
+            "max_concurrent_upgrades": 10,
+            "retry_interval": "3600s",
+            "reboot_after_upgrade": true
+          },
+          "inform": {
+            "enabled": true,
+            "max_envelopes": 1,
+            "periodic_inform_interval": "86400s",
+            "bootstrap_timeout": "300s",
+            "session_idle_timeout": "600s",
+            "accept_value_change": true,
+            "denied_device_ids": []
+          },
+          "active_from": "2026-01-01T00:00:00Z",
+          "active_until": "2030-01-01T00:00:00Z"
+        }
+      ],
+      "ha": {
+        "enabled": false,
+        "mode": "HA_MODE_ACTIVE_PASSIVE",
+        "virtual_ip": "",
+        "peer_nodes": [],
+        "replicate_sessions": false,
+        "replicate_configuration": false,
+        "replication_secret": {
+          "name": "",
+          "namespace": "",
+          "version": "",
+          "key": ""
+        },
+        "failover_timeout": "30s",
+        "automatic_failover": false
+      },
+      "observability": {
+        "enable_metrics": true,
+        "enable_tracing": true,
+        "enable_access_log": true,
+        "metrics_path": "/metrics",
+        "sample_rate": 100,
+        "redact_device_ids": true
+      },
+      "cwmp_extensions": [],
+      "bootstrap_secret": {
+        "name": "acs-bootstrap",
+        "namespace": "tenant-synth-001",
+        "version": "",
+        "key": ""
+      }
+    }
+  },
+  "expect": {
+    "inform_response": {
+      "max_envelopes": 1,
+      "queued_rpcs": [
+        {
+          "method": "SetParameterValues",
+          "command_key": "spv-wan-config-001",
+          "parameters": [
+            "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Username",
+            "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Password",
+            "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.AddressingType"
+          ],
+          "parameter_values": [
+            {
+              "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Username",
+              "type": "string",
+              "sensitive": true,
+              "secretRef": {
+                "name": "SYNTH-wan-pppoe-user",
+                "namespace": "test",
+                "version": "1",
+                "key": "value"
+              }
+            },
+            {
+              "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Password",
+              "type": "string",
+              "sensitive": true,
+              "secretRef": {
+                "name": "SYNTH-wan-pppoe-pass",
+                "namespace": "test",
+                "version": "1",
+                "key": "value"
+              }
+            },
+            {
+              "name": "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.AddressingType",
+              "type": "string",
+              "value": "PPPoE",
+              "sensitive": false
+            }
+          ]
+        },
+        {
+          "method": "SetParameterValues",
+          "command_key": "spv-wifi-config-001",
+          "parameters": [
+            "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.Enable",
+            "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID",
+            "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.WPAEncryptionModes",
+            "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.WPAEncryptionKey"
+          ],
+          "parameter_values": [
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.Enable",
+              "type": "boolean",
+              "value": "true",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID",
+              "type": "string",
+              "value": "ExampleVendor-SYNTH-001",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.WPAEncryptionModes",
+              "type": "string",
+              "value": "AESEncryption",
+              "sensitive": false
+            },
+            {
+              "name": "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.WPAEncryptionKey",
+              "type": "string",
+              "sensitive": true,
+              "secretRef": {
+                "name": "SYNTH-wifi-pass",
+                "namespace": "test",
+                "version": "1",
+                "key": "value"
+              }
+            }
+          ]
+        },
+        {
+          "method": "GetParameterValues",
+          "command_key": "gpv-device-info-001",
+          "parameters": [
+            "InternetGatewayDevice.DeviceInfo.Manufacturer",
+            "InternetGatewayDevice.DeviceInfo.ModelName",
+            "InternetGatewayDevice.DeviceInfo.SerialNumber",
+            "InternetGatewayDevice.DeviceInfo.SoftwareVersion",
+            "InternetGatewayDevice.DeviceInfo.HardwareVersion"
+          ]
+        }
+      ]
+    },
+    "device_provisioned": true,
+    "firmware_check_triggered": true,
+    "provisioning_policy_matched": "policy-default-bootstrap",
+    "parameter_profile_applied": "profile-examplevendor-a1",
+    "provisioning_rpcs_generated": 3,
+    "forbidden_in_logs": [
+      "InternetGatewayDevice.ManagementServer.Password",
+      "InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.Password",
+      "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.WPAEncryptionKey"
+    ]
+  }
+}
