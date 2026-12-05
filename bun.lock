@@ -286,7 +286,7 @@
     },
     "packages/orm-ai-gateway": {
       "name": "@moonwitness/orm-ai-gateway",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -303,7 +303,7 @@
     },
     "packages/orm-ai-routing": {
       "name": "@moonwitness/orm-ai-routing",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "dependencies": {
         "@moonwitness/ai-routing": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -322,7 +322,7 @@
     },
     "packages/orm-ai-usage": {
       "name": "@moonwitness/orm-ai-usage",
-      "version": "0.1.0",
+      "version": "1.0.0-rc.1",
       "dependencies": {
         "@moonwitness/ai-routing": "workspace:*",
         "@moonwitness/orm": "workspace:*",
