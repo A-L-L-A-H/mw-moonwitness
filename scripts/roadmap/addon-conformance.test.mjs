@@ -157,153 +157,164 @@ describe('workspace addon conformance', () => {
     assert.equal(auth.manifest.data, undefined, 'auth sessions must never be seeded as demo data');
   });
 
-  it('reinstalls all runtime addons without duplicating seeds or overwriting example edits', async () => {
-    const db = knex({
-      client: 'better-sqlite3',
-      connection: { filename: ':memory:' },
-      useNullAsDefault: true,
-      pool: {
-        afterCreate(connection, done) {
-          connection.pragma('foreign_keys = ON');
-          done(null, connection);
+  it(
+    'reinstalls all runtime addons without duplicating seeds or overwriting example edits',
+    { timeout: 30000 },
+    async () => {
+      const db = knex({
+        client: 'better-sqlite3',
+        connection: { filename: ':memory:' },
+        useNullAsDefault: true,
+        pool: {
+          afterCreate(connection, done) {
+            connection.pragma('foreign_keys = ON');
+            done(null, connection);
+          },
         },
-      },
-    });
-    after(async () => db.destroy());
+      });
+      after(async () => db.destroy());
 
-    await installAddons(db, [...addonManifests].reverse());
-    const seeded = await db('_orm_data').count({ count: '*' }).first();
-    const expectedSeedCount = addonManifests.reduce(
-      (total, addon) => total + (addon.data?.length ?? 0),
-      0
-    );
-    assert.equal(Number(seeded?.count), expectedSeedCount);
-    assert.equal(Number((await db('users').count({ count: '*' }).first())?.count), 2);
-    const exampleEndpointRef = await db('_orm_data')
-      .where({ id: 'orm-integration.endpoint_example_disabled' })
-      .first();
-    assert.ok(exampleEndpointRef, 'integration addon needs a safe disabled endpoint example');
-    assert.deepEqual(
-      await db('integration_webhook_endpoints')
-        .where({ id: exampleEndpointRef.record_id })
-        .first('enabled', 'url', 'secret_ref'),
-      {
-        enabled: 0,
-        url: 'https://example.invalid/moonwitness-webhook',
-        secret_ref: 'MW_WEBHOOK_SECRET_C1_EXAMPLE',
-      }
-    );
-    assert.equal(
-      Number((await db('organization_departments').count({ count: '*' }).first())?.count),
-      2
-    );
-    assert.equal(Number((await db('organization_teams').count({ count: '*' }).first())?.count), 2);
-    assert.equal(
-      Number((await db('organization_positions').count({ count: '*' }).first())?.count),
-      2
-    );
-    assert.equal(
-      Number((await db('organization_memberships').count({ count: '*' }).first())?.count),
-      2
-    );
-
-    const editedSeeds = [
-      { id: 'base.partner_acme', field: 'name' },
-      { id: 'jobs.cron_example_disabled', field: 'name' },
-      { id: 'notification.template_example_in_app', field: 'body' },
-      { id: 'organization.department_operations', field: 'description' },
-      { id: 'workflow.definition_sample_request_v1', field: 'name' },
-      { id: 'request.example_laptop', field: 'description' },
-      { id: 'orm-integration.endpoint_example_disabled', field: 'name' },
-      {
-        id: 'orm-whatsapp.access_superadmin_whatsapp_account',
-        field: 'model_name',
-      },
-      { id: 'ai.provider_local_loopback', field: 'label' },
-      { id: 'ai-routing.access_superadmin_ai_provider', field: 'model_name' },
-    ];
-    // Some addon names differ from their seed-ID prefix (`ai-routing` seeds `ai.*`), so the
-    // comparison uses the prefixes derived from the actual seed records.
-    const seedPrefix = (id) => id.slice(0, id.lastIndexOf('.'));
-    const immutableSeeds = [
-      {
-        id: 'knowledge.synthetic_witness_001_interpretation_001',
-        field: 'interpretation_text',
-        attemptedValue: 'Maintainer edit to an append-only example',
-      },
-    ];
-    const dataAddons = addonPackages.filter(({ manifest }) => (manifest.data?.length ?? 0) > 0);
-    assert.ok(dataAddons.length > 0, 'at least one addon must seed data');
-    const sampledAddonNames = [
-      ...new Set([...editedSeeds, ...immutableSeeds].map(({ id }) => seedPrefix(id))),
-    ].sort();
-    const seededPrefixes = (addon) => new Set((addon.data ?? []).map(({ id }) => seedPrefix(id)));
-    for (const { manifest: addon } of dataAddons) {
-      const prefixes = seededPrefixes(addon);
-      assert.ok(
-        [...prefixes].some((prefix) => sampledAddonNames.includes(prefix)),
-        `addon ${addon.name} seeds ${[...prefixes].join(', ')} without a representative check`
+      await installAddons(db, [...addonManifests].reverse());
+      const seeded = await db('_orm_data').count({ count: '*' }).first();
+      const expectedSeedCount = addonManifests.reduce(
+        (total, addon) => total + (addon.data?.length ?? 0),
+        0
       );
-    }
-    assert.deepEqual(
-      sampledAddonNames,
-      [...new Set(dataAddons.flatMap(({ manifest }) => [...seededPrefixes(manifest)]))].sort(),
-      'every addon with seeds must have a representative edit-preservation or immutability check'
-    );
-    const allSeeds = addonManifests.flatMap((addon) => addon.data ?? []);
-    const expectedEdits = new Map();
-    for (const [index, { id, field }] of editedSeeds.entries()) {
-      const record = allSeeds.find((candidate) => candidate.id === id);
-      assert.ok(record, `missing representative seed ${id}`);
-      assert.equal(typeof record.values[field], 'string', `${id}.${field} must be a text example`);
-      const identity = await db('_orm_data').where({ id }).first();
-      assert.ok(identity, `installer must track seed ${id}`);
-      const value = `Maintainer edit ${index + 1}`;
-      await db(record.model.tableName)
-        .where({ id: identity.record_id })
-        .update({ [field]: value });
-      expectedEdits.set(id, { model: record.model, recordId: identity.record_id, field, value });
-    }
-    for (const { id, field, attemptedValue } of immutableSeeds) {
-      const record = allSeeds.find((candidate) => candidate.id === id);
-      assert.ok(record, `missing immutable representative seed ${id}`);
-      const identity = await db('_orm_data').where({ id }).first();
-      assert.ok(identity, `installer must track immutable seed ${id}`);
-      await assert.rejects(
-        db(record.model.tableName)
-          .where({ id: identity.record_id })
-          .update({ [field]: attemptedValue }),
-        /append-only/
+      assert.equal(Number(seeded?.count), expectedSeedCount);
+      assert.equal(Number((await db('users').count({ count: '*' }).first())?.count), 2);
+      const exampleEndpointRef = await db('_orm_data')
+        .where({ id: 'orm-integration.endpoint_example_disabled' })
+        .first();
+      assert.ok(exampleEndpointRef, 'integration addon needs a safe disabled endpoint example');
+      assert.deepEqual(
+        await db('integration_webhook_endpoints')
+          .where({ id: exampleEndpointRef.record_id })
+          .first('enabled', 'url', 'secret_ref'),
+        {
+          enabled: 0,
+          url: 'https://example.invalid/moonwitness-webhook',
+          secret_ref: 'MW_WEBHOOK_SECRET_C1_EXAMPLE',
+        }
       );
-    }
-    await installAddons(db, addonManifests);
-
-    assert.equal(
-      Number((await db('_orm_data').count({ count: '*' }).first())?.count),
-      expectedSeedCount
-    );
-    assert.equal(Number((await db('users').count({ count: '*' }).first())?.count), 2);
-    for (const { model, recordId, field, value } of expectedEdits.values()) {
-      const persisted = await db(model.tableName).where({ id: recordId }).first(field);
-      assert.equal(persisted?.[field], value, `${model.modelName}.${field} must preserve edits`);
-    }
-    for (const { id, field } of immutableSeeds) {
-      const record = allSeeds.find((candidate) => candidate.id === id);
-      assert.ok(record);
-      const identity = await db('_orm_data').where({ id }).first();
-      assert.ok(identity);
-      const persisted = await db(record.model.tableName)
-        .where({ id: identity.record_id })
-        .first(field);
       assert.equal(
-        persisted?.[field],
-        record.values[field],
-        `${record.model.modelName}.${field} must remain append-only`
+        Number((await db('organization_departments').count({ count: '*' }).first())?.count),
+        2
+      );
+      assert.equal(
+        Number((await db('organization_teams').count({ count: '*' }).first())?.count),
+        2
+      );
+      assert.equal(
+        Number((await db('organization_positions').count({ count: '*' }).first())?.count),
+        2
+      );
+      assert.equal(
+        Number((await db('organization_memberships').count({ count: '*' }).first())?.count),
+        2
+      );
+
+      const editedSeeds = [
+        { id: 'base.partner_acme', field: 'name' },
+        { id: 'jobs.cron_example_disabled', field: 'name' },
+        { id: 'notification.template_example_in_app', field: 'body' },
+        { id: 'organization.department_operations', field: 'description' },
+        { id: 'workflow.definition_sample_request_v1', field: 'name' },
+        { id: 'request.example_laptop', field: 'description' },
+        { id: 'orm-integration.endpoint_example_disabled', field: 'name' },
+        {
+          id: 'orm-whatsapp.access_superadmin_whatsapp_account',
+          field: 'model_name',
+        },
+        { id: 'ai.provider_local_loopback', field: 'label' },
+        { id: 'ai-routing.access_superadmin_ai_provider', field: 'model_name' },
+      ];
+      // Some addon names differ from their seed-ID prefix (`ai-routing` seeds `ai.*`), so the
+      // comparison uses the prefixes derived from the actual seed records.
+      const seedPrefix = (id) => id.slice(0, id.lastIndexOf('.'));
+      const immutableSeeds = [
+        {
+          id: 'knowledge.synthetic_witness_001_interpretation_001',
+          field: 'interpretation_text',
+          attemptedValue: 'Maintainer edit to an append-only example',
+        },
+      ];
+      const dataAddons = addonPackages.filter(({ manifest }) => (manifest.data?.length ?? 0) > 0);
+      assert.ok(dataAddons.length > 0, 'at least one addon must seed data');
+      const sampledAddonNames = [
+        ...new Set([...editedSeeds, ...immutableSeeds].map(({ id }) => seedPrefix(id))),
+      ].sort();
+      const seededPrefixes = (addon) => new Set((addon.data ?? []).map(({ id }) => seedPrefix(id)));
+      for (const { manifest: addon } of dataAddons) {
+        const prefixes = seededPrefixes(addon);
+        assert.ok(
+          [...prefixes].some((prefix) => sampledAddonNames.includes(prefix)),
+          `addon ${addon.name} seeds ${[...prefixes].join(', ')} without a representative check`
+        );
+      }
+      assert.deepEqual(
+        sampledAddonNames,
+        [...new Set(dataAddons.flatMap(({ manifest }) => [...seededPrefixes(manifest)]))].sort(),
+        'every addon with seeds must have a representative edit-preservation or immutability check'
+      );
+      const allSeeds = addonManifests.flatMap((addon) => addon.data ?? []);
+      const expectedEdits = new Map();
+      for (const [index, { id, field }] of editedSeeds.entries()) {
+        const record = allSeeds.find((candidate) => candidate.id === id);
+        assert.ok(record, `missing representative seed ${id}`);
+        assert.equal(
+          typeof record.values[field],
+          'string',
+          `${id}.${field} must be a text example`
+        );
+        const identity = await db('_orm_data').where({ id }).first();
+        assert.ok(identity, `installer must track seed ${id}`);
+        const value = `Maintainer edit ${index + 1}`;
+        await db(record.model.tableName)
+          .where({ id: identity.record_id })
+          .update({ [field]: value });
+        expectedEdits.set(id, { model: record.model, recordId: identity.record_id, field, value });
+      }
+      for (const { id, field, attemptedValue } of immutableSeeds) {
+        const record = allSeeds.find((candidate) => candidate.id === id);
+        assert.ok(record, `missing immutable representative seed ${id}`);
+        const identity = await db('_orm_data').where({ id }).first();
+        assert.ok(identity, `installer must track immutable seed ${id}`);
+        await assert.rejects(
+          db(record.model.tableName)
+            .where({ id: identity.record_id })
+            .update({ [field]: attemptedValue }),
+          /append-only/
+        );
+      }
+      await installAddons(db, addonManifests);
+
+      assert.equal(
+        Number((await db('_orm_data').count({ count: '*' }).first())?.count),
+        expectedSeedCount
+      );
+      assert.equal(Number((await db('users').count({ count: '*' }).first())?.count), 2);
+      for (const { model, recordId, field, value } of expectedEdits.values()) {
+        const persisted = await db(model.tableName).where({ id: recordId }).first(field);
+        assert.equal(persisted?.[field], value, `${model.modelName}.${field} must preserve edits`);
+      }
+      for (const { id, field } of immutableSeeds) {
+        const record = allSeeds.find((candidate) => candidate.id === id);
+        assert.ok(record);
+        const identity = await db('_orm_data').where({ id }).first();
+        assert.ok(identity);
+        const persisted = await db(record.model.tableName)
+          .where({ id: identity.record_id })
+          .first(field);
+        assert.equal(
+          persisted?.[field],
+          record.values[field],
+          `${record.model.modelName}.${field} must remain append-only`
+        );
+      }
+      assert.equal(
+        Number((await db('_orm_addons').count({ count: '*' }).first())?.count),
+        addonManifests.length
       );
     }
-    assert.equal(
-      Number((await db('_orm_addons').count({ count: '*' }).first())?.count),
-      addonManifests.length
-    );
-  });
+  );
 });
