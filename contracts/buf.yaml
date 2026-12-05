@@ -1,20 +1,16 @@
 version: v2
-name: buf.build/moonwitness/isp-contracts
-deps:
-  - buf.build/connectrpc/eliza
-  - buf.build/googleapis/googleapis
-  - buf.build/opentelemetry/opentelemetry
-
+modules:
+  - path: proto
+    name: buf.build/moonwitness/isp-contracts
 breaking:
   use:
     - FILE
     - PACKAGE
     - WIRE_JSON
     - WIRE
-
 lint:
   use:
-    - DEFAULT
+    - STANDARD
     - COMMENTS
     - PACKAGE_VERSION_SUFFIX
   except:

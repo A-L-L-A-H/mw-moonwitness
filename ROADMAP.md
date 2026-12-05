@@ -201,32 +201,32 @@ Sumber utama rencana lintas milestone (2026-10-04). Checkbox kosong = belum dive
 
 ## M12 — ISP Infrastructure Contract & Swarm Execution
 
-Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Detail: [13-isp-infrastructure.md](docs/roadmap/13-isp-infrastructure.md). Desain: [ISP_INTEGRATION_BRAINSTORM.md](docs/architecture/ISP_INTEGRATION_BRAINSTORM.md).
+Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Detail: [13-isp-infrastructure.md](docs/roadmap/13-isp-infrastructure.md). Desain: `docs/architecture/ISP_INTEGRATION_BRAINSTORM.md`.
 
 - [x] M12.01 ISP contract manifest and milestone skeleton. [Bukti](docs/roadmap/evidence/M12.01.md)
 - [ ] M12.02 Create protobuf directory and Buf workspace files. [Bukti](docs/roadmap/evidence/M12.02.md)
-- [ ] M12.03 Define base identity and revision contract. [Bukti](docs/roadmap/evidence/M12.03.md)
-- [ ] M12.04 Define cloud service contract extension. [Bukti](docs/roadmap/evidence/M12.04.md)
-- [ ] M12.05 Define RADIUS protocol enum contract. [Bukti](docs/roadmap/evidence/M12.05.md)
-- [ ] M12.06 Define RADIUS desired-state contract. [Bukti](docs/roadmap/evidence/M12.06.md)
-- [ ] M12.07 Define RADIUS observed-state contract. [Bukti](docs/roadmap/evidence/M12.07.md)
-- [ ] M12.08 Define RADIUS control service. [Bukti](docs/roadmap/evidence/M12.08.md)
-- [ ] M12.09 Define CWMP envelope contract. [Bukti](docs/roadmap/evidence/M12.09.md)
-- [ ] M12.10 Define CWMP inform and parameter messages. [Bukti](docs/roadmap/evidence/M12.10.md)
-- [ ] M12.11 Define ACS desired-state contract. [Bukti](docs/roadmap/evidence/M12.11.md)
-- [ ] M12.12 Define ACS observed-state contract. [Bukti](docs/roadmap/evidence/M12.12.md)
-- [ ] M12.13 Define ACS control service. [Bukti](docs/roadmap/evidence/M12.13.md)
-- [ ] M12.14 Define telemetry envelope contract. [Bukti](docs/roadmap/evidence/M12.14.md)
-- [ ] M12.15 Define flow and protocol telemetry payloads. [Bukti](docs/roadmap/evidence/M12.15.md)
-- [ ] M12.16 Define telemetry collector desired-state contract. [Bukti](docs/roadmap/evidence/M12.16.md)
-- [ ] M12.17 Define telemetry query service. [Bukti](docs/roadmap/evidence/M12.17.md)
-- [ ] M12.18 Create RADIUS conformance fixture schema and happy path. [Bukti](docs/roadmap/evidence/M12.18.md)
-- [ ] M12.19 Create ACS conformance fixture schema and bootstrap inform. [Bukti](docs/roadmap/evidence/M12.19.md)
-- [ ] M12.20 Create telemetry conformance fixture schema and enrichment. [Bukti](docs/roadmap/evidence/M12.20.md)
-- [ ] M12.21 Add contract generation CI validation. [Bukti](docs/roadmap/evidence/M12.21.md)
-- [ ] M12.22 Add TS conformance runner. [Bukti](docs/roadmap/evidence/M12.22.md)
-- [ ] M12.23 Add Go conformance runner skeleton. [Bukti](docs/roadmap/evidence/M12.23.md)
-- [ ] M12.24 Create universal swarm execution packet. [Bukti](docs/roadmap/evidence/M12.24.md)
+- [ ] M12.03 Define base identity and revision contract.
+- [ ] M12.04 Define cloud service contract extension.
+- [ ] M12.05 Define RADIUS protocol enum contract.
+- [ ] M12.06 Define RADIUS desired-state contract.
+- [ ] M12.07 Define RADIUS observed-state contract.
+- [ ] M12.08 Define RADIUS control service.
+- [ ] M12.09 Define CWMP envelope contract.
+- [ ] M12.10 Define CWMP inform and parameter messages.
+- [ ] M12.11 Define ACS desired-state contract.
+- [ ] M12.12 Define ACS observed-state contract.
+- [ ] M12.13 Define ACS control service.
+- [ ] M12.14 Define telemetry envelope contract.
+- [ ] M12.15 Define flow and protocol telemetry payloads.
+- [ ] M12.16 Define telemetry collector desired-state contract.
+- [ ] M12.17 Define telemetry query service.
+- [ ] M12.18 Create RADIUS conformance fixture schema and happy path.
+- [ ] M12.19 Create ACS conformance fixture schema and bootstrap inform.
+- [ ] M12.20 Create telemetry conformance fixture schema and enrichment.
+- [ ] M12.21 Add contract generation CI validation.
+- [ ] M12.22 Add TS conformance runner.
+- [ ] M12.23 Add Go conformance runner skeleton.
+- [ ] M12.24 Create universal swarm execution packet.
 
 ## K — Local AI Knowledge Rebuild (K0–K9)
 

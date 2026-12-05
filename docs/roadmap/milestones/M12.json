@@ -20,10 +20,10 @@
       "dependsOn": ["M12.01"],
       "output": "contracts/buf.yaml, buf.gen.yaml, buf.lock and package.json",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.02.md",
       "labels": ["isp", "contract", "buf"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.02.md"
+      "status": "todo"
     },
     {
       "id": "M12.03",
@@ -34,8 +34,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "contract", "base"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.03.md"
+      "status": "todo"
     },
     {
       "id": "M12.04",
@@ -46,8 +45,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "contract", "cloud"],
       "priority": "p1",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.04.md"
+      "status": "todo"
     },
     {
       "id": "M12.05",
@@ -58,8 +56,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.05.md"
+      "status": "todo"
     },
     {
       "id": "M12.06",
@@ -70,8 +67,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.06.md"
+      "status": "todo"
     },
     {
       "id": "M12.07",
@@ -82,8 +78,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.07.md"
+      "status": "todo"
     },
     {
       "id": "M12.08",
@@ -94,8 +89,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "contract", "rpc"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.08.md"
+      "status": "todo"
     },
     {
       "id": "M12.09",
@@ -106,8 +100,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.09.md"
+      "status": "todo"
     },
     {
       "id": "M12.10",
@@ -118,8 +111,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.10.md"
+      "status": "todo"
     },
     {
       "id": "M12.11",
@@ -130,8 +122,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.11.md"
+      "status": "todo"
     },
     {
       "id": "M12.12",
@@ -142,8 +133,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.12.md"
+      "status": "todo"
     },
     {
       "id": "M12.13",
@@ -154,8 +144,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "contract", "rpc"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.13.md"
+      "status": "todo"
     },
     {
       "id": "M12.14",
@@ -166,8 +155,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "telemetry", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.14.md"
+      "status": "todo"
     },
     {
       "id": "M12.15",
@@ -178,8 +166,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "telemetry", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.15.md"
+      "status": "todo"
     },
     {
       "id": "M12.16",
@@ -190,8 +177,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "telemetry", "contract"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.16.md"
+      "status": "todo"
     },
     {
       "id": "M12.17",
@@ -202,8 +188,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "telemetry", "contract", "rpc"],
       "priority": "p1",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.17.md"
+      "status": "todo"
     },
     {
       "id": "M12.18",
@@ -214,8 +199,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "radius", "conformance"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.18.md"
+      "status": "todo"
     },
     {
       "id": "M12.19",
@@ -226,8 +210,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "acs", "conformance"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.19.md"
+      "status": "todo"
     },
     {
       "id": "M12.20",
@@ -238,8 +221,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "telemetry", "conformance"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.20.md"
+      "status": "todo"
     },
     {
       "id": "M12.21",
@@ -250,8 +232,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "contract", "ci"],
       "priority": "p0",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.21.md"
+      "status": "todo"
     },
     {
       "id": "M12.22",
@@ -262,8 +243,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "conformance", "typescript"],
       "priority": "p1",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.22.md"
+      "status": "todo"
     },
     {
       "id": "M12.23",
@@ -274,8 +254,7 @@
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
       "labels": ["isp", "conformance", "go"],
       "priority": "p1",
-      "status": "todo",
-      "evidence": "docs/roadmap/evidence/M12.23.md"
+      "status": "todo"
     },
     {
       "id": "M12.24",

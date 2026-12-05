@@ -18,7 +18,7 @@ Milestone M12 membuka jalur baru di luar M-series/K-series untuk membangun fonda
 - ACS/TR-069 device management (CWMP),
 - unified telemetry (NetFlow/IPFIX/sFlow, RADIUS accounting, CWMP events, syslog, SNMP).
 
-Sumber desain: [ISP_INTEGRATION_BRAINSTORM.md](../architecture/ISP_INTEGRATION_BRAINSTORM.md).
+Sumber desain: `docs/architecture/ISP_INTEGRATION_BRAINSTORM.md`.
 
 ## Aturan eksekusi
 
