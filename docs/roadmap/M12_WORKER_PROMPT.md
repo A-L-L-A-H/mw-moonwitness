@@ -19,7 +19,7 @@ Copy this entire prompt into a **new Copilot session** (or any coding agent). It
 
 Run the repository unattended while preserving MoonWitness's current safety contracts:
 
-- Pick the next **ready** task/bugfix from [tasks.json](docs/roadmap/tasks.json) and the per-milestone files it indexes.
+- Pick the next **ready** task/bugfix from [tasks.json](tasks.json) and the per-milestone files it indexes.
 - Implement one atomic, reviewable batch → verify locally → record evidence → commit with a **Conventional Commit** → push to `dev` → verify the **exact pushed SHA**.
 - Keep local work moving without waiting for hosted CI; serialize only remote writes and exact-SHA gates.
 - At a **milestone boundary**, run the release planner once. Version bumps are derived from Conventional Commits, not from every commit.

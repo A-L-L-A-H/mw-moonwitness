@@ -160,7 +160,8 @@
   "packageManager": "bun@1.4.5",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "contracts"
   ],
   "trustedDependencies": [
     "better-sqlite3",
