@@ -6,14 +6,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "bun --filter @moonwitness/ui build && tsc -p tsconfig.json && vite build",
+    "build": "tsc -p tsconfig.json && vite build",
     "build:built": "tsc -p tsconfig.json && vite build",
     "test": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@moonwitness/assets": "workspace:*",
-    "@moonwitness/ui": "workspace:*",
+    "@moonwitness/assets": "10.1.0",
+    "@moonwitness/ui": "10.1.0",
     "radix-ui": "^1.6.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

@@ -12,8 +12,10 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@moonwitness/assets": "workspace:*",
-    "@moonwitness/ui": "workspace:*",
+    "@moonwitness/assets": "10.1.0",
+    "@moonwitness/ui": "10.1.0",
+    "@scalar/api-reference-react": "0.9.102",
+    "radix-ui": "^1.6.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",
