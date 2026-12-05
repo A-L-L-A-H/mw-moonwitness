@@ -19,6 +19,10 @@ const REPO_ROOT = resolve(fileURLToPath(import.meta.url), '../..');
 
 const WEB_PORTS = [3000, 3001, 5173, 5174, 5175];
 
+// Apps intentionally absent from this repo remain in the documented contract,
+// but their binders are optional so a removed package does not fail the guard.
+const OPTIONAL_APP_BINDERS = new Set(['web-avatar']);
+
 const CONTRACT = [
   { name: 'api', port: 3000, kind: 'app' },
   { name: 'web-avatar', port: 3001, kind: 'app' },
@@ -175,7 +179,6 @@ const SCAN_NAMES = [/^\.env/, /^docker-compose/, /^Dockerfile/];
 const EXPECTED_BY_FILE = new Map([
   ['apps/api/src/config/env.ts', [3000]],
   ['apps/api/src/app.ts', [3000]],
-  ['apps/web-avatar/package.json', [3001]],
   ['apps/board/package.json', [5173]],
   ['apps/board/playwright.config.ts', [5173]],
   ['apps/board/next.config.ts', [3000]],
@@ -240,7 +243,9 @@ function checkBinders() {
   for (const binder of BINDERS) {
     const full = join(REPO_ROOT, binder.file);
     if (!existsSync(full)) {
-      failures.push(`${binder.file}: missing (${binder.why})`);
+      if (!OPTIONAL_APP_BINDERS.has(binder.app)) {
+        failures.push(`${binder.file}: missing (${binder.why})`);
+      }
       continue;
     }
     const source = readFileSync(full, 'utf8');
