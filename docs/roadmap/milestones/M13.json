@@ -1,0 +1,149 @@
+{
+  "milestone": "M13",
+  "tasks": [
+    {
+      "id": "M13.01",
+      "title": "RADAR integration manifest and milestone skeleton",
+      "milestone": "M13",
+      "dependsOn": ["M12.21", "M12.23"],
+      "output": "docs/roadmap/14-radar-integration.md, docs/roadmap/milestones/M13.json, manifest entry, master roadmap section",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.01.md",
+      "labels": ["radar", "telemetry", "integration", "manifest"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.02",
+      "title": "Add Go toolchain and CI for radar adapter",
+      "milestone": "M13",
+      "dependsOn": ["M13.01"],
+      "output": ".github/workflows/radar-adapter.yml, go.work (atau go.mod di services/radar-adapter), buf.gen.yaml extended untuk radar adapter package",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.02.md",
+      "labels": ["radar", "telemetry", "go", "ci", "toolchain"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.03",
+      "title": "Define radar telemetry source type extension",
+      "milestone": "M13",
+      "dependsOn": ["M13.02"],
+      "output": "contracts/proto/moonwitness/isp/telemetry/v1/radar_extensions.proto",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.03.md",
+      "labels": ["radar", "telemetry", "contract", "protobuf"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.04",
+      "title": "Implement radar → TelemetryEnvelope adapter (discovery)",
+      "milestone": "M13",
+      "dependsOn": ["M13.03"],
+      "output": "services/radar-adapter/internal/adapter/discovery_adapter.go, unit test discovery_adapter_test.go",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.04.md",
+      "labels": ["radar", "telemetry", "adapter", "discovery", "go"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.05",
+      "title": "Implement radar → TelemetryEnvelope adapter (classification)",
+      "milestone": "M13",
+      "dependsOn": ["M13.03"],
+      "output": "services/radar-adapter/internal/adapter/classification_adapter.go, unit test",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.05.md",
+      "labels": ["radar", "telemetry", "adapter", "classification", "go"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.06",
+      "title": "Implement radar → TelemetryEnvelope adapter (accounting)",
+      "milestone": "M13",
+      "dependsOn": ["M13.03"],
+      "output": "services/radar-adapter/internal/adapter/accounting_adapter.go, unit test",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.06.md",
+      "labels": ["radar", "telemetry", "adapter", "accounting", "go"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.07",
+      "title": "Create radar adapter conformance fixtures",
+      "milestone": "M13",
+      "dependsOn": ["M13.04", "M13.05", "M13.06"],
+      "output": "contracts/conformance/telemetry/radar_discovery.json, radar_classification.json, radar_accounting.json + schema",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.07.md",
+      "labels": ["radar", "telemetry", "conformance", "fixture", "test"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.08",
+      "title": "Radar adapter as telemetry collector service",
+      "milestone": "M13",
+      "dependsOn": ["M13.07"],
+      "output": "services/radar-adapter/cmd/collector/main.go, docker-compose.radar.yml, services/radar-adapter/Dockerfile",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.08.md",
+      "labels": ["radar", "telemetry", "collector", "service", "docker", "go"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.09",
+      "title": "Radar desktop as MoonWitness client app (optional)",
+      "milestone": "M13",
+      "dependsOn": ["M13.08"],
+      "output": "apps/radar-desktop/ (update existing), build script build:radar-desktop",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.09.md",
+      "labels": ["radar", "desktop", "client", "windows", "optional"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M13.10",
+      "title": "Radar UI as MoonWitness Board addon (optional)",
+      "milestone": "M13",
+      "dependsOn": ["M9.01", "M13.08"],
+      "output": "packages/radar-addon/ (Board addon), manifest, UI components",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.10.md",
+      "labels": ["radar", "board", "addon", "ui", "optional"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M13.11",
+      "title": "Documentation: radar integration guide",
+      "milestone": "M13",
+      "dependsOn": ["M13.08"],
+      "output": "docs/guide/how-to/radar-integration.md, docs/operations/radar-collector.md",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.11.md",
+      "labels": ["radar", "documentation", "guide", "operations"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M13.12",
+      "title": "Master checklist update and evidence reconciliation",
+      "milestone": "M13",
+      "dependsOn": ["M13.11"],
+      "output": "ROADMAP.md updated (M13 section), all evidence files completed",
+      "detailFile": "docs/roadmap/14-radar-integration.md",
+      "evidence": "docs/roadmap/evidence/M13.12.md",
+      "labels": ["radar", "roadmap", "checklist", "evidence"],
+      "priority": "p0",
+      "status": "todo"
+    }
+  ]
+}
