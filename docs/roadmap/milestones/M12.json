@@ -23,7 +23,7 @@
       "evidence": "docs/roadmap/evidence/M12.02.md",
       "labels": ["isp", "contract", "buf"],
       "priority": "p0",
-      "status": "todo"
+      "status": "complete"
     },
     {
       "id": "M12.03",

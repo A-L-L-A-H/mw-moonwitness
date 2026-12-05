@@ -204,7 +204,7 @@ Sumber utama rencana lintas milestone (2026-10-04). Checkbox kosong = belum dive
 Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Detail: [13-isp-infrastructure.md](docs/roadmap/13-isp-infrastructure.md). Desain: `docs/architecture/ISP_INTEGRATION_BRAINSTORM.md`.
 
 - [x] M12.01 ISP contract manifest and milestone skeleton. [Bukti](docs/roadmap/evidence/M12.01.md)
-- [ ] M12.02 Create protobuf directory and Buf workspace files. [Bukti](docs/roadmap/evidence/M12.02.md)
+- [x] M12.02 Create protobuf directory and Buf workspace files. [Bukti](docs/roadmap/evidence/M12.02.md)
 - [ ] M12.03 Define base identity and revision contract.
 - [ ] M12.04 Define cloud service contract extension.
 - [ ] M12.05 Define RADIUS protocol enum contract.
