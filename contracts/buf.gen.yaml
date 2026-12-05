@@ -1,0 +1,27 @@
+version: v2
+managed:
+  enabled: true
+  go_package_prefix:
+    default: github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go
+    except:
+      - buf.build/googleapis/googleapis
+      - buf.build/opentelemetry/opentelemetry
+plugins:
+  - plugin: buf.build/protocolbuffers/go
+    out: contracts/generated/go
+    opt: paths=source_relative
+  - plugin: buf.build/connectrpc/go
+    out: contracts/generated/go
+    opt: paths=source_relative
+  - plugin: buf.build/protocolbuffers/typescript
+    out: contracts/generated/ts
+    opt: paths=source_relative,esModuleInterop=true,forceLong=string
+  - plugin: buf.build/connectrpc/typescript
+    out: contracts/generated/ts
+    opt: paths=source_relative
+  - plugin: buf.build/protocolbuffers/python
+    out: contracts/generated/python
+    opt: paths=source_relative
+  - plugin: buf.build/grpc-ecosystem/openapi/v2
+    out: contracts/openapi
+    opt: paths=source_relative,generate_unbound_methods=true

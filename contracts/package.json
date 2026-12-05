@@ -1,0 +1,23 @@
+{
+  "name": "@moonwitness/isp-contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ISP Infrastructure protobuf contracts for RADIUS, ACS, and Telemetry",
+  "scripts": {
+    "buf:lint": "bunx @bufbuild/buf lint contracts",
+    "buf:generate": "bunx @bufbuild/buf generate contracts",
+    "buf:breaking": "bunx @bufbuild/buf breaking contracts --against '.git#branch=dev'",
+    "buf:check": "bun run buf:lint && bun run buf:breaking"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.76.0",
+    "@bufbuild/protoc-gen-es": "^1.10.0",
+    "@connectrpc/protoc-gen-connect-es": "^1.6.1",
+    "@connectrpc/protoc-gen-connect-go": "^1.6.1",
+    "@grpc-ecosystem/protoc-gen-openapi-v2": "^2.20.0",
+    "protobufjs": "^7.4.0"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
