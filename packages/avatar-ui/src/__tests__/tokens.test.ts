@@ -34,7 +34,7 @@ function contrastRatio(fg: string, bg: string): number {
 
 test('W3C DTCG 2025.10 schema contains all 5 architecture layers', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(UI_DIR, 'tokens.json'), 'utf8'));
-  assert.match(raw.$schema, /designtokens\.org\/tr\/2025\.10/);
+  assert.equal(raw.$schema, 'https://www.designtokens.org/tr/2025.10/format/');
   assert.ok(raw.brand, 'Layer 1 (brand) missing');
   assert.ok(raw.primitive, 'Layer 2 (primitive) missing');
   assert.ok(raw.semantic, 'Layer 3 (semantic) missing');

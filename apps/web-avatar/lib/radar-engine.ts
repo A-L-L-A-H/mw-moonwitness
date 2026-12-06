@@ -165,7 +165,11 @@ export function normalizeDomain(raw: string): string {
   if (cut >= 0) d = d.slice(0, cut);
   const portCut = d.indexOf(':');
   if (portCut >= 0) d = d.slice(0, portCut);
-  return d.replace(/^\.+|\.+$/g, '');
+  let start = 0;
+  while (start < d.length && d[start] === '.') start += 1;
+  let end = d.length;
+  while (end > start && d[end - 1] === '.') end -= 1;
+  return d.slice(start, end);
 }
 
 export function classifyDomain(rawDomain: string): RadarClassificationResult {
@@ -242,8 +246,25 @@ const RE_KV_RX = /(?:rx|bytes_in|len)=(\d+)/i;
 const RE_KV_TX = /(?:tx|bytes_out)=(\d+)/i;
 const RE_DHCP =
   /assigned\s+([0-9]{1,3}(?:\.[0-9]{1,3}){3})\s+(?:for|to)\s+([0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5})(?:\s+([a-zA-Z0-9._-]+))?/i;
-const RE_FIREWALL =
-  /proto\s+(TCP|UDP).*?([0-9]{1,3}(?:\.[0-9]{1,3}){3}):\d+->([0-9]{1,3}(?:\.[0-9]{1,3}){3}):(\d+)/i;
+const RE_FIREWALL_PROTO = /\bproto\s+(TCP|UDP)\b/i;
+const RE_FIREWALL_FLOW =
+  /([0-9]{1,3}(?:\.[0-9]{1,3}){3}):\d+->([0-9]{1,3}(?:\.[0-9]{1,3}){3}):(\d+)/;
+
+function matchFirewall(
+  line: string
+): { protocol: string; srcIp: string; dstIp: string; dstPort: number } | null {
+  const protoMatch = RE_FIREWALL_PROTO.exec(line);
+  if (!protoMatch || protoMatch.index === undefined) return null;
+  const tail = line.slice(protoMatch.index + protoMatch[0].length);
+  const flowMatch = RE_FIREWALL_FLOW.exec(tail);
+  if (!flowMatch) return null;
+  return {
+    protocol: protoMatch[1].toUpperCase(),
+    srcIp: flowMatch[1],
+    dstIp: flowMatch[2],
+    dstPort: Number.parseInt(flowMatch[3], 10) || 0,
+  };
+}
 
 function extractBytes(line: string, defaultRx: number, defaultTx: number): [number, number] {
   const rxMatch = line.match(RE_KV_RX);
@@ -333,7 +354,7 @@ export function parseMikrotikLines(
 
     const srcMatch = line.match(RE_KV_SRC);
     const domMatch = line.match(RE_KV_DOMAIN);
-    const fwMatch = line.match(RE_FIREWALL);
+    const fwMatch = matchFirewall(line);
     if (srcMatch && domMatch) {
       const ip = srcMatch[1];
       const domain = normalizeDomain(domMatch[1]);
@@ -343,8 +364,8 @@ export function parseMikrotikLines(
       }
       const cls = classifyDomain(domain);
       const [rxBytes, txBytes] = extractBytes(line, 320_000, 48_000);
-      const protocol = fwMatch ? fwMatch[1].toUpperCase() : 'HTTPS';
-      const port = fwMatch ? Number.parseInt(fwMatch[4], 10) || 443 : 443;
+      const protocol = fwMatch ? fwMatch.protocol : 'HTTPS';
+      const port = fwMatch ? fwMatch.dstPort || 443 : 443;
       observations.push({
         id: `obs-${now.getTime()}-${idx + 1}`,
         timestamp: new Date(now.getTime() - idx * 1000).toISOString(),
@@ -365,9 +386,7 @@ export function parseMikrotikLines(
     }
 
     if (fwMatch) {
-      const srcIp = fwMatch[2];
-      const dstIp = fwMatch[3];
-      const port = Number.parseInt(fwMatch[4], 10) || 0;
+      const { srcIp, dstIp, dstPort: port, protocol } = fwMatch;
       if (!isValidIpv4(srcIp) || !isValidIpv4(dstIp)) {
         skipped++;
         return;
@@ -382,7 +401,7 @@ export function parseMikrotikLines(
         domain: dstIp,
         category: 'Unclassified',
         matchedRule: 'ip-metadata',
-        protocol: fwMatch[1].toUpperCase(),
+        protocol,
         port,
         rxBytes,
         txBytes,

@@ -10,8 +10,6 @@ import { manifest as aiRoutingManifest } from '@moonwitness/orm-ai-routing';
 import { magpieImportRoutes } from '../src/routes/magpie-import.routes.js';
 import { planMagpieImport } from '../src/ai/magpie-import.js';
 import { readProviderVault } from '../src/ai/provider-vault.js';
-import type { AiProviderQuery } from '../src/plugins/ai-routing.plugin.js';
-import type { AiProviderRow } from '@moonwitness/orm-ai-routing';
 
 const FIXTURE = path.resolve(
   import.meta.dirname,
@@ -96,7 +94,6 @@ describe('POST /api/ai/magpie/import', () => {
     app = Fastify();
     app.decorateRequest('auth', null);
     app.decorate('db', db);
-    const providers: AiProviderQuery = { rows: async () => [] as readonly AiProviderRow[] };
     app.decorate('ai', {
       generate: async () => ({ status: 'disabled' as const }),
       generateForCompany: async () => ({ status: 'disabled' as const }),

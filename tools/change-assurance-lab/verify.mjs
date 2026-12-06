@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
-import { lstat, open } from 'node:fs/promises';
+import { open } from 'node:fs/promises';
 import { devNull } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
@@ -169,16 +169,12 @@ function validateFiles(files, knownIds, fileBase) {
 }
 
 async function readBoundedFile(filename, limit) {
-  const before = await lstat(filename);
-  if (!before.isFile()) throw new InputError('FILE_NOT_REGULAR', 'input is not a regular file');
-  if (before.size > limit) throw new InputError('FILE_TOO_LARGE', `input exceeds ${limit} bytes`);
-
   const flags = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0);
   const handle = await open(filename, flags);
   try {
     const opened = await handle.stat();
-    if (!opened.isFile() || opened.dev !== before.dev || opened.ino !== before.ino) {
-      throw new InputError('FILE_CHANGED', 'input changed before it could be read');
+    if (!opened.isFile()) {
+      throw new InputError('FILE_NOT_REGULAR', 'input is not a regular file');
     }
     if (opened.size > limit) throw new InputError('FILE_TOO_LARGE', `input exceeds ${limit} bytes`);
     const buffer = Buffer.alloc(opened.size + 1);

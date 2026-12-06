@@ -90,7 +90,10 @@ export function parseConnectorEndpoint(row: PaasConnectorEndpointRow): ResolvedP
   if (rawPath.includes('?') || rawPath.includes('#') || rawPath.includes('..')) {
     throw new TypeError(`connector ${row.code} endpoint_path contains disallowed characters`);
   }
-  const normalizedPath = (rawPath.startsWith('/') ? rawPath : `/${rawPath}`).replace(/\/+$/u, '');
+  let normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+  while (normalizedPath.endsWith('/')) {
+    normalizedPath = normalizedPath.slice(0, -1);
+  }
   const finalPath = normalizedPath === '' ? '' : normalizedPath;
 
   const loopback = isLoopbackHost(host);

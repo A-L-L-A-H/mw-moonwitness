@@ -422,7 +422,7 @@ function operationFromDeclarations(method, routePath, schema, schemas) {
       content: { 'application/json': { schema: toOpenApiSchema(body, name, schemas) } },
     };
   }
-  operation.responses = normalizeResponses(response, method, routePath, schemas);
+  operation.responses = normalizeResponses(response, method, routePath);
   return operation;
 }
 

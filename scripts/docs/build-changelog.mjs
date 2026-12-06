@@ -14,30 +14,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const defaultSourcePath = path.join(root, 'CHANGELOG.md');
 const defaultOutputPath = path.join(root, 'dist/docs/changelog.json');
 const releaseHeadingPattern = /^## \[(?<version>[^\]]+)\] - (?<date>\d{4}-\d{2}-\d{2})\s*$/u;
-const markdownLinkPattern = /\[(?<label>[^\]]+)\]\((?<url>https?:\/\/[^\s)]+)\)/gu;
 const compareDefinitionPattern = /^\[(?<label>[^\]]+)\]:\s+(?<url>https?:\/\/\S+)\s*$/u;
 
 function normalizeNewlines(source) {
   return source.replace(/\r\n?/gu, '\n');
-}
-
-function validDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
-}
-
-function isCompareUrl(url) {
-  return url.includes('/compare/');
-}
-
-function compareLinksFromLine(line) {
-  const links = [];
-  for (const match of line.matchAll(markdownLinkPattern)) {
-    const { label, url } = match.groups ?? {};
-    if (label && url && isCompareUrl(url)) links.push({ label, url });
-  }
-  return links;
 }
 
 export function parseChangelog(source) {
