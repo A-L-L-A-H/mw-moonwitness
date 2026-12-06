@@ -17,6 +17,7 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 
 function sanitizeTableCell(value) {
   return String(value ?? '')
+    .replace(/\\/gu, '\\\\')
     .replace(/\r?\n/gu, ' ')
     .replace(/\|/gu, '\\|')
     .trim();

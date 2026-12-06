@@ -209,11 +209,18 @@ export function assertValidRoadmapStatus(rawStatus) {
   return candidate;
 }
 
+function escapeRegExpLiteral(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+}
+
 function updateRoadmapCheckboxLine(roadmapMarkdown, taskId, checked, evidenceToLink) {
+  if (!taskIdPattern.test(taskId)) {
+    throw new Error(`Invalid task ID for checkbox update: ${JSON.stringify(taskId)}`);
+  }
   const eol = roadmapMarkdown.includes('\r\n') ? '\r\n' : '\n';
   const lines = roadmapMarkdown.split(/\r?\n/u);
   const checkboxPattern = new RegExp(
-    `^(\\s*-\\s*\\[)([ xX])(\\]\\s+${taskId.replace('.', '\\.')}\\b)(.*)$`,
+    `^(\\s*-\\s*\\[)([ xX])(\\]\\s+${escapeRegExpLiteral(taskId)}\\b)(.*)$`,
     'u'
   );
   const matchingIndices = [];
@@ -385,7 +392,7 @@ export async function setRoadmapTaskStatus(root, options) {
       originalRoadmapSource
         .split(/\r?\n/u)
         .find((line) =>
-          new RegExp(`^\\s*-\\s*\\[[ xX]\\]\\s+${taskId.replace('.', '\\.')}\\b`, 'u').test(line)
+          new RegExp(`^\\s*-\\s*\\[[ xX]\\]\\s+${escapeRegExpLiteral(taskId)}\\b`, 'u').test(line)
         ) ?? '';
 
     const resolvedEvidence = await resolveEvidenceForCompletion(
