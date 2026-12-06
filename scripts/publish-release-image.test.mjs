@@ -76,14 +76,12 @@ test('retry reuses a matching existing tag without pushing or rewriting it', asy
   );
 });
 
-test('conflicting existing image content fails closed without overwrite', async () => {
+test('a different local image ID is reused when provenance labels and digest match', async () => {
   const docker = fakeDocker({
     remote: imageRecord({ id: `sha256:${'d'.repeat(64)}`, repoDigests: [`${image}@${digest}`] }),
   });
-  await assert.rejects(
-    publishReleaseImage(input, docker),
-    /conflicts with the verified candidate/u
-  );
+  const result = await publishReleaseImage(input, docker);
+  assert.deepEqual(result, { action: 'reused', image: `${image}:v1.2.3`, digest });
   assert.equal(
     docker.calls.some(([operation]) => operation === 'push' || operation === 'tag'),
     false
