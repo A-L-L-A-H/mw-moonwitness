@@ -1,6 +1,6 @@
 # Addon `knowledge`
 
-Source fingerprint: `7ee13073cb49047313d39a65bd40682977ce317bd118fba8d8b108b9fc09a930`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 

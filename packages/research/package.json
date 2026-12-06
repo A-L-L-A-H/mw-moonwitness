@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/research",
-  "version": "2.1.0-rc.1",
+  "version": "2.1.0-rc.2",
   "description": "Typed, scoped assertions and research validation",
   "type": "module",
   "main": "./dist/index.js",

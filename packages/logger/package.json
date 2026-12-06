@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/logger",
-  "version": "2.1.0-rc.1",
+  "version": "2.1.0-rc.2",
   "description": "Centralized Pino logger with console and file transport for MoonWitness",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

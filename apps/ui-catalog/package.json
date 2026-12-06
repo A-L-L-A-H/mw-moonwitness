@@ -1,7 +1,7 @@
 {
   "name": "@moonwitness/ui-catalog",
   "private": true,
-  "version": "2.1.0-rc.1",
+  "version": "2.1.0-rc.2",
   "description": "Static, interactive catalog for the MoonWitness UI package",
   "type": "module",
   "scripts": {
