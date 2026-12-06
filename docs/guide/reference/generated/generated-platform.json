@@ -59,12 +59,6 @@
       "scripts": ["build", "test", "typecheck"]
     },
     {
-      "name": "@moonwitness/assets",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/assets",
-      "scripts": ["artwork:prepare", "brand:prepare", "fonts:prepare"]
-    },
-    {
       "name": "@moonwitness/auth",
       "version": "1.0.0-rc.1",
       "directory": "packages/auth",
@@ -201,12 +195,6 @@
       "version": "1.0.0-rc.1",
       "directory": "packages/types",
       "scripts": ["build", "test"]
-    },
-    {
-      "name": "@moonwitness/ui",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/ui",
-      "scripts": ["build", "test"]
     }
   ],
   "scripts": {
@@ -248,7 +236,7 @@
       "typecheck": "tsc -p tsconfig.json"
     },
     "@moonwitness/ui-catalog": {
-      "build": "bun --filter @moonwitness/ui build && tsc -p tsconfig.json && vite build",
+      "build": "tsc -p tsconfig.json && vite build",
       "build:built": "tsc -p tsconfig.json && vite build",
       "dev": "vite",
       "preview": "vite preview",
@@ -258,11 +246,6 @@
       "build": "tsc -p tsconfig.json",
       "test": "vitest run",
       "typecheck": "tsc --noEmit -p tsconfig.test.json"
-    },
-    "@moonwitness/assets": {
-      "artwork:prepare": "bun scripts/prepare-artwork.mjs",
-      "brand:prepare": "bun scripts/prepare-brand-master.mjs",
-      "fonts:prepare": "bun scripts/prepare-fonts.mjs"
     },
     "@moonwitness/auth": {
       "build": "tsc",
@@ -360,21 +343,14 @@
       "build": "tsc",
       "test": "bun run build && bun test tests/*.test.mjs"
     },
-    "@moonwitness/ui": {
-      "build": "bun scripts/generate-icons.mjs && tsc",
-      "test": "bun run build && bun test tests/*.test.mjs"
-    },
     "root": {
       "architecture:check": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs --check",
       "architecture:check:built": "bun scripts/architecture/generate-diagrams.mjs --check",
       "architecture:generate": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs",
-      "assets:check:bounds": "bun packages/assets/scripts/check-svg-bounds.mjs",
       "assets:check:docs": "bun scripts/export-doc-assets.mjs --check",
       "assets:export:docs": "bun scripts/export-doc-assets.mjs",
-      "assets:generate": "bun --filter @moonwitness/assets brand:prepare && bun packages/assets/scripts/generate.mjs && bun packages/assets/scripts/generate-illustrations.mjs && bun packages/assets/scripts/generate-sounds.mjs && bun --filter @moonwitness/assets fonts:prepare && bun --filter @moonwitness/assets artwork:prepare && bun scripts/export-doc-assets.mjs && bun scripts/copy-board-public-assets.mjs",
-      "assets:generate:illustrations": "bun packages/assets/scripts/generate-illustrations.mjs && bun scripts/export-doc-assets.mjs",
-      "assets:render": "bun packages/assets/scripts/render-social.mjs",
-      "assets:validate": "bun packages/assets/scripts/validate.mjs",
+      "assets:generate": "bun scripts/export-doc-assets.mjs && bun scripts/copy-board-public-assets.mjs",
+      "assets:generate:illustrations": "bun scripts/export-doc-assets.mjs",
       "attachments:migrate-to-s3": "bun --filter @moonwitness/api attachments:migrate-to-s3",
       "attachments:production-preflight": "bun scripts/verify-attachment-storage-production-env.mjs .env.production",
       "attachments:reconcile": "bun --filter @moonwitness/api attachments:reconcile",
@@ -393,9 +369,12 @@
       "db:test:prepare": "bun scripts/prepare-postgres-test-db.mjs",
       "dependency:candidate": "bun scripts/dependency-candidate.mjs",
       "dependency:plan": "bun scripts/dependency-update-plan.mjs",
-      "dev": "bun --filter @moonwitness/ui build && bun scripts/run-local-services.mjs dev",
+      "dev": "bun scripts/run-local-services.mjs dev",
       "dev:api": "bun --filter @moonwitness/api dev",
+      "dev:avatar": "bun --filter @moonwitness/web-avatar dev",
       "dev:board": "bun --filter @moonwitness/board dev",
+      "dev:docs": "bun --filter @moonwitness/docs dev",
+      "dev:ui-catalog": "bun --filter @moonwitness/ui-catalog dev",
       "docs:build": "bun run docs:check && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build",
       "docs:build:built": "bun run docs:check:built && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build:built",
       "docs:change:classify": "bun scripts/classify-docs-change.mjs",
@@ -421,6 +400,7 @@
       "lint": "eslint .",
       "lint:fix": "eslint . --fix",
       "platform:audit": "bun scripts/platform-audit.mjs",
+      "ports:check": "bun scripts/check-ports.mjs",
       "promotion:approval-check": "bun scripts/check-promotion-approval.mjs",
       "promotion:risk": "bun scripts/check-promotion-risk.mjs",
       "readme:check": "bun scripts/docs/update-readme.mjs --check",
@@ -448,7 +428,7 @@
       "test:architecture": "bun test scripts/architecture/*.test.mjs",
       "test:artifact-safety": "bun test scripts/scan-test-reports.test.mjs",
       "test:assets": "bun run test:assets:source && bun run assets:check:docs",
-      "test:assets:source": "bun run assets:validate && bun test packages/assets/tests/*.test.mjs scripts/export-doc-assets.test.mjs",
+      "test:assets:source": "bun test scripts/export-doc-assets.test.mjs",
       "test:board-budget": "bun test scripts/check-board-bundle.test.mjs",
       "test:board-csv": "bun test scripts/board/csv-export.test.mjs",
       "test:ci-gate": "bun test scripts/ci-gate.test.mjs scripts/review-ci-evidence.test.mjs",
@@ -490,7 +470,7 @@
       "test:roadmap": "bun test scripts/roadmap/validate-roadmap.test.mjs scripts/roadmap/sync-issues.test.mjs scripts/roadmap/changed-task-ids.test.mjs scripts/roadmap/select-issue-sync-batch.test.mjs scripts/roadmap/lifecycle.test.mjs scripts/roadmap/lifecycle-snapshot.test.mjs scripts/roadmap/collect-lifecycle-snapshot.test.mjs scripts/roadmap/resume-stale-issue-sync.test.mjs scripts/roadmap/issue-sync-continuation.test.mjs scripts/roadmap/issue-sync-workflow.test.mjs scripts/roadmap/issue-intake.test.mjs scripts/roadmap/progress-dashboard.test.mjs scripts/roadmap/progress-workflow.test.mjs scripts/roadmap/audit-issues.test.mjs",
       "test:secrets": "bun test scripts/check-gitleaks-config.test.mjs",
       "test:security-policy": "bun test scripts/security-scan-policy.test.mjs scripts/check-trivy-sarif.test.mjs",
-      "test:ui": "bun --filter @moonwitness/ui build && bun test packages/ui/tests/*.test.mjs && bun packages/ui/scripts/verify-package.mjs",
+      "test:ui": "bun scripts/check-ui-npm-package.mjs",
       "test:ui-budget": "bun test apps/ui-catalog/tests/bundle-budget.test.mjs && bun --filter @moonwitness/ui-catalog build:built && bun run ui:budget",
       "test:ui-catalog": "bun --filter @moonwitness/ui-catalog build && bun --filter @moonwitness/ui-catalog test",
       "test:unit": "bun run build && bun run test:unit:built",
@@ -9745,5 +9725,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "0f40e84e960dc8b702f85f6127b4780b25ad3e3bb600aaef6c2078bd0cf35d67"
+  "generatedFromSha256": "611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db"
 }

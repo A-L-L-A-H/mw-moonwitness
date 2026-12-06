@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `0f40e84e960dc8b702f85f6127b4780b25ad3e3bb600aaef6c2078bd0cf35d67`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -11,7 +11,6 @@ Source fingerprint: `0f40e84e960dc8b702f85f6127b4780b25ad3e3bb600aaef6c2078bd0cf
 | `@moonwitness/docs`             | App     | 1.0.0-rc.1 | `dev`, `portal:build`, `portal:build:built`, `preview`, `test`, `typecheck`                                                                                                                                                                                                                                                                    |
 | `@moonwitness/ui-catalog`       | App     | 1.0.0-rc.1 | `build`, `build:built`, `dev`, `preview`, `test`                                                                                                                                                                                                                                                                                               |
 | `@moonwitness/ai-routing`       | Package | 1.0.0-rc.1 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
-| `@moonwitness/assets`           | Package | 1.0.0-rc.1 | `artwork:prepare`, `brand:prepare`, `fonts:prepare`                                                                                                                                                                                                                                                                                            |
 | `@moonwitness/auth`             | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/client`           | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/cloud-contract`   | Package | 1.0.0-rc.1 | `build`, `conformance`, `test`, `test:watch`, `typecheck`                                                                                                                                                                                                                                                                                      |
@@ -35,7 +34,6 @@ Source fingerprint: `0f40e84e960dc8b702f85f6127b4780b25ad3e3bb600aaef6c2078bd0cf
 | `@moonwitness/orm-workflow`     | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/research`         | Package | 1.0.0-rc.1 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
 | `@moonwitness/types`            | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
-| `@moonwitness/ui`               | Package | 1.0.0-rc.1 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 
 ## Environment variable names
 
@@ -118,13 +116,10 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run architecture:check`
 - `bun run architecture:check:built`
 - `bun run architecture:generate`
-- `bun run assets:check:bounds`
 - `bun run assets:check:docs`
 - `bun run assets:export:docs`
 - `bun run assets:generate`
 - `bun run assets:generate:illustrations`
-- `bun run assets:render`
-- `bun run assets:validate`
 - `bun run attachments:migrate-to-s3`
 - `bun run attachments:production-preflight`
 - `bun run attachments:reconcile`
@@ -145,7 +140,10 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run dependency:plan`
 - `bun run dev`
 - `bun run dev:api`
+- `bun run dev:avatar`
 - `bun run dev:board`
+- `bun run dev:docs`
+- `bun run dev:ui-catalog`
 - `bun run docs:build`
 - `bun run docs:build:built`
 - `bun run docs:change:classify`
@@ -171,6 +169,7 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run lint`
 - `bun run lint:fix`
 - `bun run platform:audit`
+- `bun run ports:check`
 - `bun run promotion:approval-check`
 - `bun run promotion:risk`
 - `bun run readme:check`
