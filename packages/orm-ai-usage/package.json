@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/orm-ai-usage",
-  "version": "1.0.0-rc.1",
+  "version": "2.0.0-rc.1",
   "description": "Append-only AI routing usage ledger addon",
   "type": "module",
   "main": "./dist/index.js",

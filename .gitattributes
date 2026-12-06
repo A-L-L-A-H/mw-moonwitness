@@ -30,5 +30,13 @@ contracts/proto/** text eol=lf
 # blob and the lockfile guard in scripts/contracts/check-contract-generation.mjs rejects it.
 contracts/buf.lock text eol=lf
 # `bun run assets:export:docs` emits LF for text assets (JSON/CSS/SVG). A CRLF checkout
-# would report every generated file as stale even though content matches, so pin to LF.
-docs/assets/moonwitness/** text eol=lf
+# would report every generated file as stale even though content matches, so pin text assets to LF
+# and keep binary media assets untouched.
+docs/assets/moonwitness/**/*.json text eol=lf
+docs/assets/moonwitness/**/*.css text eol=lf
+docs/assets/moonwitness/**/*.svg text eol=lf
+docs/assets/moonwitness/**/*.png binary
+docs/assets/moonwitness/**/*.webp binary
+docs/assets/moonwitness/**/*.jpg binary
+docs/assets/moonwitness/**/*.woff2 binary
+docs/assets/moonwitness/**/*.wav binary
