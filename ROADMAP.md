@@ -311,7 +311,7 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [ ] K4-005 Four-tradition cross-reference alignment candidates (persisted internal candidates ada; review route terbuka). [Bukti](docs/roadmap/evidence/K4-005.md)
 - [ ] K4-006 Semantics benchmark & drift ledger.
 - [x] K5-001 Local-only memory/archive ingestion manifest. [Bukti](docs/roadmap/evidence/K5-001.md)
-- [ ] K5-002 Privacy redaction, revocation & retention controls. [Bukti](docs/roadmap/evidence/K5-002.md)
+- [x] K5-002 Privacy redaction, revocation & retention controls. [Bukti](docs/roadmap/evidence/K5-002.md)
 - [ ] K5-003 Witness original/correction/provenance domain (model & guard ada; scoped endpoints & privacy review terbuka). [Bukti](docs/roadmap/evidence/K5-003.md)
 - [ ] K5-004 Story, episode, page/media manifest contracts (synthetic store & local WEBP ref ada; lifecycle & public render terbuka). [Bukti](docs/roadmap/evidence/K5-004.md)
 - [ ] K5-005 Character canon & personal terminology reconciliation (kontrak ada; belum ditegakkan di write/read path). [Bukti](docs/roadmap/evidence/K5-005.md)
