@@ -1,90 +1,102 @@
 flowchart LR
-  pkg0["@moonwitness/api"]
-  pkg1["@moonwitness/assets"]
+  pkg0["@moonwitness/ai-routing"]
+  pkg1["@moonwitness/api"]
   pkg2["@moonwitness/auth"]
   pkg3["@moonwitness/board"]
   pkg4["@moonwitness/client"]
-  pkg5["@moonwitness/corpus"]
-  pkg6["@moonwitness/docs"]
-  pkg7["@moonwitness/eslint-config"]
-  pkg8["@moonwitness/jobs"]
-  pkg9["@moonwitness/knowledge"]
-  pkg10["@moonwitness/local-ai"]
-  pkg11["@moonwitness/logger"]
-  pkg12["@moonwitness/orm"]
-  pkg13["@moonwitness/orm-base"]
-  pkg14["@moonwitness/orm-integration"]
-  pkg15["@moonwitness/orm-knowledge"]
-  pkg16["@moonwitness/orm-notification"]
-  pkg17["@moonwitness/orm-organization"]
-  pkg18["@moonwitness/orm-request"]
-  pkg19["@moonwitness/orm-storage"]
-  pkg20["@moonwitness/orm-workflow"]
-  pkg21["@moonwitness/research"]
-  pkg22["@moonwitness/types"]
-  pkg23["@moonwitness/ui"]
-  pkg24["@moonwitness/ui-catalog"]
-  pkg0 -->|development| pkg4
-  pkg0 -->|runtime| pkg2
-  pkg0 -->|runtime| pkg5
-  pkg0 -->|runtime| pkg8
-  pkg0 -->|runtime| pkg9
-  pkg0 -->|runtime| pkg10
-  pkg0 -->|runtime| pkg11
-  pkg0 -->|runtime| pkg12
-  pkg0 -->|runtime| pkg13
-  pkg0 -->|runtime| pkg14
-  pkg0 -->|runtime| pkg15
-  pkg0 -->|runtime| pkg16
-  pkg0 -->|runtime| pkg17
-  pkg0 -->|runtime| pkg18
-  pkg0 -->|runtime| pkg19
-  pkg0 -->|runtime| pkg20
-  pkg0 -->|runtime| pkg21
-  pkg0 -->|runtime| pkg22
-  pkg2 -->|runtime| pkg12
+  pkg5["@moonwitness/cloud-contract"]
+  pkg6["@moonwitness/corpus"]
+  pkg7["@moonwitness/docs"]
+  pkg8["@moonwitness/eslint-config"]
+  pkg9["@moonwitness/jobs"]
+  pkg10["@moonwitness/knowledge"]
+  pkg11["@moonwitness/local-ai"]
+  pkg12["@moonwitness/logger"]
+  pkg13["@moonwitness/orm"]
+  pkg14["@moonwitness/orm-ai-gateway"]
+  pkg15["@moonwitness/orm-ai-routing"]
+  pkg16["@moonwitness/orm-ai-usage"]
+  pkg17["@moonwitness/orm-base"]
+  pkg18["@moonwitness/orm-integration"]
+  pkg19["@moonwitness/orm-knowledge"]
+  pkg20["@moonwitness/orm-notification"]
+  pkg21["@moonwitness/orm-organization"]
+  pkg22["@moonwitness/orm-request"]
+  pkg23["@moonwitness/orm-storage"]
+  pkg24["@moonwitness/orm-workflow"]
+  pkg25["@moonwitness/research"]
+  pkg26["@moonwitness/types"]
+  pkg27["@moonwitness/ui-catalog"]
+  pkg1 -->|development| pkg4
+  pkg1 -->|runtime| pkg0
+  pkg1 -->|runtime| pkg2
+  pkg1 -->|runtime| pkg6
+  pkg1 -->|runtime| pkg9
+  pkg1 -->|runtime| pkg10
+  pkg1 -->|runtime| pkg11
+  pkg1 -->|runtime| pkg12
+  pkg1 -->|runtime| pkg13
+  pkg1 -->|runtime| pkg14
+  pkg1 -->|runtime| pkg15
+  pkg1 -->|runtime| pkg16
+  pkg1 -->|runtime| pkg17
+  pkg1 -->|runtime| pkg18
+  pkg1 -->|runtime| pkg19
+  pkg1 -->|runtime| pkg20
+  pkg1 -->|runtime| pkg21
+  pkg1 -->|runtime| pkg22
+  pkg1 -->|runtime| pkg23
+  pkg1 -->|runtime| pkg24
+  pkg1 -->|runtime| pkg25
+  pkg1 -->|runtime| pkg26
   pkg2 -->|runtime| pkg13
-  pkg3 -->|runtime| pkg1
+  pkg2 -->|runtime| pkg17
   pkg3 -->|runtime| pkg4
-  pkg3 -->|runtime| pkg22
-  pkg3 -->|runtime| pkg23
-  pkg5 -->|runtime| pkg9
-  pkg6 -->|runtime| pkg1
-  pkg6 -->|runtime| pkg23
-  pkg8 -->|runtime| pkg12
-  pkg8 -->|runtime| pkg13
-  pkg12 -->|runtime| pkg22
-  pkg13 -->|runtime| pkg12
-  pkg14 -->|runtime| pkg8
-  pkg14 -->|runtime| pkg12
+  pkg3 -->|runtime| pkg26
+  pkg6 -->|runtime| pkg10
+  pkg9 -->|runtime| pkg13
+  pkg9 -->|runtime| pkg14
+  pkg9 -->|runtime| pkg17
+  pkg13 -->|runtime| pkg26
   pkg14 -->|runtime| pkg13
-  pkg14 -->|runtime| pkg22
-  pkg15 -->|development| pkg8
-  pkg15 -->|development| pkg16
-  pkg15 -->|runtime| pkg5
-  pkg15 -->|runtime| pkg9
-  pkg15 -->|runtime| pkg12
+  pkg14 -->|runtime| pkg17
+  pkg15 -->|runtime| pkg0
   pkg15 -->|runtime| pkg13
-  pkg15 -->|runtime| pkg20
-  pkg15 -->|runtime| pkg21
-  pkg16 -->|runtime| pkg8
-  pkg16 -->|runtime| pkg12
+  pkg15 -->|runtime| pkg17
+  pkg15 -->|runtime| pkg26
+  pkg16 -->|runtime| pkg0
   pkg16 -->|runtime| pkg13
-  pkg16 -->|runtime| pkg22
-  pkg17 -->|runtime| pkg12
+  pkg16 -->|runtime| pkg14
+  pkg16 -->|runtime| pkg17
   pkg17 -->|runtime| pkg13
-  pkg18 -->|runtime| pkg8
-  pkg18 -->|runtime| pkg12
+  pkg18 -->|runtime| pkg9
   pkg18 -->|runtime| pkg13
-  pkg18 -->|runtime| pkg16
-  pkg18 -->|runtime| pkg20
-  pkg19 -->|runtime| pkg12
-  pkg19 -->|runtime| pkg22
-  pkg20 -->|runtime| pkg8
-  pkg20 -->|runtime| pkg12
+  pkg18 -->|runtime| pkg17
+  pkg18 -->|runtime| pkg26
+  pkg19 -->|development| pkg9
+  pkg19 -->|development| pkg20
+  pkg19 -->|runtime| pkg6
+  pkg19 -->|runtime| pkg10
+  pkg19 -->|runtime| pkg13
+  pkg19 -->|runtime| pkg17
+  pkg19 -->|runtime| pkg24
+  pkg19 -->|runtime| pkg25
+  pkg20 -->|runtime| pkg9
   pkg20 -->|runtime| pkg13
-  pkg20 -->|runtime| pkg16
-  pkg20 -->|runtime| pkg22
-  pkg21 -->|runtime| pkg9
-  pkg24 -->|runtime| pkg1
-  pkg24 -->|runtime| pkg23
+  pkg20 -->|runtime| pkg17
+  pkg20 -->|runtime| pkg26
+  pkg21 -->|runtime| pkg13
+  pkg21 -->|runtime| pkg17
+  pkg22 -->|runtime| pkg9
+  pkg22 -->|runtime| pkg13
+  pkg22 -->|runtime| pkg17
+  pkg22 -->|runtime| pkg20
+  pkg22 -->|runtime| pkg24
+  pkg23 -->|runtime| pkg13
+  pkg23 -->|runtime| pkg26
+  pkg24 -->|runtime| pkg9
+  pkg24 -->|runtime| pkg13
+  pkg24 -->|runtime| pkg17
+  pkg24 -->|runtime| pkg20
+  pkg24 -->|runtime| pkg26
+  pkg25 -->|runtime| pkg10

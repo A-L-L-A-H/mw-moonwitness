@@ -19,12 +19,11 @@ if (packageManifest.name !== packageName || packageManifest.scripts?.build !== '
   throw new Error(`Package ${packageName} must exist and expose the tsc build script.`);
 }
 
-const packageManager = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
-const result = spawnSync(
-  packageManager,
-  ['--filter', packageName, 'exec', 'tsc', '--pretty', 'false'],
-  { cwd: repositoryRoot, encoding: 'utf8', shell: process.platform === 'win32' }
-);
+const packageManager = 'bun';
+const result = spawnSync(packageManager, ['--filter', packageName, 'build'], {
+  cwd: repositoryRoot,
+  encoding: 'utf8',
+});
 const output = `${result.stdout ?? ''}\n${result.stderr ?? ''}`;
 
 if (result.status === 0) {
@@ -32,6 +31,10 @@ if (result.status === 0) {
   if (result.stderr) process.stderr.write(result.stderr);
   process.exit(0);
 }
+
+// Always emit raw compiler output so it's visible in CI logs
+if (result.stdout) process.stdout.write(result.stdout);
+if (result.stderr) process.stderr.write(result.stderr);
 
 const diagnostics = summarizeTypeScriptDiagnostics(output, repositoryRoot, packageRoot);
 

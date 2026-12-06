@@ -1,0 +1,136 @@
+syntax = "proto3";
+package moonwitness.isp.telemetry.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/telemetry/v1;telemetryv1";
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+
+// ============================================================
+// Telemetry Source
+// ============================================================
+
+// TelemetrySourceType identifies the protocol or pipeline origin of a telemetry record.
+enum TelemetrySourceType {
+  // TELEMETRY_SOURCE_TYPE_UNSPECIFIED means the source type is unknown.
+  TELEMETRY_SOURCE_TYPE_UNSPECIFIED = 0;
+  // TELEMETRY_SOURCE_TYPE_FLOW identifies IP flow telemetry.
+  TELEMETRY_SOURCE_TYPE_FLOW = 1;
+  // TELEMETRY_SOURCE_TYPE_RADIUS identifies RADIUS authentication or accounting telemetry.
+  TELEMETRY_SOURCE_TYPE_RADIUS = 2;
+  // TELEMETRY_SOURCE_TYPE_CWMP identifies TR-069 / CWMP device telemetry.
+  TELEMETRY_SOURCE_TYPE_CWMP = 3;
+  // TELEMETRY_SOURCE_TYPE_SYSLOG identifies system log telemetry.
+  TELEMETRY_SOURCE_TYPE_SYSLOG = 4;
+  // TELEMETRY_SOURCE_TYPE_SNMP identifies Simple Network Management Protocol telemetry.
+  TELEMETRY_SOURCE_TYPE_SNMP = 5;
+  // TELEMETRY_SOURCE_TYPE_DNS identifies DNS query or response telemetry.
+  TELEMETRY_SOURCE_TYPE_DNS = 6;
+  // TELEMETRY_SOURCE_TYPE_DHCP identifies DHCP transaction telemetry.
+  TELEMETRY_SOURCE_TYPE_DHCP = 7;
+  // TELEMETRY_SOURCE_TYPE_PROXY identifies HTTP proxy telemetry.
+  TELEMETRY_SOURCE_TYPE_PROXY = 8;
+  // TELEMETRY_SOURCE_TYPE_FIREWALL identifies firewall decision telemetry.
+  TELEMETRY_SOURCE_TYPE_FIREWALL = 9;
+}
+
+// TelemetrySource identifies the collector and protocol origin of a telemetry record.
+message TelemetrySource {
+  // type identifies the telemetry protocol or origin.
+  TelemetrySourceType type = 1;
+  // source_id is the stable identifier of the emitting collector or sensor.
+  string source_id = 2;
+  // source_ref references the registered collector or sensor resource.
+  moonwitness.base.v1.ResourceRef source_ref = 3;
+  // observed_at is when the source observed the underlying event.
+  google.protobuf.Timestamp observed_at = 4;
+  // labels are non-sensitive source attributes such as site or transport.
+  map<string, string> labels = 5;
+}
+
+// ============================================================
+// Enrichment
+// ============================================================
+
+// Enrichment carries subscriber, NAS, ASN, and application metadata resolved
+// for a telemetry record. Values are identifiers and coarse attributes only;
+// credentials and secret values must never be included.
+message Enrichment {
+  // subscriber_id is the tenant-scoped subscriber identifier.
+  string subscriber_id = 1;
+  // subscriber_ref references the enriched subscriber resource.
+  moonwitness.base.v1.ResourceRef subscriber_ref = 2;
+  // subscriber_label is a non-sensitive display label for the subscriber.
+  string subscriber_label = 3;
+  // nas_id is the network access server identifier.
+  string nas_id = 4;
+  // nas_ref references the enriched NAS resource.
+  moonwitness.base.v1.ResourceRef nas_ref = 5;
+  // nas_label is a non-sensitive display label for the NAS.
+  string nas_label = 6;
+  // asn is the autonomous system number associated with the subscriber.
+  uint32 asn = 7;
+  // app_name identifies the subscriber-facing application or service.
+  string app_name = 8;
+  // app_metadata contains non-sensitive application classification attributes.
+  map<string, string> app_metadata = 9;
+  // enriched_at is when enrichment completed.
+  google.protobuf.Timestamp enriched_at = 10;
+}
+
+// ============================================================
+// Processing Metadata
+// ============================================================
+
+// ProcessingMeta describes how a telemetry record moved through the pipeline.
+message ProcessingMeta {
+  // stage is the pipeline stage that last handled the record.
+  string stage = 1;
+  // processing_latency_us is the elapsed processing time in microseconds.
+  uint64 processing_latency_us = 2;
+  // partition_key is the key used to partition the record for ordered processing.
+  string partition_key = 3;
+  // partition_id is the concrete partition assigned to the record.
+  string partition_id = 4;
+  // attempt is the zero-based delivery or processing attempt number.
+  uint32 attempt = 5;
+  // labels are non-sensitive processing attributes such as pipeline or tenant shard.
+  map<string, string> labels = 6;
+}
+
+// ============================================================
+// Telemetry Envelope
+// ============================================================
+
+// TelemetryEnvelope wraps a typed telemetry payload with the identity,
+// tenancy, revision, command correlation, source, enrichment, and processing
+// context required by the telemetry pipeline.
+message TelemetryEnvelope {
+  // event_id is the globally unique identifier of the telemetry event.
+  string event_id = 1;
+  // identity identifies the node that produced the envelope.
+  moonwitness.base.v1.NodeIdentity identity = 2;
+  // tenant scopes the envelope to an ISP tenant and environment.
+  moonwitness.base.v1.TenantContext tenant = 3;
+  // revision is the configuration revision in effect when the event was produced.
+  moonwitness.base.v1.Revision revision = 4;
+  // command_id correlates telemetry with a mutating control-plane operation.
+  moonwitness.base.v1.CommandId command_id = 5;
+  // source identifies the protocol and emitting collector.
+  TelemetrySource source = 6;
+  // payload contains the typed protocol record, for example a FlowRecord.
+  google.protobuf.Any payload = 7;
+  // enrichment contains resolved subscriber, NAS, ASN, and application metadata.
+  Enrichment enrichment = 8;
+  // processing describes pipeline stage, latency, and partitioning.
+  ProcessingMeta processing = 9;
+  // observed_at is when the underlying telemetry event occurred.
+  google.protobuf.Timestamp observed_at = 10;
+  // received_at is when the collector received the event.
+  google.protobuf.Timestamp received_at = 11;
+  // emitted_at is when the envelope was emitted to the next pipeline stage.
+  google.protobuf.Timestamp emitted_at = 12;
+  // schema_version is the version of the envelope contract used by the producer.
+  string schema_version = 13;
+}

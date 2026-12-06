@@ -87,7 +87,7 @@ async function readStdin() {
 
 async function main() {
   const candidateTag = process.argv[2];
-  if (!candidateTag) throw new Error('Usage: node release-latest-policy.mjs <candidate-tag>');
+  if (!candidateTag) throw new Error('Usage: bun release-latest-policy.mjs <candidate-tag>');
   const publishedTags = (await readStdin()).split(/\r?\n/u).filter(Boolean);
   process.stdout.write(`${JSON.stringify(planLatestPromotion(candidateTag, publishedTags))}\n`);
 }

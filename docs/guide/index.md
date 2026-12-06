@@ -1,3 +1,14 @@
+---
+title: 'Panduan MoonWitness'
+description: 'Titik masuk dokumentasi: tutorial, how-to, referensi, dan penjelasan arsitektur untuk pengguna dan pengembang.'
+audience: 'user'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['landing', 'navigation', 'overview']
+generated: false
+---
+
 # Panduan MoonWitness
 
 Panduan ini mengelompokkan langkah penggunaan dan pengembangan berdasarkan tujuan pembaca.
@@ -10,24 +21,30 @@ engineering notes menjelaskan alasan serta batas sistem.
 - [Quickstart lokal](tutorials/quickstart.md) — jalankan PostgreSQL, API, dan Board dengan seed
   contoh.
 - [Arsitektur sistem](explanations/architecture.md) — pahami batas package dan alur request.
+- [Workflow dan approval](explanations/workflow-engine.md) — pahami status mesin workflow.
 
 ## Kembangkan dan operasikan
 
 - [Membuat addon](how-to/addon-development.md)
+- [Addon organisasi](how-to/organization-addon.md)
+- [Contoh addon request/approval](how-to/request-approval-addon.md)
 - [Menjalankan Board](how-to/board.md)
 - [Menjalankan jobs dan scheduler](how-to/jobs-outbox.md)
+- [Hardware dan registry model AI lokal](how-to/local-ai-hardware.md)
 - [Mengamankan lingkungan lokal](how-to/security.md)
 - [Mendiagnosis masalah umum](how-to/troubleshooting.md)
 - [Mencadangkan dan memulihkan database](how-to/recovery.md)
 - [Memutakhirkan kontrak dan addon](how-to/release-upgrade.md)
+- [Menjalankan portal dokumentasi](how-to/developer-portal.md)
 
 ## Referensi
 
 - [Kontrak API](reference/api.md)
 - [Model dan metadata runtime](reference/models.md)
-- [API routes yang diekstrak dari source](reference/generated-api.md)
-- [Model, addon, menu, akses, dan cakupan seed](reference/generated-models.md)
-- [Paket, perintah, dan konfigurasi](reference/generated-platform.md)
+- [API routes yang diekstrak dari source](reference/generated/generated-api.md)
+- [Model, addon, menu, akses, dan cakupan seed](reference/generated/models/index.md)
+- [Paket, perintah, dan konfigurasi](reference/generated/generated-platform.md)
+- [Integrasi webhook](reference/integrations.md)
 - [Engineering feature matrix](../engineering/feature-matrix.md)
 - [Kebijakan kompatibilitas](../engineering/compatibility.md)
 - [Diagram arsitektur dari metadata](../architecture/diagrams/README.md)

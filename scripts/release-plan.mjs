@@ -371,7 +371,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   main().catch((error) => {
     process.stderr.write(`${error.message}\n`);
     process.stderr.write(
-      'Usage: pnpm release:plan [--head <ref>] [--channel rc|stable|hotfix] [--baseline-tag <tag> | --baseline-sha <sha>] [--published-tags-file <json>] [--require-published-baseline] [--json]\n'
+      'Usage: bun run release:plan [--head <ref>] [--channel rc|stable|hotfix] [--baseline-tag <tag> | --baseline-sha <sha>] [--published-tags-file <json>] [--require-published-baseline] [--json]\n'
     );
     process.exitCode = 2;
   });

@@ -1,3 +1,14 @@
+---
+title: 'Source Crosswalk — V10.0'
+description: 'Status: SOURCE-LOCATOR INVENTORY ONLY. It does not attest that all external content is fully downloaded, licensed, imported, or individually approved.'
+audience: 'developer'
+status: 'active'
+owner: 'knowledge'
+lastVerified: '2026-12-03'
+tags: ['knowledge', 'source', 'crosswalk', 'v10', 'workflow', 'roadmap', 'test', 'docs']
+generated: false
+---
+
 # Source Crosswalk — V10.0
 
 **Status:** SOURCE-LOCATOR INVENTORY ONLY. It does not attest that all external content is fully downloaded, licensed, imported, or individually approved.

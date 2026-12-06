@@ -1,3 +1,15 @@
+---
+title: 'Knowledge privacy, consent, and safeguarding policy'
+description: 'This proposal sets fail-closed product and data-handling boundaries. It does not establish legal compliance, authorize a private-data import, or assign a retention period. Do not create or use real witness, account-export, or child records in implementation fixtures.'
+audience: 'developer'
+status: 'active'
+owner: 'governance'
+lastVerified: '2026-12-03'
+tags:
+  ['governance', 'knowledge', 'privacy', 'and', 'safeguarding', 'workflow', 'release', 'security']
+generated: false
+---
+
 # Knowledge privacy, consent, and safeguarding policy
 
 - Status: accepted policy; import and publication workflows remain gated

@@ -48,8 +48,8 @@ After building the package, validate a local directory without calling an API,
 model, or network service:
 
 ```sh
-pnpm --filter @moonwitness/knowledge build
-node scripts/knowledge/validate.mjs path/to/dataset
+bun --filter @moonwitness/knowledge build
+bun scripts/knowledge/validate.mjs path/to/dataset
 ```
 
 The dataset layout is `records/**/*.json` (one knowledge record per file),
@@ -73,7 +73,7 @@ After the package build, create a deterministic content digest for a validated
 dataset:
 
 ```sh
-node scripts/knowledge/snapshot.mjs path/to/dataset
+bun scripts/knowledge/snapshot.mjs path/to/dataset
 ```
 
 The command prints a manifest containing SHA-256 digests for each record, alias,
@@ -90,7 +90,7 @@ and corpus version registry, compatibility contract, and migration gate are
 documented in [schema versioning](../../docs/knowledge/schema-versioning.md).
 
 ```sh
-pnpm --filter @moonwitness/knowledge build
-pnpm --filter @moonwitness/knowledge typecheck
-pnpm --filter @moonwitness/knowledge test
+bun --filter @moonwitness/knowledge build
+bun --filter @moonwitness/knowledge typecheck
+bun --filter @moonwitness/knowledge test
 ```

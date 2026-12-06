@@ -67,7 +67,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - node
+        - bun
         - -e
         - "fetch('http://127.0.0.1:8080/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
       interval: 30s
@@ -99,7 +99,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - node
+        - bun
         - -e
         - "fetch('http://127.0.0.1:3000/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
       interval: 30s
@@ -112,7 +112,7 @@ services:
 
   jobs-worker:
     image: moonwitness-api:production
-    command: ['node', 'dist/commands/jobs-worker.js']
+    command: ['bun', 'dist/commands/jobs-worker.js']
     restart: unless-stopped
     init: true
     read_only: true
@@ -130,7 +130,7 @@ services:
 
   jobs-scheduler:
     image: moonwitness-api:production
-    command: ['node', 'dist/commands/jobs-scheduler.js']
+    command: ['bun', 'dist/commands/jobs-scheduler.js']
     restart: unless-stopped
     init: true
     read_only: true
@@ -148,7 +148,7 @@ services:
 
   outbox-worker:
     image: moonwitness-api:production
-    command: ['node', 'dist/commands/outbox-worker.js']
+    command: ['bun', 'dist/commands/outbox-worker.js']
     restart: unless-stopped
     init: true
     read_only: true

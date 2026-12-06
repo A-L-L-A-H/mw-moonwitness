@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Full cratered silver-cyan comic moon disc with glowing nocturnal halo for Moon City">
+  <title>Moon City moon disc layer</title>
+  <defs>
+    <radialGradient id="mw-environments-moon-city-moon-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.56" stop-color="#b8f1f5" stop-opacity="0.48"/>
+      <stop offset="0.72" stop-color="#4fb8ca" stop-opacity="0.24"/>
+      <stop offset="0.88" stop-color="#1c4a62" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#091526" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mw-environments-moon-city-moon-surface" cx="0.38" cy="0.34" r="0.68">
+      <stop offset="0" stop-color="#f6f9f4"/>
+      <stop offset="0.45" stop-color="#dceae9"/>
+      <stop offset="0.78" stop-color="#b4cfd6"/>
+      <stop offset="1" stop-color="#87a9b8"/>
+    </radialGradient>
+    <pattern id="mw-environments-moon-city-moon-halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.45" fill="#46697d" opacity="0.22"/>
+      <circle cx="10" cy="10" r="1.05" fill="#7092a6" opacity="0.16"/>
+    </pattern>
+    <clipPath id="mw-environments-moon-city-moon-clip">
+      <circle cx="512" cy="512" r="326"/>
+    </clipPath>
+  </defs>
+  <circle cx="512" cy="512" r="500" fill="url(#mw-environments-moon-city-moon-halo)"/>
+  <circle cx="512" cy="512" r="338" fill="none" stroke="#8de8f2" stroke-width="5" opacity="0.24"/>
+  <g clip-path="url(#mw-environments-moon-city-moon-clip)">
+    <circle cx="512" cy="512" r="326" fill="url(#mw-environments-moon-city-moon-surface)"/>
+    <g fill="#7c9cae" opacity="0.38">
+      <path d="M236 420C284 342 384 308 456 356C514 394 494 482 426 520C342 566 218 514 236 420Z"/>
+      <path d="M492 260C562 216 688 238 738 320C778 386 730 486 644 474C562 462 442 332 492 260Z"/>
+      <path d="M474 522C548 486 672 522 698 606C722 686 634 776 544 756C456 736 410 568 474 522Z"/>
+      <path d="M258 616C314 584 402 622 414 686C426 746 352 794 288 764C230 736 218 648 258 616Z"/>
+    </g>
+    <g fill="#5d7f94" opacity="0.32">
+      <ellipse cx="378" cy="422" rx="64" ry="44" transform="rotate(-18 378 422)"/>
+      <ellipse cx="628" cy="364" rx="76" ry="52" transform="rotate(14 628 364)"/>
+      <ellipse cx="596" cy="618" rx="68" ry="46" transform="rotate(-12 596 618)"/>
+      <ellipse cx="352" cy="664" rx="48" ry="30" transform="rotate(20 352 664)"/>
+      <ellipse cx="478" cy="292" rx="34" ry="22"/>
+      <ellipse cx="732" cy="526" rx="42" ry="28"/>
+    </g>
+    <g fill="#eef6f4" opacity="0.52">
+      <ellipse cx="366" cy="410" rx="22" ry="14" transform="rotate(-18 366 410)"/>
+      <ellipse cx="612" cy="348" rx="26" ry="16" transform="rotate(14 612 348)"/>
+      <ellipse cx="578" cy="602" rx="24" ry="14" transform="rotate(-12 578 602)"/>
+      <circle cx="430" cy="542" r="14"/>
+      <circle cx="518" cy="442" r="18"/>
+    </g>
+    <g fill="none" stroke="#45657a" stroke-width="3" opacity="0.36">
+      <ellipse cx="378" cy="422" rx="64" ry="44" transform="rotate(-18 378 422)"/>
+      <ellipse cx="628" cy="364" rx="76" ry="52" transform="rotate(14 628 364)"/>
+      <ellipse cx="596" cy="618" rx="68" ry="46" transform="rotate(-12 596 618)"/>
+      <circle cx="430" cy="542" r="18"/>
+      <circle cx="518" cy="442" r="22"/>
+    </g>
+    <circle cx="512" cy="512" r="326" fill="url(#mw-environments-moon-city-moon-halftone)"/>
+    <path d="M250 352C302 248 416 196 544 198" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+    <path d="M778 666C704 776 566 832 426 814" fill="none" stroke="#39c9e0" stroke-width="12" stroke-linecap="round" opacity="0.28"/>
+  </g>
+  <circle cx="512" cy="512" r="326" fill="none" stroke="#d5f3f4" stroke-width="4" opacity="0.72"/>
+</svg>

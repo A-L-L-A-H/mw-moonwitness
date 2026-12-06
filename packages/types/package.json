@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "pnpm build && node --test tests/*.test.mjs"
+    "test": "bun run build && bun test tests/*.test.mjs"
   },
   "devDependencies": {
     "typescript": "~5.7.3"

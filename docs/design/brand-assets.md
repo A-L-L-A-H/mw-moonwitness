@@ -1,8 +1,19 @@
+---
+title: 'Brand assets for documentation and GitHub Pages'
+description: '@moonwitness/assets is the canonical source for the logo, wordmark, banner, icons, and illustrations. The shared UI token source is packages/ui/src/styles/tokens.css. The root README embeds the banner directly from the asset package so it does not'
+audience: 'developer'
+status: 'active'
+owner: 'design'
+lastVerified: '2026-12-03'
+tags: ['design', 'brand', 'assets', 'workflow', 'api', 'docs']
+generated: false
+---
+
 # Brand assets for documentation and GitHub Pages
 
 `@moonwitness/assets` is the canonical source for the logo, wordmark, banner,
 icons, and illustrations. The shared UI token source is
-[`packages/ui/src/styles/tokens.css`](../../packages/ui/src/styles/tokens.css).
+[`@moonwitness/ui` tokens](https://unpkg.com/@moonwitness/ui@12.0.0/src/styles/tokens.css).
 The root README embeds the banner directly from the asset package so it does not
 maintain a second hand-edited copy.
 
@@ -13,8 +24,8 @@ Use relative links to that directory from documentation pages: this preserves
 the repository-name base path on GitHub Pages without hardcoded root URLs.
 
 Regenerate after changing package assets or tokens with
-`pnpm assets:export:docs`; CI runs `pnpm assets:check:docs` to reject missing,
-stale, untracked, or modified exports. `pnpm assets:generate` also refreshes the
+`bun run assets:export:docs`; CI runs `bun run assets:check:docs` to reject missing,
+stale, untracked, or modified exports. `bun run assets:generate` also refreshes the
 static export after regenerating brand sources.
 
 ![MoonWitness brand banner](../assets/moonwitness/brand/readme-banner.svg)

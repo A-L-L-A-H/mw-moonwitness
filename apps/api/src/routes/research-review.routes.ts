@@ -10,6 +10,8 @@ import {
 import { startWorkflow, WorkflowError, type WorkflowRole } from '@moonwitness/orm-workflow';
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 
+import { noStore } from '../http/headers.js';
+import { readPagination } from '../http/query.js';
 const corpusKey = 'research';
 const reviewCode = 'research.review';
 const canonicalIdPattern =
@@ -107,7 +109,7 @@ export const researchReviewRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (request.validationError || bodyWithAdditionalFields.has(request))
@@ -274,7 +276,7 @@ export const researchReviewRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (request.validationError || bodyWithAdditionalFields.has(request))
@@ -381,16 +383,16 @@ export const researchReviewRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (!reviewerRole(auth.role) || !auth.companyId)
         return reply
           .code(403)
           .send({ success: false, error: 'Research review history is unavailable' });
-      const limit = Number(request.query.limit ?? 50);
-      if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
-        return reply.code(400).send({ success: false, error: 'Invalid history limit' });
+      const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 100 });
+      if (!page) return reply;
+      const { limit } = page;
       const beforeInstance = request.query.before_workflow_instance_id;
       const beforeSequence = request.query.before_workflow_event_sequence;
       if ((beforeInstance === undefined) !== (beforeSequence === undefined))

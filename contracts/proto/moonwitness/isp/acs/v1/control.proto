@@ -1,0 +1,266 @@
+syntax = "proto3";
+package moonwitness.isp.acs.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/acs/v1;acsv1";
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/acs/v1/cwmp.proto";
+import "moonwitness/isp/cwmp/v1/envelope.proto";
+import "moonwitness/isp/acs/v1/desired.proto";
+import "moonwitness/isp/acs/v1/observed.proto";
+import "moonwitness/isp/cwmp/v1/messages.proto";
+
+// ============================================================
+// ACS Control Plane Service
+// ============================================================
+
+// ACSControl is the control-plane RPC surface for ACS nodes and operators.
+// Mutating RPCs carry a CommandId so retries remain idempotent.
+service ACSControl {
+  // Handshake negotiates protocol version, features, and the fencing token.
+  rpc Handshake(HandshakeRequest) returns (HandshakeResponse);
+  // WatchDevices streams desired device configuration until the client cancels.
+  rpc WatchDevices(WatchDevicesRequest) returns (stream WatchDevicesResponse);
+  // ReportDeviceStatus publishes observed state for one or more devices.
+  rpc ReportDeviceStatus(ReportDeviceStatusRequest) returns (ReportDeviceStatusResponse);
+  // StreamEvents streams device events for tracing and operational workflows.
+  rpc StreamEvents(StreamEventsRequest) returns (stream StreamEventsResponse);
+  // ExecuteRPC dispatches a CWMP RPC to a managed device.
+  rpc ExecuteRPC(ExecuteRPCRequest) returns (ExecuteRPCResponse);
+  // ScheduleInform requests a future or periodic Inform from a device.
+  rpc ScheduleInform(ScheduleInformRequest) returns (ScheduleInformResponse);
+  // PromoteFirmware starts a staged firmware rollout.
+  rpc PromoteFirmware(PromoteFirmwareRequest) returns (PromoteFirmwareResponse);
+  // GetDeviceConfig reads the desired configuration for one device.
+  rpc GetDeviceConfig(GetDeviceConfigRequest) returns (GetDeviceConfigResponse);
+  // SetDeviceConfig replaces the desired configuration for one device.
+  rpc SetDeviceConfig(SetDeviceConfigRequest) returns (SetDeviceConfigResponse);
+}
+
+// HandshakeRequest is sent by an ACS node on first connection.
+message HandshakeRequest {
+  // identity is the immutable identity of the connecting ACS node.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes every resource the node is allowed to manage.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // supported_features lists optional control-plane features the node supports.
+  repeated string supported_features = 3;
+  // min_control_version is the oldest control-plane version the node accepts.
+  string min_control_version = 4;
+}
+
+// HandshakeResponse tells the ACS node whether it may serve traffic.
+message HandshakeResponse {
+  // accepted reports whether the control plane admitted the node.
+  bool accepted = 1;
+  // control_version is the negotiated control-plane contract version.
+  string control_version = 2;
+  // fencing_token must be presented on every subsequent mutating call.
+  moonwitness.base.v1.FencingToken fencing_token = 3;
+  // supported_features lists optional control-plane features the node may use.
+  repeated string supported_features = 4;
+  // message explains a rejected handshake.
+  string message = 5;
+}
+
+// WatchDevicesRequest selects which devices to watch.
+message WatchDevicesRequest {
+  // node_id is the ACS node requesting the stream.
+  string node_id = 1;
+  // tenant scopes the watched devices.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // device_ids restricts the stream; an empty list means every assigned device.
+  repeated string device_ids = 3;
+  // include_unchanged emits the current configuration immediately on subscribe.
+  bool include_unchanged = 4;
+}
+
+// WatchDevicesResponse carries one desired-state revision per stream message.
+message WatchDevicesResponse {
+  // revision is the desired-state revision these configurations belong to.
+  moonwitness.base.v1.Revision revision = 1;
+  // devices are the desired configurations the ACS node must converge to.
+  repeated DeviceSpec devices = 2;
+  // deleted_device_ids lists devices removed in this revision.
+  repeated string deleted_device_ids = 3;
+  // full_snapshot marks the first message of a stream as a complete snapshot.
+  bool full_snapshot = 4;
+}
+
+// DeviceStatusReport pairs one device summary with its applied revision.
+message DeviceStatusReport {
+  // device_id is the device whose state is reported.
+  string device_id = 1;
+  // applied_revision is the last desired-state revision applied to the device.
+  moonwitness.base.v1.Revision applied_revision = 2;
+  // summary is the observed device state.
+  DeviceSummary summary = 3;
+}
+
+// ReportDeviceStatusRequest publishes observed device state.
+message ReportDeviceStatusRequest {
+  // node_id is the reporting ACS node.
+  string node_id = 1;
+  // fencing_token proves the node still holds leadership.
+  moonwitness.base.v1.FencingToken fencing_token = 2;
+  // statuses are the observed device states to persist.
+  repeated DeviceStatusReport statuses = 3;
+}
+
+// ReportDeviceStatusResponse acknowledges an observed-state report.
+message ReportDeviceStatusResponse {
+  // ack reports whether the report was stored.
+  moonwitness.base.v1.Ack ack = 1;
+  // stale_device_ids lists devices whose reported revision is behind desired.
+  repeated string stale_device_ids = 2;
+}
+
+// StreamEventsRequest selects the device event stream.
+message StreamEventsRequest {
+  // node_id is the ACS node producing the stream.
+  string node_id = 1;
+  // tenant scopes the event stream.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // device_ids restricts the stream to specific devices.
+  repeated string device_ids = 3;
+  // event_codes restricts the stream to selected CWMP event codes.
+  repeated moonwitness.isp.cwmp.v1.EventCode event_codes = 4;
+  // include_faults includes fault reports alongside ordinary device events.
+  bool include_faults = 5;
+}
+
+// StreamEventsResponse carries one device event.
+message StreamEventsResponse {
+  // event is the CloudEvents-compatible event envelope.
+  moonwitness.base.v1.EventEnvelope event = 1;
+  // device_id identifies the device that produced the event.
+  string device_id = 2;
+  // report contains the device-observed event details.
+  EventReport report = 3;
+  // fault contains fault details when the event represents a CWMP fault.
+  FaultReport fault = 4;
+}
+
+// ExecuteRPCRequest dispatches a CWMP RPC to one device.
+message ExecuteRPCRequest {
+  // command_id is the idempotency key for this RPC attempt.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the target device.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // fencing_token proves the caller still holds leadership.
+  moonwitness.base.v1.FencingToken fencing_token = 3;
+  // device_id is the target device identifier.
+  string device_id = 4;
+  // method is the CWMP method to execute.
+  moonwitness.isp.cwmp.v1.CWMPMethod method = 5;
+  // parameter_values are the method parameters.
+  repeated ParameterValue parameter_values = 6;
+  // timeout bounds how long the ACS waits for the device response.
+  google.protobuf.Duration timeout = 7;
+}
+
+// ExecuteRPCResponse reports the CWMP RPC outcome.
+message ExecuteRPCResponse {
+  // ack reports whether the control plane accepted and dispatched the RPC.
+  moonwitness.base.v1.Ack ack = 1;
+  // success reports whether the device acknowledged the operation.
+  bool success = 2;
+  // response is the device response envelope when one was received.
+  CWMPEnvelope response = 3;
+  // fault contains the device fault when the operation failed.
+  CWMPFault fault = 4;
+  // completed_at is when the attempt finished.
+  google.protobuf.Timestamp completed_at = 5;
+}
+
+// ScheduleInformRequest requests a future or periodic Inform.
+message ScheduleInformRequest {
+  // command_id is the idempotency key for this scheduling request.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the target device.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // device_id is the target device identifier.
+  string device_id = 3;
+  // scheduled_at is when the ACS should request the Inform.
+  google.protobuf.Timestamp scheduled_at = 4;
+  // periodic_interval repeats the request; empty means a one-time Inform.
+  google.protobuf.Duration periodic_interval = 5;
+}
+
+// ScheduleInformResponse acknowledges an Inform schedule.
+message ScheduleInformResponse {
+  // ack reports whether the schedule was accepted.
+  moonwitness.base.v1.Ack ack = 1;
+  // scheduled_at is the accepted time of the next Inform request.
+  google.protobuf.Timestamp scheduled_at = 2;
+}
+
+// PromoteFirmwareRequest starts a firmware rollout to selected devices.
+message PromoteFirmwareRequest {
+  // command_id is the idempotency key for this rollout.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the rollout.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // fencing_token proves the caller still holds leadership.
+  moonwitness.base.v1.FencingToken fencing_token = 3;
+  // device_ids lists the rollout targets; an empty list means all assigned devices.
+  repeated string device_ids = 4;
+  // firmware defines the target version and rollout constraints.
+  FirmwareRule firmware = 5;
+  // strategy selects immediate, staged, scheduled, or manual rollout behavior.
+  RolloutStrategy strategy = 6;
+}
+
+// PromoteFirmwareResponse acknowledges a firmware rollout.
+message PromoteFirmwareResponse {
+  // ack reports whether the rollout was accepted.
+  moonwitness.base.v1.Ack ack = 1;
+  // rollout_id identifies the accepted rollout for subsequent status queries.
+  string rollout_id = 2;
+  // target_devices is the number of devices selected for the rollout.
+  uint32 target_devices = 3;
+}
+
+// GetDeviceConfigRequest reads desired configuration for one device.
+message GetDeviceConfigRequest {
+  // tenant scopes the target device.
+  moonwitness.base.v1.TenantContext tenant = 1;
+  // device_id is the device whose configuration is requested.
+  string device_id = 2;
+}
+
+// GetDeviceConfigResponse returns desired configuration and its revision.
+message GetDeviceConfigResponse {
+  // config is the current desired configuration for the device.
+  DeviceSpec config = 1;
+  // revision is the revision containing the returned configuration.
+  moonwitness.base.v1.Revision revision = 2;
+  // found reports whether the device exists in the requested tenant.
+  bool found = 3;
+}
+
+// SetDeviceConfigRequest replaces desired configuration for one device.
+message SetDeviceConfigRequest {
+  // command_id is the idempotency key for this configuration update.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the target device.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // fencing_token proves the caller still holds leadership.
+  moonwitness.base.v1.FencingToken fencing_token = 3;
+  // device_id is the device whose configuration is updated.
+  string device_id = 4;
+  // config is the replacement desired configuration.
+  DeviceSpec config = 5;
+  // expected_revision enables optimistic concurrency; empty skips the check.
+  moonwitness.base.v1.Revision expected_revision = 6;
+}
+
+// SetDeviceConfigResponse acknowledges a configuration update.
+message SetDeviceConfigResponse {
+  // ack reports whether the configuration was accepted.
+  moonwitness.base.v1.Ack ack = 1;
+  // revision is the desired-state revision created by the update.
+  moonwitness.base.v1.Revision revision = 2;
+}

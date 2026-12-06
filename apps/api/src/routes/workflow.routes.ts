@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { isRecord } from '@moonwitness/types';
 import { Registry, applyDomain } from '@moonwitness/orm';
+import { readPagination } from '../http/query.js';
 import {
   listAvailableWorkflowDefinitions,
   startWorkflow,
@@ -145,9 +146,9 @@ export const workflowRoutes: FastifyPluginAsync = async (fastify) => {
       return reply.code(401).send({ success: false, error: 'Authentication required' });
     if (!req.auth.companyId)
       return reply.code(403).send({ success: false, error: 'Active company is required' });
-    const limit = Number(req.query.limit ?? 50);
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
-      return reply.code(400).send({ success: false, error: 'limit must be between 1 and 100' });
+    const page = readPagination(req, reply, { defaultLimit: 50, maxLimit: 100 });
+    if (!page) return reply;
+    const { limit } = page;
     const { resource_model: resourceModel, resource_id: resourceIdValue } = req.query;
     if ((resourceModel === undefined) !== (resourceIdValue === undefined))
       return reply

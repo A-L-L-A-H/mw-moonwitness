@@ -134,12 +134,13 @@ export class ModelRepository<TRecord = Record<string, unknown>> {
 
   /** Uploads actual file bytes to the authenticated attachment content endpoint. */
   async uploadAttachment(resourceModel: string, resourceId: number, file: File): Promise<TRecord> {
+    const fileMimeType = file.type.split(';', 1)[0]?.trim() || 'application/octet-stream';
     const response = await this.http.request<{ data: TRecord }>('/api/base.attachment/upload', {
       method: 'POST',
       query: { resource_model: resourceModel, resource_id: resourceId, name: file.name },
       headers: {
         'Content-Type': 'application/octet-stream',
-        'X-File-Mime': file.type || 'application/octet-stream',
+        'X-File-Mime': fileMimeType,
       },
       body: file,
     });

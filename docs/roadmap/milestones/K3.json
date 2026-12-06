@@ -1,0 +1,89 @@
+{
+  "milestone": "K3",
+  "tasks": [
+    {
+      "id": "K3-001",
+      "title": "Assertion with scope, polarity and epistemic status",
+      "milestone": "K3",
+      "dependsOn": ["K1-004", "K2-007"],
+      "output": "Typed assertion records with explicit review/uncertainty",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-001.md"
+    },
+    {
+      "id": "K3-002",
+      "title": "Evidence links and exact source selectors",
+      "milestone": "K3",
+      "dependsOn": ["K3-001"],
+      "output": "Evidence references to canonical passage/range/content hash",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-002.md"
+    },
+    {
+      "id": "K3-003",
+      "title": "Alias/identity reconciliation with human decision",
+      "milestone": "K3",
+      "dependsOn": ["K3-001", "K1-002"],
+      "output": "Match candidates, explicit accepted/rejected identity decisions",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-003.md"
+    },
+    {
+      "id": "K3-004",
+      "title": "Typed reviewed relation graph projection",
+      "milestone": "K3",
+      "dependsOn": ["K3-002", "K3-003"],
+      "output": "Allowed relation vocabulary and adjacency queries",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-004.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K3-005",
+      "title": "Research review and immutable decision event flow",
+      "milestone": "K3",
+      "dependsOn": ["K3-001", "K3-004"],
+      "output": "Human review workflow tied to source revision and event history",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-005.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K3-006",
+      "title": "Cross-domain explanation and alternative hypothesis API",
+      "milestone": "K3",
+      "dependsOn": ["K3-002", "K3-004"],
+      "output": "Explain edges, supporting/opposing refs, alternatives/uncertainty",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-006.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K3-007",
+      "title": "Evidence-aware duplicate scoring candidates",
+      "milestone": "K3",
+      "dependsOn": ["K3-003", "K3-006"],
+      "output": "Non-destructive duplicate suggestions with rationale and review state",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K3-007.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    }
+  ]
+}

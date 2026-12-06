@@ -5,6 +5,7 @@ import {
   ResearchActorIdentityProvisioningError,
 } from '@moonwitness/orm-knowledge';
 
+import { noStore } from '../http/headers.js';
 interface ProvisionBody {
   target_user_id: number;
   canonical_user_id: string;
@@ -116,7 +117,7 @@ export const researchActorIdentityRoutes: FastifyPluginAsync = async (fastify) =
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       if (!request.auth) {
         return reply.code(401).send({ success: false, error: 'Authentication required' });
       }

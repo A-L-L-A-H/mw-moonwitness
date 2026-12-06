@@ -1,3 +1,14 @@
+---
+title: 'Kontrak automation yang harus diimplementasikan'
+description: 'Dokumen ini mendefinisikan perilaku target. Nama file/workflow adalah usulan; konsolidasikan jika beberapa tugas lebih jelas berada dalam satu workflow. Jangan membuat workflow hanya untuk menambah jumlah automation.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'automation', 'contracts', 'workflow', 'release', 'security', 'api', 'model']
+generated: false
+---
+
 # Kontrak automation yang harus diimplementasikan
 
 Dokumen ini mendefinisikan perilaku target. Nama file/workflow adalah usulan; konsolidasikan jika beberapa tugas lebih jelas berada dalam satu workflow. Jangan membuat workflow hanya untuk menambah jumlah automation.

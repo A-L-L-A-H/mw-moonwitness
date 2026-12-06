@@ -6,6 +6,7 @@ import {
   readActivePrivacyProjections,
 } from '@moonwitness/orm-knowledge';
 
+import { noStore } from '../http/headers.js';
 const digestPattern = '^[a-f0-9]{64}$';
 const idempotencyPattern = '^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$';
 
@@ -100,7 +101,7 @@ export const researchPrivacyRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (auth.role !== 'superadmin' || !auth.companyId) {
@@ -214,7 +215,7 @@ export const researchPrivacyRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (auth.role !== 'superadmin' || !auth.companyId) {

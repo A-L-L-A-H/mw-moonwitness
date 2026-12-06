@@ -241,7 +241,9 @@ describe('private archive import manifest', () => {
     expect(manifest.source.sha256).toBe(sourceSha256);
     expect(manifest.source.byteLength).toBe(sourceBytes.byteLength);
     expect(serialized).not.toContain(sourceBytes.toString('utf8'));
-    await expect(readdir(fixture.rootDirectory)).resolves.toEqual(['archive.json', 'manifests']);
+    const rootEntries = await readdir(fixture.rootDirectory);
+    expect(rootEntries).toHaveLength(2);
+    expect(rootEntries).toEqual(expect.arrayContaining(['archive.json', 'manifests']));
     await expect(readdir(path.join(fixture.rootDirectory, 'manifests'))).resolves.toEqual([
       'intake.json',
     ]);

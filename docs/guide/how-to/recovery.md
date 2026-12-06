@@ -1,8 +1,19 @@
+---
+title: 'Backup dan recovery PostgreSQL'
+description: 'Custom-format dump, verifikasi katalog, retensi lokal, dan restore dua langkah dengan konfirmasi interaktif.'
+audience: 'operator'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['backup', 'recovery', 'postgresql', 'pg-dump', 'pg-restore']
+generated: false
+---
+
 # Backup dan recovery PostgreSQL
 
 **Pembaca:** operator yang bertanggung jawab atas data. **Prasyarat:** PostgreSQL client tools
 (`pg_dump`, `pg_restore`, `createdb`, `dropdb`), Bash, `DATABASE_URL` ke target yang disengaja, dan
-ruang backup privat. **Verifikasi:** gunakan isolated recovery drill `pnpm test:restore-drill`;
+ruang backup privat. **Verifikasi:** gunakan isolated recovery drill `bun run test:restore-drill`;
 hasil sukses memverifikasi backup restore pada database sementara, bukan RPO/RTO production.
 
 ## Buat dan verifikasi backup
@@ -31,7 +42,7 @@ ALLOW_DATABASE_RESTORE=true BACKUP_FILE=./backups/example.dump bash scripts/rest
 
 Masukkan nama database target hanya setelah memastikan URL dan targetnya benar. Perintah bukan
 operasi read-only; jangan jalankan pada production tanpa change procedure dan approval yang sesuai.
-Untuk test otomatis yang aman gunakan `pnpm test:restore-drill`, bukan target database biasa.
+Untuk test otomatis yang aman gunakan `bun run test:restore-drill`, bukan target database biasa.
 
 Setelah restore, jalankan smoke checks aplikasi, verifikasi addon versions, seed identity, login,
 dan integritas record sebelum menjadikan salinan sebagai sumber pemulihan.

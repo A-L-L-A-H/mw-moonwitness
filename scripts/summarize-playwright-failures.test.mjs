@@ -3,7 +3,6 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -15,7 +14,7 @@ function runReporter(xml) {
   try {
     const reportPath = path.join(directory, 'junit.xml');
     writeFileSync(reportPath, xml);
-    return spawnSync(process.execPath, [reporter, reportPath], { encoding: 'utf8' });
+    return spawnSync('bun', [reporter, reportPath], { encoding: 'utf8' });
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -41,13 +40,9 @@ test('escapes workflow-command newlines from XML attributes', () => {
 });
 
 test('does not fail the original browser job when JUnit is missing', () => {
-  const result = spawnSync(
-    process.execPath,
-    [reporter, path.join(tmpdir(), 'missing-board-junit.xml')],
-    {
-      encoding: 'utf8',
-    }
-  );
+  const result = spawnSync('bun', [reporter, path.join(tmpdir(), 'missing-board-junit.xml')], {
+    encoding: 'utf8',
+  });
   equal(result.status, 0);
   match(result.stdout, /did not produce a JUnit report/u);
 });

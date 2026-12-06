@@ -1,3 +1,14 @@
+---
+title: 'Kebijakan sinkronisasi roadmap dan GitHub Issues'
+description: 'Kebijakan ini menetapkan sumber kebenaran untuk sinkronisasi M11.01. Tujuannya adalah memberi maintainer satu issue yang bisa ditelusuri untuk setiap task roadmap tanpa menjadikan issue sebagai instruksi eksekusi kode atau sumber status delivery. Kontrak format body, identitas stabil, workflow boots'
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'issue', 'sync', 'policy', 'workflow', 'release', 'addon', 'api']
+generated: false
+---
+
 # Kebijakan sinkronisasi roadmap dan GitHub Issues
 
 Kebijakan ini menetapkan sumber kebenaran untuk sinkronisasi M11.01. Tujuannya adalah memberi maintainer satu issue yang bisa ditelusuri untuk setiap task roadmap tanpa menjadikan issue sebagai instruksi eksekusi kode atau sumber status delivery. Kontrak format body, identitas stabil, workflow bootstrap, dan test reconciler tetap dirinci di [kontrak sinkronisasi](../roadmap/ISSUE-SYNC-CONTRACT.md).

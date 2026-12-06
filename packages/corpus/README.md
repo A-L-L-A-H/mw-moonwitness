@@ -22,10 +22,10 @@ Validate the recipe shape against `schemas/ingestion-recipe.schema.json`. Then
 build the workspace and run a dry-run or immutable import:
 
 ```sh
-pnpm --filter @moonwitness/knowledge build
-pnpm --filter @moonwitness/corpus build
-node scripts/knowledge/ingest.mjs recipe.json --output corpus/releases/example --dry-run
-node scripts/knowledge/ingest.mjs recipe.json --output corpus/releases/example
+bun --filter @moonwitness/knowledge build
+bun --filter @moonwitness/corpus build
+bun scripts/knowledge/ingest.mjs recipe.json --output corpus/releases/example --dry-run
+bun scripts/knowledge/ingest.mjs recipe.json --output corpus/releases/example
 ```
 
 The adapter verifies the pinned source digest, parses duplicate-key-safe JSON,

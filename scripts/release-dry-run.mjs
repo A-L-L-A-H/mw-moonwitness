@@ -100,24 +100,24 @@ export function requiredGates(sourceSha, version) {
       id: 'workspace-release-version',
       phase: 'verify',
       status: 'not-run',
-      command: `pnpm release:check v${version}`,
+      command: `bun run release:check v${version}`,
     },
-    { id: 'lint', phase: 'verify', status: 'not-run', command: 'pnpm lint' },
-    { id: 'format', phase: 'verify', status: 'not-run', command: 'pnpm format:check' },
-    { id: 'typecheck', phase: 'verify', status: 'not-run', command: 'pnpm typecheck' },
-    { id: 'generated-docs', phase: 'verify', status: 'not-run', command: 'pnpm docs:check' },
+    { id: 'lint', phase: 'verify', status: 'not-run', command: 'bun run lint' },
+    { id: 'format', phase: 'verify', status: 'not-run', command: 'bun run format:check' },
+    { id: 'typecheck', phase: 'verify', status: 'not-run', command: 'bun run typecheck' },
+    { id: 'generated-docs', phase: 'verify', status: 'not-run', command: 'bun run docs:check' },
     {
       id: 'board-lint',
       phase: 'verify',
       status: 'not-run',
-      command: 'pnpm --filter @moonwitness/board lint',
+      command: 'bun --filter @moonwitness/board lint',
     },
-    { id: 'unit', phase: 'verify', status: 'not-run', command: 'pnpm test:unit' },
+    { id: 'unit', phase: 'verify', status: 'not-run', command: 'bun run test:unit' },
     {
       id: 'postgres-integration',
       phase: 'verify',
       status: 'not-run',
-      command: 'pnpm test:integration',
+      command: 'bun run test:integration',
     },
     { id: 'api-board-image-build', phase: 'verify', status: 'not-run', command: 'docker build' },
     {
@@ -152,11 +152,28 @@ export function requiredGates(sourceSha, version) {
   ];
 }
 
-export function assertCleanSource(statusOutput) {
-  if (statusOutput.trim())
+export function assertCleanSource(statusOutput, ignoredPaths = []) {
+  const ignored = new Set(ignoredPaths);
+  const dirty = statusOutput
+    .trim()
+    .split('\n')
+    .filter(Boolean)
+    .filter((line) => !ignored.has(line.slice(3).replace(/^"[^"]*" -> /u, '')));
+  if (dirty.length)
     throw new Error(
-      'Release dry-run requires a clean checkout so its report matches the source SHA.'
+      `Release dry-run requires a clean checkout so its report matches the source SHA. Dirty: ${dirty.join(', ')}`
     );
+}
+
+export function isReleaseOutputPath(filePath) {
+  return (
+    filePath === 'package.json' ||
+    filePath === 'bun.lock' ||
+    filePath === 'CHANGELOG.md' ||
+    filePath === 'README.md' ||
+    /^(?:apps|packages)\/[^/]+\/package\.json$/u.test(filePath) ||
+    /^docs\//u.test(filePath)
+  );
 }
 
 export function resolveRepositorySlug(remote) {
@@ -242,13 +259,22 @@ async function run(options) {
     cwd: repositoryRoot,
     encoding: 'utf8',
   });
-  assertCleanSource(status);
+  assertCleanSource(
+    status,
+    options.has('--output')
+      ? [
+          path
+            .relative(repositoryRoot, path.resolve(options.get('--output')))
+            .replaceAll(path.sep, '/'),
+        ]
+      : []
+  );
   const date = options.get('--date') ?? new Date().toISOString().slice(0, 10);
   const channel = options.get('--channel') ?? 'rc';
   if (!['rc', 'stable', 'hotfix'].includes(channel))
     throw new Error(`Unsupported release channel: ${channel}`);
   const preparationOutput = execFileSync(
-    process.execPath,
+    'bun',
     [
       path.join(repositoryRoot, 'scripts/prepare-release.mjs'),
       '--include-content',
@@ -275,9 +301,24 @@ async function run(options) {
     )
   );
   const workflow = await readFile(releaseWorkflow, 'utf8');
+  const afterStatus = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], {
+    cwd: repositoryRoot,
+    encoding: 'utf8',
+  });
+  const dirty = afterStatus
+    .trim()
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => line.slice(3).replace(/^"[^"]*" -> /u, ''));
+  const outsideReleaseOutputs = dirty.filter((file) => !isReleaseOutputPath(file));
+  if (outsideReleaseOutputs.length)
+    throw new Error(
+      `Release preparation wrote paths outside the release output set: ${outsideReleaseOutputs.join(', ')}`
+    );
   const report = buildReleaseDryRunReport(preparation, currentFiles, repository);
   report.channel = channel;
   report.releaseWorkflowSha256 = sha256(workflow);
+  report.writesPerformed = false;
   const output = `${JSON.stringify(report, null, 2)}\n`;
   const outputPath = options.get('--output');
   if (outputPath) await writeFile(path.resolve(outputPath), output, { flag: 'wx' });

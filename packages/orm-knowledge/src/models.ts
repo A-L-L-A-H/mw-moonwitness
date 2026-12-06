@@ -168,6 +168,34 @@ export const ConceptProfileVersion = defineModel('knowledge.concept_profile_vers
   },
 });
 
+/**
+ * Append-only, tenant-scoped review decision for one exact stored concept profile version, bound to
+ * the canonical digest of the document that decision authorizes. Concept profile interpretations are
+ * tenant state, so their review history lives here and never in the canon-only graph release events.
+ */
+export const ConceptProfileReviewDecision = defineModel(
+  'knowledge.concept_profile_review_decision',
+  {
+    table: 'knowledge_concept_profile_review_decisions',
+    order: 'company_id asc, profile_id asc, id asc',
+    unique: [['company', 'profile_digest', 'reviewer']],
+    fields: {
+      company: fields.belongsTo(Company, { required: true }),
+      profile_id: fields.string({
+        required: true,
+        pattern: '^mw:concept-profile:[a-z0-9][a-z0-9._-]{0,179}$',
+      }),
+      profile_digest: fields.string({ required: true, pattern: '^[a-f0-9]{64}$' }),
+      reviewed_version: fields.integer({ required: true }),
+      reviewed_digest: fields.string({ required: true, pattern: '^[a-f0-9]{64}$' }),
+      outcome: fields.enum(['accepted', 'rejected'], { required: true }),
+      reviewer: fields.belongsTo(User, { required: true }),
+      decided_at: fields.string({ required: true }),
+      rationale: fields.text({ required: true, hidden: true }),
+    },
+  }
+);
+
 /** Immutable tenant-scoped INTERNAL citation-only textual alignment candidate version. */
 export const TextualAlignmentCandidateVersion = defineModel(
   'knowledge.textual_alignment_candidate_version',
@@ -209,6 +237,60 @@ export const ResearchSuggestionVersion = defineModel('knowledge.research_suggest
     recorded_by: fields.belongsTo(User, { required: true }),
   },
 });
+
+/**
+ * Immutable, tenant-scoped human review of one exact stored local-AI suggestion version. An accepted
+ * outcome admits the model output for the tenant's own follow-up work; it grants no canonical write and
+ * leaves the reviewed suggestion version `INTERNAL` and `unreviewed`.
+ */
+export const ResearchSuggestionReviewDecision = defineModel(
+  'knowledge.research_suggestion_review_decision',
+  {
+    table: 'knowledge_research_suggestion_review_decisions',
+    order: 'company_id asc, suggestion_id asc, id asc',
+    unique: [['company', 'suggestion_digest', 'reviewer']],
+    fields: {
+      company: fields.belongsTo(Company, { required: true }),
+      suggestion_id: fields.string({
+        required: true,
+        pattern: '^mw:suggestion:[a-z0-9][a-z0-9._-]{0,179}$',
+      }),
+      suggestion_digest: fields.string({ required: true, pattern: '^[a-f0-9]{64}$' }),
+      reviewed_version: fields.integer({ required: true }),
+      outcome: fields.enum(['accepted', 'rejected'], { required: true }),
+      reviewer: fields.belongsTo(User, { required: true }),
+      decided_at: fields.string({ required: true }),
+      rationale: fields.text({ required: true, hidden: true }),
+    },
+  }
+);
+
+/**
+ * Immutable, tenant-scoped review of one exact textual alignment candidate version. An accepted
+ * outcome admits the pairing as a parallel to carry; it cannot widen the candidate's own
+ * interpretation boundary, which lives inside the reviewed bytes this row binds.
+ */
+export const TextualAlignmentCandidateReviewDecision = defineModel(
+  'knowledge.textual_alignment_candidate_review_decision',
+  {
+    table: 'knowledge_textual_alignment_candidate_review_decisions',
+    order: 'company_id asc, candidate_id asc, id asc',
+    unique: [['company', 'candidate_digest', 'reviewer']],
+    fields: {
+      company: fields.belongsTo(Company, { required: true }),
+      candidate_id: fields.string({
+        required: true,
+        pattern: '^mw:textual-alignment-candidate:[a-z0-9][a-z0-9._-]{0,159}$',
+      }),
+      candidate_digest: fields.string({ required: true, pattern: '^[a-f0-9]{64}$' }),
+      reviewed_version: fields.integer({ required: true }),
+      outcome: fields.enum(['accepted', 'rejected'], { required: true }),
+      reviewer: fields.belongsTo(User, { required: true }),
+      decided_at: fields.string({ required: true }),
+      rationale: fields.text({ required: true, hidden: true }),
+    },
+  }
+);
 
 /** Immutable, tenant-scoped INTERNAL snapshot of a story and its ordered pages. */
 export const StoryVersion = defineModel('knowledge.story_version', {
@@ -252,6 +334,35 @@ export const StoryPageVersion = defineModel('knowledge.story_page_version', {
     media_ref_json: fields.text({ hidden: true }),
   },
 });
+/** Ordered contiguous slice of one exact, digest-bound story version. */
+export const StoryEpisodeVersion = defineModel('knowledge.story_episode_version', {
+  table: 'knowledge_story_episode_versions',
+  order: 'company_id asc, episode_id asc, version asc',
+  unique: [['company', 'episode_id', 'version']],
+  fields: {
+    company: fields.belongsTo(Company, { required: true }),
+    episode_id: fields.string({
+      required: true,
+      pattern: '^mw:story-episode:[a-z0-9][a-z0-9._-]{0,179}$',
+    }),
+    version: fields.integer({ required: true }),
+    visibility: fields.enum(['INTERNAL'], { required: true, default: 'INTERNAL' }),
+    title: fields.string({ required: true }),
+    episode_json: fields.text({ required: true, hidden: true }),
+    episode_digest: fields.string({ required: true, pattern: '^[a-f0-9]{64}$' }),
+    story_id: fields.string({
+      required: true,
+      pattern: '^mw:story:[a-z0-9][a-z0-9._-]{0,179}$',
+    }),
+    story_version: fields.integer({ required: true }),
+    story_digest: fields.string({ required: true, pattern: '^[a-f0-9]{64}$' }),
+    first_page_order: fields.integer({ required: true }),
+    last_page_order: fields.integer({ required: true }),
+    page_count: fields.integer({ required: true }),
+    previous_episode_digest: fields.string({ pattern: '^[a-f0-9]{64}$' }),
+    recorded_by: fields.belongsTo(User, { required: true }),
+  },
+});
 
 /** Explicit, stable ontology identities for database users; IDs are never inferred from SQL rows. */
 export const ResearchActorIdentity = defineModel('knowledge.research_actor_identity', {
@@ -289,6 +400,7 @@ for (const model of [
   ResearchActorIdentity,
   StoryVersion,
   StoryPageVersion,
+  StoryEpisodeVersion,
 ]) {
   model.beforeUpdate = (_args: StaticHookArguments<InstanceType<typeof model>>): never =>
     rejectImmutableMutation();

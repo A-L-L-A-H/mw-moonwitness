@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   assertCleanSource,
   buildReleaseDryRunReport,
+  isReleaseOutputPath,
   resolveRepositorySlug,
 } from './release-dry-run.mjs';
 
@@ -73,6 +74,24 @@ test('no-release report has no version diff/assets while preserving read-only st
 test('source cleanliness and remote slug validation fail closed', () => {
   assert.doesNotThrow(() => assertCleanSource(''));
   assert.throws(() => assertCleanSource(' M package.json\n'), /clean checkout/u);
+  assert.doesNotThrow(() => assertCleanSource('?? .dry-run.json\n', ['.dry-run.json']));
+  assert.throws(
+    () => assertCleanSource('?? .dry-run.json\n M scripts/x.mjs\n', ['.dry-run.json']),
+    /scripts\/x\.mjs/u
+  );
+  for (const file of [
+    'package.json',
+    'bun.lock',
+    'CHANGELOG.md',
+    'README.md',
+    'apps/api/package.json',
+    'docs/x.md',
+  ])
+    assert.equal(isReleaseOutputPath(file), true, file);
+  for (const file of ['scripts/foo.mjs', 'apps/api/src/index.ts', 'notes.md']) {
+    assert.equal(isReleaseOutputPath(file), false, file);
+    assert.throws(() => assertCleanSource(` M ${file}\n`), /clean checkout/u);
+  }
   assert.equal(
     resolveRepositorySlug('https://github.com/acme/moonwitness.git'),
     'acme/moonwitness'

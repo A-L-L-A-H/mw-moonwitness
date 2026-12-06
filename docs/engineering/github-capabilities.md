@@ -1,3 +1,14 @@
+---
+title: 'GitHub capability baseline'
+description: "Read-only snapshot refreshed on 2026-10-17 against GitHub REST and remote dev source c2a20b79b2571f334aeb92cc02a737140e01cae0. Repository metadata, branch refs, active rulesets, workflow directories, and exact-SHA status were re-read. Endpoint access remains narrower than the connected identity's re"
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'github', 'capabilities', 'workflow', 'release', 'security', 'api', 'roadmap']
+generated: false
+---
+
 # GitHub capability baseline
 
 Read-only snapshot refreshed on 2026-10-17 against GitHub REST and remote `dev` source `c2a20b79b2571f334aeb92cc02a737140e01cae0`. Repository metadata, branch refs, active rulesets, workflow directories, and exact-SHA status were re-read. Endpoint access remains narrower than the connected identity's repository role; inaccessible settings are recorded as unknown rather than inferred. The dated refresh below supersedes older ref and workflow counts in the historical table.

@@ -1,3 +1,14 @@
+---
+title: 'Local AI hardware and model artifact inventory'
+description: 'Capacity snapshot of local development host: CPU, memory, GPU, storage, and model registry policy.'
+audience: 'operator'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['local-ai', 'hardware', 'gpu', 'model-registry', 'capacity']
+generated: false
+---
+
 # Local AI hardware and model artifact inventory
 
 Surveyed 2026-10-16 on the local development host. This is a capacity snapshot,

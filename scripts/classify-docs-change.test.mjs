@@ -13,9 +13,9 @@ test('excludes executable generators, workflow, manifests, assets, and applicati
     'scripts/docs/build-guide.mjs',
     '.github/workflows/pages.yml',
     'package.json',
-    'pnpm-lock.yaml',
+    'bun.lock',
     'apps/docs/src/app.tsx',
-    'packages/assets/src/logo.svg',
+    'apps/ui-catalog/src/generated-schema.ts',
     'docs/guide/reference/schema.json',
   ]) {
     assert.equal(classifyDocumentationFiles([{ path: file, status: 'M' }]).docsOnly, false, file);

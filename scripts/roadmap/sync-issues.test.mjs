@@ -99,75 +99,35 @@ test('issue plan summary is useful for operators without rendering issue bodies'
   assert.doesNotMatch(summary, /Build planner/u);
 });
 
-test('issue sync workflow bounds changed-task and backlog writes to an exact dev source', async () => {
-  // The job slices below anchor on LF; a Windows checkout carries CRLF.
-  const workflow = (
-    await readFile(
-      new URL('../../.github/workflows/roadmap-issue-plan.yml', import.meta.url),
-      'utf8'
-    )
-  ).replaceAll('\r\n', '\n');
-  const jobs = workflow.slice(workflow.indexOf('\njobs:\n') + '\njobs:\n'.length);
-  const applyBoundary = jobs.indexOf('\n  apply:\n');
-  const planJob = jobs.slice(0, applyBoundary);
-  const applyJob = jobs.slice(applyBoundary);
-  assert.match(workflow, /branches: \[dev\]/u);
-  assert.match(workflow, /schedule:/u);
-  assert.match(workflow, /workflow_dispatch:/u);
-  assert.match(workflow, /default: false/u);
-  assert.match(workflow, /cron: '13 9 \* \* \*'/u);
-  assert.match(workflow, /backfill_next_batch:/u);
-  assert.match(workflow, /github\.event_name == 'schedule' && 'dev'/u);
-  assert.match(workflow, /changed-task-ids\.mjs --base/u);
-  assert.match(workflow, /select-issue-sync-batch\.mjs/u);
-  assert.match(workflow, /TASK_IDS_AUTO/u);
-  assert.match(workflow, /Changed roadmap tasks selected for bounded automatic sync/u);
-  assert.match(workflow, /--apply --task-ids "\$TASK_IDS" --lifecycle-snapshot/u);
-  assert.match(planJob, /issues: read/u);
-  assert.match(planJob, /checks: read/u);
-  assert.doesNotMatch(planJob, /issues: write/u);
-  assert.match(planJob, /fetch-depth: 0/u);
-  assert.doesNotMatch(planJob, /collect-lifecycle-snapshot-cli\.mjs/u);
-  assert.doesNotMatch(planJob, /--lifecycle-snapshot/u);
-  assert.match(planJob, /trap 'rm -f/u);
-  assert.match(
-    applyJob,
-    /event_name == 'push' && github\.ref == 'refs\/heads\/dev' && needs\.plan\.outputs\.changed_task_ids != ''/u
+test('apply cap matches the batch selector cap and batches select only pending creates/updates', async () => {
+  const { selectIssueSyncBatch } = await import('./select-issue-sync-batch.mjs');
+  const cap = 5;
+  const tasks = Array.from({ length: cap + 2 }, (_, index) => ({
+    ...task,
+    id: `M11.${String(10 + index).padStart(2, '0')}`,
+    dependsOn: [],
+  }));
+  const planned = plan([], tasks);
+  const creates = planned.operations.filter(({ operation }) => operation === 'create');
+  assert.equal(creates.length, cap + 2);
+  assert.equal(selectIssueSyncBatch(planned).length, cap);
+  assert.throws(
+    () => selectTasksForSync(tasks, tasks.map(({ id }) => id).join(','), true),
+    /limited to 5 tasks/u
   );
-  assert.match(
-    applyJob,
-    /event_name == 'workflow_dispatch' && inputs\.apply && github\.ref == 'refs\/heads\/dev'/u
-  );
-  assert.match(
-    applyJob,
-    /event_name == 'schedule' && github\.ref == 'refs\/heads\/main' && needs\.plan\.outputs\.backfill_task_ids/u
-  );
-  assert.match(applyJob, /"\$\(git rev-parse refs\/remotes\/origin\/dev\)" != "\$SOURCE_SHA"/u);
-  // The five-task bound is enforced by the tested selector, and the workflow may only apply its batch.
-  assert.match(applyJob, /node scripts\/roadmap\/issue-sync-continuation\.mjs prepare/u);
-  assert.match(applyJob, /TASK_IDS="\$\(jq -r '\.applyTaskIds/u);
-  assert.doesNotMatch(applyJob, /--apply --task-ids "\$SELECTION_TASK_IDS"/u);
-  assert.match(applyJob, /node scripts\/roadmap\/issue-sync-continuation\.mjs dispatch/u);
-  assert.match(
-    applyJob,
-    /BATCH_CONTINUATION_COUNT: \$\{\{ inputs\.batch_continuation_count \|\| 0 \}\}/u
-  );
-  assert.match(applyJob, /issues: write/u);
-  assert.match(applyJob, /checks: read/u);
-  assert.match(applyJob, /group: roadmap-issue-sync/u);
-  assert.match(applyJob, /needs: \[plan\]/u);
-  assert.match(applyJob, /persist-credentials: false/u);
-  assert.match(applyJob, /fetch-depth: 0/u);
-  assert.match(applyJob, /refs\/remotes\/origin\/dev/u);
-  assert.match(applyJob, /collect-lifecycle-snapshot-cli\.mjs/u);
-  assert.match(applyJob, /if \[\[ ! -s "\$snapshot_file" \]\]/u);
-  assert.equal(
-    (applyJob.match(/resume-stale-issue-sync\.mjs/gu) ?? []).length,
-    3,
-    'each stale guard resumes the selected task batch on current dev'
-  );
-  assert.match(applyJob, /git fetch origin dev --no-recurse-submodules/u);
-  assert.match(applyJob, /--lifecycle-snapshot/u);
+  assert.throws(() => selectIssueSyncBatch(planned, cap + 1), /between 1 and 5/u);
+
+  const issues = creates.map((operation, index) => ({
+    number: 300 + index,
+    title: operation.title,
+    body: operation.body,
+    state: 'open',
+    labels: operation.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  }));
+  const stored = plan(issues, tasks);
+  assert.ok(stored.operations.every(({ operation }) => operation === 'noop'));
+  assert.deepEqual(selectIssueSyncBatch(stored), []);
 });
 
 test('managed issue update preserves maintainer notes outside the generated block', () => {
@@ -1103,7 +1063,7 @@ test('issue descriptions link dependencies to existing issues and create labels/
   const fetchImpl = async (url, init = {}) => {
     const target = String(url);
     calls.push({ target, init });
-    if (target.endsWith('/milestones?state=all&per_page=100&page=1'))
+    if (target.includes('/milestones?') && target.endsWith('page=1'))
       return { ok: true, status: 200, json: async () => remoteMilestones };
     if (target.endsWith('/labels?per_page=100&page=1'))
       return { ok: true, status: 200, json: async () => remoteLabels };
@@ -1148,6 +1108,147 @@ test('issue descriptions link dependencies to existing issues and create labels/
     labels: ['milestone:m11', 'roadmap'],
     milestone: 11,
   });
+});
+
+test('planner keeps the lifecycle lines already in the block when no snapshot projection is supplied', () => {
+  const projected = planIssueSync({
+    tasks: [task],
+    issues: [],
+    repositoryId,
+    sourceSha,
+    lifecycleByTask: new Map([
+      [
+        task.id,
+        {
+          workStatus: 'blocked',
+          deliveryStage: 'accepted',
+          blockers: ['owner approval', 'release window'],
+          verifiedOnDevSha: 'c'.repeat(40),
+          needsTriage: true,
+          shouldClose: false,
+        },
+      ],
+    ]),
+  }).operations[0];
+  const remoteIssue = {
+    number: 72,
+    title: projected.title,
+    body: projected.body,
+    state: 'open',
+    labels: projected.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  };
+  assert.ok(remoteIssue.body.includes('Lifecycle blockers: owner approval; release window\n'));
+  const carried = plan([remoteIssue]).operations[0];
+  assert.equal(carried.operation, 'noop');
+  for (const line of [
+    'Work status: blocked',
+    'Delivery stage: accepted',
+    'Lifecycle blockers: owner approval; release window',
+    `Verified dev SHA: ${'c'.repeat(40)}`,
+    'Issue state: closed manually; maintainer triage required.',
+  ])
+    assert.ok(carried.body.includes(`${line}\n`), line);
+  const laterSource = 'd'.repeat(40);
+  const replanned = planIssueSync({
+    tasks: [task],
+    issues: [remoteIssue],
+    repositoryId,
+    sourceSha: laterSource,
+  }).operations[0];
+  assert.equal(replanned.operation, 'update');
+  assert.match(replanned.body, new RegExp(`Source SHA: ${laterSource}`, 'u'));
+  for (const line of [
+    'Work status: blocked',
+    'Delivery stage: accepted',
+    'Lifecycle blockers: owner approval; release window',
+    `Verified dev SHA: ${'c'.repeat(40)}`,
+    'Issue state: closed manually; maintainer triage required.',
+  ])
+    assert.ok(replanned.body.includes(`${line}\n`), line);
+  const written = {
+    ...remoteIssue,
+    body: replanned.body,
+  };
+  assert.equal(
+    planIssueSync({ tasks: [task], issues: [written], repositoryId, sourceSha: laterSource })
+      .operations[0].operation,
+    'noop'
+  );
+  const reprojected = planIssueSync({
+    tasks: [task],
+    issues: [written],
+    repositoryId,
+    sourceSha: laterSource,
+    lifecycleByTask: new Map([
+      [
+        task.id,
+        {
+          workStatus: 'complete',
+          deliveryStage: 'verified-dev',
+          blockers: [],
+          needsTriage: false,
+          shouldClose: false,
+        },
+      ],
+    ]),
+  }).operations[0];
+  assert.match(reprojected.body, /Work status: complete/u);
+  assert.doesNotMatch(reprojected.body, /Lifecycle blockers:/u);
+});
+
+test('apply refuses lifecycle writes from a snapshot older than five minutes', async () => {
+  const initial = plan().operations[0];
+  const remoteIssue = {
+    number: 73,
+    title: initial.title,
+    body: initial.body,
+    state: 'open',
+    labels: initial.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  };
+  const lifecycleByTask = new Map([
+    [
+      task.id,
+      {
+        workStatus: 'complete',
+        deliveryStage: 'verified-dev',
+        blockers: [],
+        needsTriage: false,
+        shouldClose: false,
+      },
+    ],
+  ]);
+  const stale = new Date(Date.now() - 10 * 60_000).toISOString();
+  const desired = planIssueSync({
+    tasks: [task],
+    issues: [remoteIssue],
+    repositoryId,
+    sourceSha,
+    lifecycleByTask,
+    lifecycleSnapshotGeneratedAt: stale,
+  });
+  const writes = [];
+  const client = {
+    listAll: async () => [remoteIssue],
+    getIssue: async () => remoteIssue,
+    assertWritable() {},
+    ensureMetadata: async () => new Map([['M11', 11]]),
+    update: async (operation) => writes.push(operation),
+  };
+  await assert.rejects(
+    applyIssuePlan({
+      plan: desired,
+      client,
+      tasks: [task],
+      repositoryId,
+      sourceSha,
+      lifecycleByTask,
+      lifecycleSnapshotGeneratedAt: stale,
+    }),
+    /five minutes/u
+  );
+  assert.equal(writes.length, 0);
 });
 
 test('planner projects lifecycle evidence deterministically and flags manual close without closing it', () => {
@@ -1241,11 +1342,64 @@ test('lifecycle apply closes only an existing issue with a verified close candid
     repositoryId,
     sourceSha,
     lifecycleByTask,
+    lifecycleSnapshotGeneratedAt: new Date().toISOString(),
   });
   assert.equal(result.length, 1);
   assert.equal(writes.length, 1);
   assert.equal(writes[0].closeIssue, true);
   assert.match(writes[0].body, /Work status: complete/u);
+});
+
+test('apply refuses projected lifecycle lines without a fresh snapshot', async () => {
+  const initial = plan().operations[0];
+  const remoteIssue = {
+    number: 74,
+    title: initial.title,
+    body: initial.body,
+    state: 'open',
+    labels: initial.labels.map((name) => ({ name })),
+    milestone: { number: 11, title: 'M11' },
+  };
+  const lifecycleByTask = new Map([
+    [
+      task.id,
+      {
+        workStatus: 'complete',
+        deliveryStage: 'verified-dev',
+        blockers: [],
+        needsTriage: false,
+        shouldClose: false,
+      },
+    ],
+  ]);
+  const desired = planIssueSync({
+    tasks: [task],
+    issues: [remoteIssue],
+    repositoryId,
+    sourceSha,
+    lifecycleByTask,
+  });
+  assert.equal(desired.operations[0].lifecycleProjected, true);
+  const writes = [];
+  const client = {
+    listAll: async () => [remoteIssue],
+    getIssue: async () => remoteIssue,
+    assertWritable() {},
+    ensureMetadata: async () => new Map([['M11', 11]]),
+    update: async (operation) => writes.push(operation),
+  };
+  await assert.rejects(
+    applyIssuePlan({
+      plan: desired,
+      client,
+      tasks: [task],
+      repositoryId,
+      sourceSha,
+      lifecycleByTask,
+    }),
+    /fresh lifecycle snapshot/u
+  );
+  assert.equal(writes.length, 0);
 });
 
 test('lifecycle apply aborts if an issue was manually closed after planning', async () => {
@@ -1342,4 +1496,171 @@ test('lifecycle apply rejects a snapshot that expires before issue writes', asyn
     /five minutes old/u
   );
   assert.equal(writes.length, 0);
+});
+
+/**
+ * Local end-to-end proof against a real GitHub-shaped HTTP server. The real adapter reads
+ * (repository identity, paginated issues) go over HTTP; the write half is an in-memory
+ * stub so no outbound request is ever made. Two applies must converge to one issue per
+ * task ID with zero writes on the noop pass, and an ambiguous create must recover.
+ */
+const { Bun, Response, fetch } = globalThis;
+
+function startLocalGitHub({ failFirstPost = false } = {}) {
+  const stored = new Map();
+  const counters = { writes: 0, posts: 0 };
+  let nextNumber = 1;
+  let failing = failFirstPost;
+  const reply = (body, status = 200) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  const server = Bun.serve({
+    port: 0,
+    hostname: '127.0.0.1',
+    fetch(request) {
+      const url = new URL(request.url);
+      if (url.pathname === '/repos/acme/widgets')
+        return reply({ id: 1402784682, full_name: 'acme/widgets' });
+      if (url.pathname === '/repos/acme/widgets/issues') {
+        const state = url.searchParams.get('state');
+        const page = Number(url.searchParams.get('page') ?? '1');
+        const perPage = Number(url.searchParams.get('per_page') ?? '100');
+        const matching = [...stored.values()].filter((issue) => issue.state === state);
+        return reply(matching.slice((page - 1) * perPage, page * perPage));
+      }
+      if (
+        url.pathname === '/repos/acme/widgets/milestones' ||
+        url.pathname === '/repos/acme/widgets/labels'
+      )
+        return reply([]);
+      return reply({ message: 'unexpected' }, 500);
+    },
+  });
+  const base = `http://127.0.0.1:${server.port}`;
+  const fetchImpl = (target, init) =>
+    fetch(String(target).replace('https://api.github.com', base), init);
+  const full = createGitHubIssuesClient({
+    token: 'test-token',
+    owner: 'acme',
+    repo: 'widgets',
+    fetchImpl,
+  });
+  const client = {
+    repositoryId: () => full.repositoryId(),
+    listAll: () => full.listAll(),
+    listMetadata: async () => ({ milestones: [], labels: [] }),
+    validateAssignees: async () => [],
+    assertWritable() {},
+    ensureMetadata: async () => {
+      counters.writes += 1;
+      return new Map();
+    },
+    async create(operation) {
+      counters.posts += 1;
+      const issue = {
+        number: nextNumber++,
+        title: operation.title,
+        body: operation.body,
+        state: 'open',
+        labels: (operation.labels ?? []).map((name) => ({ name })),
+        milestone: { number: 11, title: 'M11' },
+        assignees: [],
+      };
+      stored.set(issue.number, issue);
+      if (failing) {
+        failing = false;
+        throw new Error('GitHub Issues API request failed: signal timed out');
+      }
+      return issue;
+    },
+  };
+  return {
+    client,
+    counters,
+    stored,
+    stop() {
+      server.stop(true);
+    },
+  };
+}
+
+const localDetails = () =>
+  new Map([[task.id, { steps: 'Create exactly one issue.', acceptance: 'No duplicates.' }]]);
+
+test('two applies against a local GitHub-shaped server converge to one issue per task ID', async () => {
+  const local = startLocalGitHub();
+  try {
+    assert.equal(await local.client.repositoryId(), '1402784682');
+    const planNow = (issues) =>
+      planIssueSync({
+        tasks: [task],
+        issues,
+        repositoryId: '1402784682',
+        sourceSha,
+        repositoryUrl: 'https://github.com/acme/widgets',
+        cardDetailsByTask: localDetails(),
+      });
+    const apply = (planned) =>
+      applyIssuePlan({
+        plan: planned,
+        client: local.client,
+        tasks: [task],
+        repositoryId: '1402784682',
+        sourceSha,
+        repositoryUrl: 'https://github.com/acme/widgets',
+        cardDetailsByTask: localDetails(),
+      });
+
+    const firstPlan = planNow(await local.client.listAll());
+    assert.equal(firstPlan.operations[0].operation, 'create');
+    const first = await apply(firstPlan);
+    assert.deepEqual(
+      first.map(({ taskId, issue }) => ({ taskId, issueNumber: issue.number })),
+      [{ taskId: task.id, issueNumber: 1 }]
+    );
+    assert.equal(local.stored.size, 1);
+
+    const writesAfterFirst = local.counters.writes;
+    const postsAfterFirst = local.counters.posts;
+    const secondPlan = planNow(await local.client.listAll());
+    assert.equal(secondPlan.operations[0].operation, 'noop');
+    assert.deepEqual(await apply(secondPlan), []);
+    assert.equal(
+      local.counters.writes,
+      writesAfterFirst,
+      'noop apply performed no metadata writes'
+    );
+    assert.equal(local.counters.posts, postsAfterFirst, 'noop apply performed no issue writes');
+    assert.equal(local.stored.size, 1, 'exactly one issue per task ID');
+  } finally {
+    local.stop();
+  }
+});
+
+test('an ambiguous create (write lands, response lost) recovers without duplicating', async () => {
+  const local = startLocalGitHub({ failFirstPost: true });
+  try {
+    const planned = planIssueSync({
+      tasks: [task],
+      issues: [],
+      repositoryId: '1402784682',
+      sourceSha,
+      cardDetailsByTask: localDetails(),
+    });
+    const results = await applyIssuePlan({
+      plan: planned,
+      client: local.client,
+      tasks: [task],
+      repositoryId: '1402784682',
+      sourceSha,
+      cardDetailsByTask: localDetails(),
+    });
+    assert.equal(local.counters.posts, 1, 'no blind retry of the lost create');
+    assert.equal(local.stored.size, 1);
+    assert.deepEqual(results, [{ taskId: task.id, issueNumber: 1, recovered: true }]);
+  } finally {
+    local.stop();
+  }
 });

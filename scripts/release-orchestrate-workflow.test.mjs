@@ -88,7 +88,7 @@ test('automation advances only release candidates and reserves stable publicatio
   assert.match(decide, /version="\$\(jq -r '\.version' package\.json\)"/u);
   assert.match(decide, /if \[\[ "\$version" != \*-rc\.\* \]\]/u);
   assert.match(decide, /stable and hotfix publication require an explicit dispatch/u);
-  assert.match(decide, /node scripts\/release-orchestrator\.mjs/u);
+  assert.match(decide, /bun scripts\/release-orchestrator\.mjs/u);
   assert.match(decide, /--remote-tags-file/u);
   assert.match(decide, /--releases-file/u);
   assert.match(decide, /if \[\[ "\$status" == "blocked" \]\]/u);
@@ -111,7 +111,7 @@ test('release candidates tag only the revalidated main SHA and dispatch the trus
     publishRc,
     /test "\$\(git ls-remote origin refs\/heads\/main \| cut -f1\)" = "\$SOURCE_SHA"/u
   );
-  assert.match(publishRc, /node scripts\/create-release-tag\.mjs "\$TAG" "\$SOURCE_SHA"/u);
+  assert.match(publishRc, /bun scripts\/create-release-tag\.mjs "\$TAG" "\$SOURCE_SHA"/u);
   assert.match(
     publishRc,
     /gh workflow run release\.yml --repo "\$GH_REPO" --ref "\$TAG" \\\n\s+-f version="\$TAG" -f publish=true/u
@@ -129,7 +129,7 @@ test('stable publication is environment-gated and forwards the exact confirmatio
   assert.match(publishStable, /needs\.decide\.outputs\.confirm_stable != ''/u);
   assert.match(publishStable, /environment: release/u);
   assert.match(publishStable, /test "\$CONFIRM_STABLE" = "\$TAG"/u);
-  assert.match(publishStable, /node scripts\/create-release-tag\.mjs "\$TAG" "\$SOURCE_SHA"/u);
+  assert.match(publishStable, /bun scripts\/create-release-tag\.mjs "\$TAG" "\$SOURCE_SHA"/u);
   assert.match(
     publishStable,
     /gh workflow run release\.yml --repo "\$GH_REPO" --ref "\$TAG" \\\n\s+-f version="\$TAG" -f publish=true -f confirm_stable="\$TAG"/u

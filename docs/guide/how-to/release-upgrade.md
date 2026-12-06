@@ -1,10 +1,21 @@
+---
+title: 'Release dan upgrade'
+description: 'Alur release candidate, stable, hotfix; addon versioning, upgrade hook, backup, dan verifikasi CI.'
+audience: 'operator'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['release', 'upgrade', 'addon-version', 'rc', 'stable', 'hotfix']
+generated: false
+---
+
 # Release dan upgrade
 
 **Pembaca:** maintainer package/addon dan operator yang meninjau perubahan versi. **Prasyarat:**
 baca [compatibility policy](../../engineering/compatibility.md), [promotion policy](../../decisions/0001-platform-contracts.md),
-serta hasil CI pada source SHA yang dipilih. **Verifikasi lokal:** `pnpm release:check` dan
-`pnpm release:check v1.0.0-rc.1` (samakan tag dengan versi root yang sedang dicek) dan
-`pnpm test:release-classification` harus lolos.
+serta hasil CI pada source SHA yang dipilih. **Verifikasi lokal:** `bun run release:check` dan
+`bun run release:check v1.0.0-rc.1` (samakan tag dengan versi root yang sedang dicek) dan
+`bun run test:release-classification` harus lolos.
 
 Alur image kandidat dan promosi job terpisah dijelaskan di [release artifact flow](../../operations/release-artifact-flow.md).
 

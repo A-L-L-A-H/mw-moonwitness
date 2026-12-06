@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Paint splash sticker"><title>Paint splash sticker</title>
+      <path d="M 128 58 C 158 50 182 72 202 64 C 218 58 226 80 208 100 C 230 120 224 154 198 160 C 204 190 180 214 154 200 C 136 226 100 218 94 188 C 64 194 46 164 68 140 C 44 120 58 86 88 90 C 92 64 110 62 128 58 Z" fill="#0d0d0d"/>
+      <path d="M 122 52 C 152 44 176 66 196 58 C 212 52 220 74 202 94 C 224 114 218 148 192 154 C 198 184 174 208 148 194 C 130 220 94 212 88 182 C 58 188 40 158 62 134 C 38 114 52 80 82 84 C 86 58 104 56 122 52 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="7.5"/>
+      <path d="M 96 92 C 114 78 146 80 162 94" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.65"/>
+      <circle cx="98" cy="122" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="114" cy="122" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="130" cy="122" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="146" cy="122" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="106" cy="138" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="122" cy="138" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="138" cy="138" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="154" cy="138" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="98" cy="154" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="114" cy="154" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="130" cy="154" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/><circle cx="146" cy="154" r="2.2" fill="#0d0d0d" fill-opacity="0.22"/>
+      <circle cx="44" cy="54" r="15" fill="#ffe031" stroke="#0d0d0d" stroke-width="5"/>
+      <circle cx="216" cy="196" r="13" fill="#00b8f0" stroke="#0d0d0d" stroke-width="5"/>
+      <circle cx="206" cy="40" r="10" fill="#ff2e88" stroke="#0d0d0d" stroke-width="4.5"/>
+    </svg>

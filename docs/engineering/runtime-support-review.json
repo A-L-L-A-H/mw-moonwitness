@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "node",
-      "component": "Node.js",
-      "configured": "22",
+      "id": "bun",
+      "component": "Bun runtime and package manager",
+      "configured": "1.4.5",
       "owner": "repository maintainer (@bjo163)",
-      "reviewedAt": "2026-10-06",
-      "reviewBy": "2026-11-06",
-      "source": "https://github.com/nodejs/Release/blob/main/schedule.json"
+      "reviewedAt": "2026-12-01",
+      "reviewBy": "2027-01-01",
+      "source": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5"
     },
     {
-      "id": "pnpm",
-      "component": "pnpm",
-      "configured": "11.17.0",
+      "id": "nextjs",
+      "component": "Next.js framework",
+      "configured": "16.4.6",
       "owner": "repository maintainer (@bjo163)",
-      "reviewedAt": "2026-10-06",
-      "reviewBy": "2026-11-06",
-      "source": "https://pnpm.io/installation"
+      "reviewedAt": "2026-12-01",
+      "reviewBy": "2027-01-01",
+      "source": "https://nextjs.org/support-policy"
     },
     {
       "id": "postgresql",

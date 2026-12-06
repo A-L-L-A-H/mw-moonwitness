@@ -1,0 +1,55 @@
+name: Gitleaks
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+  schedule:
+    - cron: '0 4 * * 1' # weekly Monday 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: gitleaks-${{ github.event.pull_request.base.ref || github.ref_name }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Scan repository history for secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install Gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz \
+            | sudo tar -xz -C /usr/local/bin gitleaks
+
+      - name: Run Gitleaks
+        run: |
+          gitleaks git . \
+            --config .gitleaks.toml \
+            --log-opts="--all" \
+            --redact \
+            --report-format sarif \
+            --report-path gitleaks.sarif || true
+
+          if [ -s gitleaks.sarif ] && grep -q '"level": "error"' gitleaks.sarif; then
+            echo "::error::Secrets detected in repository history; see Security tab"
+            exit 1
+          fi
+
+      - name: Upload Gitleaks SARIF
+        uses: github/codeql-action/upload-sarif@b1722c1245f90604c2c348f9d1624af97ea8fc6e # v3.29.0
+        if: always()
+        with:
+          sarif_file: gitleaks.sarif
+          category: gitleaks

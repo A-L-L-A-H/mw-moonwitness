@@ -1,62 +1,103 @@
+---
+title: 'Roadmap issue sync audit and recovery'
+description: 'Read-only audit of GitHub issue drift vs task index, bounded manual recovery via CLI, safety rules, and recurring audit contract.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'issue-sync', 'audit', 'recovery', 'cli', 'drift']
+generated: false
+---
+
 # Roadmap issue sync audit and recovery
 
-This runbook covers the read-only roadmap issue audit and bounded manual recovery. The Git source on `dev` remains authoritative for Task ID, scope, dependencies, acceptance, and evidence. A GitHub issue is a projection plus maintainer-owned discussion. The audit never deletes issues, closes/reopens them, or rewrites maintainer notes.
+This runbook covers the read-only roadmap issue drift audit and bounded manual recovery using the local CLI scripts in `scripts/roadmap/`. The Git source on `dev` remains authoritative for Task ID, scope, dependencies, acceptance, and evidence. A GitHub issue is a projection plus maintainer-owned discussion. The audit never deletes issues, closes/reopens them, or rewrites maintainer notes.
+
+**Current reality (2026-12-02):** the hosted `Roadmap issue sync` workflows (including `roadmap-issue-plan.yml`) were deleted in commit `9e68b9dc` as part of disabling hosted automation. All audit, plan, and apply operations are therefore local CLI commands. Do not re-enable or recreate hosted workflows without explicit owner authorization. Helper scripts that reference the old workflow dispatch path (`resume-stale-issue-sync.mjs`, `issue-sync-continuation.mjs`) still exist in the repository but their dispatch target is gone; their revalidation logic is exercised by tests, and their dispatch path is **NOT APPLICABLE** until a hosted workflow is intentionally restored. Recovery below is manual and local.
 
 ## Run a read-only audit
 
-The `Roadmap issue sync` workflow defines push, daily schedule, and manual plan triggers and runs `scripts/roadmap/audit-issues.mjs` before lifecycle collection and the issue plan. Push-triggered hosted runs have been observed. The workflow is also present on the default branch (`roadmap-issue-plan.yml`, blob `687d4707e6ef9d3f46dead451cf809fcd1eb3e39` on `main`) with `schedule: - cron: '13 9 * * *'`, so scheduled runs are eligible from `main`; the `main` copy trails `dev` until the promotion PR merges. Run conclusions and per-step conclusions for this workflow are readable without authentication, so a scheduled or push outcome can be classified from the public Actions API; only log bodies and uploaded artifacts need `actions: read`. The plan job has `issues: read`; it removes the temporary report when it exits. The summary reports counts for missing, duplicate, orphan, stale-source, stale-milestone, broken generated-link, malformed-block, metadata drift, and lifecycle state drift. The report deliberately excludes issue bodies, comments, assignees, and human notes.
+The auditor is `scripts/roadmap/audit-issues.mjs`. It reads the public (or token-scoped) issue inventory anonymously, compares it against the task index at the exact current source SHA, and prints counts only:
 
-For a local run, use a read-only token for private repositories. Public repositories can use anonymous reads. Pass the script flags directly; with pnpm a `--` separator is forwarded as a literal argument and the audit rejects it as an unknown option:
-
-```powershell
-$env:GITHUB_REPOSITORY = 'owner/repository'
-$env:GITHUB_REPOSITORY_ID = '123456789'
-pnpm roadmap:issues:audit --quiet
+```bash
+GITHUB_REPOSITORY=A-L-L-A-H/mw-moonwitness \
+GITHUB_REPOSITORY_ID=1402784682 \
+bun scripts/roadmap/audit-issues.mjs --quiet
 ```
 
-For a private repository, provide `GITHUB_TOKEN` through the caller's existing secure shell/workflow credential setup with read-only Issues access; this example does not overwrite or clear existing credentials. The full JSON report can be written inside the checkout with `--output .roadmap-issue-audit.json`; that path is ignored by Git. Keep the file private if issue IDs or internal repository metadata are sensitive. The command reads all open and closed issues, milestones, and labels with bounded GET retries. It never calls an issue write endpoint. A permission, response-shape, or rate-limit error is a failed audit, not a clean report.
+- `GITHUB_REPOSITORY` / `GITHUB_REPOSITORY_ID` pin the audit to the exact repository identity; the auditor matches only that repository ID + Task ID marker (see `parseManagedMarkers` / marker matching in `scripts/roadmap/audit-issues.mjs`).
+- Anonymous reads work for public repositories. For a private repository, provide `GITHUB_TOKEN` with read-only Issues access through the caller's existing secure shell setup; the auditor never calls a write endpoint.
+- Add `--output .roadmap-issue-audit.json` to write the full body-free JSON report inside the checkout (the path is Git-ignored). A permission, response-shape, or rate-limit error fails the audit rather than producing a clean report.
+- The report excludes issue bodies, comments, assignees, and human notes.
 
 ## Interpret drift
 
-| Finding                | Meaning                                                                                                                                                                                                                 | Recovery                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Missing Task ID        | No issue has the repository-ID/Task-ID marker.                                                                                                                                                                          | Review the plan, then dispatch a small explicit Task ID batch if issue bootstrap is authorized.                                                                                                                                                                                                                                                                                          |
-| Duplicate Task ID      | More than one issue has the same stable marker.                                                                                                                                                                         | Stop apply; maintainer chooses the surviving record. Preserve and link all discussions; never delete automatically.                                                                                                                                                                                                                                                                      |
-| Orphan Task ID         | A managed issue refers to a task removed from the current index.                                                                                                                                                        | Keep the issue and discussion. Add `needs-triage` plus a short reason and expiry/review date after maintainer review; propose source change on `dev` if the task should return.                                                                                                                                                                                                          |
-| Stale source           | Managed block source SHA differs from this audit's exact source SHA.                                                                                                                                                    | Regenerate from current `dev` using a dry-run and inspect human notes before any bounded apply.                                                                                                                                                                                                                                                                                          |
-| Stale milestone/label  | The issue metadata no longer matches the current task index, or a managed namespace item is unused.                                                                                                                     | Review the expected metadata. Do not remove labels or milestones automatically; distinguish human labels from the bot namespace.                                                                                                                                                                                                                                                         |
-| Broken generated link  | The managed Card/Evidence target is malformed, points outside this repository, or does not match an indexed path.                                                                                                       | Validate the task card/evidence in Git and rerun the plan. Do not fetch arbitrary URLs from issue content.                                                                                                                                                                                                                                                                               |
-| Malformed/conflict     | Duplicate/malformed identity or managed-block boundaries are present.                                                                                                                                                   | Do not apply that record. Repair boundaries manually while preserving all text outside the managed block, then rerun the audit.                                                                                                                                                                                                                                                          |
-| Lifecycle state drift  | The live issue state contradicts what the source status and the managed block's own projection agree on: open while the task is complete, delivered, and blocker-free, or closed while the source task is not complete. | Never close or reopen from this row alone. The first shape closes itself on the next bounded apply while the projection stays true, so a persistent occurrence means the projection has not run at this source. The second is maintainer triage: reopen the issue or move the task to complete. A stale managed block cannot produce either claim because the source status is required. |
-| Batch larger than five | A push changed more than five issue-owned tasks, so apply takes the first five and dispatches a bounded continuation against `dev`.                                                                                     | Nothing to do for up to twenty selected tasks; each continuation applies at most five and carries the remainder. Past that the prepare step fails closed before any write, so split the source change across pushes or dispatch explicit batches of at most five.                                                                                                                        |
+Each drift class below is emitted by `scripts/roadmap/audit-issues.mjs` (summary fields in `buildSummary`/`summarize`, `:231-272`).
 
-Orphan triage is an explicit recommendation; the auditor does not add a label or comment. Any triage override must identify the maintainer, reason, UTC expiry/review date, and source issue. Expired overrides return to the next audit; they do not hide a conflict permanently.
+| Finding               | Meaning                                                                                                                                                                                                                       | Recovery (manual, CLI)                                                                                                                                                                                                                                                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Missing Task ID       | No issue carries the repository-ID/Task-ID marker (`missingCount`).                                                                                                                                                           | If bootstrap is authorized by the owner: dry-run plan with `bun scripts/roadmap/sync-issues.mjs --quiet --task-ids <ids>`, review the proposed bodies, then bounded local apply (see below). Otherwise record the count and leave as backlog.                                                                                                                     |
+| Duplicate Task ID     | More than one issue has the same stable marker (`duplicateCount`).                                                                                                                                                            | Stop apply; maintainer chooses the surviving record. Preserve and link all discussions; never delete automatically. Remove the stale marker from the losing issue by hand, then rerun the audit.                                                                                                                                                                  |
+| Orphan Task ID        | A managed issue refers to a task removed from the current index (`orphanIssueCount`).                                                                                                                                         | Keep the issue and discussion. After maintainer review, add `needs-triage` with a short reason and expiry/review date; propose the source change on `dev` if the task should return. The auditor never adds labels itself.                                                                                                                                        |
+| Stale source          | Managed block source SHA differs from this audit's exact source SHA (`staleSourceCount`, each entry carries the issue number and embedded SHA).                                                                               | Regenerate from current `dev`: dry-run plan and inspect human notes before any bounded apply. Update operations reproject the block to the current SHA. Never apply a plan computed from a stale source SHA — `applyIssuePlan` refuses a mismatched `plan.sourceSha` (`sync-issues.mjs:730`).                                                                     |
+| Stale milestone/label | Issue metadata no longer matches the task index, or a managed namespace item is unused (`staleMilestoneIssueCount`, `metadataDriftCount`).                                                                                    | Review expected metadata. Apply's `ensureMetadata` phase creates missing milestones/labels only when a bounded apply runs; orphaned items are removed by maintainer decision, never automatically. Distinguish human labels from the bot namespace.                                                                                                               |
+| Broken generated link | Managed Card/Evidence link is missing, malformed, or points outside this repository (`brokenGeneratedLinks`; classes `card-link-missing`, `card-link-invalid`, `card-link-dead-or-untrusted` etc., `audit-issues.mjs:73-96`). | Validate the task card/evidence path exists in Git at the current SHA, then rerun the plan. Do not fetch arbitrary URLs from issue content. A bulk-stale projection (all links carrying an old SHA) is repaired by the update plan, not by hand.                                                                                                                  |
+| Malformed/conflict    | Duplicate or malformed identity markers / managed-block boundaries (`conflictCount`).                                                                                                                                         | Do not apply that record; `applyIssuePlan` refuses conflicts (`sync-issues.mjs:760-761`). Repair boundaries manually, preserving all text outside the managed block, then rerun the audit.                                                                                                                                                                        |
+| Lifecycle state drift | Live issue state contradicts source status + managed-block projection (`lifecycleStateDrift`, `audit-issues.mjs:105-121`): `open-while-deliverable` or `closed-while-incomplete`.                                             | Never close or reopen from this row alone. The first shape resolves on the next bounded apply while the projection is current; a persistent occurrence means the projection has not run at this SHA. The second is maintainer triage: reopen the issue or move the task to complete. A stale block cannot produce either claim because source status is required. |
+| Batch larger than 5   | Apply is capped at five tasks per run (`maximumApplyBatchSize` in `sync-issues.mjs:14`); more than five IDs is refused before any write.                                                                                      | Split into repeated bounded applies of at most five task IDs each, re-planning from a fresh SHA between batches. `select-issue-sync-batch.mjs` picks a deterministic pending batch from a plan JSON; `issue-sync-continuation.mjs` carries remainders across continuations (hosted continuation dispatch is currently N/A — see above).                           |
 
-## Rebuild a plan and resume a bounded apply
+## Plan and apply manually (bounded)
 
-First validate the source index and inspect a read-only plan at the exact checkout SHA:
+All commands are local CLI. Dry-run is the default; `--apply` is opt-in and requires an explicit `--task-ids` selection of at most 5 tasks and `GITHUB_TOKEN` with `issues: write` scope:
 
-```powershell
-pnpm automation:check:roadmap
-pnpm roadmap:issues:plan --quiet --task-ids M11.01,M11.02
+```bash
+# 1. Validate the source index and lint the roadmap
+bun scripts/roadmap/validate-roadmap.mjs
+
+# 2. Dry-run plan (read-only, no token needed; writes a plan JSON for review)
+GITHUB_REPOSITORY=A-L-L-A-H/mw-moonwitness \
+GITHUB_REPOSITORY_ID=1402784682 \
+bun scripts/roadmap/sync-issues.mjs --quiet --output .roadmap-issue-plan.json
+
+# 3. Review the plan JSON: operations, fingerprint, sourceSha.
+bun scripts/roadmap/select-issue-sync-batch.mjs .roadmap-issue-plan.json
+
+# 4. Bounded apply (explicit selection, at most 5, token required, owner-authorized)
+GITHUB_REPOSITORY=A-L-L-A-H/mw-moonwitness \
+GITHUB_REPOSITORY_ID=1402784682 \
+GITHUB_TOKEN=<scoped write token> \
+bun scripts/roadmap/sync-issues.mjs --quiet --apply --task-ids M11.15,M11.14
 ```
 
-Use the Actions workflow for writes so the token remains scoped to `issues: write`. Apply is available only on `dev`, requires `apply=true` and explicit Task IDs, and is limited to five tasks per run:
+Safety rules enforced by the code, not by prose:
 
-```powershell
-gh workflow run roadmap-issue-plan.yml --ref dev -f apply=true -f task_ids=M11.01,M11.02
-gh run list --workflow roadmap-issue-plan.yml --branch dev --limit 5
-gh run watch <run-id> --exit-status
-```
+- **Dry-run default**: without `--apply`, `sync-issues.mjs` performs reads only and never requires a token.
+- **5-task apply cap**: `selectTasksForSync` throws on more than 5 IDs with `--apply` (`sync-issues.mjs:76-77`).
+- **Repository/SHA pin**: `applyIssuePlan` refuses a plan whose `repositoryId` or `sourceSha` does not match the current checkout (`sync-issues.mjs:730`), and re-fetches remote state before each write; if remote issues change mid-refresh it aborts with no write (`sync-issues.mjs:739-743`).
+- **Never apply from a stale SHA**: re-plan from the current checkout SHA before every apply; old fingerprints and plan JSONs must be discarded after any source or remote change.
+- **Lifecycle close transitions** additionally require a fresh exact-SHA lifecycle snapshot (`--lifecycle-snapshot`), per the CLI usage line.
+- Rate limits and permission failures fail closed; wait for reset or correct the token, then recompute rather than replaying a cached plan.
 
-Review the plan job and apply job separately. The plan job must succeed for the exact event SHA before apply begins. If a run stops partway through, rerun the audit and plan; already-created identities should become no-ops, and the same bounded Task IDs can be retried. Never reuse a stale plan fingerprint after source or remote state changes. Rate limits and permissions fail closed; wait for reset or correct permissions, then recompute rather than replaying a cached write plan.
+## Verify after recovery
 
-Do not use `Closes`/`Fixes` for broad promotion batches. Issue lifecycle closure is not enabled by this runbook. Manual close/reopen is treated as maintainer intent and must be reconciled with acceptance evidence; the bot does not automatically reopen or oscillate state.
+Rerun the read-only audit at the exact post-apply source SHA and confirm the targeted drift counts decreased and no new duplicates/conflicts appeared. Already-created identities become no-ops (`noop`) on a re-plan, which is the idempotency check. Do not use `Closes`/`Fixes` in broad batches; issue closure is not enabled by this runbook, and manual close/reopen is maintainer intent to be reconciled with acceptance evidence.
 
 ## Recovery boundaries
 
 - Branches remain `dev` and `main`. Source edits and audit-rule changes go through normal `dev` CI; `main` changes only through the protected promotion PR and required review.
-- Generated reports contain source SHA and generation time. Do not commit ephemeral raw audit JSON unless the review explicitly needs a redacted, body-free fixture.
-- If workflow logs or GitHub API access are unavailable, record the run ID, exact source SHA, failed job/step, and what could not be observed. Step names and conclusions are public for this workflow, so classify the failure from them before claiming it is unobservable. Do not infer success from a queued run or a skipped apply job.
-- Never put credentials, issue bodies, private discussion, or arbitrary issue-provided URLs into logs, artifacts, commits, or this report.
-- Monthly platform incident reconciliation is handled by `platform-audit`; roadmap issue audit remains a read-only step in the weekly/push/manual `Roadmap issue sync` plan. A recurrence is not proof of successful recovery until a hosted run completes.
+- Generated reports contain source SHA and generation time. Do not commit ephemeral raw audit/plan JSON unless the review explicitly needs a redacted, body-free fixture.
+- Never put credentials, issue bodies, private discussion, or arbitrary issue-provided URLs into logs, artifacts, or commits.
+- `scripts/roadmap/resume-stale-issue-sync.mjs` still dispatches to the deleted `roadmap-issue-plan.yml` workflow path; its resume/retry-count validation (`maxStaleSyncRetries = 2`) is covered by tests, but its dispatch cannot run while the workflow is absent. Manual recovery for an interrupted apply is: rerun the audit and plan from the current SHA; already-written identities become no-ops; retry the same bounded Task IDs.
+
+## Recurring audit
+
+There is currently **no scheduled recurring audit**. The hosted schedule (`cron: '13 9 * * *'` on the deleted `roadmap-issue-plan.yml`) was removed with the workflow in `9e68b9dc`; no cron, hosted job, or external scheduler runs this audit. Do not claim one exists.
+
+The recurring-audit contract, for whoever runs it (manually or by a future owner-authorized schedule):
+
+1. `bun scripts/roadmap/validate-roadmap.mjs` — source index must validate.
+2. `GITHUB_REPOSITORY=A-L-L-A-H/mw-moonwitness GITHUB_REPOSITORY_ID=1402784682 bun scripts/roadmap/audit-issues.mjs --quiet` — record the count line, the exact source SHA, and the UTC date.
+3. Record drift deltas against the previous run (e.g. in the task's evidence file). Any duplicate, orphan, conflict, or lifecycle-state-drift finding is maintainer triage, never an automatic write.
+4. Optional: `bun scripts/roadmap/progress-dashboard.mjs` for the roadmap progress snapshot.
+
+Activating a hosted or scheduled recurrence requires re-creating the workflow file, which is an owner decision (see the current-reality note above); this runbook does not do it.

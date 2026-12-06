@@ -1,17 +1,28 @@
+---
+title: 'Menjalankan jobs, scheduler, dan outbox'
+description: 'Proses terpisah scheduler/worker/outbox, handler idempotent, retry, dan outbox deduplication.'
+audience: 'operator'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['jobs', 'scheduler', 'outbox', 'worker', 'retry']
+generated: false
+---
+
 # Menjalankan jobs, scheduler, dan outbox
 
 **Pembaca:** operator development dan pembuat handler. **Prasyarat:** `.env` menunjuk PostgreSQL
 lokal dan addon Jobs sudah dipasang oleh API. **Verifikasi:** jalankan
-`pnpm --filter @moonwitness/jobs test`; hasil saat ini 12 tes lulus.
+`bun --filter @moonwitness/jobs test`; hasil saat ini 12 tes lulus.
 
 ## Proses terpisah
 
 Jalankan setiap proses pada terminal sendiri setelah environment disiapkan:
 
 ```bash
-pnpm jobs:scheduler
-pnpm jobs:worker
-pnpm jobs:outbox
+bun run jobs:scheduler
+bun run jobs:worker
+bun run jobs:outbox
 ```
 
 Command tersebut menjalankan scheduler, queue worker, dan outbox worker dari package API. Worker

@@ -1,3 +1,5 @@
+const IGNORE_SUBJECT_PATTERNS = [/^M12\.\d+:/, /^chores\(/];
+
 const commitTypes = new Set([
   'build',
   'chore',
@@ -73,6 +75,8 @@ export function classifyCommits(commits) {
       skippedMergeCommits.push(sha);
       continue;
     }
+
+    if (IGNORE_SUBJECT_PATTERNS.some((re) => re.test(commit.subject ?? ''))) continue;
 
     const result = parseConventionalCommit(commit);
     if (!result.valid) {

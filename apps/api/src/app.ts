@@ -28,8 +28,25 @@ import { conceptProfileRoutes } from './routes/concept-profile.routes.js';
 import { storyWorkbenchRoutes } from './routes/story-workbench.routes.js';
 import { localRetrievalRoutes } from './routes/local-retrieval.routes.js';
 import { localAiSuggestionRoutes } from './routes/local-ai-suggestion.routes.js';
+import { aiProviderRoutes } from './routes/ai-provider.routes.js';
+import { gatewayChatRoutes } from './routes/gateway-chat.routes.js';
+import { gatewayModelsRoutes } from './routes/gateway-models.routes.js';
+import { gatewayUsageRoutes } from './routes/gateway-usage.routes.js';
+import { gatewayCostsRoutes } from './routes/gateway-costs.routes.js';
+import { aiUsageExportRoutes } from './routes/ai-usage-export.routes.js';
+import { aiGatewayKeyRoutes } from './routes/ai-gateway-key.routes.js';
+import { aiGatewayPricingRoutes } from './routes/ai-gateway-pricing.routes.js';
+import { aiGatewayQuotaRoutes } from './routes/ai-gateway-quota.routes.js';
+import { aiGatewaySettingsRoutes } from './routes/ai-gateway-settings.routes.js';
+import { aiGatewayDashboardRoutes } from './routes/ai-gateway-dashboard.routes.js';
+import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
+import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
+import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
+import { readAiRoutingConfig } from './config/ai-routing.js';
+import { createUsageRecorder } from '@moonwitness/orm-ai-usage';
+import { createRouteEventLogger } from './ai/gateway-observability.js';
 import { ensureResearchReviewWorkflow } from './research-review-workflow.js';
-import { config, localAiConfig } from './config/env.js';
+import { config, localAiConfig, aiRoutingConfig, aiRoutingMode } from './config/env.js';
 import { checkWhatsAppGatewayVersion } from './whatsapp/version-guard.js';
 import { whatsappLogErrorContext } from './whatsapp/log-redaction.js';
 import {
@@ -41,17 +58,10 @@ import {
 import { createDatabase } from './database/knex.js';
 import { databaseErrorCode, databaseErrorContext } from './database/errors.js';
 import type { Knex } from 'knex';
-import { manifest as baseAddon, initializeSuperadminPassword } from '@moonwitness/orm-base';
+import { initializeSuperadminPassword } from '@moonwitness/orm-base';
 import { installAddons } from '@moonwitness/orm';
-import { manifest as authAddon, createAuthService } from '@moonwitness/auth';
-import { jobsManifest } from '@moonwitness/jobs';
-import { manifest as notificationAddon } from '@moonwitness/orm-notification';
-import { manifest as workflowAddon } from '@moonwitness/orm-workflow';
-import { manifest as organizationAddon } from '@moonwitness/orm-organization';
-import { manifest as integrationAddon } from '@moonwitness/orm-integration';
-import { whatsappManifest } from './whatsapp/manifest.js';
-import { manifest as requestAddon } from '@moonwitness/orm-request';
-import { manifest as knowledgeAddon } from '@moonwitness/orm-knowledge';
+import { createAuthService } from '@moonwitness/auth';
+import { addonManifests } from './addon-registry.js';
 
 import { createLogger, type LogLevel } from '@moonwitness/logger';
 import { installPrivacySafeNotFoundHandler } from './not-found.js';
@@ -59,7 +69,7 @@ import { isRecord } from '@moonwitness/types';
 import observabilityPlugin from './plugins/observability.plugin.js';
 import { createAttachmentStorage } from './storage/attachment-storage.js';
 import { createAttachmentScanner, type AttachmentScanner } from './whatsapp/clamav-scanner.js';
-import { createVideoPoster } from './whatsapp/media-thumbnail.js';
+import type { createVideoPoster } from './whatsapp/media-thumbnail.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -88,8 +98,19 @@ export interface BuildAppOptions {
   attachmentScanner?: AttachmentScanner | null;
   /** Overrides video poster generation for isolated tests. */
   createVideoPoster?: typeof createVideoPoster;
-  /** Overrides contact avatar CDN access for isolated tests. */
+  // Overrides contact avatar CDN access for isolated tests.
   fetchContactAvatar?: typeof fetch;
+  /** Overrides AI routing provider discovery for isolated tests. */
+  aiRoutingProviders?: AiProviderQuery | null;
+  /** Overrides the outbound fetch used by the routed AI runtime for isolated tests. */
+  aiRoutingFetch?: typeof fetch;
+  /**
+   * Overrides the environment each provider's `secret_ref` is resolved against.
+   *
+   * Defaults to `process.env` in production. Injected so a test can prove a stored `secret_ref`
+   * reaches the provider as a bearer token without mutating the real process environment.
+   */
+  aiRoutingEnvironment?: Readonly<Record<string, string | undefined>>;
   /** @deprecated Use attachmentStorage; retained for existing test/app callers. */
   attachmentStorageDirectory?: string;
 }
@@ -113,18 +134,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   const db = options.db ?? createDatabase();
   try {
-    await installAddons(db, [
-      baseAddon,
-      authAddon,
-      jobsManifest,
-      integrationAddon,
-      whatsappManifest,
-      requestAddon,
-      notificationAddon,
-      organizationAddon,
-      workflowAddon,
-      knowledgeAddon,
-    ]);
+    await installAddons(db, addonManifests);
     await ensureResearchReviewWorkflow(db);
     await initializeSuperadminPassword(superadminPassword);
   } catch (error) {
@@ -142,6 +152,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   const app = Fastify({
     bodyLimit: 1024 * 1024,
+    handlerTimeout: 120_000, // 2 minutes; SSE handlers call reply.hijack() and remain uncapped
     requestIdHeader: false,
     logController: new LogController({ disableRequestLogging: true }),
     genReqId: (request) => requestIdFromHeader(request.headers['x-request-id']) ?? randomUUID(),
@@ -186,7 +197,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       info: {
         title: 'Fastify Objection Knex - Enterprise ORM API',
         description:
-          'High-performance Node.js REST and JSON-RPC API built with @moonwitness/orm and Fastify.',
+          'High-performance Bun REST and JSON-RPC API built with @moonwitness/orm and Fastify.',
         version: '1.0.0',
       },
       servers: [{ url: 'http://localhost:3000', description: 'Local development' }],
@@ -220,6 +231,38 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(authPlugin, {
     jwtSecret,
     accessTtlSeconds: authConfig.accessTtlSeconds,
+  });
+
+  // Routed AI: after the ORM plugin because the provider catalog lives in the database.
+  // `AI_ROUTING_MODE` defaults to `disabled`, and only then is the catalog ever queried.
+  const routedAiConfig = aiRoutingConfig ?? readAiRoutingConfig({});
+  await app.register(aiRoutingPlugin, {
+    config: routedAiConfig,
+    mode: aiRoutingMode,
+    ...(options.aiRoutingFetch === undefined ? {} : { fetch: options.aiRoutingFetch }),
+    ...(options.aiRoutingProviders === undefined ? {} : { providers: options.aiRoutingProviders }),
+    ...(options.aiRoutingEnvironment === undefined
+      ? {}
+      : { environment: options.aiRoutingEnvironment }),
+    // Usage is telemetry, not a request dependency: a write failure is logged and dropped by
+    // the recorder. The factory receives the same rows the runtime used, so model_key and
+    // cost_unit describe the provider that actually served the attempt.
+    usage: (companyId, rows) =>
+      createUsageRecorder(app.db, {
+        companyId,
+        modelFor: (providerId) => rows.find((row) => row.code === providerId)?.model ?? undefined,
+        costFor: (providerId) => rows.find((row) => row.code === providerId)?.cost_per_request ?? 0,
+        onError: (error) =>
+          app.log.warn(
+            { companyId, error: error instanceof Error ? error.message : 'unknown' },
+            'AI usage event could not be recorded'
+          ),
+      }),
+    // Opt-in request logging (gateway observability). The gateway tenant setting gates it.
+    // The logger resolves per-company so a tenant who enables it gets their rows, while an
+    // operator who never toggles it pays no I/O. Gateway events carry a requestId that the
+    // logger stores for traceability.
+    requestLogs: (companyId) => createRouteEventLogger(app.db, companyId),
   });
 
   // Error handling
@@ -328,6 +371,29 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(storyWorkbenchRoutes);
   await app.register(localRetrievalRoutes);
   await app.register(localAiSuggestionRoutes);
+  await app.register(aiProviderRoutes, {
+    egress: routedAiConfig.egress,
+    allowedHosts: routedAiConfig.allowedHosts,
+  });
+
+  // Public gateway routes (customer-facing, key-authenticated)
+  await app.register(gatewayModelsRoutes);
+  await app.register(gatewayChatRoutes, { config: routedAiConfig });
+  await app.register(gatewayUsageRoutes);
+
+  // Company-scoped admin routes (JWT-authenticated)
+  await app.register(gatewayCostsRoutes);
+  await app.register(aiUsageExportRoutes);
+  await app.register(aiGatewayKeyRoutes);
+
+  // Billing admin routes (superadmin/billing_admin only)
+  await app.register(aiGatewayPricingRoutes);
+  await app.register(aiGatewayQuotaRoutes);
+  await app.register(aiGatewaySettingsRoutes);
+  await app.register(aiGatewayDashboardRoutes);
+
+  // Operator/superadmin routes
+  await app.register(aiProviderHealthRoutes);
 
   return app;
 }

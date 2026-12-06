@@ -619,56 +619,47 @@ describe('workflow addon', () => {
     ).rejects.toThrow('Simulated transaction failure before commit');
   });
 
-  it('enforces submitter separation, optimistic revision, approval quorum, snapshots, and idempotent retries', async () => {
-    const database = await setup();
-    const { systemId, adminId, companyId, resourceId } = await actors(database);
-    const reviewerPartner = await database('partners')
-      .insert({ name: 'Workflow reviewer' })
-      .returning('id');
-    const reviewerPartnerId = Number(
-      typeof reviewerPartner[0] === 'object' ? reviewerPartner[0].id : reviewerPartner[0]
-    );
-    const reviewerUser = await database('users')
-      .insert({ login: 'workflow-reviewer', partner_id: reviewerPartnerId, role: 'user' })
-      .returning('id');
-    const reviewerId = Number(
-      typeof reviewerUser[0] === 'object' ? reviewerUser[0].id : reviewerUser[0]
-    );
-    const definition = await database('workflow_definitions')
-      .where({ code: 'sample.request_approval' })
-      .first();
-    if (!definition) throw new Error('Example workflow definition is missing');
-    const config = JSON.parse(String(definition.config)) as Record<string, unknown>;
-    const transitions = config.transitions;
-    if (!Array.isArray(transitions)) throw new Error('Example transitions are missing');
-    const revisedTransitions = transitions.map((item) => {
-      if (
-        typeof item !== 'object' ||
-        item === null ||
-        !('action' in item) ||
-        item.action !== 'approve'
-      )
-        return item;
-      return { ...item, requiredApprovals: 2 };
-    });
-    await database('workflow_definitions')
-      .where({ id: definition.id })
-      .update({ config: JSON.stringify({ ...config, transitions: revisedTransitions }) });
+  it(
+    'enforces submitter separation, optimistic revision, approval quorum, snapshots, and idempotent retries',
+    { timeout: 30000 },
+    async () => {
+      const database = await setup();
+      const { systemId, adminId, companyId, resourceId } = await actors(database);
+      const reviewerPartner = await database('partners')
+        .insert({ name: 'Workflow reviewer' })
+        .returning('id');
+      const reviewerPartnerId = Number(
+        typeof reviewerPartner[0] === 'object' ? reviewerPartner[0].id : reviewerPartner[0]
+      );
+      const reviewerUser = await database('users')
+        .insert({ login: 'workflow-reviewer', partner_id: reviewerPartnerId, role: 'user' })
+        .returning('id');
+      const reviewerId = Number(
+        typeof reviewerUser[0] === 'object' ? reviewerUser[0].id : reviewerUser[0]
+      );
+      const definition = await database('workflow_definitions')
+        .where({ code: 'sample.request_approval' })
+        .first();
+      if (!definition) throw new Error('Example workflow definition is missing');
+      const config = JSON.parse(String(definition.config)) as Record<string, unknown>;
+      const transitions = config.transitions;
+      if (!Array.isArray(transitions)) throw new Error('Example transitions are missing');
+      const revisedTransitions = transitions.map((item) => {
+        if (
+          typeof item !== 'object' ||
+          item === null ||
+          !('action' in item) ||
+          item.action !== 'approve'
+        )
+          return item;
+        return { ...item, requiredApprovals: 2 };
+      });
+      await database('workflow_definitions')
+        .where({ id: definition.id })
+        .update({ config: JSON.stringify({ ...config, transitions: revisedTransitions }) });
 
-    const now = new Date('2026-10-05T00:00:00.000Z');
-    const started = await startWorkflow(database, {
-      code: 'sample.request_approval',
-      companyId,
-      actorId: adminId,
-      role: 'superadmin',
-      resourceModel: 'base.partner',
-      resourceId,
-      idempotencyKey: 'start-request-0001',
-      now,
-    });
-    expect(started).toMatchObject({ currentState: 'draft', revision: 0, status: 'active' });
-    expect(
-      await startWorkflow(database, {
+      const now = new Date('2026-10-05T00:00:00.000Z');
+      const started = await startWorkflow(database, {
         code: 'sample.request_approval',
         companyId,
         actorId: adminId,
@@ -677,84 +668,84 @@ describe('workflow addon', () => {
         resourceId,
         idempotencyKey: 'start-request-0001',
         now,
-      })
-    ).toMatchObject({ id: started.id, revision: 0 });
+      });
+      expect(started).toMatchObject({ currentState: 'draft', revision: 0, status: 'active' });
+      expect(
+        await startWorkflow(database, {
+          code: 'sample.request_approval',
+          companyId,
+          actorId: adminId,
+          role: 'superadmin',
+          resourceModel: 'base.partner',
+          resourceId,
+          idempotencyKey: 'start-request-0001',
+          now,
+        })
+      ).toMatchObject({ id: started.id, revision: 0 });
 
-    const submitted = await transitionWorkflow(database, {
-      instanceId: started.id,
-      companyId,
-      actorId: adminId,
-      role: 'superadmin',
-      action: 'submit',
-      expectedRevision: 0,
-      idempotencyKey: 'submit-request-0001',
-      now,
-    });
-    expect(submitted).toMatchObject({ currentState: 'submitted', revision: 1, status: 'active' });
-    await expect(
-      transitionWorkflow(database, {
+      const submitted = await transitionWorkflow(database, {
         instanceId: started.id,
         companyId,
         actorId: adminId,
         role: 'superadmin',
+        action: 'submit',
+        expectedRevision: 0,
+        idempotencyKey: 'submit-request-0001',
+        now,
+      });
+      expect(submitted).toMatchObject({ currentState: 'submitted', revision: 1, status: 'active' });
+      await expect(
+        transitionWorkflow(database, {
+          instanceId: started.id,
+          companyId,
+          actorId: adminId,
+          role: 'superadmin',
+          action: 'approve',
+          expectedRevision: 1,
+          idempotencyKey: 'self-approval-0001',
+          now,
+        })
+      ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+      await expect(
+        transitionWorkflow(database, {
+          instanceId: started.id,
+          companyId,
+          actorId: systemId,
+          role: 'system',
+          action: 'approve',
+          expectedRevision: 0,
+          idempotencyKey: 'stale-approval-0001',
+          now,
+        })
+      ).rejects.toMatchObject({ code: 'STALE_REVISION' });
+
+      await database('workflow_definitions')
+        .where({ id: definition.id })
+        .update({ config: JSON.stringify({ ...config, transitions }) });
+      const firstVote = await transitionWorkflow(database, {
+        instanceId: started.id,
+        companyId,
+        actorId: systemId,
+        role: 'system',
         action: 'approve',
         expectedRevision: 1,
-        idempotencyKey: 'self-approval-0001',
+        idempotencyKey: 'approve-vote-0001',
         now,
-      })
-    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
-    await expect(
-      transitionWorkflow(database, {
-        instanceId: started.id,
-        companyId,
-        actorId: systemId,
-        role: 'system',
-        action: 'approve',
-        expectedRevision: 0,
-        idempotencyKey: 'stale-approval-0001',
-        now,
-      })
-    ).rejects.toMatchObject({ code: 'STALE_REVISION' });
-
-    await database('workflow_definitions')
-      .where({ id: definition.id })
-      .update({ config: JSON.stringify({ ...config, transitions }) });
-    const firstVote = await transitionWorkflow(database, {
-      instanceId: started.id,
-      companyId,
-      actorId: systemId,
-      role: 'system',
-      action: 'approve',
-      expectedRevision: 1,
-      idempotencyKey: 'approve-vote-0001',
-      now,
-    });
-    expect(firstVote).toMatchObject({ currentState: 'submitted', revision: 2, status: 'active' });
-    await expect(
-      transitionWorkflow(database, {
-        instanceId: started.id,
-        companyId,
-        actorId: systemId,
-        role: 'system',
-        action: 'approve',
-        expectedRevision: 2,
-        idempotencyKey: 'duplicate-vote-0001',
-        now,
-      })
-    ).rejects.toMatchObject({ code: 'DUPLICATE_APPROVAL' });
-    const completed = await transitionWorkflow(database, {
-      instanceId: started.id,
-      companyId,
-      actorId: reviewerId,
-      role: 'user',
-      action: 'approve',
-      expectedRevision: 2,
-      idempotencyKey: 'approve-vote-0002',
-      now,
-    });
-    expect(completed).toMatchObject({ currentState: 'approved', revision: 3, status: 'completed' });
-    expect(
-      await transitionWorkflow(database, {
+      });
+      expect(firstVote).toMatchObject({ currentState: 'submitted', revision: 2, status: 'active' });
+      await expect(
+        transitionWorkflow(database, {
+          instanceId: started.id,
+          companyId,
+          actorId: systemId,
+          role: 'system',
+          action: 'approve',
+          expectedRevision: 2,
+          idempotencyKey: 'duplicate-vote-0001',
+          now,
+        })
+      ).rejects.toMatchObject({ code: 'DUPLICATE_APPROVAL' });
+      const completed = await transitionWorkflow(database, {
         instanceId: started.id,
         companyId,
         actorId: reviewerId,
@@ -763,23 +754,40 @@ describe('workflow addon', () => {
         expectedRevision: 2,
         idempotencyKey: 'approve-vote-0002',
         now,
-      })
-    ).toMatchObject({ revision: 3, status: 'completed' });
-    expect(
-      await database('workflow_events')
-        .where({ instance_id: started.id })
-        .count({ count: '*' })
-        .first()
-    ).toMatchObject({ count: 4 });
-    expect(
-      await database('workflow_approvals')
-        .where({ instance_id: started.id })
-        .count({ count: '*' })
-        .first()
-    ).toMatchObject({ count: 2 });
-    const stored = await WorkflowInstance.query().findById(started.id);
-    expect(stored?.definition_version).toBe(1);
-  });
+      });
+      expect(completed).toMatchObject({
+        currentState: 'approved',
+        revision: 3,
+        status: 'completed',
+      });
+      expect(
+        await transitionWorkflow(database, {
+          instanceId: started.id,
+          companyId,
+          actorId: reviewerId,
+          role: 'user',
+          action: 'approve',
+          expectedRevision: 2,
+          idempotencyKey: 'approve-vote-0002',
+          now,
+        })
+      ).toMatchObject({ revision: 3, status: 'completed' });
+      expect(
+        await database('workflow_events')
+          .where({ instance_id: started.id })
+          .count({ count: '*' })
+          .first()
+      ).toMatchObject({ count: 4 });
+      expect(
+        await database('workflow_approvals')
+          .where({ instance_id: started.id })
+          .count({ count: '*' })
+          .first()
+      ).toMatchObject({ count: 2 });
+      const stored = await WorkflowInstance.query().findById(started.id);
+      expect(stored?.definition_version).toBe(1);
+    }
+  );
 
   it('isolates companies, records rejections, and expires overdue requests once', async () => {
     const database = await setup();

@@ -1,7 +1,18 @@
+---
+title: 'Troubleshooting lokal'
+description: 'Tabel gejala-periksa-tindakan untuk API, Board, auth, seed, worker, test, dan diagram stale.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['troubleshooting', 'debug', 'api', 'board', 'worker', 'test']
+generated: false
+---
+
 # Troubleshooting lokal
 
 **Pembaca:** developer yang setup atau test gagal. **Prasyarat:** jalankan service lokal sesuai
-[quickstart](../tutorials/quickstart.md). **Verifikasi:** `pnpm verify` dari root harus berakhir
+[quickstart](../tutorials/quickstart.md). **Verifikasi:** `bun run verify` dari root harus berakhir
 dengan exit code 0.
 
 | Gejala                            | Periksa                                            | Tindakan                                                                                                                              |

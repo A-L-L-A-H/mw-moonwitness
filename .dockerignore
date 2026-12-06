@@ -14,4 +14,9 @@ test-results
 playwright-report
 **/.next*
 **/*.tsbuildinfo
+**/.workbuddy-ai
+.plan
+.debug.log
+debug.log
+**/debug.log
 .turbo

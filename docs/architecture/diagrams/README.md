@@ -1,8 +1,18 @@
+---
+title: "Architecture diagrams"
+description: "Generated exports in this directory are checked against repository metadata by bun run architecture:check. When a package manifest or core addon model field changes, run bun run architecture:generate, review the updated sources and exports, then commit them with the implementation."
+audience: "developer"
+status: "active"
+owner: "architecture"
+lastVerified: "2026-12-03"
+tags: ["architecture", "readme", "workflow", "release", "addon", "api", "model"]
+generated: false
+---
 # Architecture diagrams
 
 Generated exports in this directory are checked against repository metadata by
-`pnpm architecture:check`. When a package manifest or core addon model field changes,
-run `pnpm architecture:generate`, review the updated sources and exports, then
+`bun run architecture:check`. When a package manifest or core addon model field changes,
+run `bun run architecture:generate`, review the updated sources and exports, then
 commit them with the implementation.
 
 ## Workspace and core addons

@@ -6,10 +6,14 @@ export {
   ResearchGraphRelease,
   ResearchReviewEvent,
   ConceptProfileVersion,
+  ConceptProfileReviewDecision,
   TextualAlignmentCandidateVersion,
+  TextualAlignmentCandidateReviewDecision,
   ResearchSuggestionVersion,
+  ResearchSuggestionReviewDecision,
   StoryVersion,
   StoryPageVersion,
+  StoryEpisodeVersion,
   WitnessCorrection,
   WitnessInterpretation,
   WitnessTestimony,
@@ -19,6 +23,11 @@ export {
   storeStoryVersion,
   readStoryVersion,
 } from './story-version-store.js';
+export {
+  validateStoryEpisode,
+  storeStoryEpisode,
+  readStoryEpisode,
+} from './story-episode-store.js';
 export type {
   StoryVersionDocument,
   StoryPageDocument,
@@ -28,6 +37,12 @@ export type {
   StoredStoryVersion,
   StoryVersionMediaResolver,
 } from './story-version-store.js';
+export type {
+  StoryEpisodeDocument,
+  StoredStoryEpisode,
+  StoreStoryEpisodeInput,
+  ReadStoryEpisodeInput,
+} from './story-episode-store.js';
 export {
   MAX_RESEARCH_RELEASE_CANONICAL_BYTES,
   MAX_RESEARCH_RELEASE_RECORDS,
@@ -38,33 +53,48 @@ export {
   readResearchGraphRelease,
 } from './research-release.js';
 export { resolveConceptProfileEvidence, transitionResearchReview } from './research-review.js';
-export { storeConceptProfiles, readConceptProfileVersion } from './concept-profile-store.js';
+export {
+  storeConceptProfiles,
+  readConceptProfileVersion,
+  recordConceptProfileReviewDecision,
+  resolveConceptProfileReviewDecision,
+} from './concept-profile-store.js';
 export type {
   ReadConceptProfileInput,
+  RecordConceptProfileReviewInput,
+  ResolveConceptProfileReviewInput,
   StoreConceptProfilesInput,
   StoredConceptProfileVersion,
 } from './concept-profile-store.js';
 export {
-  storeTextualAlignmentCandidates,
   readTextualAlignmentCandidateVersion,
+  recordTextualAlignmentCandidateReviewDecision,
+  resolveTextualAlignmentCandidateReviewDecision,
+  storeTextualAlignmentCandidates,
 } from './textual-alignment-candidate-store.js';
 export {
   listResearchSuggestionVersions,
   readResearchSuggestionVersion,
+  recordResearchSuggestionReviewDecision,
   researchSuggestionListMaxLimit,
+  resolveResearchSuggestionReviewDecision,
   storeResearchSuggestions,
 } from './research-suggestion-store.js';
 export type {
   ListResearchSuggestionInput,
   ReadResearchSuggestionInput,
+  RecordResearchSuggestionReviewInput,
+  ResolveResearchSuggestionReviewInput,
   ResearchSuggestionListItem,
   ResearchSuggestionListPage,
   StoreResearchSuggestionsInput,
   StoredResearchSuggestionVersion,
 } from './research-suggestion-store.js';
 export type {
-  StoreTextualAlignmentCandidatesInput,
+  RecordTextualAlignmentCandidateReviewInput,
   ReadTextualAlignmentCandidateInput,
+  ResolveTextualAlignmentCandidateReviewInput,
+  StoreTextualAlignmentCandidatesInput,
   StoredTextualAlignmentCandidateVersion,
 } from './textual-alignment-candidate-store.js';
 export { readResearchReviewHistory, validateResearchRelease } from './research-review.js';

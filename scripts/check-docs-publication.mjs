@@ -5,7 +5,7 @@ import process from 'node:process';
 
 const [siteDirectory] = process.argv.slice(2);
 if (!siteDirectory || !fs.existsSync(siteDirectory)) {
-  process.stderr.write('Usage: node scripts/check-docs-publication.mjs <built-site-directory>\n');
+  process.stderr.write('Usage: bun scripts/check-docs-publication.mjs <built-site-directory>\n');
   process.exit(2);
 }
 

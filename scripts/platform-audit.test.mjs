@@ -12,6 +12,7 @@ import {
   fetchPublicGitHubPages,
   readApiInventory,
   planArtifactCleanup,
+  scheduledWorkflowExpectations,
 } from './platform-audit.mjs';
 import { renderPlatformAuditSummary } from './write-platform-audit-summary.mjs';
 
@@ -88,11 +89,11 @@ test('checked-in support ledger covers every declared platform runtime', async (
       'utf8'
     )
   );
-  const reviews = evaluateRuntimeSupportReviews(ledger, '2026-10-14T00:00:00.000Z');
+  const reviews = evaluateRuntimeSupportReviews(ledger, '2026-12-01T00:00:00.000Z');
 
   assert.deepEqual(
     reviews.map(({ id }) => id),
-    ['node', 'pnpm', 'postgresql', 'playwright', 'ubuntu-runner']
+    ['bun', 'nextjs', 'postgresql', 'playwright', 'ubuntu-runner']
   );
   assert.ok(reviews.every(({ owner, source, reviewStatus }) => owner && source && reviewStatus));
   assert.equal(reviews.find(({ id }) => id === 'ubuntu-runner')?.reviewBy, '2026-11-13');
@@ -245,7 +246,6 @@ test('audit summarizes paginated inventory and compares a prior baseline', () =>
         workflowRuns: { count: 5 },
       },
     },
-    nodeSchedule: { v22: { end: '2027-04-30' } },
     supportReviewPolicy,
   });
 
@@ -260,7 +260,7 @@ test('audit summarizes paginated inventory and compares a prior baseline', () =>
   });
   assert.equal(report.trends.artifactBytesDelta, 224);
   assert.equal(report.trends.workflowRunCountDelta, -2);
-  assert.equal(report.runtimeSupport.node.status, 'supported-on-audit-date');
+  assert.equal(report.runtimeSupport.bun.version, '1.4.5');
   assert.deepEqual(
     report.runtimeSupport.reviews.map(({ component, reviewStatus }) => ({
       component,
@@ -397,21 +397,9 @@ test('cleanup dry-run only selects old allowlisted disposable artifacts', () => 
   assert.throws(() => planArtifactCleanup([], 'invalid', 90), /valid timestamp/u);
 });
 
-test('scheduled regression audit detects healthy, missed, stale, and failing schedules', () => {
+test('scheduled audit detects stale, healthy, and missing schedules', () => {
   const checks = auditScheduledWorkflows(
     [
-      {
-        name: 'Scheduled browser matrix',
-        event: 'schedule',
-        created_at: '2026-10-01T00:00:00.000Z',
-        conclusion: 'success',
-      },
-      {
-        name: 'Scheduled browser matrix',
-        event: 'schedule',
-        created_at: '2026-10-04T00:00:00.000Z',
-        conclusion: 'failure',
-      },
       {
         name: 'CodeQL',
         event: 'schedule',
@@ -435,11 +423,8 @@ test('scheduled regression audit detects healthy, missed, stale, and failing sch
   );
 
   assert.deepEqual(Object.fromEntries(checks.map(({ name, status }) => [name, status])), {
-    'Scheduled browser matrix': 'failing',
-    'Deep scheduled regression': 'missing-success',
     CodeQL: 'stale',
     Gitleaks: 'healthy',
-    'Monthly platform audit': 'missing-success',
   });
   assert.throws(() => auditScheduledWorkflows([], 'invalid'), /valid timestamp/u);
 });
@@ -447,18 +432,15 @@ test('scheduled regression audit detects healthy, missed, stale, and failing sch
 test('scheduled audit uses workflow-scoped runs when the global inventory is truncated', () => {
   const checks = auditScheduledWorkflows(
     {
-      'browser-matrix.yml': [
+      'codeql.yml': [
         {
-          name: 'Scheduled browser matrix',
+          name: 'CodeQL',
           event: 'schedule',
           created_at: '2026-10-04T00:00:00.000Z',
           conclusion: 'success',
         },
       ],
-      'deep-regression.yml': [],
-      'codeql.yml': [],
       'gitleaks.yml': [],
-      'platform-audit.yml': [],
     },
     generatedAt
   );
@@ -471,7 +453,7 @@ test('scheduled audit uses workflow-scoped runs when the global inventory is tru
 test('scheduled audit distinguishes workflows missing from the default branch', () => {
   const checks = auditScheduledWorkflows(
     {
-      'browser-matrix.yml': {
+      'codeql.yml': {
         status: 'unknown',
         reason: 'GitHub cannot resolve this workflow from the repository default branch yet.',
         runs: [],
@@ -489,14 +471,14 @@ test('workflow 404s produce scoped unknown coverage without aborting the audit',
   const requested = [];
   const scheduled = await fetchScheduledWorkflowRuns('owner/project', '2026-07-01', async (url) => {
     requested.push(url);
-    if (url.includes('browser-matrix.yml')) throw new Error('Public GitHub API returned HTTP 404.');
+    if (url.includes('codeql.yml')) throw new Error('Public GitHub API returned HTTP 404.');
     return [{ workflow_runs: [{ event: 'schedule', conclusion: 'success' }] }];
   });
 
-  assert.equal(requested.length, 5);
-  assert.equal(scheduled['browser-matrix.yml'].status, 'unknown');
-  assert.match(scheduled['browser-matrix.yml'].reason, /default branch/u);
-  assert.equal(scheduled['codeql.yml'].length, 1);
+  assert.equal(requested.length, 2);
+  assert.equal(scheduled['codeql.yml'].status, 'unknown');
+  assert.match(scheduled['codeql.yml'].reason, /default branch/u);
+  assert.equal(scheduled['gitleaks.yml'].length, 1);
 });
 
 test('runtime support reviews become due and overdue without claiming the software is unsupported', () => {
@@ -600,7 +582,7 @@ test('partial audit marks unavailable inventories unknown instead of reporting z
     artifacts: { status: 'unknown', reason: 'GitHub API rate limit exhausted.', items: [] },
     workflowRuns: { status: 'unknown', reason: 'GitHub API rate limit exhausted.', items: [] },
     scheduledWorkflowRuns: {
-      'browser-matrix.yml': {
+      'codeql.yml': {
         status: 'unknown',
         reason: 'GitHub API rate limit exhausted.',
         runs: [],
@@ -643,7 +625,6 @@ test('artifact byte totals stay unknown when returned rows omit size metadata', 
     workflowRuns: [],
     packages: { status: 'available', count: 0 },
     billing: { status: 'available', minutes_used: 0 },
-    nodeSchedule: { v22: { end: '2027-04-30' } },
     supportReviewPolicy,
   });
 
@@ -671,7 +652,7 @@ test('summary reports unknown capabilities and never implies cleanup executed', 
         count: 3,
         scheduledWorkflows: [
           {
-            name: 'Deep scheduled regression',
+            name: 'CodeQL',
             status: 'missing-success',
             lastSuccessAt: null,
             maximumAgeDays: 8,
@@ -702,7 +683,7 @@ test('summary reports unknown capabilities and never implies cleanup executed', 
     /Workflow artifact retention: compliant; 12 upload step\(s\), maximum 90 days/u
   );
   assert.match(summary, /0 allowlisted candidates; no delete capability/u);
-  assert.match(summary, /Schedule Deep scheduled regression: missing-success/u);
+  assert.match(summary, /Schedule CodeQL: missing-success/u);
   assert.match(summary, /Runtime review PostgreSQL \(16-alpine\): overdue/u);
   assert.match(summary, /Limitation: Billing API unavailable\./u);
 });
@@ -750,26 +731,14 @@ test('summary distinguishes partial inventories from zero and unavailable cleanu
   assert.doesNotMatch(incompleteSizes, /null bytes/u);
 });
 
-test('scheduled audit reports partial coverage but recovers incidents only after a complete report', async () => {
+test('scheduled workflow expectations match workflows checked into this checkout', async () => {
   const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const workflow = await readFile(
-    path.join(repositoryRoot, '.github/workflows/platform-audit.yml'),
-    'utf8'
-  );
-  assert.match(workflow, /outputs:\s+status:\s+\$\{\{\s*steps\.generate\.outputs\.status\s*\}\}/u);
-  assert.match(workflow, /echo "status=\$status" >> "\$GITHUB_OUTPUT"/u);
-  assert.match(workflow, /steps\.generate\.outputs\.status != 'complete'/u);
-  assert.ok(
-    workflow.indexOf('name: Upload audit baseline') <
-      workflow.indexOf('name: Require complete coverage for a successful audit'),
-    'partial reports must be retained before the audit fails closed'
-  );
-  assert.match(
-    workflow,
-    /needs\.audit\.result == 'failure' \|\| needs\.audit\.outputs\.status == 'partial'/u
-  );
-  assert.match(
-    workflow,
-    /needs\.audit\.result == 'success' && needs\.audit\.outputs\.status == 'complete'/u
-  );
+  const workflows = await readdir(path.join(repositoryRoot, '.github/workflows'));
+  assert.deepEqual(scheduledWorkflowExpectations.map(({ workflowFile }) => workflowFile).sort(), [
+    'codeql.yml',
+    'gitleaks.yml',
+  ]);
+  for (const { workflowFile } of scheduledWorkflowExpectations) {
+    assert.equal(workflows.includes(workflowFile), true);
+  }
 });

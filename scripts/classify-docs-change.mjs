@@ -4,7 +4,7 @@ import process from 'node:process';
 
 const [baseRef, headRef] = process.argv.slice(2);
 if (!baseRef || !headRef) {
-  process.stderr.write('Usage: node scripts/classify-docs-change.mjs <base-ref> <head-ref>\n');
+  process.stderr.write('Usage: bun scripts/classify-docs-change.mjs <base-ref> <head-ref>\n');
   process.exit(2);
 }
 

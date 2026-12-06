@@ -10,7 +10,7 @@ const projectUrl = (path) => new NodeURL(path, import.meta.url);
 
 const tag = process.argv[2];
 if (!tag || !/^v\d+\.\d+\.\d+(?:-rc\.\d+)?$/.test(tag)) {
-  fail('Usage: pnpm release:check vMAJOR.MINOR.PATCH[-rc.N]');
+  fail('Usage: bun run release:check vMAJOR.MINOR.PATCH[-rc.N]');
   process.exit(1);
 }
 

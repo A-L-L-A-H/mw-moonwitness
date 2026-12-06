@@ -98,7 +98,19 @@ export {
   type TrustedConceptEvidenceResolution,
   type TrustedConceptEvidenceResolver,
   type TrustedConceptPassageResolver,
+  type TrustedConceptProfileReviewContext,
+  type TrustedConceptProfileReviewResolver,
 } from './concept-profile.js';
+export {
+  authorizesConceptProfile,
+  isAttestedConceptProfileReviewDecision,
+  isConceptProfileReviewDecisionForCompany,
+  mintConceptProfileReviewDecision,
+  type ConceptProfileReviewAuthority,
+  type ConceptProfileReviewDecision,
+  type ConceptProfileReviewOutcome,
+  type MintConceptProfileReviewInput,
+} from './concept-profile-review.js';
 export {
   projectTextualAlignmentCandidate,
   type TextualAlignmentCandidate,
@@ -107,6 +119,16 @@ export {
   type TextualAlignmentPassageResolver,
   type TextualAlignmentSelector,
 } from './textual-alignment.js';
+export {
+  authorizesTextualAlignmentCandidate,
+  isAttestedTextualAlignmentCandidateReviewDecision,
+  isTextualAlignmentCandidateReviewDecisionForCompany,
+  mintTextualAlignmentCandidateReviewDecision,
+  type MintTextualAlignmentCandidateReviewInput,
+  type TextualAlignmentCandidateReviewAuthority,
+  type TextualAlignmentCandidateReviewDecision,
+  type TextualAlignmentCandidateReviewOutcome,
+} from './textual-alignment-candidate-review.js';
 export {
   validateNarrativePersona,
   type NarrativePersona,
@@ -131,6 +153,16 @@ export {
   type TrustedSuggestionPassage,
   type TrustedSuggestionResolver,
 } from './suggestion-envelope.js';
+export {
+  authorizesResearchSuggestion,
+  isAttestedResearchSuggestionReviewDecision,
+  isResearchSuggestionReviewDecisionForCompany,
+  mintResearchSuggestionReviewDecision,
+  type MintResearchSuggestionReviewInput,
+  type ResearchSuggestionReviewAuthority,
+  type ResearchSuggestionReviewDecision,
+  type ResearchSuggestionReviewOutcome,
+} from './research-suggestion-review.js';
 export {
   createPrivacyRevocationPlan,
   decidePrivacyRetention,

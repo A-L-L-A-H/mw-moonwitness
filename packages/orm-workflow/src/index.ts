@@ -1,4 +1,5 @@
 export { manifest } from './manifest.js';
+export { workflowTransitionMetrics, recordWorkflowTransition } from './metrics.js';
 export { WorkflowApproval, WorkflowDefinition, WorkflowEvent, WorkflowInstance } from './models.js';
 export {
   createWorkflowIdempotencyKey,

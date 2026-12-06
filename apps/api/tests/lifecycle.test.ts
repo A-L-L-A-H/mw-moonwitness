@@ -17,8 +17,10 @@ describe('graceful process shutdown', () => {
       const { createProcessShutdownController } = await import(${JSON.stringify(helperUrl)});
       let stopCount = 0;
       const shutdown = createProcessShutdownController(() => { stopCount += 1; });
-      process.on('message', () => process.emit('SIGTERM'));
       console.log('worker-started');
+      if (process.env.MW_TEST_SIMULATE_SIGTERM) {
+        setTimeout(() => process.emit('SIGTERM'), 10);
+      }
       await new Promise((resolve) => shutdown.signal.addEventListener('abort', resolve, { once: true }));
       console.log('drain-started');
       process.emit('SIGINT');
@@ -26,13 +28,15 @@ describe('graceful process shutdown', () => {
       if (stopCount !== 1) throw new Error('termination callback ran more than once');
       console.log('drain-complete');
       shutdown.dispose();
-      if (process.connected) process.disconnect();
     `;
-    const child = spawn(
-      process.execPath,
-      ['--import', 'tsx', '--input-type=module', '--eval', program],
-      { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'pipe', 'ipc'] }
-    );
+    const child = spawn('bun', ['--eval', program], {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        ...(process.platform === 'win32' ? { MW_TEST_SIMULATE_SIGTERM: '1' } : {}),
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     let stdout = '';
     let stderr = '';
     child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
@@ -50,8 +54,7 @@ describe('graceful process shutdown', () => {
 
     try {
       await waitForText('worker-started');
-      if (process.platform === 'win32') child.send('simulate-sigterm');
-      else child.kill('SIGTERM');
+      if (process.platform !== 'win32') child.kill('SIGTERM');
       await waitForText('drain-started');
       expect(stdout).not.toContain('drain-complete');
       const exit = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>(

@@ -2,7 +2,7 @@ import type { FastifyPluginAsync, FastifyReply } from 'fastify';
 import { timingSafeEqual } from 'node:crypto';
 import { Registry } from '@moonwitness/orm';
 import type { HealthResponse, RootInfoResponse } from '@moonwitness/types';
-import { readWhatsAppDatabaseMetrics, renderMetrics } from '../observability/metrics.js';
+import { renderMetricsWithJobs } from '../observability/metrics.js';
 
 interface HealthRoutesOptions {
   metricsToken?: string;
@@ -40,12 +40,16 @@ export const healthRoutes: FastifyPluginAsync<HealthRoutesOptions> = async (fast
     const reachable = options.checkWhatsAppGateway
       ? await options.checkWhatsAppGateway().catch(() => false)
       : false;
+    const webhookConfigured = Boolean(
+      process.env.WHATSAPP_WEBHOOK_URL && process.env.WHATSAPP_WEBHOOK_SECRET
+    );
     return reply
       .header('Cache-Control', 'no-store')
       .status(reachable ? 200 : 503)
       .send({
         status: reachable ? 'reachable' : 'unreachable',
         gateway: reachable ? 'connected' : 'disconnected',
+        webhook_configured: webhookConfigured,
         timestamp: new Date().toISOString(),
       });
   });
@@ -67,7 +71,7 @@ export const healthRoutes: FastifyPluginAsync<HealthRoutesOptions> = async (fast
     return reply
       .header('Cache-Control', 'no-store')
       .type('text/plain; version=0.0.4; charset=utf-8')
-      .send(renderMetrics(process.uptime(), await readWhatsAppDatabaseMetrics(fastify.db)));
+      .send(await renderMetricsWithJobs(process.uptime(), fastify.db));
   });
 
   fastify.get<{ Reply: RootInfoResponse }>('/', async (_req, _reply) => {

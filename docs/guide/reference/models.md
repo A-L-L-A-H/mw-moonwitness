@@ -1,8 +1,19 @@
+---
+title: 'Referensi model runtime'
+description: 'Metadata runtime model, fields, views, query relation, dan seed idempotent dari manifest addon.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['model', 'runtime', 'metadata', 'fields', 'views', 'relation']
+generated: false
+---
+
 # Referensi model runtime
 
 **Pembaca:** pengembang Board, integrasi, atau addon. **Prasyarat:** actor terautentikasi dan
 memiliki izin metadata model. **Verifikasi:** `GET /api/models` harus mengembalikan model yang
-terpasang dan terlihat actor; jalankan `pnpm --filter @moonwitness/orm-base test` untuk kontrak base.
+terpasang dan terlihat actor; jalankan `bun --filter @moonwitness/orm-base test` untuk kontrak base.
 
 ## Metadata runtime
 

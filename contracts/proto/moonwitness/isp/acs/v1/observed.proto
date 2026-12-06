@@ -1,0 +1,237 @@
+syntax = "proto3";
+
+package moonwitness.isp.acs.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/acs/v1;acsv1";
+
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/cwmp/v1/envelope.proto";
+import "moonwitness/isp/cwmp/v1/messages.proto";
+import "moonwitness/isp/acs/v1/cwmp.proto";
+
+// ============================================================
+// ACS Observed State (Agent -> Control Plane)
+// ============================================================
+
+// ACSServerStatus is the observed state of one ACS server instance.
+message ACSServerStatus {
+  // server_id matches the desired-state ACSServerSpec.server_id.
+  string server_id = 1;
+  // node_id is the agent node that reported this status.
+  string node_id = 2;
+  // applied_revision is the last desired-state revision fully applied.
+  moonwitness.base.v1.Revision applied_revision = 3;
+  // health is the aggregate health of the server instance.
+  moonwitness.base.v1.HealthStatus health = 4;
+  // checks are the individual health checks backing the aggregate health.
+  repeated moonwitness.base.v1.HealthCheck checks = 5;
+  // stats are cumulative counters and latency summaries since process start.
+  ServerStatistics stats = 6;
+  // devices is a bounded sample of device summaries, never the full table.
+  repeated DeviceSummary devices = 7;
+  // firmware is the observed state of each firmware rollout.
+  repeated FirmwareStatus firmware = 8;
+  // config_drift lists desired-state fields that could not be applied.
+  repeated string config_drift = 9;
+  // reported_at is when the agent produced this status.
+  google.protobuf.Timestamp reported_at = 10;
+  // deleted_device_ids tracks device IDs that have been removed since last report.
+  repeated string deleted_device_ids = 11;
+}
+
+// ServerStatistics holds cumulative ACS counters and latency summaries.
+message ServerStatistics {
+  // total_devices is the total number of devices known to the ACS.
+  uint64 total_devices = 1;
+  // online_devices is the number of devices currently online/reachable.
+  uint64 online_devices = 2;
+  // informs_received counts Inform requests received from devices.
+  uint64 informs_received = 3;
+  // rpc_calls_sent counts CWMP RPC calls sent to devices.
+  uint64 rpc_calls_sent = 4;
+  // faults_received counts fault responses received from devices.
+  uint64 faults_received = 5;
+  // downloads_initiated counts Download operations initiated.
+  uint64 downloads_initiated = 6;
+  // downloads_completed counts successful Download operations.
+  uint64 downloads_completed = 7;
+  // downloads_failed counts failed Download operations.
+  uint64 downloads_failed = 8;
+  // uploads_initiated counts Upload operations initiated.
+  uint64 uploads_initiated = 9;
+  // uploads_completed counts successful Upload operations.
+  uint64 uploads_completed = 10;
+  // uploads_failed counts failed Upload operations.
+  uint64 uploads_failed = 11;
+  // reboots_initiated counts Reboot commands sent.
+  uint64 reboots_initiated = 12;
+  // parameter_reads_total counts GetParameterValues operations.
+  uint64 parameter_reads_total = 13;
+  // parameter_writes_total counts SetParameterValues operations.
+  uint64 parameter_writes_total = 14;
+  // avg_inform_interval_sec is the average Inform interval across devices.
+  uint64 avg_inform_interval_sec = 15;
+  // inform_latency_p50_us is the median Inform processing latency in microseconds.
+  uint64 inform_latency_p50_us = 16;
+  // inform_latency_p99_us is the 99th percentile Inform processing latency in microseconds.
+  uint64 inform_latency_p99_us = 17;
+}
+
+// DeviceSummary is a compact summary of one managed device.
+// Raw credentials, WAN IP, and full subscriber PII are never transmitted by default.
+message DeviceSummary {
+  // device_id is the CPE serial number / unique identifier (DeviceId.Manufacturer + SerialNumber).
+  string device_id = 1;
+  // manufacturer is the device manufacturer (e.g., "Cisco", "Huawei", "ZTE").
+  string manufacturer = 2;
+  // model is the device model name.
+  string model = 3;
+  // firmware_version is the currently running firmware version.
+  string firmware_version = 4;
+  // ip_address is the device's WAN IP address (redacted or masked if PII-sensitive).
+  string ip_address = 5;
+  // status is the aggregate health/status of the device.
+  moonwitness.base.v1.HealthStatus status = 6;
+  // last_inform is when the last Inform was received from this device.
+  google.protobuf.Timestamp last_inform = 7;
+  // last_contact is when the ACS last had any contact with this device.
+  google.protobuf.Timestamp last_contact = 8;
+  // pending_rpcs is the number of CWMP RPCs queued for this device.
+  uint32 pending_rpcs = 9;
+  // parameter_value_reports are recent parameter value reports from this device (bounded sample).
+  repeated ParameterValueReport parameter_value_reports = 10;
+  // transfer_status is the current/last transfer operation status for this device.
+  TransferStatus transfer_status = 11;
+  // fault_reports are recent fault reports from this device (bounded sample).
+  repeated FaultReport fault_reports = 12;
+  // event_reports are recent event reports from this device (bounded sample).
+  repeated EventReport event_reports = 13;
+  // is_deleted marks if this device has been deleted/removed from management.
+  bool is_deleted = 14;
+  // deleted_at is when the device was marked as deleted.
+  google.protobuf.Timestamp deleted_at = 15;
+}
+
+// ParameterValueReport captures a parameter name/value report from a device.
+message ParameterValueReport {
+  // parameter_name is the data model parameter name (e.g., "InternetGatewayDevice.DeviceInfo.Manufacturer").
+  string parameter_name = 1;
+  // value is the parameter value (stringified).
+  string value = 2;
+  // type is the CWMP parameter type (e.g., "string", "unsignedInt", "boolean", "dateTime").
+  string type = 3;
+  // reported_at is when the device reported this value.
+  google.protobuf.Timestamp reported_at = 4;
+  // source_event is the event that triggered this report (e.g., PERIODIC, VALUE_CHANGE).
+  moonwitness.isp.cwmp.v1.EventCode source_event = 5;
+  // is_changed indicates if this value differs from the previously known value.
+  bool is_changed = 6;
+  // sensitive marks values that must be redacted from logs, fixtures, and telemetry.
+  bool sensitive = 7;
+  // secret_ref references sensitive credentials held outside the parameter payload.
+  // When set, value must be empty and must never be logged.
+  moonwitness.base.v1.SecretRef secret_ref = 8;
+}
+
+// TransferStatus represents the status of a file transfer (Download/Upload) operation.
+message TransferStatus {
+  // transfer_id is a unique identifier for this transfer operation.
+  string transfer_id = 1;
+  // command_key is the CWMP CommandKey associated with this transfer.
+  string command_key = 2;
+  // file_type is the type of file being transferred (e.g., "1 Firmware Upgrade Image", "2 Web Content").
+  string file_type = 3;
+  // url is the transfer URL (redacted, credentials never included).
+  string url = 4;
+  // target_version is the target firmware version for firmware transfers.
+  string target_version = 5;
+  // state is the current transfer state.
+  TransferState state = 6;
+  // start_time is when the transfer started.
+  google.protobuf.Timestamp start_time = 7;
+  // end_time is when the transfer completed or failed.
+  google.protobuf.Timestamp end_time = 8;
+  // bytes_transferred is the number of bytes transferred so far.
+  uint64 bytes_transferred = 9;
+  // total_bytes is the total file size in bytes (if known).
+  uint64 total_bytes = 10;
+  // fault_code is the CWMP fault code if the transfer failed.
+  int32 fault_code = 11;
+  // fault_string is the human-readable fault description if the transfer failed.
+  string fault_string = 12;
+}
+
+// TransferState enumerates the possible states of a file transfer.
+enum TransferState {
+  // Unspecified transfer state (default).
+  TRANSFER_STATE_UNSPECIFIED = 0;
+  // Transfer is pending initiation.
+  TRANSFER_STATE_PENDING = 1;
+  // Transfer is in progress.
+  TRANSFER_STATE_IN_PROGRESS = 2;
+  // Transfer completed successfully.
+  TRANSFER_STATE_COMPLETED = 3;
+  // Transfer failed.
+  TRANSFER_STATE_FAILED = 4;
+  // Transfer was cancelled.
+  TRANSFER_STATE_CANCELLED = 5;
+}
+
+// FaultReport captures a CWMP fault response from a device.
+message FaultReport {
+  // fault_code is the CWMP fault code (e.g., 9001, 9002).
+  int32 fault_code = 1;
+  // fault_string is the human-readable fault description.
+  string fault_string = 2;
+  // method is the CWMP method that generated the fault.
+  // Uses the canonical moonwitness.isp.cwmp.v1.CWMPMethod enum so method IDs
+  // have a stable cross-contract representation.
+  moonwitness.isp.cwmp.v1.CWMPMethod method = 3;
+  // command_key is the CommandKey of the request that caused the fault.
+  string command_key = 4;
+  // parameter_name is the parameter name associated with the fault (if applicable).
+  string parameter_name = 5;
+  // occurred_at is when the fault was received.
+  google.protobuf.Timestamp occurred_at = 6;
+  // device_id is the device that sent the fault.
+  string device_id = 7;
+}
+
+// EventReport captures a CWMP event reported by a device (via Inform).
+message EventReport {
+  // event_code is the CWMP event code.
+  moonwitness.isp.cwmp.v1.EventCode event_code = 1;
+  // command_key is the CommandKey if this event was triggered by an ACS command.
+  string command_key = 2;
+  // parameter_values are the parameter values included with this event.
+  // Values use the canonical CWMP parameter type, which carries the
+  // sensitive / secret_ref redaction discriminator.
+  repeated moonwitness.isp.cwmp.v1.ParameterValue parameter_values = 3;
+  // occurred_at is when the event was received.
+  google.protobuf.Timestamp occurred_at = 4;
+  // device_id is the device that sent the event.
+  string device_id = 5;
+}
+
+// FirmwareStatus is the observed state of one firmware rollout.
+message FirmwareStatus {
+  // version is the firmware version being rolled out.
+  string version = 1;
+  // target_devices is the total number of devices targeted by this rollout.
+  uint32 target_devices = 2;
+  // updated_devices is the number of devices that have successfully updated.
+  uint32 updated_devices = 3;
+  // failed_devices is the number of devices that failed to update.
+  uint32 failed_devices = 4;
+  // pending_devices is the number of devices that have not yet started/finished updating.
+  uint32 pending_devices = 5;
+  // strategy is the rollout strategy being used.
+  moonwitness.isp.acs.v1.RolloutStrategy strategy = 6;
+  // start_time is when the rollout was initiated.
+  google.protobuf.Timestamp start_time = 7;
+  // end_time is when the rollout completed (all devices updated or failed).
+  google.protobuf.Timestamp end_time = 8;
+  // config_drift lists any drift from the desired rollout configuration.
+  repeated string config_drift = 9;
+}

@@ -1,3 +1,14 @@
+---
+title: 'WhatsApp gateway'
+description: 'GoWA REST service boundary, API proxy, company-scoped access, local development, outbox, media, and operational limits.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['whatsapp', 'gateway', 'gowa', 'api', 'outbox', 'media']
+generated: false
+---
+
 # WhatsApp gateway
 
 The Board uses an externally hosted GoWA REST service. The API proxies all provider calls and
@@ -12,7 +23,7 @@ those actions. The account endpoint returns capabilities so Board only shows per
 
 ## Local development
 
-Start PostgreSQL with `docker compose up -d`, then run `pnpm dev`. This starts API, Board, and the
+Start PostgreSQL with `docker compose up -d`, then run `bun run dev`. This starts API, Board, and the
 PostgreSQL outbox worker together. The development stack already
 points `WHATSAPP_GATEWAY_URL` at the hosted gateway; override it in `.env` together with
 `WHATSAPP_GATEWAY_USERNAME` and `WHATSAPP_GATEWAY_PASSWORD` when the address or credentials
@@ -62,6 +73,8 @@ and restore procedures.
 200 when reachable or 503 when unavailable. This check is separate from `/readyz`, so a GoWA
 outage does not take the API itself out of service. The authenticated `/whatsapp/account` endpoint
 reports a logged-out device as `disconnected` and a failed gateway request as `error`.
+The public readiness response also exposes only the boolean `webhook_configured`; `/metrics`
+exports `moonwitness_whatsapp_webhook_configured` and Prometheus warns when callbacks are disabled.
 
 Pairing, failed pairing, disconnect, queued sends, retries, and successful media access append
 privacy-safe records to `audit_logs`. WhatsApp audit metadata contains the company scope and action
@@ -180,6 +193,53 @@ and `outbox-worker`; the webhook HMAC secret is passed only to `api`. `board`, `
 these boundaries. Compose does not filter outbound network destinations, so enforce any egress
 allowlist for the hosted GoWA endpoint at the container host or network firewall.
 
+### Verified hosted state — 25 October 2026
+
+Read-only probes using the primary checkout's configured credentials returned HTTP 200 from GoWA
+`/health`, `/app/info`, `/devices`, and `/devices/moonwitness-company-1/status`. GoWA reports
+`v9.6.0`, one device, and `is_connected=true`/`is_logged_in=true`. The device webhook endpoint
+returns HTTP 200 but has no callback URL or subscribed events. The local API reports the account as
+connected and `webhook_configured=false`. An unauthenticated `bun run whatsapp:verify:deployment`
+probe against `https://api.moonwitness.biz.id` later the same day classified the origin as
+`moonwitness-api` with status `ready`: `/livez` and `/readyz` returned 200 (69 models),
+`/whatsapp/readyz` returned 200 `reachable`, `/whatsapp/account` and `/whatsapp/conversations`
+returned 401, and the signed callback route returned 401 on the missing HMAC signature. The public
+API therefore now routes WhatsApp; earlier 404s came from the domain serving a different
+application, not a stale build. Before enabling the callback, confirm the API container actually
+runs the current image (the cache-control and linked-phone fixes ship with the same route set),
+then follow **Enabling the GoWA callback** below — that step edits the GoWA device webhook
+configuration and requires the deployment owner's approval.
+
+### Publishing the API origin
+
+WhatsApp lives at the API root, not under `/api`. Anything in front of the API must forward every
+prefix the Board proxies: `/api`, `/auth`, `/jsonrpc`, `/health`, `/livez`, `/readyz`, `/metrics`,
+`/notifications`, `/workflows`, and `/whatsapp`. A proxy with a narrower allowlist answers `404` for
+`/whatsapp/*` while `/health` still succeeds, which looks like a missing WhatsApp build but is a
+routing gap. Allow `POST` to `/whatsapp/gowa/webhook/<device id>` and let request bodies of at least
+15 MiB through so Base64 WhatsApp sends are not truncated; files stay capped at 10 MiB by the
+application. Verify the published origin before changing WhatsApp configuration:
+
+```powershell
+bun run whatsapp:verify:deployment -- --base-url https://your-api-origin
+```
+
+The probe sends no credentials. It classifies the origin first, so a different application or a
+placeholder worker answering on the domain is reported as `wrong-origin` instead of being mistaken
+for missing WhatsApp routes. Only a `ready` result means the route set, the registered WhatsApp
+models, and the signed callback endpoint are actually reachable.
+
+### Enabling the GoWA callback
+
+Set `WHATSAPP_WEBHOOK_URL` to the verified public origin (scheme and host only, no path) and
+`WHATSAPP_WEBHOOK_SECRET` to a random value of at least 32 characters; both must be present or the
+API refuses to start pairing. Restart the API, then trigger Connect for the account. The API pushes
+`<origin>/whatsapp/gowa/webhook/<device id>`, the secret, and the event list to GoWA during that call,
+so an already linked device is reconfigured without scanning a QR code again. Confirm with a read-only
+GoWA `GET /devices/<device id>/webhook` that `webhook_url` and `webhook_events` are no longer empty, then
+send a message from another number and check it appears in the Board inbox. Inbound events are also
+recovered by polling, so a callback failure degrades to delayed delivery rather than lost messages.
+
 ## Full WhatsApp restore order
 
 Treat a WhatsApp recovery as one coordinated set: PostgreSQL (account/device mapping, inbox,
@@ -217,22 +277,22 @@ from that deployment before an incident; do not assume a volume name from this r
 If GoWA's session backup is absent or cannot be restored, follow the QR pairing recovery path in
 this runbook and treat it as a new linked-device session; do not claim that the old session was
 recovered. This procedure defines the order and safety checks only. A full coordinated restore
-drill remains unproven and is tracked separately under P0-25, P2-15, and P4-37 in `todo-wa.md`.
+drill remains unproven and is tracked separately under P0-25, P2-15, and P4-37 in [`todo-wa.md`](../planning/todo-wa.md).
 
 ## GoWA compatibility and rollback
 
 The version check is exact-string matching, not a claim that neighboring releases are compatible.
 The current matrix is:
 
-| GoWA version      | API readiness       | Evidence and limit                                                                                                                                                                                                                                                                                                      |
-| ----------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `v9.6.0`          | Accepted by default | Authenticated live `/health` and `/app/info` contract passed 2/2 on 25 October 2026; a fresh `/app/info` check returned HTTP 200 and exact `v9.6.0`. The hosted `/devices` response is still `results: null`, so QR pairing, session persistence, media delivery, and messages have not been verified on a real device. |
-| Any other version | Rejected by default | No other GoWA version has a compatibility result in this repository. Setting `WHATSAPP_GATEWAY_EXPECTED_VERSION` changes the exact readiness comparison only; it is not evidence that the API features work with that release.                                                                                          |
+| GoWA version      | API readiness       | Evidence and limit                                                                                                                                                                                                                                                                                                                                             |
+| ----------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v9.6.0`          | Accepted by default | Authenticated read-only probes on 25 October 2026 returned HTTP 200 from `/health`, `/app/info`, `/devices`, and the stable device status endpoint. `/devices` listed `moonwitness-company-1`, which reported connected/logged-in. The webhook remains unconfigured; session restart, callbacks, and new send/receive behavior are not proven by these probes. |
+| Any other version | Rejected by default | No other GoWA version has a compatibility result in this repository. Setting `WHATSAPP_GATEWAY_EXPECTED_VERSION` changes the exact readiness comparison only; it is not evidence that the API features work with that release.                                                                                                                                 |
 
 Before an upgrade, record the current GoWA image digest/tag from the deployment host, API release/commit,
 and configured expected version. Take a backup of GoWA's own persistent data and prove that the
 backup can be read and restored before changing versions; this prerequisite is tracked in
-`todo-wa.md` P0-25. Keep the previous image digest and the matching pre-upgrade backup together.
+[`todo-wa.md`](../planning/todo-wa.md) P0-25. Keep the previous image digest and the matching pre-upgrade backup together.
 
 Test the candidate GoWA image and API version in staging first. During the production maintenance
 window, pause the outbox worker so queued messages are not sent while the gateway/API versions are
@@ -276,7 +336,7 @@ coordinated GoWA callback update and is not yet automated.
   `GET /whatsapp/readyz` endpoint from the API host. A 503 means the gateway check failed; the
   endpoint intentionally does not reveal credentials or the precise upstream error. From the
   repository checkout, run the live contract test with the deployment environment loaded:
-  `$env:GOWA_CONTRACT_TEST='1'; pnpm --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`.
+  `$env:GOWA_CONTRACT_TEST='1'; bun --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`.
   It checks authenticated `/health` and the expected `/app/info` version. If it fails, confirm
   `WHATSAPP_GATEWAY_URL`, `WHATSAPP_GATEWAY_USERNAME`, `WHATSAPP_GATEWAY_PASSWORD`, and
   `WHATSAPP_GATEWAY_EXPECTED_VERSION` are present and identical in both API and outbox-worker
@@ -322,7 +382,7 @@ The API readiness probe checks PostgreSQL and attachment storage. Local storage 
 syncs, and removes a one-byte probe file; S3 readiness checks the configured bucket. A disconnected
 account alert also fires for intentionally disconnected accounts, so silence it during planned
 unpairing. The rules are checked with the pinned Prometheus 2.55.1 `promtool`; the test fixture
-asserts all seven alerts fire on matching metrics and that stale outbox age without active events
+asserts all eight alerts fire on matching metrics and that stale outbox age without active events
 does not page:
 
 ```powershell
@@ -334,8 +394,10 @@ Rule definitions are not active until loaded and notification routing is tested 
 
 ## Verification
 
-- `pnpm test:whatsapp` runs API route tests with a mocked GoWA service and file-signature tests.
-- `pnpm --filter @moonwitness/api build` and `pnpm --filter @moonwitness/board typecheck`
+- `bun run test:whatsapp` runs API route tests with a mocked GoWA service and file-signature tests.
+- `bun run whatsapp:verify:deployment -- --base-url <origin>` probes a published origin without credentials
+  and fails until the API root, the WhatsApp models, and the signed callback route are all reachable.
+- `bun --filter @moonwitness/api build` and `bun --filter @moonwitness/board typecheck`
   check the API connector and Board UI.
 - Check the deployed API's configured GoWA authentication, health, and expected version without
   putting credentials on the command line:
@@ -343,8 +405,8 @@ Rule definitions are not active until loaded and notification routing is tested 
   - POSIX shell: `curl --fail --silent --show-error "$API_ORIGIN/whatsapp/readyz"`
 - For a direct contract test in a checkout whose `.env` is already loaded, the test output never
   prints credential values:
-  - PowerShell: `$env:GOWA_CONTRACT_TEST='1'; pnpm --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
-  - POSIX shell: `GOWA_CONTRACT_TEST=1 pnpm --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
+  - PowerShell: `$env:GOWA_CONTRACT_TEST='1'; bun --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
+  - POSIX shell: `GOWA_CONTRACT_TEST=1 bun --filter @moonwitness/api exec vitest run tests/gowa.contract.test.ts`
 
 The current `/chats` response does not expose an authoritative unread count. With the webhook
 enabled, new message events enter the cache immediately and unread state is derived from cached

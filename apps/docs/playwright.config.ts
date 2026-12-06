@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const basePath = process.env.MW_DOCS_BASE_PATH ?? '/moonwitness-xiv/';
-const baseUrl = `http://127.0.0.1:4178${basePath}`;
+const baseUrl = `http://127.0.0.1:5175${basePath}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -17,7 +17,7 @@ export default defineConfig({
   },
   webServer: {
     command:
-      'pnpm --filter @moonwitness/docs portal:build && pnpm --filter @moonwitness/docs exec vite preview --host 127.0.0.1 --port 4178 --strictPort',
+      'bun --filter @moonwitness/docs portal:build && bunx vite preview --host 127.0.0.1 --port 5175 --strictPort',
     url: baseUrl,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

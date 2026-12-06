@@ -22,8 +22,7 @@ on:
       - 'packages/ui/**'
       - '.github/workflows/pages.yml'
       - 'package.json'
-      - 'pnpm-workspace.yaml'
-      - 'pnpm-lock.yaml'
+      - 'bun.lock'
   workflow_dispatch:
     inputs:
       source_ref:
@@ -59,25 +58,47 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.4.5'
+      - name: Install frozen workspace dependencies
+        run: bun install --frozen-lockfile
       - name: Detect docs-related paths
         id: filter
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        with:
-          filters: |
-            docs:
-              - 'apps/docs/**'
-              - 'apps/api/**'
-              - 'packages/**'
-              - 'docs/**'
-              - 'README.md'
-              - 'ROADMAP.md'
-              - 'scripts/docs/**'
-              - 'packages/assets/**'
-              - 'packages/ui/**'
-              - '.github/workflows/pages.yml'
-              - 'package.json'
-              - 'pnpm-workspace.yaml'
-              - 'pnpm-lock.yaml'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          docs_patterns=(
+            'apps/docs/**'
+            'apps/api/**'
+            'packages/**'
+            'docs/**'
+            'README.md'
+            'ROADMAP.md'
+            'scripts/docs/**'
+            '.github/workflows/pages.yml'
+            'package.json'
+            'bun.lock'
+          )
+          while IFS= read -r changed; do
+            [[ -n "$changed" ]] || continue
+            for pattern in "${docs_patterns[@]}"; do
+              # shellcheck disable=SC2254
+              case "$changed" in
+                $pattern)
+                  echo "docs=true" >> "$GITHUB_OUTPUT"
+                  exit 0
+                  ;;
+              esac
+            done
+          done < <(git diff --name-only -M "$BASE_SHA" "$HEAD_SHA")
+          echo "docs=false" >> "$GITHUB_OUTPUT"
       - name: Classify docs-only content separately from executable changes
         id: classification
         if: steps.filter.outputs.docs == 'true'
@@ -91,9 +112,9 @@ jobs:
             echo "release_change_kind=unknown" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          docs_result="$(node scripts/classify-docs-change.mjs "$BASE_SHA" "$HEAD_SHA")"
+          docs_result="$(bun scripts/classify-docs-change.mjs "$BASE_SHA" "$HEAD_SHA")"
           echo "docs_only=$(jq -r '.docsOnly' <<< "$docs_result")" >> "$GITHUB_OUTPUT"
-          release_result="$(node scripts/classify-release-commits.mjs "$BASE_SHA" "$HEAD_SHA" --summary)"
+          release_result="$(bun scripts/classify-release-commits.mjs "$BASE_SHA" "$HEAD_SHA" --summary)"
           echo "release_change_kind=$(jq -r '.changeKind' <<< "$release_result")" >> "$GITHUB_OUTPUT"
           if [[ "$(jq -r '.docsOnly' <<< "$docs_result")" == "true" && "$(jq -r '.changeKind' <<< "$release_result")" != "none" ]]; then
             echo "Pure documentation content unexpectedly classifies as an application release change." >&2
@@ -218,12 +239,11 @@ jobs:
             source_ref="$SOURCE_SHA"
           fi
           printf 'kind=%s\nbase_path=%s\nsource_ref=%s\nchannel=%s\n' "$kind" "$base_path" "$source_ref" "$channel" >> "$GITHUB_OUTPUT"
-      - uses: ./.github/actions/setup-pnpm
+      - uses: ./.github/actions/setup-bun
         with:
-          node-version: '22'
-          pnpm-version: '11.17.0'
+          bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
-        run: pnpm install --frozen-lockfile --no-runtime
+        run: bun install --frozen-lockfile
       - name: Export docs channel metadata
         env:
           BASE_PATH: ${{ steps.site.outputs.base_path }}
@@ -236,56 +256,110 @@ jobs:
             echo "MW_DOCS_CHANNEL=$CHANNEL"
           } >> "$GITHUB_ENV"
       - name: Install Chromium for portal browser tests
-        run: pnpm exec playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
       - name: Build documentation package types
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/types
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/types
       - name: Build documentation package core knowledge contracts
-        run: pnpm --filter @moonwitness/knowledge build
+        run: bun --filter @moonwitness/knowledge build
       - name: Build documentation package corpus
-        run: pnpm --filter @moonwitness/corpus build
+        run: bun --filter @moonwitness/corpus build
       - name: Build documentation package research
-        run: pnpm --filter @moonwitness/research build
+        run: bun --filter @moonwitness/research build
       - name: Build documentation package ORM
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm
       - name: Build documentation package base addon
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-base
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-base
       - name: Build documentation package auth
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/auth
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/auth
+      - name: Build documentation package AI gateway billing
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-gateway
       - name: Build documentation package jobs
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/jobs
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/jobs
       - name: Build documentation package integration
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-integration
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-integration
       - name: Build documentation package notifications
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-notification
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-notification
       - name: Build documentation package organization
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-organization
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-organization
       - name: Build documentation package workflow
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-workflow
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-workflow
       - name: Build documentation package requests
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-request
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-request
       - name: Build documentation package storage
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-storage
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-storage
       - name: Build documentation package knowledge
-        run: node scripts/ci/build-workspace-package.mjs @moonwitness/orm-knowledge
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-knowledge
+      - name: Build documentation package AI routing (dependency)
+        run: bun --filter @moonwitness/ai-routing build
+      - name: Build documentation package AI routing
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-routing
+      - name: Build documentation package AI usage ledger
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-ai-usage
+      - name: Build documentation package local AI
+        run: bun --filter @moonwitness/local-ai build
+      - name: Build documentation package logger
+        run: bun --filter @moonwitness/logger build
+      - name: Build documentation package client
+        run: bun --filter @moonwitness/client build
+      - name: Build documentation API WhatsApp module
+        run: bun --filter @moonwitness/api build
+      - name: Build documentation package UI catalog
+        run: bun --filter @moonwitness/ui-catalog build
       - name: Test documentation generators
-        run: node --test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs
+        run: bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs
       - name: Verify generated documentation reference
-        run: node scripts/docs/generate-reference.mjs --check
+        run: bun scripts/docs/generate-reference.mjs --check
       - name: Verify generated README
-        run: node scripts/docs/update-readme.mjs --check
+        run: bun scripts/docs/update-readme.mjs --check
       - name: Check documentation links
-        run: pnpm docs:links
+        run: bun run docs:links
       - name: Check documentation example types
-        run: pnpm exec tsc --noEmit -p packages/orm/examples/tsconfig.json
+        run: bunx tsc --noEmit -p packages/orm/examples/tsconfig.json
       - name: Test documented addon examples
-        run: pnpm --filter @moonwitness/orm exec vitest run tests/addon.test.ts
+        run: bun --filter @moonwitness/orm test -- tests/addon.test.ts
       - name: Test documentation portal
         id: docs_portal_tests
-        run: pnpm --filter @moonwitness/docs test
+        run: bun --filter @moonwitness/docs test
       - name: Annotate failed documentation portal testcases
         if: always() && steps.docs_portal_tests.outcome == 'failure'
         continue-on-error: true
-        run: node scripts/summarize-junit-failures.mjs test-results/junit
+        run: bun scripts/summarize-junit-failures.mjs test-results/junit
+      - name: Require successful CI gate for trusted main source
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ steps.source_sha.outputs.sha }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            runs="$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?branch=main&head_sha=$SOURCE_SHA&event=push&per_page=100")"
+            run="$(jq --arg sha "$SOURCE_SHA" '[.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main" and .event == "push")] | sort_by(.created_at, .run_attempt) | last // empty' <<< "$runs")"
+            if [[ -n "$run" ]]; then
+              run_id="$(jq -r '.id' <<< "$run")"
+              run_attempt="$(jq -r '.run_attempt' <<< "$run")"
+              run_status="$(jq -r '.status' <<< "$run")"
+              run_conclusion="$(jq -r '.conclusion // ""' <<< "$run")"
+              if [[ "$run_status" == "completed" ]]; then
+                if [[ "$run_conclusion" != "success" ]]; then
+                  echo "The newest main push CI run for $SOURCE_SHA concluded $run_conclusion." >&2
+                  exit 1
+                fi
+                jobs="$(gh api "repos/$GH_REPO/actions/runs/$run_id/attempts/$run_attempt/jobs?per_page=100")"
+                gate="$(jq '[.jobs[] | select(.name == "ci-gate")] | last // empty' <<< "$jobs")"
+                if [[ "$(jq -r 'if type == "object" then (.conclusion // "") else "" end' <<< "$gate")" != "success" ]]; then
+                  echo "The main push CI run has no successful ci-gate for $SOURCE_SHA." >&2
+                  exit 1
+                fi
+                echo "Verified main push ci-gate success for source SHA $SOURCE_SHA (run $run_id)."
+                exit 0
+              fi
+            fi
+            echo "Waiting for main push CI and ci-gate on source SHA $SOURCE_SHA (attempt $attempt/60)."
+            sleep 15
+          done
+          echo "Timed out waiting for successful ci-gate on $SOURCE_SHA." >&2
+          exit 1
       - name: Confirm docs-only source does not request an app version bump
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.change-detection.outputs.docs_only == 'true'
         env:
@@ -297,9 +371,9 @@ jobs:
             exit 1
           fi
       - name: Test publication safety contracts
-        run: pnpm test:docs-publication
+        run: bun run test:docs-publication
       - name: Scan public output for secrets and unsafe files
-        run: node scripts/check-docs-publication.mjs apps/docs/dist
+        run: bun scripts/check-docs-publication.mjs apps/docs/dist
       - name: Write source metadata
         env:
           SOURCE_SHA: ${{ steps.source_sha.outputs.sha }}
@@ -307,7 +381,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           DOCS_ONLY: ${{ needs.change-detection.outputs.docs_only }}
           RELEASE_CHANGE_KIND: ${{ needs.change-detection.outputs.release_change_kind }}
-        run: node scripts/write-docs-metadata.mjs apps/docs/dist
+        run: bun scripts/write-docs-metadata.mjs apps/docs/dist
       - name: Upload development preview artifact
         if: github.ref == 'refs/heads/dev' || (github.event_name == 'workflow_dispatch' && inputs.publish != true)
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -328,7 +402,7 @@ jobs:
         if: steps.site.outputs.kind == 'stable'
         run: |
           mkdir -p versioned-docs
-          node scripts/docs/versioned-site.mjs package --site apps/docs/dist --tag '${{ steps.site.outputs.source_ref }}' --output 'versioned-docs/docs-site-${{ steps.site.outputs.source_ref }}.tar.gz'
+          bun scripts/docs/versioned-site.mjs package --site apps/docs/dist --tag '${{ steps.site.outputs.source_ref }}' --output 'versioned-docs/docs-site-${{ steps.site.outputs.source_ref }}.tar.gz'
       - name: Upload stable documentation archive
         if: steps.site.outputs.kind == 'stable'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -375,7 +449,7 @@ jobs:
           fi
           git fetch --no-tags origin "refs/tags/$TAG:refs/tags/$TAG"
           RELEASE_TAG="$TAG" SOURCE_SHA="$SOURCE_SHA" GH_REPOSITORY="$GH_REPO" \
-            node scripts/docs/reconcile-versioned-docs-asset.mjs "$DOCS_ARCHIVE_PATH" >> "$GITHUB_STEP_SUMMARY"
+            bun scripts/docs/reconcile-versioned-docs-asset.mjs "$DOCS_ARCHIVE_PATH" >> "$GITHUB_STEP_SUMMARY"
 
   compose-site:
     name: Compose versioned Pages site
@@ -396,12 +470,11 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: ./.github/actions/setup-pnpm
+      - uses: ./.github/actions/setup-bun
         with:
-          node-version: '22'
-          pnpm-version: '11.17.0'
+          bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
-        run: pnpm install --frozen-lockfile --no-runtime
+        run: bun install --frozen-lockfile
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: docs-current-${{ needs.build.outputs.source_sha }}
@@ -418,7 +491,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p versioned-docs
-          node scripts/docs/versioned-site.mjs plan --releases release-inventory.json --limit 5 > versioned-docs-plan.json
+          bun scripts/docs/versioned-site.mjs plan --releases release-inventory.json --limit 5 > versioned-docs-plan.json
           while IFS= read -r tag; do
             [[ -n "$tag" ]] || continue
             gh release download "$tag" --repo "$GH_REPO" --pattern "docs-site-$tag.tar.gz" --dir versioned-docs
@@ -430,8 +503,8 @@ jobs:
           BASE_PATH: ${{ needs.build.outputs.base_path }}
         run: |
           set -euo pipefail
-          node scripts/docs/versioned-site.mjs compose --site current-site --kind "$SITE_KIND" --source-ref "$SOURCE_REF" --releases release-inventory.json --archives versioned-docs --output composed-site --base-path "$BASE_PATH" --retention 5
-          node scripts/check-docs-publication.mjs composed-site
+          bun scripts/docs/versioned-site.mjs compose --site current-site --kind "$SITE_KIND" --source-ref "$SOURCE_REF" --releases release-inventory.json --archives versioned-docs --output composed-site --base-path "$BASE_PATH" --retention 5
+          bun scripts/check-docs-publication.mjs composed-site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
@@ -484,7 +557,7 @@ jobs:
           EVENT_REF_NAME: ${{ github.ref_name }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           INCIDENT_STATUS: failed
-        run: node scripts/maintenance-incident.mjs
+        run: bun scripts/maintenance-incident.mjs
 
   resolve-failure:
     name: Resolve recovered documentation publication incident
@@ -512,4 +585,4 @@ jobs:
           EVENT_REF_NAME: ${{ github.ref_name }}
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           INCIDENT_STATUS: recovered
-        run: node scripts/maintenance-incident.mjs
+        run: bun scripts/maintenance-incident.mjs

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Empty classroom">
+<title>Empty Classroom</title>
+<rect x="16" y="16" width="224" height="224" fill="#00e5ff" stroke="#0d0d0d" stroke-width="12"/>
+<path d="M16 168 L128 96 L240 168" fill="none" stroke="#0d0d0d" stroke-width="10"/>
+<path d="M16 208 L128 136 L240 208" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+<rect x="88" y="16" width="80" height="56" fill="#ffe031" stroke="#0d0d0d" stroke-width="10"/>
+<rect x="48" y="192" width="48" height="32" fill="#39ff88" stroke="#0d0d0d" stroke-width="8"/>
+<rect x="160" y="192" width="48" height="32" fill="#39ff88" stroke="#0d0d0d" stroke-width="8"/>
+<path d="M128 96 L128 136" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+</svg>

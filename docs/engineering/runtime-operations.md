@@ -1,3 +1,14 @@
+---
+title: 'Runtime operations contract'
+description: "The API creates one validated request ID per request. A caller-provided X-Request-ID is reused only when it is 1–96 ASCII letters, digits, dot, underscore, colon, or hyphen; otherwise the API generates a UUID. The resolved ID is returned in the response header and appears in Fastify's"
+audience: 'developer'
+status: 'active'
+owner: 'engineering'
+lastVerified: '2026-12-03'
+tags: ['engineering', 'runtime', 'operations', 'addon', 'api', 'model', 'test']
+generated: false
+---
+
 # Runtime operations contract
 
 ## API lifecycle and probes

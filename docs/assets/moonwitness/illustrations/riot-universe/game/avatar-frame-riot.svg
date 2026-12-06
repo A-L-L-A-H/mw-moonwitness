@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Signal Riot avatar frame"><title>Signal Riot avatar frame</title>
+      <circle cx="128" cy="128" r="112" fill="none" stroke="#0d0d0d" stroke-width="18"/>
+      <circle cx="128" cy="128" r="112" fill="none" stroke="#ffe031" stroke-width="9" stroke-dasharray="52 14"/>
+      <circle cx="128" cy="128" r="96" fill="none" stroke="#ff2e88" stroke-width="5"/>
+      <path d="M 206.0 24.0 L 212.0 42.0 L 230.0 48.0 L 212.0 54.0 L 206.0 72.0 L 200.0 54.0 L 182.0 48.0 L 200.0 42.0 Z" fill="#00b8f0" stroke="#0d0d0d" stroke-width="4.5"/>
+      <path d="M 48.0 188.0 L 52.2 201.8 L 66.0 206.0 L 52.2 210.2 L 48.0 224.0 L 43.8 210.2 L 30.0 206.0 L 43.8 201.8 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="4"/>
+    </svg>

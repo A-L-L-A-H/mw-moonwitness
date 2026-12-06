@@ -1,3 +1,14 @@
+---
+title: 'Ontology and corpus schema versioning'
+description: 'Ontology contracts and corpus manifest contracts evolve independently from the application package version. The registry at ontology/versions/registry.json records the current semantic version and integer document schema_version for each schema set. A dataset release must pin both component versions'
+audience: 'developer'
+status: 'active'
+owner: 'knowledge'
+lastVerified: '2026-12-03'
+tags: ['knowledge', 'schema', 'versioning', 'release']
+generated: false
+---
+
 # Ontology and corpus schema versioning
 
 Ontology contracts and corpus manifest contracts evolve independently from the application package version. The registry at [`ontology/versions/registry.json`](../../ontology/versions/registry.json) records the current semantic version and integer document `schema_version` for each schema set. A dataset release must pin both component versions it uses; changing either one does not implicitly change the other.

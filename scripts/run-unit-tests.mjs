@@ -18,16 +18,16 @@ const reportDirectory = path.join(root, 'test-results', 'junit');
 const packageManager = resolvePackageManager();
 if (!packageManager) {
   process.stderr.write(
-    'Run test:unit:ci through pnpm so the package manager can be resolved safely.\n'
+    'Run test:unit:ci through bun run so the package manager can be resolved safely.\n'
   );
   process.exit(2);
 }
 
 await mkdir(reportDirectory, { recursive: true });
 
-function run(args, label) {
+function run(args, label, cwd = root) {
   const result = spawnSync(packageManager.command, [...packageManager.prefixArgs, ...args], {
-    cwd: root,
+    cwd,
     encoding: 'utf8',
     maxBuffer: 10 * 1024 * 1024,
     ...(packageManager.shell ? { shell: true } : {}),
@@ -87,9 +87,10 @@ function run(args, label) {
 }
 
 run(['run', 'test:unit-runner-policy'], 'Unit runner CI ownership policy');
-run(['build'], 'Build');
-run(['--filter', '@moonwitness/whatsapp', 'test'], 'WhatsApp worker');
-run(['exec', 'node', '--test', 'scripts/roadmap/addon-conformance.test.mjs'], 'Addon conformance');
+run(['run', 'build'], 'Build');
+run(['run', 'test:whatsapp'], 'WhatsApp integration');
+run(['test', 'scripts/roadmap/addon-conformance.test.mjs'], 'Addon conformance');
+run(['test', 'scripts/magpie/export-ai-providers.test.mjs'], 'Magpie export no-leak guard');
 for (const check of unitRunnerChecks) {
   run(check.args, check.name);
 }
@@ -97,6 +98,7 @@ for (const check of unitRunnerChecks) {
 const suites = [
   {
     name: 'api',
+    directory: 'apps/api',
     packageName: '@moonwitness/api',
     excludePostgres: true,
     maxWorkers: 2,
@@ -111,6 +113,15 @@ const suites = [
   { name: 'client', packageName: '@moonwitness/client', typecheck: true },
   { name: 'jobs', packageName: '@moonwitness/jobs', typecheck: true, coverage: ['src/runtime.ts'] },
   { name: 'logger', packageName: '@moonwitness/logger' },
+  {
+    name: 'ai-routing',
+    packageName: '@moonwitness/ai-routing',
+    typecheck: true,
+    typecheckConfig: 'tsconfig.test.json',
+  },
+  { name: 'orm-ai-routing', packageName: '@moonwitness/orm-ai-routing', typecheck: true },
+  { name: 'orm-ai-gateway', packageName: '@moonwitness/orm-ai-gateway', typecheck: true },
+  { name: 'orm-ai-usage', packageName: '@moonwitness/orm-ai-usage', typecheck: true },
   { name: 'orm', packageName: '@moonwitness/orm', coverage: ['src/addon.ts'] },
   {
     name: 'orm-base',
@@ -169,20 +180,15 @@ const suites = [
 ];
 
 for (const suite of suites) {
+  const suiteRoot = path.join(root, suite.directory ?? path.join('packages', suite.name));
   if (suite.typecheck) {
     run(
-      [
-        '--filter',
-        suite.packageName,
-        'exec',
-        'tsc',
-        '-p',
-        suite.typecheckConfig ?? 'tsconfig.check.json',
-      ],
-      `${suite.name} typecheck`
+      ['run', 'tsc', '-p', suite.typecheckConfig ?? 'tsconfig.check.json'],
+      `${suite.name} typecheck`,
+      suiteRoot
     );
   }
-  const args = ['--filter', suite.packageName, 'exec', 'vitest', 'run'];
+  const args = ['run', 'vitest', 'run'];
   if (suite.maxWorkers) args.push(`--maxWorkers=${suite.maxWorkers}`);
   if (suite.excludePostgres) {
     args.push(
@@ -207,9 +213,9 @@ for (const suite of suites) {
       `--coverage.reportsDirectory=${path.join(root, 'test-results', 'coverage', suite.name)}`
     );
   }
-  run(args, `${suite.name} tests`);
+  run(args, `${suite.name} tests`, suiteRoot);
 }
 
 run(['run', 'test:knowledge-cli:built'], 'Knowledge offline validator CLI');
-run(['exec', 'node', 'scripts/check-coverage.mjs'], 'Critical branch coverage');
+run(['scripts/check-coverage.mjs'], 'Critical branch coverage');
 process.stdout.write(`JUnit reports written to ${path.relative(root, reportDirectory)}\n`);

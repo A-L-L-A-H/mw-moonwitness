@@ -4,8 +4,9 @@ import { isRecord } from '@moonwitness/types';
 import { registerJobHandler } from '@moonwitness/jobs';
 import { enqueueNotification } from '@moonwitness/orm-notification';
 import { WorkflowApproval, WorkflowDefinition, WorkflowEvent, WorkflowInstance } from './models.js';
+import { recordWorkflowTransition } from './metrics.js';
 
-export type WorkflowRole = 'system' | 'superadmin' | 'user';
+export type WorkflowRole = 'system' | 'superadmin' | 'billing_admin' | 'user';
 export interface WorkflowTransitionDefinition {
   readonly action: string;
   readonly from: string;
@@ -703,6 +704,15 @@ export async function transitionWorkflow(db: Knex, input: TransitionWorkflowInpu
       payload,
       createdAt: now.toISOString(),
     });
+    // Transition latency is dominated by the surrounding transaction, which is not
+    // observable from this helper; count only, with zero duration.
+    recordWorkflowTransition(
+      instance.resource_model,
+      input.action,
+      instance.current_state,
+      toState,
+      0
+    );
     if (transition.notifyStarter && toState === transition.to) {
       await enqueueNotification(
         {

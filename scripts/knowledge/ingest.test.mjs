@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +40,7 @@ test('offline ingestion CLI dry-runs and publishes the same pinned synthetic sna
       })
     );
     const dryRun = spawnSync(
-      process.execPath,
+      'bun',
       [cliPath, 'recipe.json', '--output', 'releases/test', '--dry-run'],
       { cwd: directory, encoding: 'utf8', windowsHide: true }
     );
@@ -51,11 +50,11 @@ test('offline ingestion CLI dry-runs and publishes the same pinned synthetic sna
     assert.equal(dryRunReport.records, 1);
     await assert.rejects(readdir(path.join(directory, 'releases')), { code: 'ENOENT' });
 
-    const imported = spawnSync(
-      process.execPath,
-      [cliPath, 'recipe.json', '--output', 'releases/test'],
-      { cwd: directory, encoding: 'utf8', windowsHide: true }
-    );
+    const imported = spawnSync('bun', [cliPath, 'recipe.json', '--output', 'releases/test'], {
+      cwd: directory,
+      encoding: 'utf8',
+      windowsHide: true,
+    });
     assert.equal(imported.status, 0, imported.stderr);
     const importReport = JSON.parse(imported.stdout);
     assert.equal(importReport.dryRun, false);
@@ -70,7 +69,7 @@ test('offline ingestion CLI dry-runs and publishes the same pinned synthetic sna
 });
 
 test('offline ingestion CLI rejects incomplete arguments with usage status', () => {
-  const result = spawnSync(process.execPath, [cliPath], {
+  const result = spawnSync('bun', [cliPath], {
     cwd: root,
     encoding: 'utf8',
     windowsHide: true,

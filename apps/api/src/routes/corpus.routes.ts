@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readQuranPassage, readTextualWitnessPassage } from '@moonwitness/corpus';
 
+import { sendNoStore } from '../http/headers.js';
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const quranSourceId = 'mw:source:tanzil-quran-text';
 const quranEditionId = 'mw:edition:tanzil-quran-text-v1.1-uthmani-txt2';
@@ -261,9 +262,7 @@ export const corpusRoutes: FastifyPluginAsync = async (fastify) => {
       try {
         const source = await readPublishedSource(request.params.sourceId);
         if (!source) return reply.code(404).send({ success: false, error: 'Source not found' });
-        return reply
-          .header('Cache-Control', 'private, no-store')
-          .send({ success: true, data: source });
+        return sendNoStore(reply, { success: true, data: source });
       } catch (error) {
         request.log.error({ err: error }, 'Local source citation lookup failed');
         return reply.code(503).send({ success: false, error: 'Source is unavailable' });
@@ -308,9 +307,7 @@ export const corpusRoutes: FastifyPluginAsync = async (fastify) => {
           request.params.locator
         );
         if (!passage) return reply.code(404).send({ success: false, error: 'Passage not found' });
-        return reply
-          .header('Cache-Control', 'private, no-store')
-          .send({ success: true, data: passage });
+        return sendNoStore(reply, { success: true, data: passage });
       } catch (error) {
         request.log.error({ err: error }, 'Local passage lookup failed');
         return reply.code(503).send({ success: false, error: 'Passage is unavailable' });

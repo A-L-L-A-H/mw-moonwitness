@@ -1,0 +1,1060 @@
+syntax = "proto3";
+package moonwitness.isp.telemetry.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/telemetry/v1;telemetryv1";
+
+import "google/protobuf/duration.proto";
+import "moonwitness/base/v1/base.proto";
+
+// ============================================================
+// Telemetry Collector Desired-State Contract
+// ============================================================
+
+// CollectorSpec defines the desired configuration of a telemetry collector instance.
+message CollectorSpec {
+  // Unique collector identifier (UUIDv7).
+  string collector_id = 1;
+  // Human-readable collector name.
+  string name = 2;
+  // Deployment region for the collector.
+  string region = 3;
+  // Availability zone within the region.
+  string zone = 4;
+  // Whether the collector is enabled and accepting telemetry.
+  bool enabled = 5;
+  // Network listeners for ingesting telemetry data.
+  repeated Listener listeners = 6;
+  // Processing pipeline stages (transformation, enrichment, filtering, aggregation).
+  repeated PipelineStage pipeline = 7;
+  // Output sinks for processed telemetry.
+  repeated Sink sinks = 8;
+  // Retry and backoff configuration for sinks and upstream dependencies.
+  RetryConfig retry = 9;
+  // Observability configuration (metrics, tracing, logging).
+  ObservabilityConfig observability = 10;
+  // High availability and failover configuration.
+  HAConfig ha = 11;
+  // Resource limits and requests for the collector process.
+  moonwitness.base.v1.ResourceLimits resources = 12;
+  // Labels for routing and selection.
+  map<string, string> labels = 13;
+  // Revision for optimistic concurrency control.
+  moonwitness.base.v1.Revision revision = 14;
+  // Node identity of the collector agent.
+  moonwitness.base.v1.NodeIdentity node_identity = 15;
+  // Tenant context for multi-tenancy.
+  moonwitness.base.v1.TenantContext tenant = 16;
+}
+
+// ============================================================
+// Listeners: Network Ingestion Endpoints
+// ============================================================
+
+// ListenerType defines the type of network listener.
+enum ListenerType {
+  // Unspecified listener type (default).
+  LISTENER_TYPE_UNSPECIFIED = 0;
+  // UDP listener for NetFlow, IPFIX, sFlow, Syslog.
+  LISTENER_TYPE_UDP = 1;
+  // TCP listener for Syslog, custom protocols.
+  LISTENER_TYPE_TCP = 2;
+  // HTTP listener for REST API ingestion, webhooks.
+  LISTENER_TYPE_HTTP = 3;
+  // gRPC listener for structured telemetry ingestion.
+  LISTENER_TYPE_GRPC = 4;
+  // Kafka consumer listener for replaying from topics.
+  LISTENER_TYPE_KAFKA = 5;
+}
+
+// Listener defines a network endpoint for ingesting telemetry.
+message Listener {
+  // Unique listener identifier.
+  string listener_id = 1;
+  // Human-readable name.
+  string name = 2;
+  // Type of listener.
+  ListenerType type = 3;
+  // Bind address (e.g., "0.0.0.0:2055" for UDP NetFlow).
+  string bind_address = 4;
+  // Protocol-specific configuration (oneof).
+  oneof protocol_config {
+    // UDP protocol configuration.
+    UDPConfig udp = 10;
+    // TCP protocol configuration.
+    TCPConfig tcp = 11;
+    // HTTP protocol configuration.
+    HTTPConfig http = 12;
+    // gRPC protocol configuration.
+    GRPCConfig grpc = 13;
+    // Kafka listener configuration.
+    KafkaListenerConfig kafka = 14;
+  }
+  // Maximum payload size in bytes (0 = default per protocol).
+  uint32 max_payload_size = 15;
+  // Number of worker goroutines/threads for this listener.
+  uint32 workers = 16;
+  // Buffer size for incoming packets (packets).
+  uint32 buffer_size = 17;
+  // Whether this listener is enabled.
+  bool enabled = 18;
+  // Labels for routing decisions.
+  map<string, string> labels = 19;
+  // TLS configuration for TCP/HTTP/gRPC listeners.
+  TLSConfig tls = 20;
+}
+
+// UDPConfig configures a UDP listener.
+message UDPConfig {
+  // Socket receive buffer size in bytes.
+  uint32 read_buffer_size = 1;
+  // Whether to enable SO_REUSEPORT for multi-core scaling.
+  bool reuse_port = 2;
+  // Expected packet types on this listener (for early routing).
+  repeated PayloadType expected_payloads = 3;
+}
+
+// TCPConfig configures a TCP listener.
+message TCPConfig {
+  // Connection idle timeout.
+  google.protobuf.Duration idle_timeout = 1;
+  // Maximum concurrent connections.
+  uint32 max_connections = 2;
+  // Enable TCP_NODELAY.
+  bool no_delay = 3;
+  // Expected payload types for framing.
+  repeated PayloadType expected_payloads = 4;
+}
+
+// HTTPConfig configures an HTTP listener.
+message HTTPConfig {
+  // Path for telemetry ingestion endpoint (e.g., "/v1/telemetry").
+  string ingest_path = 1;
+  // Path for health checks (e.g., "/health").
+  string health_path = 2;
+  // Maximum request body size in bytes.
+  uint32 max_body_size = 3;
+  // Request timeout.
+  google.protobuf.Duration request_timeout = 4;
+  // Allowed HTTP methods.
+  repeated string allowed_methods = 5;
+  // Whether to require authentication.
+  bool require_auth = 6;
+  // Secret reference for API key / HMAC validation.
+  moonwitness.base.v1.SecretRef auth_secret = 7;
+}
+
+// GRPCConfig configures a gRPC listener.
+message GRPCConfig {
+  // Service name for the telemetry ingestion service.
+  string service_name = 1;
+  // Maximum message size in bytes.
+  uint32 max_msg_size = 2;
+  // Connection idle timeout.
+  google.protobuf.Duration idle_timeout = 3;
+  // Whether to enable reflection.
+  bool enable_reflection = 4;
+  // Whether to require client certificate authentication.
+  bool require_client_cert = 5;
+  // CA certificate reference for client verification.
+  moonwitness.base.v1.CertificateRef ca_cert = 6;
+}
+
+// KafkaListenerConfig configures a Kafka consumer listener.
+message KafkaListenerConfig {
+  // Bootstrap broker addresses.
+  repeated string bootstrap_servers = 1;
+  // Topics to consume from.
+  repeated string topics = 2;
+  // Consumer group ID.
+  string group_id = 3;
+  // Initial offset reset policy.
+  OffsetReset offset_reset = 4;
+  // Maximum poll records per batch.
+  uint32 max_poll_records = 5;
+  // Maximum poll interval.
+  google.protobuf.Duration max_poll_interval = 6;
+  // Session timeout.
+  google.protobuf.Duration session_timeout = 7;
+  // Secret reference for SASL/SSL credentials.
+  moonwitness.base.v1.SecretRef sasl_secret = 8;
+  // TLS configuration.
+  TLSConfig tls = 9;
+}
+
+// OffsetReset defines Kafka consumer offset reset behavior.
+enum OffsetReset {
+  // Unspecified offset reset (default).
+  OFFSET_RESET_UNSPECIFIED = 0;
+  // Reset to earliest offset.
+  OFFSET_RESET_EARLIEST = 1;
+  // Reset to latest offset.
+  OFFSET_RESET_LATEST = 2;
+  // No automatic reset, error on unknown offset.
+  OFFSET_RESET_NONE = 3;
+}
+
+// TLSConfig configures TLS for listeners and sinks.
+message TLSConfig {
+  // Whether TLS is enabled.
+  bool enabled = 1;
+  // Server certificate reference.
+  moonwitness.base.v1.CertificateRef cert = 2;
+  // CA certificate reference for client verification.
+  moonwitness.base.v1.CertificateRef ca_cert = 3;
+  // Whether to require client certificate.
+  bool require_client_cert = 4;
+  // Minimum TLS version.
+  string min_version = 5;
+  // Cipher suites (comma-separated).
+  string cipher_suites = 6;
+}
+
+// PayloadType enumerates known telemetry payload types for routing.
+enum PayloadType {
+  // Unspecified payload type (default).
+  PAYLOAD_TYPE_UNSPECIFIED = 0;
+  // Flow records (NetFlow, IPFIX, sFlow).
+  PAYLOAD_TYPE_FLOW = 1;
+  // RADIUS accounting records.
+  PAYLOAD_TYPE_RADIUS_ACCOUNTING = 2;
+  // CWMP/TR-069 event records.
+  PAYLOAD_TYPE_CWMP_EVENT = 3;
+  // Syslog messages.
+  PAYLOAD_TYPE_SYSLOG = 4;
+  // SNMP traps and notifications.
+  PAYLOAD_TYPE_SNMP = 5;
+  // DNS query/response logs.
+  PAYLOAD_TYPE_DNS = 6;
+  // DHCP lease events.
+  PAYLOAD_TYPE_DHCP = 7;
+  // HTTP proxy access logs.
+  PAYLOAD_TYPE_PROXY = 8;
+  // Firewall flow logs.
+  PAYLOAD_TYPE_FIREWALL = 9;
+}
+
+// ============================================================
+// Pipeline Stages: Transformation, Enrichment, Filtering, Aggregation
+// ============================================================
+
+// PipelineStageType defines the type of pipeline stage.
+enum PipelineStageType {
+  // Unspecified pipeline stage type (default).
+  PIPELINE_STAGE_TYPE_UNSPECIFIED = 0;
+  // Transformation: field mapping, type conversion, normalization.
+  PIPELINE_STAGE_TYPE_TRANSFORM = 1;
+  // Enrichment: subscriber/NAS/ASN/app lookup.
+  PIPELINE_STAGE_TYPE_ENRICH = 2;
+  // Filtering: drop, sample, or route based on conditions.
+  PIPELINE_STAGE_TYPE_FILTER = 3;
+  // Aggregation: windowed counts, sums, percentiles.
+  PIPELINE_STAGE_TYPE_AGGREGATE = 4;
+  // Anomaly detection: statistical or ML-based.
+  PIPELINE_STAGE_TYPE_ANOMALY = 5;
+  // Redaction: PII/sensitive field masking.
+  PIPELINE_STAGE_TYPE_REDACT = 6;
+  // Routing: direct to specific sinks based on labels.
+  PIPELINE_STAGE_TYPE_ROUTE = 7;
+}
+
+// PipelineStage defines a single processing stage in the telemetry pipeline.
+message PipelineStage {
+  // Unique stage identifier.
+  string stage_id = 1;
+  // Human-readable name.
+  string name = 2;
+  // Type of stage.
+  PipelineStageType type = 3;
+  // Whether this stage is enabled.
+  bool enabled = 4;
+  // Execution order (lower runs first).
+  int32 order = 5;
+  // Condition expression (CEL) for conditional execution.
+  string condition = 6;
+  // Stage-specific configuration (oneof).
+  oneof config {
+    // Transform stage configuration.
+    TransformStageConfig transform = 10;
+    // Enrich stage configuration.
+    EnrichStageConfig enrich = 11;
+    // Filter stage configuration.
+    FilterStageConfig filter = 12;
+    // Aggregate stage configuration.
+    AggregateStageConfig aggregate = 13;
+    // Anomaly stage configuration.
+    AnomalyStageConfig anomaly = 14;
+    // Redact stage configuration.
+    RedactStageConfig redact = 15;
+    // Route stage configuration.
+    RouteStageConfig route = 16;
+  }
+  // Error handling: "continue", "drop", "dead_letter".
+  string on_error = 17;
+  // Timeout for stage processing.
+  google.protobuf.Duration timeout = 18;
+  // Labels for observability.
+  map<string, string> labels = 19;
+}
+
+// TransformStageConfig configures field transformation.
+message TransformStageConfig {
+  // Field mappings: target_field = source_expression (CEL).
+  map<string, string> field_mappings = 1;
+  // Fields to drop.
+  repeated string drop_fields = 2;
+  // Fields to rename: old_name -> new_name.
+  map<string, string> rename_fields = 3;
+  // Type conversions: field -> type (e.g., "string", "int64", "double", "bool").
+  map<string, string> type_conversions = 4;
+  // Lua script for complex transformations (optional).
+  string lua_script = 5;
+}
+
+// EnrichStageConfig configures enrichment lookups.
+message EnrichStageConfig {
+  // Enrichment source type.
+  EnrichmentSource source = 1;
+  // Reference to enrichment dataset (e.g., subscriber DB, GeoIP, ASN DB).
+  string dataset_ref = 2;
+  // Lookup key field in the telemetry record.
+  string lookup_key = 3;
+  // Enrichment fields to add: output_field = dataset_field.
+  map<string, string> enrich_fields = 4;
+  // Cache TTL for enrichment lookups.
+  google.protobuf.Duration cache_ttl = 5;
+  // Cache maximum size (entries).
+  uint32 cache_max_size = 6;
+  // Whether enrichment is required (drop if not found).
+  bool required = 7;
+  // Default values for missing enrichments.
+  map<string, string> defaults = 8;
+}
+
+// EnrichmentSource defines the type of enrichment source.
+enum EnrichmentSource {
+  // Unspecified enrichment source (default).
+  ENRICHMENT_SOURCE_UNSPECIFIED = 0;
+  // Internal subscriber/device database.
+  ENRICHMENT_SOURCE_SUBSCRIBER_DB = 1;
+  // NAS/access node inventory.
+  ENRICHMENT_SOURCE_NAS_INVENTORY = 2;
+  // ASN/IP reputation database.
+  ENRICHMENT_SOURCE_ASN_DB = 3;
+  // Application classification database.
+  ENRICHMENT_SOURCE_APP_DB = 4;
+  // GeoIP database.
+  ENRICHMENT_SOURCE_GEOIP = 5;
+  // Custom key-value store.
+  ENRICHMENT_SOURCE_CUSTOM_KV = 6;
+}
+
+// FilterStageConfig configures filtering and sampling.
+message FilterStageConfig {
+  // Action for matching records.
+  FilterAction action = 1;
+  // CEL expression for matching.
+  string condition = 2;
+  // Sampling rate (0.0 to 1.0) when action is SAMPLE.
+  double sample_rate = 3;
+  // Sampling key field for consistent hashing.
+  string sample_key = 4;
+  // Rate limit: maximum records per second (0 = unlimited).
+  uint32 rate_limit = 5;
+  // Rate limit key field.
+  string rate_limit_key = 6;
+}
+
+// FilterAction defines what to do with matching records.
+enum FilterAction {
+  // Unspecified filter action (default).
+  FILTER_ACTION_UNSPECIFIED = 0;
+  // Drop matching records.
+  FILTER_ACTION_DROP = 1;
+  // Keep only matching records (inverse of drop).
+  FILTER_ACTION_KEEP = 2;
+  // Sample matching records probabilistically.
+  FILTER_ACTION_SAMPLE = 3;
+  // Route matching records to specific sinks.
+  FILTER_ACTION_ROUTE = 4;
+  // Tag matching records with labels.
+  FILTER_ACTION_TAG = 5;
+}
+
+// AggregateStageConfig configures windowed aggregation.
+message AggregateStageConfig {
+  // Aggregation window duration.
+  google.protobuf.Duration window = 1;
+  // Window type.
+  WindowType window_type = 2;
+  // Group by fields.
+  repeated string group_by = 3;
+  // Aggregations to compute.
+  repeated Aggregation aggregations = 4;
+  // Whether to emit partial results on window close.
+  bool emit_partial = 5;
+  // Allowed lateness for late-arriving events.
+  google.protobuf.Duration allowed_lateness = 6;
+}
+
+// WindowType defines the aggregation window type.
+enum WindowType {
+  // Unspecified window type (default).
+  WINDOW_TYPE_UNSPECIFIED = 0;
+  // Tumbling (fixed, non-overlapping) windows.
+  WINDOW_TYPE_TUMBLING = 1;
+  // Hopping (overlapping) windows.
+  WINDOW_TYPE_HOPPING = 2;
+  // Session windows based on activity gaps.
+  WINDOW_TYPE_SESSION = 3;
+}
+
+// Aggregation defines a single aggregation computation.
+message Aggregation {
+  // Output field name.
+  string output_field = 1;
+  // Aggregation function.
+  AggregationFunction function = 2;
+  // Input field to aggregate.
+  string input_field = 3;
+  // Percentile value (for PERCENTILE function, 0-100).
+  double percentile = 4;
+  // Filter condition for this aggregation (optional).
+  string filter = 5;
+}
+
+// AggregationFunction defines the aggregation function.
+enum AggregationFunction {
+  // Unspecified aggregation function (default).
+  AGGREGATION_FUNCTION_UNSPECIFIED = 0;
+  // Count of records.
+  AGGREGATION_FUNCTION_COUNT = 1;
+  // Sum of values.
+  AGGREGATION_FUNCTION_SUM = 2;
+  // Minimum value.
+  AGGREGATION_FUNCTION_MIN = 3;
+  // Maximum value.
+  AGGREGATION_FUNCTION_MAX = 4;
+  // Average value.
+  AGGREGATION_FUNCTION_AVG = 5;
+  // Percentile value.
+  AGGREGATION_FUNCTION_PERCENTILE = 6;
+  // Distinct count of values.
+  AGGREGATION_FUNCTION_DISTINCT_COUNT = 7;
+  // Rate per second.
+  AGGREGATION_FUNCTION_RATE = 8;
+  // Standard deviation.
+  AGGREGATION_FUNCTION_STDDEV = 9;
+}
+
+// AnomalyStageConfig configures anomaly detection.
+message AnomalyStageConfig {
+  // Detection method.
+  AnomalyMethod method = 1;
+  // Field to monitor for anomalies.
+  string field = 2;
+  // Reference field for baseline (optional, for relative detection).
+  string reference_field = 3;
+  // Sensitivity threshold (method-specific).
+  double threshold = 4;
+  // Minimum baseline samples before detection starts.
+  uint32 min_baseline_samples = 5;
+  // Window for baseline computation.
+  google.protobuf.Duration baseline_window = 6;
+  // Action when anomaly detected.
+  AnomalyAction action = 7;
+  // Tag to apply to anomalous records.
+  string anomaly_tag = 8;
+}
+
+// AnomalyMethod defines the anomaly detection method.
+enum AnomalyMethod {
+  // Unspecified anomaly method (default).
+  ANOMALY_METHOD_UNSPECIFIED = 0;
+  // Simple threshold breach (>, <, =).
+  ANOMALY_METHOD_THRESHOLD = 1;
+  // Z-score / standard deviation based.
+  ANOMALY_METHOD_ZSCORE = 2;
+  // Rate of change detection.
+  ANOMALY_METHOD_RATE_OF_CHANGE = 3;
+  // Seasonal/trend decomposition (simple).
+  ANOMALY_METHOD_SEASONAL = 4;
+  // ML-based isolation forest (placeholder for future).
+  ANOMALY_METHOD_ISOLATION_FOREST = 5;
+}
+
+// AnomalyAction defines what to do with anomalous records.
+enum AnomalyAction {
+  // Unspecified anomaly action (default).
+  ANOMALY_ACTION_UNSPECIFIED = 0;
+  // Tag only, continue processing.
+  ANOMALY_ACTION_TAG = 1;
+  // Route to dedicated anomaly sink.
+  ANOMALY_ACTION_ROUTE = 2;
+  // Drop anomalous records.
+  ANOMALY_ACTION_DROP = 3;
+  // Alert via notification sink.
+  ANOMALY_ACTION_ALERT = 4;
+}
+
+// RedactStageConfig configures PII/sensitive field redaction.
+message RedactStageConfig {
+  // Fields to redact (supports dot notation for nested).
+  repeated string fields = 1;
+  // Redaction strategy.
+  RedactionStrategy strategy = 2;
+  // Hash salt secret reference (for HASH strategy).
+  moonwitness.base.v1.SecretRef hash_salt = 3;
+  // Replacement string (for MASK strategy).
+  string mask_replacement = 4;
+  // Whether to preserve field structure (keep key, redact value).
+  bool preserve_structure = 5;
+}
+
+// RedactionStrategy defines how to redact fields.
+enum RedactionStrategy {
+  // Unspecified redaction strategy (default).
+  REDACTION_STRATEGY_UNSPECIFIED = 0;
+  // Remove field entirely.
+  REDACTION_STRATEGY_REMOVE = 1;
+  // Replace with masked value (e.g., "***").
+  REDACTION_STRATEGY_MASK = 2;
+  // Replace with hash of original value.
+  REDACTION_STRATEGY_HASH = 3;
+  // Replace with tokenized reference.
+  REDACTION_STRATEGY_TOKENIZE = 4;
+  // Pseudonymize (consistent fake value).
+  REDACTION_STRATEGY_PSEUDONYMIZE = 5;
+}
+
+// RouteStageConfig configures routing to sinks.
+message RouteStageConfig {
+  // Routing rules evaluated in order.
+  repeated RoutingRule rules = 1;
+  // Default sink IDs for unmatched records.
+  repeated string default_sinks = 2;
+  // Whether to allow duplicate routing (send to multiple sinks).
+  bool allow_multiple = 3;
+}
+
+// RoutingRule defines a single routing rule.
+message RoutingRule {
+  // Rule identifier.
+  string rule_id = 1;
+  // CEL condition expression.
+  string condition = 2;
+  // Sink IDs to route matching records to.
+  repeated string sink_ids = 3;
+  // Whether to stop processing further rules on match.
+  bool stop_on_match = 4;
+  // Priority (lower evaluates first).
+  int32 priority = 5;
+}
+
+// ============================================================
+// Sinks: Output Destinations
+// ============================================================
+
+// SinkType defines the type of output sink.
+enum SinkType {
+  // Unspecified sink type (default).
+  SINK_TYPE_UNSPECIFIED = 0;
+  // Apache Kafka / compatible.
+  SINK_TYPE_KAFKA = 1;
+  // ClickHouse analytical database.
+  SINK_TYPE_CLICKHOUSE = 2;
+  // Grafana Loki log aggregation.
+  SINK_TYPE_LOKI = 3;
+  // Object storage (S3, GCS, MinIO, Azure Blob).
+  SINK_TYPE_OBJECT_STORAGE = 4;
+  // Elasticsearch / OpenSearch.
+  SINK_TYPE_ELASTICSEARCH = 5;
+  // TimescaleDB / PostgreSQL.
+  SINK_TYPE_TIMESCALEDB = 6;
+  // InfluxDB.
+  SINK_TYPE_INFLUXDB = 7;
+  // HTTP webhook / REST endpoint.
+  SINK_TYPE_HTTP = 8;
+  // gRPC streaming endpoint.
+  SINK_TYPE_GRPC = 9;
+  // Standard output (for development/testing).
+  SINK_TYPE_STDOUT = 10;
+  // Null sink (discard, for testing).
+  SINK_TYPE_NULL = 11;
+}
+
+// Sink defines an output destination for processed telemetry.
+message Sink {
+  // Unique sink identifier.
+  string sink_id = 1;
+  // Human-readable name.
+  string name = 2;
+  // Type of sink.
+  SinkType type = 3;
+  // Whether this sink is enabled.
+  bool enabled = 4;
+  // Sink-specific configuration (oneof).
+  oneof config {
+    // Kafka sink configuration.
+    KafkaSinkConfig kafka = 10;
+    // ClickHouse sink configuration.
+    ClickHouseSinkConfig clickhouse = 11;
+    // Loki sink configuration.
+    LokiSinkConfig loki = 12;
+    // Object storage sink configuration.
+    ObjectStorageSinkConfig object_storage = 13;
+    // Elasticsearch sink configuration.
+    ElasticsearchSinkConfig elasticsearch = 14;
+    // TimescaleDB sink configuration.
+    TimescaleDBSinkConfig timescaledb = 15;
+    // InfluxDB sink configuration.
+    InfluxDBSinkConfig influxdb = 16;
+    // HTTP sink configuration.
+    HTTPSinkConfig http = 17;
+    // gRPC sink configuration.
+    GRPCSinkConfig grpc = 18;
+  }
+  // Batch configuration for throughput optimization.
+  BatchConfig batch = 19;
+  // Retry configuration (overrides collector-level retry).
+  RetryConfig retry = 20;
+  // Format for serializing records.
+  SerializationFormat format = 21;
+  // Compression codec.
+  CompressionCodec compression = 22;
+  // Labels for routing and observability.
+  map<string, string> labels = 23;
+  // Dead letter sink ID for failed records.
+  string dead_letter_sink = 24;
+}
+
+// BatchConfig configures batching for sink writes.
+message BatchConfig {
+  // Maximum batch size (records).
+  uint32 max_size = 1;
+  // Maximum batch wait time.
+  google.protobuf.Duration max_wait = 2;
+  // Maximum batch size in bytes.
+  uint32 max_bytes = 3;
+  // Whether to flush on shutdown.
+  bool flush_on_shutdown = 4;
+}
+
+// SerializationFormat defines the output serialization format.
+enum SerializationFormat {
+  // Unspecified serialization format (default).
+  SERIALIZATION_FORMAT_UNSPECIFIED = 0;
+  // JSON format.
+  SERIALIZATION_FORMAT_JSON = 1;
+  // JSON Lines format (one JSON per line).
+  SERIALIZATION_FORMAT_JSON_LINES = 2;
+  // Protocol Buffers binary format.
+  SERIALIZATION_FORMAT_PROTOBUF = 3;
+  // Apache Avro format.
+  SERIALIZATION_FORMAT_AVRO = 4;
+  // Apache Parquet format.
+  SERIALIZATION_FORMAT_PARQUET = 5;
+  // CSV format.
+  SERIALIZATION_FORMAT_CSV = 6;
+  // MessagePack format.
+  SERIALIZATION_FORMAT_MSGPACK = 7;
+}
+
+// CompressionCodec defines the compression algorithm.
+enum CompressionCodec {
+  // Unspecified compression codec (default).
+  COMPRESSION_CODEC_UNSPECIFIED = 0;
+  // No compression.
+  COMPRESSION_CODEC_NONE = 1;
+  // GZIP compression.
+  COMPRESSION_CODEC_GZIP = 2;
+  // Snappy compression.
+  COMPRESSION_CODEC_SNAPPY = 3;
+  // LZ4 compression.
+  COMPRESSION_CODEC_LZ4 = 4;
+  // Zstandard compression.
+  COMPRESSION_CODEC_ZSTD = 5;
+}
+
+// KafkaSinkConfig configures a Kafka sink.
+message KafkaSinkConfig {
+  // Bootstrap broker addresses.
+  repeated string bootstrap_servers = 1;
+  // Topic name (supports templating with {{.field}}).
+  string topic = 2;
+  // Key field for partitioning (optional).
+  string key_field = 3;
+  // Message format.
+  SerializationFormat format = 4;
+  // Compression codec.
+  CompressionCodec compression = 5;
+  // Producer acknowledgment level.
+  AcknowledgmentLevel acks = 6;
+  // Maximum in-flight requests per connection.
+  uint32 max_in_flight = 7;
+  // Secret reference for SASL/SSL credentials.
+  moonwitness.base.v1.SecretRef sasl_secret = 8;
+  // TLS configuration.
+  TLSConfig tls = 9;
+  // Topic creation configuration (if auto-create enabled).
+  TopicConfig topic_config = 10;
+}
+
+// AcknowledgmentLevel defines Kafka producer acks.
+enum AcknowledgmentLevel {
+  // Unspecified acknowledgment level (default).
+  ACKNOWLEDGMENT_LEVEL_UNSPECIFIED = 0;
+  // No acknowledgment (fire and forget).
+  ACKNOWLEDGMENT_LEVEL_ZERO = 1;
+  // Leader acknowledgment only.
+  ACKNOWLEDGMENT_LEVEL_ONE = 2;
+  // All in-sync replicas acknowledgment.
+  ACKNOWLEDGMENT_LEVEL_ALL = 3;
+}
+
+// TopicConfig configures auto-created Kafka topics.
+message TopicConfig {
+  // Number of partitions.
+  uint32 partitions = 1;
+  // Replication factor.
+  uint32 replication_factor = 2;
+  // Retention period.
+  google.protobuf.Duration retention = 3;
+  // Retention size in bytes.
+  uint64 retention_bytes = 4;
+  // Segment size in bytes.
+  uint64 segment_bytes = 5;
+}
+
+// ClickHouseSinkConfig configures a ClickHouse sink.
+message ClickHouseSinkConfig {
+  // ClickHouse DSN or host:port.
+  string dsn = 1;
+  // Database name.
+  string database = 2;
+  // Table name (supports templating).
+  string table = 3;
+  // Secret reference for username/password.
+  moonwitness.base.v1.SecretRef credentials = 4;
+  // TLS configuration.
+  TLSConfig tls = 5;
+  // Cluster name (for distributed tables).
+  string cluster = 6;
+  // Whether to create table if not exists.
+  bool create_table = 7;
+  // Table engine (MergeTree, ReplacingMergeTree, etc.).
+  string table_engine = 8;
+  // Primary key fields.
+  repeated string primary_key = 9;
+  // Partition key expression.
+  string partition_by = 10;
+  // Order by fields.
+  repeated string order_by = 11;
+  // TTL expression.
+  string ttl = 12;
+}
+
+// LokiSinkConfig configures a Grafana Loki sink.
+message LokiSinkConfig {
+  // Loki API base URL (e.g., "http://loki:3100").
+  string url = 1;
+  // Tenant ID (for multi-tenant Loki).
+  string tenant_id = 2;
+  // Secret reference for basic auth or Bearer token.
+  moonwitness.base.v1.SecretRef auth_secret = 3;
+  // TLS configuration.
+  TLSConfig tls = 4;
+  // Default labels applied to all streams.
+  map<string, string> default_labels = 5;
+  // Label fields extracted from record.
+  repeated string label_fields = 6;
+  // Timestamp field name.
+  string timestamp_field = 7;
+  // Line format: "json", "logfmt", "pattern".
+  string line_format = 8;
+  // Batch wait time.
+  google.protobuf.Duration batch_wait = 9;
+  // Batch size (entries).
+  uint32 batch_size = 10;
+}
+
+// ObjectStorageSinkConfig configures an object storage sink (S3, GCS, MinIO, Azure).
+message ObjectStorageSinkConfig {
+  // Provider type.
+  ObjectStorageProvider provider = 1;
+  // Bucket/container name.
+  string bucket = 2;
+  // Path prefix (supports templating with date, tenant, etc.).
+  string path_prefix = 3;
+  // File format.
+  SerializationFormat format = 4;
+  // Compression codec.
+  CompressionCodec compression = 5;
+  // Secret reference for credentials (access key, secret key, etc.).
+  moonwitness.base.v1.SecretRef credentials = 6;
+  // Region.
+  string region = 7;
+  // Endpoint URL (for MinIO, custom S3).
+  string endpoint = 8;
+  // Whether to use path-style addressing.
+  bool path_style = 9;
+  // File rotation policy.
+  FileRotationPolicy rotation = 10;
+  // Partition strategy for Hive-style partitioning.
+  repeated string partition_by = 11;
+}
+
+// ObjectStorageProvider defines the object storage provider.
+enum ObjectStorageProvider {
+  // Unspecified object storage provider (default).
+  OBJECT_STORAGE_PROVIDER_UNSPECIFIED = 0;
+  // Amazon S3 compatible.
+  OBJECT_STORAGE_PROVIDER_S3 = 1;
+  // Google Cloud Storage.
+  OBJECT_STORAGE_PROVIDER_GCS = 2;
+  // Azure Blob Storage.
+  OBJECT_STORAGE_PROVIDER_AZURE_BLOB = 3;
+  // MinIO.
+  OBJECT_STORAGE_PROVIDER_MINIO = 4;
+}
+
+// FileRotationPolicy configures when to roll output files.
+message FileRotationPolicy {
+  // Maximum file size in bytes.
+  uint64 max_size = 1;
+  // Maximum time duration.
+  google.protobuf.Duration max_duration = 2;
+  // Maximum number of records.
+  uint64 max_records = 3;
+  // Cron expression for scheduled rotation (e.g., "0 * * * *" for hourly).
+  string cron = 4;
+}
+
+// ElasticsearchSinkConfig configures an Elasticsearch/OpenSearch sink.
+message ElasticsearchSinkConfig {
+  // Elasticsearch endpoints.
+  repeated string endpoints = 1;
+  // Index name (supports templating with date).
+  string index = 2;
+  // Secret reference for credentials.
+  moonwitness.base.v1.SecretRef credentials = 3;
+  // TLS configuration.
+  TLSConfig tls = 4;
+  // Whether to create index template.
+  bool create_index_template = 5;
+  // Index template name.
+  string template_name = 6;
+  // Number of shards.
+  uint32 shards = 7;
+  // Number of replicas.
+  uint32 replicas = 8;
+  // Refresh policy.
+  string refresh_policy = 9;
+  // Pipeline name for ingest processors.
+  string pipeline = 10;
+}
+
+// TimescaleDBSinkConfig configures a TimescaleDB sink.
+message TimescaleDBSinkConfig {
+  // PostgreSQL DSN.
+  string dsn = 1;
+  // Table name.
+  string table = 2;
+  // Secret reference for credentials.
+  moonwitness.base.v1.SecretRef credentials = 3;
+  // TLS configuration.
+  TLSConfig tls = 4;
+  // Whether to create hypertable.
+  bool create_hypertable = 5;
+  // Time column name.
+  string time_column = 6;
+  // Chunk time interval.
+  google.protobuf.Duration chunk_interval = 7;
+  // Compression settings.
+  bool enable_compression = 8;
+  // Compression segmentby column.
+  string compress_segmentby = 9;
+  // Compression orderby column.
+  string compress_orderby = 10;
+}
+
+// InfluxDBSinkConfig configures an InfluxDB sink.
+message InfluxDBSinkConfig {
+  // InfluxDB URL.
+  string url = 1;
+  // Organization name.
+  string org = 2;
+  // Bucket name.
+  string bucket = 3;
+  // Secret reference for token.
+  moonwitness.base.v1.SecretRef token = 4;
+  // TLS configuration.
+  TLSConfig tls = 5;
+  // Precision (ns, us, ms, s).
+  string precision = 6;
+  // Default tags.
+  map<string, string> default_tags = 7;
+  // Tag fields extracted from record.
+  repeated string tag_fields = 8;
+  // Field fields extracted from record.
+  repeated string field_fields = 9;
+  // Timestamp field.
+  string timestamp_field = 10;
+}
+
+// HTTPSinkConfig configures an HTTP webhook sink.
+message HTTPSinkConfig {
+  // Target URL.
+  string url = 1;
+  // HTTP method.
+  string method = 2;
+  // Headers (supports templating).
+  map<string, string> headers = 3;
+  // Secret reference for authentication (Bearer, API key, HMAC).
+  moonwitness.base.v1.SecretRef auth_secret = 4;
+  // TLS configuration.
+  TLSConfig tls = 5;
+  // Request timeout.
+  google.protobuf.Duration timeout = 6;
+  // Expected success status codes.
+  repeated uint32 success_codes = 7;
+  // Whether to follow redirects.
+  bool follow_redirects = 8;
+}
+
+// GRPCSinkConfig configures a gRPC streaming sink.
+message GRPCSinkConfig {
+  // Target address.
+  string address = 1;
+  // Service name.
+  string service_name = 2;
+  // Method name.
+  string method_name = 3;
+  // Secret reference for authentication (mTLS cert, token).
+  moonwitness.base.v1.SecretRef auth_secret = 4;
+  // TLS configuration.
+  TLSConfig tls = 5;
+  // Whether to use streaming RPC.
+  bool streaming = 6;
+  // Maximum message size.
+  uint32 max_msg_size = 7;
+}
+
+// ============================================================
+// Retry Configuration
+// ============================================================
+
+// RetryConfig defines retry and backoff behavior.
+message RetryConfig {
+  // Maximum retry attempts (0 = no retry).
+  uint32 max_attempts = 1;
+  // Initial backoff duration.
+  google.protobuf.Duration initial_backoff = 2;
+  // Maximum backoff duration.
+  google.protobuf.Duration max_backoff = 3;
+  // Backoff multiplier (exponential backoff).
+  double multiplier = 4;
+  // Jitter factor (0.0 to 1.0).
+  double jitter = 5;
+  // Retryable error codes / conditions (CEL expressions).
+  repeated string retryable_errors = 6;
+  // Non-retryable error codes (takes precedence).
+  repeated string non_retryable_errors = 7;
+  // Timeout per attempt.
+  google.protobuf.Duration attempt_timeout = 8;
+  // Total timeout across all attempts.
+  google.protobuf.Duration total_timeout = 9;
+  // Circuit breaker configuration.
+  CircuitBreakerConfig circuit_breaker = 10;
+}
+
+// CircuitBreakerConfig configures the circuit breaker pattern.
+message CircuitBreakerConfig {
+  // Whether circuit breaker is enabled.
+  bool enabled = 1;
+  // Failure threshold to open circuit (percentage 0-100).
+  uint32 failure_threshold = 2;
+  // Minimum requests before evaluating failure rate.
+  uint32 min_requests = 3;
+  // Duration to stay open before half-open.
+  google.protobuf.Duration open_duration = 4;
+  // Number of half-open requests to allow.
+  uint32 half_open_requests = 5;
+  // Success threshold to close circuit (percentage 0-100).
+  uint32 success_threshold = 6;
+}
+
+// ============================================================
+// Observability Configuration
+// ============================================================
+
+// ObservabilityConfig configures metrics, tracing, and logging.
+message ObservabilityConfig {
+  // Whether Prometheus metrics are enabled.
+  bool enable_metrics = 1;
+  // Whether OpenTelemetry tracing is enabled.
+  bool enable_tracing = 2;
+  // Whether structured access logging is enabled.
+  bool enable_access_log = 3;
+  // HTTP path for metrics endpoint.
+  string metrics_path = 4;
+  // Metrics port (0 = same as main listener).
+  uint32 metrics_port = 5;
+  // Sampling rate per mille (0-1000) for distributed tracing.
+  uint32 trace_sample_rate = 6;
+  // Log level: "debug", "info", "warn", "error".
+  string log_level = 7;
+  // Log format: "json", "text".
+  string log_format = 8;
+  // Whether to redact sensitive fields from logs.
+  bool redact_logs = 9;
+  // Custom labels for all metrics.
+  map<string, string> metric_labels = 10;
+  // Histogram buckets for latency metrics (seconds).
+  repeated double latency_buckets = 11;
+  // Enable runtime/process metrics.
+  bool enable_runtime_metrics = 12;
+  // Enable Go runtime metrics (if Go).
+  bool enable_go_runtime_metrics = 13;
+}
+
+// ============================================================
+// High Availability Configuration
+// ============================================================
+
+// HAConfig specifies high availability behavior for collector nodes.
+message HAConfig {
+  // Whether high availability is enabled.
+  bool enabled = 1;
+  // Deployment mode.
+  HAMode mode = 2;
+  // Virtual IP address for active-passive.
+  string virtual_ip = 3;
+  // Peer collector node addresses.
+  repeated string peer_addresses = 4;
+  // Whether to replicate pipeline state to peers.
+  bool replicate_state = 5;
+  // Whether to replicate configuration to peers.
+  bool replicate_config = 6;
+  // Secret reference for inter-node authentication.
+  moonwitness.base.v1.SecretRef replication_secret = 7;
+  // Time before an unresponsive primary is considered failed.
+  google.protobuf.Duration failover_timeout = 8;
+  // Whether a peer may take leadership without operator approval.
+  bool automatic_failover = 9;
+  // Leader election lease duration.
+  google.protobuf.Duration lease_duration = 10;
+  // Health check interval for peers.
+  google.protobuf.Duration health_check_interval = 11;
+}
+
+// HAMode enumerates collector high-availability coordination modes.
+enum HAMode {
+  // Unspecified HA mode (default).
+  HA_MODE_UNSPECIFIED = 0;
+  // Active-passive with single leader.
+  HA_MODE_ACTIVE_PASSIVE = 1;
+  // Active-active with sharded partitions.
+  HA_MODE_ACTIVE_ACTIVE = 2;
+  // External orchestrator (Kubernetes, etc.) owns leader election.
+  HA_MODE_EXTERNAL = 3;
+}

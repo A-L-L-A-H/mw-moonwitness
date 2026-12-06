@@ -1,6 +1,19 @@
+---
+title: 'M6 — Kartu kerja terperinci'
+description: 'Baca protokol eksekusi terlebih dahulu. Status resmi tetap di master checklist; dokumen ini menjelaskan pekerjaan, bukan bukti bahwa fitur sudah ada. Path output yang belum ada adalah usulan deliverable. Semua path kode relatif terhadap root repository.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'documentation', 'workflow', 'release', 'security', 'addon', 'api', 'model']
+generated: false
+---
+
 # M6 — Kartu kerja terperinci
 
 Baca [protokol eksekusi](EXECUTION.md) terlebih dahulu. Status resmi tetap di [master checklist](../../ROADMAP.md); dokumen ini menjelaskan pekerjaan, bukan bukti bahwa fitur sudah ada. Path output yang belum ada adalah usulan deliverable. Semua path kode relatif terhadap root repository.
+
+Aturan struktur dan validasi ada di [kontrak dokumentasi](../CONTRACT.md); urutan pekerjaan yang menutup sisa gap ada di [rencana pembenahan sistem dokumentasi](../engineering/docs-system-plan.md).
 
 ## M6.01 — Buat struktur docs: quickstart, architecture, addon development, API, models, Board, jobs/outbox, security, troubleshooting, recovery, release/upgrade.
 

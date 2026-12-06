@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import process from 'node:process';
 import { ingestDataset } from '../../packages/corpus/dist/index.js';
 
 const usage =
-  'Usage: node scripts/knowledge/ingest.mjs <recipe.json> --output <relative-path> [--dry-run]';
+  'Usage: bun scripts/knowledge/ingest.mjs <recipe.json> --output <relative-path> [--dry-run]';
 const [recipePath, ...options] = process.argv.slice(2);
 
 if (!recipePath) {

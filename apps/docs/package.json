@@ -5,15 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "portal:build": "pnpm --filter @moonwitness/ui-catalog build && node ../../scripts/docs/build-guide.mjs && tsc -p tsconfig.json && vite build && node scripts/copy-404.mjs && node scripts/copy-ui-catalog.mjs && node scripts/verify-build.mjs",
-    "portal:build:built": "tsc -p tsconfig.json && vite build && node scripts/copy-404.mjs && node scripts/copy-ui-catalog.mjs && node scripts/verify-build.mjs",
+    "portal:build": "bun --filter @moonwitness/ui-catalog build && bun ../../scripts/docs/build-guide.mjs && tsc -p tsconfig.json && vite build && bun scripts/copy-404.mjs && bun scripts/copy-ui-catalog.mjs && bun scripts/verify-build.mjs",
+    "portal:build:built": "tsc -p tsconfig.json && vite build && bun scripts/copy-404.mjs && bun scripts/copy-ui-catalog.mjs && bun scripts/verify-build.mjs",
     "test": "playwright test",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@moonwitness/assets": "workspace:*",
-    "@moonwitness/ui": "workspace:*",
+    "@moonwitness/assets": "12.0.0",
+    "@moonwitness/ui": "12.0.0",
+    "@scalar/api-reference-react": "0.9.102",
+    "radix-ui": "^1.6.7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",

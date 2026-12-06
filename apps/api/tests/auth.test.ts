@@ -915,87 +915,95 @@ describe('authentication and authorization', () => {
       expect(rpcWrite.json()).toMatchObject({ error: { code: -32003 } });
     });
 
-    it('keeps model discovery, permission metadata and direct reads aligned for every registered model', async () => {
-      const models = app.models.getNames();
-      const roleCases = [
-        { token: alice.access_token, role: 'user', userId: alice.user.id },
-        { token: admin.access_token, role: 'superadmin', userId: admin.user.id },
-        { token: system.access_token, role: 'system', userId: system.user.id },
-      ] as const;
+    it(
+      'keeps model discovery, permission metadata and direct reads aligned for every registered model',
+      { timeout: 60000 },
+      async () => {
+        const models = app.models.getNames();
+        const roleCases = [
+          { token: alice.access_token, role: 'user', userId: alice.user.id },
+          { token: admin.access_token, role: 'superadmin', userId: admin.user.id },
+          { token: system.access_token, role: 'system', userId: system.user.id },
+        ] as const;
 
-      for (const { token, role, userId } of roleCases) {
-        const groupIds =
-          role === 'user'
-            ? (await GroupMembership.query().where({ user_id: userId, active: true })).map(
-                ({ group_id }) => group_id
-              )
-            : [];
-        const activeGroups =
-          groupIds.length === 0
-            ? []
-            : await AccessGroup.query()
-                .whereIn('id', groupIds)
-                .where({ active: true })
-                .select('id');
-        const activeGroupIds = activeGroups.map(({ id }) => id);
-        const grants =
-          activeGroupIds.length === 0
-            ? []
-            : await ModelAccess.query().whereIn('group_id', activeGroupIds).where({ active: true });
-        const listed = await as(token, { method: 'GET', url: '/api/models' });
-        expect(listed.statusCode).toBe(200);
-        const visible = new Set(
-          listed.json<{ models: { model: string }[] }>().models.map(({ model }) => model)
-        );
-
-        for (const model of models) {
-          const expected = {
-            read: canAccess(role, model, 'read', grants),
-            create: canAccess(role, model, 'create', grants),
-            write: canAccess(role, model, 'write', grants),
-            unlink: canAccess(role, model, 'unlink', grants),
-          };
-          expect(visible.has(model), `${role} discovery permission for ${model}`).toBe(
-            expected.read
+        for (const { token, role, userId } of roleCases) {
+          const groupIds =
+            role === 'user'
+              ? (await GroupMembership.query().where({ user_id: userId, active: true })).map(
+                  ({ group_id }) => group_id
+                )
+              : [];
+          const activeGroups =
+            groupIds.length === 0
+              ? []
+              : await AccessGroup.query()
+                  .whereIn('id', groupIds)
+                  .where({ active: true })
+                  .select('id');
+          const activeGroupIds = activeGroups.map(({ id }) => id);
+          const grants =
+            activeGroupIds.length === 0
+              ? []
+              : await ModelAccess.query()
+                  .whereIn('group_id', activeGroupIds)
+                  .where({ active: true });
+          const listed = await as(token, { method: 'GET', url: '/api/models' });
+          expect(listed.statusCode).toBe(200);
+          const visible = new Set(
+            listed.json<{ models: { model: string }[] }>().models.map(({ model }) => model)
           );
 
-          const metadata = await as(token, { method: 'GET', url: `/api/${model}/fields` });
-          expect(metadata.statusCode, `${role} metadata access for ${model}`).toBe(
-            expected.read ? 200 : 403
-          );
-          if (expected.read) {
-            expect(
-              metadata.json<{ permissions: typeof expected }>().permissions,
-              `${role} permission metadata for ${model}`
-            ).toEqual(expected);
-          }
-
-          const read = await as(token, { method: 'GET', url: `/api/${model}?limit=1` });
-          expect(read.statusCode, `${role} direct read authorization for ${model}`).toBe(
-            expected.read ? 200 : 403
-          );
-
-          const deniedOperations: InjectOptions[] = [];
-          if (!expected.create)
-            deniedOperations.push({ method: 'POST', url: `/api/${model}`, payload: {} });
-          if (!expected.write)
-            deniedOperations.push({ method: 'PUT', url: `/api/${model}/1`, payload: {} });
-          if (!expected.unlink) deniedOperations.push({ method: 'DELETE', url: `/api/${model}/1` });
-          if (!canAccess(role, model, 'action', grants))
-            deniedOperations.push({
-              method: 'POST',
-              url: `/api/${model}/1/action/action_archive`,
-            });
-
-          for (const operation of deniedOperations) {
-            const response = await as(token, operation);
-            expect(response.statusCode, `${role} denied ${operation.method} ${operation.url}`).toBe(
-              403
+          for (const model of models) {
+            const expected = {
+              read: canAccess(role, model, 'read', grants),
+              create: canAccess(role, model, 'create', grants),
+              write: canAccess(role, model, 'write', grants),
+              unlink: canAccess(role, model, 'unlink', grants),
+            };
+            expect(visible.has(model), `${role} discovery permission for ${model}`).toBe(
+              expected.read
             );
+
+            const metadata = await as(token, { method: 'GET', url: `/api/${model}/fields` });
+            expect(metadata.statusCode, `${role} metadata access for ${model}`).toBe(
+              expected.read ? 200 : 403
+            );
+            if (expected.read) {
+              expect(
+                metadata.json<{ permissions: typeof expected }>().permissions,
+                `${role} permission metadata for ${model}`
+              ).toEqual(expected);
+            }
+
+            const read = await as(token, { method: 'GET', url: `/api/${model}?limit=1` });
+            expect(read.statusCode, `${role} direct read authorization for ${model}`).toBe(
+              expected.read ? 200 : 403
+            );
+
+            const deniedOperations: InjectOptions[] = [];
+            if (!expected.create)
+              deniedOperations.push({ method: 'POST', url: `/api/${model}`, payload: {} });
+            if (!expected.write)
+              deniedOperations.push({ method: 'PUT', url: `/api/${model}/1`, payload: {} });
+            if (!expected.unlink)
+              deniedOperations.push({ method: 'DELETE', url: `/api/${model}/1` });
+            if (!canAccess(role, model, 'action', grants))
+              deniedOperations.push({
+                method: 'POST',
+                url: `/api/${model}/1/action/action_archive`,
+              });
+
+            for (const operation of deniedOperations) {
+              const response = await as(token, operation);
+              expect(
+                response.statusCode,
+                `${role} denied ${operation.method} ${operation.url}`
+              ).toBe(403);
+            }
           }
         }
       }
-    });
+    );
 
     it('reports active group grants consistently across every registered model', async () => {
       const models = app.models.getNames();

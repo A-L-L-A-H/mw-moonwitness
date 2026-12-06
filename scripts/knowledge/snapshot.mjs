@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { validateKnowledgeDataset } from './validate.mjs';
 
 export async function main(args) {
   if (args.length !== 1 || args[0].startsWith('-')) {
-    process.stderr.write('Usage: node scripts/knowledge/snapshot.mjs <dataset-directory>\n');
+    process.stderr.write('Usage: bun scripts/knowledge/snapshot.mjs <dataset-directory>\n');
     return 2;
   }
   try {

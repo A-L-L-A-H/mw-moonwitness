@@ -4,7 +4,6 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 
 const helperPath = fileURLToPath(new URL('./push-expected-ref.mjs', import.meta.url));
@@ -49,11 +48,11 @@ test('expected-head push preserves remote changes made before publication', () =
 
     assert.throws(
       () =>
-        execFileSync(
-          process.execPath,
-          [helperPath, 'origin', 'HEAD', 'refs/heads/dev', repos.expectedSha],
-          { cwd: repos.bot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-        ),
+        execFileSync('bun', [helperPath, 'origin', 'HEAD', 'refs/heads/dev', repos.expectedSha], {
+          cwd: repos.bot,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        }),
       (error) => {
         assert.equal(error.status, 1);
         assert.match(error.stderr, /Refusing stale write/);
@@ -89,11 +88,11 @@ test('non-force push preserves a human update racing after expected-head validat
 
     assert.throws(
       () =>
-        execFileSync(
-          process.execPath,
-          [helperPath, 'origin', 'HEAD', 'refs/heads/dev', repos.expectedSha],
-          { cwd: repos.bot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-        ),
+        execFileSync('bun', [helperPath, 'origin', 'HEAD', 'refs/heads/dev', repos.expectedSha], {
+          cwd: repos.bot,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        }),
       (error) => {
         assert.equal(error.status, 1);
         assert.match(error.stderr, /Push rejected/u);
@@ -113,11 +112,11 @@ test('expected-head push publishes a fast-forward when the target is unchanged',
   try {
     git(repos.bot, ['commit', '--allow-empty', '-m', 'candidate update']);
     const candidateSha = git(repos.bot, ['rev-parse', 'HEAD']);
-    execFileSync(
-      process.execPath,
-      [helperPath, 'origin', 'HEAD', 'refs/heads/dev', repos.expectedSha],
-      { cwd: repos.bot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-    );
+    execFileSync('bun', [helperPath, 'origin', 'HEAD', 'refs/heads/dev', repos.expectedSha], {
+      cwd: repos.bot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     assert.equal(git(repos.remote, ['rev-parse', 'refs/heads/dev']), candidateSha);
   } finally {
     rmSync(repos.root, { recursive: true, force: true });

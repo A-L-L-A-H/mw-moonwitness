@@ -3,6 +3,7 @@ import type { Transaction } from 'objection';
 import { Environment } from '@moonwitness/orm';
 import { Company, CompanyMembership, User } from '@moonwitness/orm-base';
 import { Cron, Job, JobRun, OutboxEvent } from './models.js';
+import { recordJobRequest, recordCronExecution, recordOutboxDispatch } from './metrics.js';
 
 interface RegisteredHandler {
   version: number;
@@ -419,6 +420,7 @@ export async function runOneJob(options: WorkerOptions): Promise<boolean> {
   }, heartbeatEvery);
   heartbeat.unref?.();
 
+  const startedAt = Date.now();
   try {
     const context = await createJobContext(claim.job, controller.signal);
     const payload: unknown = JSON.parse(claim.job.payload);
@@ -426,6 +428,7 @@ export async function runOneJob(options: WorkerOptions): Promise<boolean> {
     if (controller.signal.aborted) throw controller.signal.reason;
     const encodedResult = result === undefined ? undefined : JSON.stringify(result);
     await commitJobResult(claim, 'succeeded', { result: encodedResult });
+    recordJobRequest(claim.job.handler, 'completed', (Date.now() - startedAt) / 1000);
   } catch (error) {
     if (error instanceof LeaseLostError) throw error;
     const safe = sanitizeError(error);
@@ -437,11 +440,17 @@ export async function runOneJob(options: WorkerOptions): Promise<boolean> {
     const ceiling = options.retryMaxSeconds ?? 3600;
     const delaySeconds = Math.min(ceiling, base * 2 ** Math.max(0, claim.job.attempts - 1));
     const availableAt = new Date(Date.now() + delaySeconds * 1000).toISOString();
-    await commitJobResult(claim, cancelled ? 'cancelled' : shouldRetry ? 'queued' : 'dead', {
+    const outcome = cancelled ? 'cancelled' : shouldRetry ? 'queued' : 'dead';
+    await commitJobResult(claim, outcome, {
       errorCode: safe.code,
       errorMessage: safe.message,
       availableAt: shouldRetry ? availableAt : undefined,
     });
+    recordJobRequest(
+      claim.job.handler,
+      cancelled ? 'cancelled' : shouldRetry ? 'retrying' : 'failed',
+      (Date.now() - startedAt) / 1000
+    );
   } finally {
     clearInterval(heartbeat);
   }
@@ -529,6 +538,7 @@ export async function enqueueDueCrons(options: SchedulerOptions = {}): Promise<n
     .limit(limit);
   let enqueued = 0;
   for (const cron of due) {
+    const cronStartedAt = Date.now();
     try {
       await Cron.transaction(async (trx) => {
         let lockQuery = Cron.query(trx).findById(cron.id).forUpdate();
@@ -607,9 +617,11 @@ export async function enqueueDueCrons(options: SchedulerOptions = {}): Promise<n
           next_run_at: nextExpression.next().toDate().toISOString(),
         });
       });
+      recordCronExecution(cron.code, 'enqueued', (Date.now() - cronStartedAt) / 1000);
     } catch (error) {
       if (!(error instanceof CronPayloadRejection)) throw error;
       await Cron.query().findById(cron.id).patch({ enabled: false });
+      recordCronExecution(cron.code, 'disarmed', (Date.now() - cronStartedAt) / 1000);
       console.error(
         `${error.message}. Disarmed so one broken row cannot stall the queue or exit the scheduler; ` +
           'correct its payload and re-enable it to resume.'
@@ -710,6 +722,7 @@ export async function dispatchOneOutboxEvent(
     return true;
   }
   const controller = new AbortController();
+  const startedAt = Date.now();
   const heartbeat = setInterval(
     () => {
       void (async () => {
@@ -781,6 +794,7 @@ export async function dispatchOneOutboxEvent(
         last_error: null,
       });
     if (updated !== 1) throw new LeaseLostError();
+    recordOutboxDispatch(claim.event_type, 'published', (Date.now() - startedAt) / 1000);
   } catch (error) {
     if (error instanceof LeaseLostError) throw error;
     const safe = sanitizeError(error);
@@ -801,6 +815,11 @@ export async function dispatchOneOutboxEvent(
         lease_until: null,
         last_error: `${safe.code}: ${safe.message}`,
       });
+    recordOutboxDispatch(
+      claim.event_type,
+      dead ? 'dead' : 'failed',
+      (Date.now() - startedAt) / 1000
+    );
   } finally {
     clearInterval(heartbeat);
   }

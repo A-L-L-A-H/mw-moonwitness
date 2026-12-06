@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
+  "totalBytes": 217604,
+  "pages": [
+    {
+      "path": "docs/guide/index.md",
+      "bytes": 2491
+    },
+    {
+      "path": "docs/guide/tutorials/quickstart.md",
+      "bytes": 4409
+    },
+    {
+      "path": "docs/guide/explanations/architecture.md",
+      "bytes": 2806
+    },
+    {
+      "path": "docs/guide/explanations/workflow-engine.md",
+      "bytes": 1856
+    },
+    {
+      "path": "docs/guide/how-to/addon-development.md",
+      "bytes": 3874
+    },
+    {
+      "path": "docs/guide/how-to/organization-addon.md",
+      "bytes": 2757
+    },
+    {
+      "path": "docs/guide/how-to/request-approval-addon.md",
+      "bytes": 2171
+    },
+    {
+      "path": "docs/guide/how-to/board.md",
+      "bytes": 1590
+    },
+    {
+      "path": "docs/guide/how-to/jobs-outbox.md",
+      "bytes": 1992
+    },
+    {
+      "path": "docs/guide/how-to/local-ai-hardware.md",
+      "bytes": 3095
+    },
+    {
+      "path": "docs/guide/how-to/security.md",
+      "bytes": 2610
+    },
+    {
+      "path": "docs/guide/how-to/troubleshooting.md",
+      "bytes": 3298
+    },
+    {
+      "path": "docs/guide/how-to/recovery.md",
+      "bytes": 2301
+    },
+    {
+      "path": "docs/guide/how-to/release-upgrade.md",
+      "bytes": 4989
+    },
+    {
+      "path": "docs/guide/how-to/developer-portal.md",
+      "bytes": 1778
+    },
+    {
+      "path": "docs/guide/reference/api.md",
+      "bytes": 3811
+    },
+    {
+      "path": "docs/guide/reference/models.md",
+      "bytes": 2171
+    },
+    {
+      "path": "docs/guide/reference/generated/generated-api.md",
+      "bytes": 9864
+    },
+    {
+      "path": "docs/guide/reference/generated/models/index.md",
+      "bytes": 1959
+    },
+    {
+      "path": "docs/guide/reference/generated/models/ai-routing.md",
+      "bytes": 3087
+    },
+    {
+      "path": "docs/guide/reference/generated/models/ai-usage.md",
+      "bytes": 2396
+    },
+    {
+      "path": "docs/guide/reference/generated/models/auth.md",
+      "bytes": 1815
+    },
+    {
+      "path": "docs/guide/reference/generated/models/base.md",
+      "bytes": 25385
+    },
+    {
+      "path": "docs/guide/reference/generated/models/jobs.md",
+      "bytes": 8119
+    },
+    {
+      "path": "docs/guide/reference/generated/models/knowledge.md",
+      "bytes": 41379
+    },
+    {
+      "path": "docs/guide/reference/generated/models/notification.md",
+      "bytes": 5259
+    },
+    {
+      "path": "docs/guide/reference/generated/models/organization.md",
+      "bytes": 5767
+    },
+    {
+      "path": "docs/guide/reference/generated/models/orm-integration.md",
+      "bytes": 4275
+    },
+    {
+      "path": "docs/guide/reference/generated/models/orm-storage.md",
+      "bytes": 608
+    },
+    {
+      "path": "docs/guide/reference/generated/models/orm-whatsapp.md",
+      "bytes": 24469
+    },
+    {
+      "path": "docs/guide/reference/generated/models/request.md",
+      "bytes": 2260
+    },
+    {
+      "path": "docs/guide/reference/generated/models/workflow.md",
+      "bytes": 7010
+    },
+    {
+      "path": "docs/guide/reference/generated/generated-platform.md",
+      "bytes": 25303
+    },
+    {
+      "path": "docs/guide/reference/integrations.md",
+      "bytes": 650
+    }
+  ]
+}

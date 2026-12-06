@@ -29,7 +29,7 @@ function isWithin(parent, target) {
 /**
  * Copy external JSON assets referenced by deployed workspace package output to
  * the exact relative location Node resolves from the deployed module path.
- * pnpm deploy relocates workspace packages into its virtual store, so imports
+ * bun run deploy relocates workspace packages into its virtual store, so imports
  * that reach back to the repository root need these source assets staged too.
  */
 export async function prepareApiRuntimeAssets({ root = repositoryRoot, deployDirectory }) {

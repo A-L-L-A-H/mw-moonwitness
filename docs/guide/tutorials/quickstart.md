@@ -1,6 +1,17 @@
+---
+title: 'Quickstart lingkungan lokal'
+description: 'Jalankan PostgreSQL, API, dan Board dengan seed contoh untuk development lokal.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['quickstart', 'local-dev', 'postgresql', 'docker']
+generated: false
+---
+
 # Quickstart lingkungan lokal
 
-**Pembaca:** developer yang baru membuka repository. **Prasyarat:** Node.js 22, pnpm 11,
+**Pembaca:** developer yang baru membuka repository. **Prasyarat:** Bun 1.4.5,
 Docker Compose, dan akses ke repository. Semua perintah di halaman ini menargetkan database
 development lokal; jangan arahkan ke database bersama atau production.
 
@@ -13,7 +24,7 @@ commit file `.env` atau menyalin nilai environment dari deployment.
 ```bash
 cp .env.example .env
 docker compose up -d postgres
-pnpm install --frozen-lockfile
+bun install --frozen-lockfile
 ```
 
 Di PowerShell, salin template dengan `Copy-Item .env.example .env`. Compose memakai port loopback
@@ -23,23 +34,23 @@ memulai API.
 ## 2. Build dan jalankan API serta Board
 
 ```bash
-pnpm build
-pnpm dev
+bun run build
+bun run dev
 ```
 
-`pnpm dev` menjalankan API dan Board bersama-sama. API membaca `.env`, memasang addon base/auth
-secara programmatic, dan baru listen setelah koneksi database serta seed startup siap. Periksa
+`bun run dev` menjalankan API, Board, jobs worker, scheduler, dan outbox worker bersama-sama. API membaca
+`.env`, memasang addon base/auth secara programmatic, dan baru listen setelah koneksi database serta seed startup siap. Periksa
 `http://localhost:3000/readyz`: hasil yang diharapkan adalah HTTP 200 dengan readiness bernilai
 sehat. `/livez` hanya membuktikan proses hidup; gunakan `/readyz` untuk memeriksa database.
 
 ## 3. Buka Board atau jalankan aplikasi secara terpisah
 
-Board tersedia di `http://localhost:5173` setelah `pnpm dev` siap. Jika hanya ingin menjalankan
+Board tersedia di `http://localhost:5173` setelah `bun run dev` siap. Jika hanya ingin menjalankan
 salah satu proses, gunakan perintah ini dari root repository:
 
 ```bash
-pnpm dev:api
-pnpm dev:board
+bun run dev:api
+bun run dev:board
 ```
 
 Board mem-proxy `/api`, `/auth`, `/jsonrpc`, dan `/health` ke API lokal. Login dengan `superadmin`
@@ -53,38 +64,37 @@ Buat database sementara dari service Compose dan arahkan `POSTGRES_TEST_URL` ke 
 `moonwitness_db` atau database yang berisi data yang ingin disimpan.
 
 ```bash
-docker compose exec -T postgres createdb -U postgres moonwitness_local_test
+bun run db:test:prepare
 pg_user="$(docker compose exec -T postgres printenv POSTGRES_USER | tr -d '\r\n')"
 pg_password="$(docker compose exec -T postgres printenv POSTGRES_PASSWORD | tr -d '\r\n')"
 export POSTGRES_TEST_URL='postgresql://'
-POSTGRES_TEST_URL+="${pg_user}:${pg_password}@127.0.0.1:5432/moonwitness_local_test"
-pnpm test:integration
-docker compose exec -T postgres dropdb -U postgres moonwitness_local_test
+POSTGRES_TEST_URL+="${pg_user}:${pg_password}@127.0.0.1:5432/moonwitness_test"
+bun run test:integration
 ```
 
 Di PowerShell, gunakan perintah berikut untuk menyiapkan environment tanpa menampilkan kredensial:
 
 ```powershell
+bun run db:test:prepare
 $pgUser = (docker compose exec -T postgres printenv POSTGRES_USER).Trim()
 $pgPassword = (docker compose exec -T postgres printenv POSTGRES_PASSWORD).Trim()
 $env:POSTGRES_TEST_URL = 'postgresql://'
-$env:POSTGRES_TEST_URL += "${pgUser}:${pgPassword}@127.0.0.1:5432/moonwitness_local_test"
-pnpm test:integration
-docker compose exec -T postgres dropdb -U postgres moonwitness_local_test
+$env:POSTGRES_TEST_URL += "${pgUser}:${pgPassword}@127.0.0.1:5432/moonwitness_test"
+bun run test:integration
 ```
 
-Jika tes gagal, tetap hapus database sementara setelah memeriksa bahwa namanya tepat `moonwitness_local_test`:
-`docker compose exec -T postgres dropdb -U postgres moonwitness_local_test`. Jalankan tes secara serial
-untuk database tersebut; setiap run E2E paralel perlu nama database disposable yang berbeda.
+Jika tes gagal, periksa bahwa database yang dituju tepat `moonwitness_test` sebelum menjalankan ulang.
+Jalankan tes secara serial untuk database tersebut; setiap run E2E paralel perlu nama database
+disposable yang berbeda. `bun run db:test:prepare` aman dijalankan berulang kali.
 
 ## 5. Verifikasi perubahan
 
 ```bash
-pnpm verify
+bun run verify
 ```
 
-`pnpm verify` menjalankan lint, format, build/typecheck, unit test, architecture checks, serta
-docs checks. `pnpm test:integration` membangun workspace, typecheck test integrasi, lalu menjalankan
+`bun run verify` menjalankan lint, format, build/typecheck, unit test, architecture checks, serta
+docs checks. `bun run test:integration` membangun workspace, typecheck test integrasi, lalu menjalankan
 test PostgreSQL dan performance pada schema acak di database yang ditunjuk `POSTGRES_TEST_URL`;
 perintah tes tidak membuat atau menghapus database luarnya. Hasil yang diharapkan adalah command
 berakhir dengan exit code 0. Jangan jalankan test pada database berisi data penting.

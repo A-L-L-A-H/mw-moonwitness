@@ -3,7 +3,11 @@ import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { URL } from 'node:url';
-import { createDocAssetArtifacts, exportDocAssets } from './export-doc-assets.mjs';
+import {
+  createDocAssetArtifacts,
+  exportDocAssets,
+  resolveAssetSource,
+} from './export-doc-assets.mjs';
 
 test('static docs exports preserve manifest paths and record exact source hashes', () => {
   const banner = Buffer.from('<svg aria-label="MoonWitness"/>\n');
@@ -49,7 +53,7 @@ test('static docs exports preserve manifest paths and record exact source hashes
   assert.equal(mapping.basePath, 'assets/moonwitness');
   assert.equal(mapping.assets[0].output, 'docs/assets/moonwitness/brand/readme-banner.svg');
   assert.equal(mapping.assets[0].sha256.length, 64);
-  assert.equal(mapping.stylesheets[0].source, 'packages/ui/src/styles/tokens.css');
+  assert.equal(mapping.stylesheets[0].source, 'npm:@moonwitness/ui@12.0.0/src/styles/tokens.css');
   assert.equal(mapping.sources.tokensSha256.length, 64);
 });
 
@@ -96,9 +100,8 @@ test('committed Pages assets match the public package manifest and shared UI tok
     readFile(new URL('../docs/design/brand-assets.md', import.meta.url), 'utf8'),
   ]);
   const mapping = JSON.parse(mappingSource);
-  const packageManifest = JSON.parse(
-    await readFile(new URL('../packages/assets/manifest.json', import.meta.url), 'utf8')
-  );
+  const { filePath: packageManifestPath } = await resolveAssetSource();
+  const packageManifest = JSON.parse(await readFile(packageManifestPath, 'utf8'));
   assert.equal(
     result.assetCount,
     packageManifest.assets.filter(({ kind }) => kind !== 'source').length
@@ -106,13 +109,13 @@ test('committed Pages assets match the public package manifest and shared UI tok
   assert.equal(mapping.assets.length, result.assetCount);
   assert.ok(mapping.assets.every(({ output }) => output.startsWith('docs/assets/moonwitness/')));
   assert.ok(mapping.assets.every(({ kind }) => kind !== 'source'));
-  const banner = mapping.assets.find(
-    ({ source }) => source === 'packages/assets/brand/readme-banner.svg'
+  const banner = mapping.assets.find(({ source }) =>
+    /(?:^|\/)brand\/readme-banner\.svg$/u.test(source)
   );
   assert.equal(banner?.output, 'docs/assets/moonwitness/brand/readme-banner.svg');
   assert.match(
     readme,
-    /!\[MoonWitness — every model, one board\]\(packages\/assets\/brand\/readme-banner\.svg\)/u
+    /!\[MoonWitness — every model, one board\]\(https:\/\/unpkg\.com\/@moonwitness\/assets@[^/]+\/brand\/readme-banner\.svg\)/u
   );
   assert.match(
     documentationPage,

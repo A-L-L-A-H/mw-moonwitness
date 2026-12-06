@@ -1,8 +1,19 @@
+---
+title: 'Local AI knowledge rebuild (K0–K9)'
+description: 'Status: approved planning track under ADR 0004. Task execution remains gated by dependencies, rights/privacy approvals, and the existing delivery contract. This track does not authorize application deployment or create GitHub issues by itself.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'local', 'rebuild', 'workflow', 'release', 'security', 'addon', 'api']
+generated: false
+---
+
 # Local AI knowledge rebuild (K0–K9)
 
 **Status:** approved planning track under [ADR 0004](../decisions/0004-knowledge-rebuild-centralization.md). Task execution remains gated by dependencies, rights/privacy approvals, and the existing delivery contract. This track does not authorize application deployment or create GitHub issues by itself.
 
-The source planning bundle is `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`. Its machine-readable task DAG is projected into `docs/roadmap/tasks.json`; `ROADMAP.md` owns the checkbox status. Review the source bundle before changing acceptance or scope. Do not import private archives or corpus bytes from the plan alone.
+The source planning bundle was `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`. Its accepted scope is consolidated in [local AI rebuild track](12-local-ai-rebuild.md); the machine-readable task DAG is projected into [tasks.json](tasks.json), and `ROADMAP.md` owns the checkbox status. Review those canonical documents before changing acceptance or scope. Do not import private archives or corpus bytes from the retired bundle.
 
 ## Execution boundary
 
@@ -305,6 +316,7 @@ The source planning bundle is `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`
 
 ## K4-004 — Semantic RUH/HIZAB concept scope and mappings
 
+- Status: in progress; typed profiles, immutable company-scoped `INTERNAL` versions, the exact-sample observation bridge, a single-version authenticated read route, and since 2026-10-25 an append-only profile-digest review binding that admits an `accepted` interpretation only when a re-verified decision for that exact canonical digest was recorded by someone other than the version author. Source-backed RUH/HIZAB mappings, any HTTP write route, and the reviewer-role, withdrawal, and rationale-retention policy remain open. See [K4-004 evidence](evidence/K4-004.md).
 - Priority: P0; risk: normal.
 - Depends on: `K4-002`, `K2-004`.
 - File scope: `ontology/domains/`, `research/profiles/`.
@@ -314,6 +326,7 @@ The source planning bundle is `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`
 
 ## K4-005 — Four-tradition cross-reference alignment candidates
 
+- Status: in progress; provenance-checked citation-only projection, immutable company-scoped `INTERNAL` candidate versions, and since 2026-10-25 an append-only candidate-digest review binding in which one reviewer who is not the submitter records an accepted or rejected verdict for one exact stored version, re-verified against storage on every read. An accepted verdict admits the pairing as a parallel worth carrying and cannot widen the candidate's own claim, because the interpretation boundary is inside the reviewed bytes. Actual four-tradition witnesses and per-source rights, any HTTP surface, a consumer of accepted reviews, and the reviewer-role, withdrawal, and rationale-retention policy remain open. See [K4-005 evidence](evidence/K4-005.md).
 - Priority: P0; risk: normal.
 - Depends on: `K4-002`, `K3-004`, `K2-006`.
 - File scope: `packages/research/`, `research/profiles/`.
@@ -361,6 +374,7 @@ The source planning bundle is `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`
 
 ## K5-004 — Story, episode, page/media manifest contracts
 
+- Status: in progress. Story, page, media, and now episode exist as append-only, digest-bound tenant-scoped records with synthetic tests; the episode axis named by this card's title landed locally on 2026-10-25 (`ontology/domains/story-episode.schema.json`, `packages/orm-knowledge/src/story-episode-store.ts`). No story or episode renderer, route, or publication path exists, and the new PostgreSQL episode assertions are written but unrun because no local engine was available. See [K5-004 evidence](evidence/K5-004.md).
 - Priority: P0; risk: normal.
 - Depends on: `K5-003`, `K2-003`.
 - File scope: `packages/orm-knowledge*/`, `ontology/domains/`.
@@ -460,6 +474,7 @@ The source planning bundle is `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/`
 
 ## K7-004 — Staging-only structured suggestion workflow
 
+- Status: in progress; strict envelope, transaction-bound tenant-scoped `INTERNAL`/`unreviewed` storage, a revalidating single-candidate read, the bounded identity listing, restricted generic-API denial, and since 2026-10-25 an append-only suggestion-digest review binding in which a reviewer who did not store the version records an accepted or rejected verdict for one exact canonical digest, re-verified against storage on every read. An accepted verdict admits the model output for the tenant's own follow-up work only: the reviewed version stays `INTERNAL` and `unreviewed` and no canonical record is written. Any HTTP review surface, the PostgreSQL append-only gate on the new table, the reviewer-role, withdrawal and rationale-retention policy, the remaining privacy review, and model-specific evaluation under K7-006 remain open. This work landed in `packages/research/` and `packages/orm-knowledge/`, not in the `packages/local-ai/` scope named below. See [K7-004 evidence](evidence/K7-004.md).
 - Priority: P0; risk: normal.
 - Depends on: `K7-003`, `K3-005`.
 - File scope: `packages/local-ai/`, `apps/api/`.

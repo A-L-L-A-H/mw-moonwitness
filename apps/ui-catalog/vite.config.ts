@@ -13,5 +13,7 @@ export default defineConfig({
   base: process.env.MW_UI_CATALOG_BASE_PATH ?? `${docsBasePath}components/`,
   plugins: [react(), tailwindcss()],
   root: appDirectory,
+  server: { port: 5174, host: true, strictPort: true },
+  preview: { port: 5174, host: true, strictPort: true },
   build: { outDir: 'dist', emptyOutDir: true },
 });

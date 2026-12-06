@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Cyan crayon mascot striking a cheerful pose">
+  <title>Cyan crayon mascot</title>
+  <desc>A bright cyan crayon kid with a wide grin, one arm raised, and a scribbled spark.</desc>
+  <path d="M98 204 L98 244 M158 204 L158 244" fill="none" stroke="#0d0d0d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M92 244 L112 244 M148 244 L168 244" fill="none" stroke="#0d0d0d" stroke-width="10" stroke-linecap="round"/>
+  <path d="M96 106 L62 74 L88 50 L128 92" fill="#00e5ff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M160 106 L196 74 L178 50 L138 92" fill="#00e5ff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="62" cy="70" r="15" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+  <circle cx="194" cy="70" r="15" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M128 30 L166 78 L166 196 Q166 220 146 226 L110 226 Q90 220 90 196 L90 78 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M128 30 L166 78 L146 88 L110 88 L90 78 Z" fill="#9b5cff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M110 112 L110 126 M146 112 L146 126" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="112" cy="142" r="7" fill="#0d0d0d"/>
+  <circle cx="144" cy="142" r="7" fill="#0d0d0d"/>
+  <path d="M108 168 Q128 190 148 168" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M116 176 L124 184 L132 176 L140 184" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="158" r="7" fill="#ff2e88" stroke="#0d0d0d" stroke-width="4"/>
+  <circle cx="156" cy="158" r="7" fill="#ff2e88" stroke="#0d0d0d" stroke-width="4"/>
+  <path d="M198 26 L206 44 L224 50 L206 56 L198 74 L190 56 L172 50 L190 44 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M36 104 L48 92 M34 130 L18 136" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+</svg>

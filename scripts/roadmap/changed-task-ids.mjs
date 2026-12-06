@@ -113,7 +113,7 @@ async function main() {
   const base = baseIndex >= 0 ? process.argv[baseIndex + 1] : undefined;
   const head = headIndex >= 0 ? process.argv[headIndex + 1] : undefined;
   if (!base || !head || base.startsWith('--') || head.startsWith('--'))
-    throw new Error('Usage: node changed-task-ids.mjs --base <sha> --head <sha>');
+    throw new Error('Usage: bun changed-task-ids.mjs --base <sha> --head <sha>');
   if (!/^(?:[a-f0-9]{40}|0{40})$/u.test(base) || !/^[a-f0-9]{40}$/u.test(head))
     throw new Error('Roadmap change selection requires full lowercase Git SHAs.');
   if (/^0{40}$/u.test(base)) {

@@ -1,3 +1,14 @@
+---
+title: 'GitHub automation bootstrap'
+description: 'Workflow permissions, optional GitHub App design, creation/validation steps, operational checks, and Pages incident lifecycle.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['github', 'workflow', 'permissions', 'app', 'pages', 'bootstrap']
+generated: false
+---
+
 # GitHub automation bootstrap
 
 This repository currently uses the workflow-scoped `GITHUB_TOKEN`. It does not require a personal access token or a GitHub App private key. The permissions below describe the current workflows and the optional App design for a future installation when repository-scoped `GITHUB_TOKEN` permissions are insufficient.

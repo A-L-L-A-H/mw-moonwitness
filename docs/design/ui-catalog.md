@@ -1,7 +1,18 @@
+---
+title: 'MoonWitness UI component catalog'
+description: 'The catalog is an interactive consumer of the public @moonwitness/ui API. It demonstrates all 21 public component modules, representative typed icons, theme tokens, long labels, form errors, empty/loading/error states, and the real Radix keyboard flows.'
+audience: 'developer'
+status: 'active'
+owner: 'design'
+lastVerified: '2026-12-03'
+tags: ['design', 'catalog', 'api', 'test', 'docs']
+generated: false
+---
+
 # MoonWitness UI component catalog
 
 The catalog is an interactive consumer of the public
-[`@moonwitness/ui`](../../packages/ui/README.md) API. It demonstrates all 21
+[`@moonwitness/ui`](https://unpkg.com/@moonwitness/ui@12.0.0/README.md) API. It demonstrates all 21
 public component modules, representative typed icons, theme tokens, long labels,
 form errors, empty/loading/error states, and the real Radix keyboard flows.
 Examples use fabricated data and do not contact the API or require credentials.
@@ -9,9 +20,9 @@ Examples use fabricated data and do not contact the API or require credentials.
 ## Run and build
 
 ```sh
-pnpm --filter @moonwitness/ui-catalog dev
-pnpm --filter @moonwitness/ui-catalog build
-pnpm --filter @moonwitness/ui-catalog test
+bun --filter @moonwitness/ui-catalog dev
+bun --filter @moonwitness/ui-catalog build
+bun --filter @moonwitness/ui-catalog test
 ```
 
 The static preview base defaults to `/moonwitness-xiv/components/`, matching the
@@ -21,10 +32,10 @@ the built output at that nested path and check responsive layout, theme
 switching, filtering, fragment navigation, tabs, and dialog keyboard/focus
 behavior.
 
-`pnpm test:ui-catalog` also runs WCAG 2.1 A/AA scans in light and dark themes
+`bun run test:ui-catalog` also runs WCAG 2.1 A/AA scans in light and dark themes
 and checks a representative layout/token baseline. Review a changed visual
-contract JSON before updating it with `pnpm ui:visual:update`; desktop/mobile
-screenshots are retained as CI artifacts. `pnpm test:ui-budget` checks that
+contract JSON before updating it with `bun run ui:visual:update`; desktop/mobile
+screenshots are retained as CI artifacts. `bun run test:ui-budget` checks that
 bundled JavaScript stays below 512 KiB raw / 160 KiB gzip and CSS below 64 KiB
 raw / 16 KiB gzip.
 

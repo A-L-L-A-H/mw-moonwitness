@@ -166,7 +166,7 @@ function generatedBlock(task, sourceSha, options) {
       ? `${options.repositoryUrl}/blob/${sourceSha}/${task.evidence}`
       : undefined;
   const details = options.cardDetailsByTask.get(task.id);
-  const lifecycle = options.lifecycleByTask?.get(task.id);
+  const lifecycle = options.lifecycle;
   return [
     beginMarker,
     `Task: ${task.id}`,
@@ -176,12 +176,12 @@ function generatedBlock(task, sourceSha, options) {
     ...(evidenceUrl ? [`Evidence: [${task.evidence}](${evidenceUrl})`] : []),
     ...(!evidenceUrl ? ['Evidence: not recorded yet'] : []),
     `Dependencies: ${dependencies}`,
-    ...(lifecycle
+    ...(lifecycle?.workStatus && lifecycle?.deliveryStage
       ? [
           `Work status: ${lifecycle.workStatus}`,
           `Delivery stage: ${lifecycle.deliveryStage}`,
-          ...(lifecycle.blockers.length
-            ? [`Lifecycle blockers: ${lifecycle.blockers.join('; ')}`]
+          ...(lifecycleBlockersText(lifecycle.blockers)
+            ? [`Lifecycle blockers: ${lifecycleBlockersText(lifecycle.blockers)}`]
             : []),
           ...(lifecycle.verifiedOnDevSha
             ? [`Verified dev SHA: ${lifecycle.verifiedOnDevSha}`]
@@ -204,9 +204,44 @@ function generatedBlock(task, sourceSha, options) {
   ].join('\n');
 }
 
+const carriedLifecycleLinePatterns = {
+  workStatus: /^Work status: (\S+)$/mu,
+  deliveryStage: /^Delivery stage: (\S+)$/mu,
+  blockers: /^Lifecycle blockers: (.*)$/mu,
+  verifiedOnDevSha: /^Verified dev SHA: ([a-f0-9]{40})$/mu,
+  releaseVersion: /^Release version: (\S+)$/mu,
+  needsTriage: /^Issue state: closed manually; maintainer triage required\.$/mu,
+};
+
+// Projected blockers arrive as a list, carried ones as the rendered line text.
+function lifecycleBlockersText(blockers) {
+  return Array.isArray(blockers) ? blockers.join('; ') : (blockers ?? '');
+}
+
+function carriedLifecycle(block) {
+  const read = (key) =>
+    carriedLifecycleLinePatterns[key].exec(block)?.[key === 'needsTriage' ? 0 : 1];
+  return {
+    workStatus: read('workStatus'),
+    deliveryStage: read('deliveryStage'),
+    blockers: read('blockers')?.trim() || undefined,
+    verifiedOnDevSha: read('verifiedOnDevSha'),
+    releaseVersion: read('releaseVersion'),
+    needsTriage: read('needsTriage') !== undefined,
+  };
+}
+
 /**
  * Pure deterministic planner. It never writes files or calls a remote API.
- * @param {{ tasks: Array<{id: string, title: string, milestone: string, dependsOn: string[], detailFile: string, output: string, evidence?: string, labels?: string[], priority?: string, assignee?: string}>, issues: RemoteIssue[], repositoryId: string, sourceSha: string, repositoryUrl?: string, cardDetailsByTask?: Map<string, {steps: string, acceptance: string}>, lifecycleByTask?: Map<string, {workStatus: string, deliveryStage: string, blockers: string[], verifiedOnDevSha?: string, releaseVersion?: string, needsTriage: boolean, shouldClose: boolean}> }} input
+ * Lifecycle lines are rendered only from the `lifecycleByTask` projection of a
+ * snapshot that the snapshot itself attests is no more than five minutes old;
+ * without it every other managed line is replanned and any lifecycle lines the
+ * existing block already carries are kept verbatim. That keeps a plan without
+ * the snapshot from silently erasing a lifecycle projection (and a later plan
+ * with it from restoring it). `lifecycleSnapshotGeneratedAt` is accepted only so
+ * a plan object can state the snapshot it was built from; the freshness gate runs
+ * in `applyIssuePlan` immediately before the first write.
+ * @param {{ tasks: Array<{id: string, title: string, milestone: string, dependsOn: string[], detailFile: string, output: string, evidence?: string, labels?: string[], priority?: string, assignee?: string}>, issues: RemoteIssue[], repositoryId: string, sourceSha: string, repositoryUrl?: string, cardDetailsByTask?: Map<string, {steps: string, acceptance: string}>, lifecycleByTask?: Map<string, {workStatus: string, deliveryStage: string, blockers: string[], verifiedOnDevSha?: string, releaseVersion?: string, needsTriage: boolean, shouldClose: boolean}>, lifecycleSnapshotGeneratedAt?: string | number | Date }} input
  * @returns {{ repositoryId: string, sourceSha: string, inputHash: string, operations: IssueOperation[] }}
  */
 export function planIssueSync({
@@ -217,6 +252,8 @@ export function planIssueSync({
   repositoryUrl,
   cardDetailsByTask = new Map(),
   lifecycleByTask,
+  // Accepted for plan provenance only; unused in planning, see the planner docstring.
+  _lifecycleSnapshotGeneratedAt,
 }) {
   if (!/^[1-9][0-9]*$/u.test(repositoryId))
     throw new Error('repositoryId must be a numeric GitHub repository ID.');
@@ -243,10 +280,44 @@ export function planIssueSync({
       matches.length === 1 ? [[taskId, matches[0].number]] : []
     )
   );
-  const renderOptions = { repositoryUrl, cardDetailsByTask, issueNumbersByTask, lifecycleByTask };
+  const renderOptions = { repositoryUrl, cardDetailsByTask, issueNumbersByTask };
+  const lifecycleLines = (lifecycle) =>
+    JSON.stringify({
+      workStatus: lifecycle.workStatus,
+      deliveryStage: lifecycle.deliveryStage,
+      blockers: lifecycleBlockersText(lifecycle.blockers) || null,
+      verifiedOnDevSha: lifecycle.verifiedOnDevSha ?? null,
+      releaseVersion: lifecycle.releaseVersion ?? null,
+      needsTriage: lifecycle.needsTriage === true,
+    });
   const operations = tasks.map((task) => {
     const matches = byTask.get(task.id) ?? [];
-    const block = generatedBlock(task, sourceSha, renderOptions);
+    let currentBlock;
+    if (matches.length === 1) {
+      try {
+        currentBlock = readManagedBlock(matches[0].body);
+      } catch (error) {
+        return {
+          taskId: task.id,
+          operation: 'conflict',
+          issueNumber: matches[0].number,
+          reason: error.message,
+          title: `[${task.id}] ${task.title}`,
+          body: '',
+        };
+      }
+    }
+    const projected = lifecycleByTask?.get(task.id);
+    const carried = currentBlock === undefined ? undefined : carriedLifecycle(currentBlock);
+    const lifecycleProjected =
+      projected !== undefined &&
+      projected !== null &&
+      lifecycleLines(projected) !==
+        lifecycleLines(carried ?? { blockers: null, needsTriage: false });
+    const block = generatedBlock(task, sourceSha, {
+      ...renderOptions,
+      lifecycle: projected ?? carried,
+    });
     if (matches.length > 1)
       return {
         taskId: task.id,
@@ -281,12 +352,11 @@ export function planIssueSync({
         managedLabels: [...new Set(managedLabels)].sort(),
         managedAssignees,
         milestoneTitle: task.milestone,
+        ...(lifecycleProjected ? { lifecycleProjected: true } : {}),
       };
     const issue = matches[0];
     let body;
-    let currentBlock;
     try {
-      currentBlock = readManagedBlock(issue.body);
       body = replaceManagedBlock(issue.body, block);
     } catch (error) {
       return {
@@ -345,6 +415,7 @@ export function planIssueSync({
       expectedMilestoneTitle: issue.milestone?.title,
       expectedIssueState: issue.state,
       ...(closeIssue ? { closeIssue: true } : {}),
+      ...(lifecycleProjected ? { lifecycleProjected: true } : {}),
     };
   });
   const inputHash = sha256(
@@ -403,6 +474,34 @@ export function planIssueSync({
   };
 }
 
+/**
+ * True only for a well-formed page of the expected GitHub inventory.
+ * @param {string} url
+ * @param {unknown} json
+ * @returns {boolean}
+ */
+export function isValidIssuesPage(url, json) {
+  if (!Array.isArray(json)) return false;
+  const { pathname } = new URL(String(url));
+  if (pathname.endsWith('/issues'))
+    return json.every(
+      (issue) => issue !== null && typeof issue === 'object' && Number.isInteger(issue.number)
+    );
+  if (pathname.endsWith('/milestones'))
+    return json.every(
+      (milestone) =>
+        milestone !== null &&
+        typeof milestone === 'object' &&
+        Number.isInteger(milestone.number) &&
+        typeof milestone.title === 'string'
+    );
+  if (pathname.endsWith('/labels'))
+    return json.every(
+      (label) => label !== null && typeof label === 'object' && typeof label.name === 'string'
+    );
+  return true;
+}
+
 /** GitHub REST adapter; list-all follows pagination and retains closed issues. */
 export function createGitHubIssuesClient({
   token,
@@ -414,7 +513,8 @@ export function createGitHubIssuesClient({
   maxRetryDelayMs = 60_000,
   assertSourceCurrent,
 }) {
-  const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues`;
+  const repositoryApi = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const base = `${repositoryApi}/issues`;
   function assertWritable() {
     if (!token) throw new Error('GITHUB_TOKEN is required for GitHub issue mutations.');
   }
@@ -443,7 +543,9 @@ export function createGitHubIssuesClient({
         await sleepImpl(Math.min(500 * 2 ** attempt, maxRetryDelayMs));
         continue;
       }
-      if (response.ok) return response.status === 204 ? null : response.json();
+      if (response.ok) {
+        return response.status === 204 ? null : response.json();
+      }
 
       const message = await response.text();
       const retryAfter = response.headers?.get('retry-after');
@@ -479,23 +581,21 @@ export function createGitHubIssuesClient({
   async function listPages(url) {
     const result = [];
     for (let page = 1; ; page += 1) {
-      const batch = await request(`${url}?per_page=100&page=${page}`);
+      const pageUrl = `${url}?per_page=100&page=${page}`;
+      const batch = await request(pageUrl);
+      if (!isValidIssuesPage(url, batch))
+        throw new Error(
+          `GitHub Issues API returned an invalid or partial inventory for ${new URL(url).pathname}; no writes attempted.`
+        );
       result.push(...batch);
       if (batch.length < 100) return result;
     }
   }
   async function listMilestones() {
-    const result = [];
-    for (let page = 1; ; page += 1) {
-      const batch = await request(
-        `${base.replace(/\/issues$/u, '/milestones')}?state=all&per_page=100&page=${page}`
-      );
-      result.push(...batch);
-      if (batch.length < 100) return result;
-    }
+    return listPages(`${repositoryApi}/milestones?state=all&`);
   }
   async function listLabels() {
-    return listPages(base.replace(/\/issues$/u, '/labels'));
+    return listPages(`${repositoryApi}/labels`);
   }
   async function validateAssignees(tasks) {
     const logins = [...new Set(tasks.flatMap((task) => (task.assignee ? [task.assignee] : [])))];
@@ -551,6 +651,15 @@ export function createGitHubIssuesClient({
   }
   return {
     assertWritable,
+    async repositoryId() {
+      const repository = await request(repositoryApi);
+      const id = repository?.id === undefined ? '' : String(repository.id);
+      if (!/^[1-9][0-9]*$/u.test(id))
+        throw new Error(
+          `GitHub repository API returned an invalid numeric repository ID (${id || 'missing'}).`
+        );
+      return id;
+    },
     async listAll() {
       const result = [];
       for (const state of ['open', 'closed']) {
@@ -562,6 +671,9 @@ export function createGitHubIssuesClient({
           page += 1;
         }
       }
+      const linked = result.filter(({ number }) => Number.isInteger(number)).length;
+      if (linked !== result.length)
+        throw new Error('GitHub issue inventory contains entries without a numeric issue number.');
       return result;
     },
     async getIssue(issueNumber) {
@@ -626,6 +738,7 @@ export async function applyIssuePlan({
       repositoryUrl,
       cardDetailsByTask,
       lifecycleByTask,
+      lifecycleSnapshotGeneratedAt,
     });
   let fresh = replan(await client.listAll());
   if (fresh.inputHash !== plan.inputHash) {
@@ -636,14 +749,20 @@ export async function applyIssuePlan({
       );
     fresh = confirmed;
   }
+  // Report lifecycle writes only when a snapshot supplied them this run and it is
+  // still valid now, and only for operations that carry a projected change. With
+  // no snapshot, lifecycle lines only ride along unchanged.
+  if (fresh.operations.some((operation) => operation.lifecycleProjected === true)) {
+    if (!lifecycleByTask || !lifecycleSnapshotGeneratedAt)
+      throw new Error('A projected lifecycle write requires a fresh lifecycle snapshot.');
+    assertLifecycleSnapshotFresh(lifecycleSnapshotGeneratedAt);
+  }
   const conflict = fresh.operations.find((operation) => operation.operation === 'conflict');
   if (conflict) throw new Error(`Cannot apply ${conflict.taskId}: ${conflict.reason}`);
   const hasWrites = fresh.operations.some(
     (operation) => operation.operation === 'create' || operation.operation === 'update'
   );
   if (!hasWrites) return [];
-  if (lifecycleByTask && lifecycleSnapshotGeneratedAt)
-    assertLifecycleSnapshotFresh(lifecycleSnapshotGeneratedAt);
   client.assertWritable?.();
   await assertSourceCurrent?.();
   const milestoneNumbers = client.ensureMetadata ? await client.ensureMetadata(tasks) : new Map();
@@ -666,6 +785,7 @@ export async function applyIssuePlan({
           sourceSha,
           repositoryUrl,
           cardDetailsByTask,
+          lifecycleByTask,
         });
         const found = retryPlan.operations[0];
         if (found.operation === 'update' || found.operation === 'noop')
@@ -756,7 +876,7 @@ async function main() {
     throw new Error('--lifecycle-snapshot requires a repository-relative JSON file path.');
   if (process.argv.includes('--help')) {
     process.stdout.write(
-      'Usage: node scripts/roadmap/sync-issues.mjs [--quiet] [--output <path>] [--task-ids <id,id>] [--lifecycle-snapshot <path>] [--apply]\n' +
+      'Usage: bun scripts/roadmap/sync-issues.mjs [--quiet] [--output <path>] [--task-ids <id,id>] [--lifecycle-snapshot <path>] [--apply]\n' +
         `Apply requires an explicit selection of at most ${maximumApplyBatchSize} roadmap tasks. Lifecycle close transitions require a fresh exact-SHA snapshot.\n`
     );
     return;
@@ -793,14 +913,10 @@ async function main() {
   const index = JSON.parse(
     await readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8')
   );
-  execFileSync(
-    process.execPath,
-    [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')],
-    {
-      cwd: repositoryRoot,
-      stdio: 'inherit',
-    }
-  );
+  execFileSync('bun', [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')], {
+    cwd: repositoryRoot,
+    stdio: 'inherit',
+  });
   const tasks = selectTasksForSync(index.tasks, rawTaskIds, apply);
   const sha = process.env.SOURCE_SHA ?? process.env.GITHUB_SHA;
   const sourceSha =
@@ -819,6 +935,11 @@ async function main() {
       );
   };
   const client = createGitHubIssuesClient({ token, owner, repo, assertSourceCurrent });
+  const resolvedRepositoryId = await client.repositoryId();
+  if (resolvedRepositoryId !== repositoryId)
+    throw new Error(
+      `Configured GITHUB_REPOSITORY_ID ${repositoryId} does not match the numeric ID ${resolvedRepositoryId} returned for ${owner}/${repo}; refusing to plan or write against a different repository.`
+    );
   const issues = await client.listAll();
   const validAssignees = await client.validateAssignees(tasks);
   const repositoryUrl = `https://github.com/${owner}/${repo}`;

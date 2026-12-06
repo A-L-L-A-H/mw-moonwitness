@@ -218,7 +218,7 @@ function runPostgresTool(command, args, options = {}) {
 
 function run(command, args, options = {}) {
   const resolved =
-    command === 'pnpm' && process.platform === 'win32'
+    command === 'bun' && process.platform === 'win32'
       ? resolvePackageManager()
       : { command, prefixArgs: [], shell: false };
   if (!resolved) throw new Error(`Could not resolve executable: ${command}`);
@@ -246,26 +246,15 @@ function run(command, args, options = {}) {
 
 function invokeFixture(mode, databaseUrl) {
   return JSON.parse(
-    run(
-      'pnpm',
-      [
-        '--filter',
-        '@moonwitness/api',
-        'exec',
-        'tsx',
-        'src/commands/restore-drill-fixture.ts',
-        mode,
-      ],
-      {
-        env: {
-          ...process.env,
-          JWT_SECRET: fixtureJwtSecret,
-          RESTORE_DRILL_DATABASE_URL: databaseUrl,
-          RESTORE_DRILL_EXPECTATIONS_FILE: expectationsFile,
-          RESTORE_DRILL_PASSWORD: fixturePassword,
-        },
-      }
-    )
+    run('bun', ['apps/api/src/commands/restore-drill-fixture.ts', mode], {
+      env: {
+        ...process.env,
+        JWT_SECRET: fixtureJwtSecret,
+        RESTORE_DRILL_DATABASE_URL: databaseUrl,
+        RESTORE_DRILL_EXPECTATIONS_FILE: expectationsFile,
+        RESTORE_DRILL_PASSWORD: fixturePassword,
+      },
+    })
   );
 }
 

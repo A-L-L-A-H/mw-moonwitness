@@ -34,7 +34,7 @@ export function selectIssueSyncBatch(plan, limit = maximumBatchSize) {
 async function main() {
   const planPath = process.argv[2];
   if (!planPath || process.argv.length !== 3)
-    throw new Error('Usage: node select-issue-sync-batch.mjs <plan.json>');
+    throw new Error('Usage: bun select-issue-sync-batch.mjs <plan.json>');
   const plan = JSON.parse(await readFile(planPath, 'utf8'));
   process.stdout.write(selectIssueSyncBatch(plan).join(','));
 }

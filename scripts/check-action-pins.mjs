@@ -22,14 +22,13 @@ async function collectFiles(directory) {
 export function findUnpinnedActions(sources) {
   const findings = [];
   for (const source of sources) {
-    const lines = source.content.split(/\r?\n/);
+    const lines = source.content.split(/\r?\n/u);
     for (let index = 0; index < lines.length; index += 1) {
       const match = /^\s*(?:-\s*)?uses:\s*(?<value>.*?)\s*$/.exec(lines[index]);
       if (!match?.groups) continue;
       const [reference, commentText = ''] = match.groups.value.split(/\s+#\s*/, 2);
       if (reference.startsWith('./')) continue;
       const [action, revision] = reference.split('@');
-      const comment = commentText.trim();
       if (!action.includes('/') || !revision || !immutableSha.test(revision)) {
         findings.push({
           path: source.path,
@@ -39,7 +38,7 @@ export function findUnpinnedActions(sources) {
         });
         continue;
       }
-      if (!versionComment.test(comment)) {
+      if (!versionComment.test(commentText.trim())) {
         findings.push({
           path: source.path,
           line: index + 1,
@@ -52,17 +51,12 @@ export function findUnpinnedActions(sources) {
   return findings;
 }
 
-export function pnpmSetupOrderValid(actionSource) {
-  if (actionSource.includes('uses: pnpm/setup@')) {
-    return (
-      /runtime:\s*node@\$\{\{\s*inputs\.node-version\s*\}\}/u.test(actionSource) &&
-      /install:\s*false/u.test(actionSource) &&
-      !/run:\s*pnpm install/u.test(actionSource)
-    );
-  }
-  const nodeSetup = actionSource.indexOf('uses: actions/setup-node@');
-  const pnpmSetup = actionSource.indexOf('uses: pnpm/action-setup@');
-  return nodeSetup >= 0 && pnpmSetup > nodeSetup;
+export function bunSetupActionValid(actionSource, expectedVersion) {
+  return (
+    actionSource.includes('uses: oven-sh/setup-bun@') &&
+    actionSource.includes('bun-version: ${{ inputs.bun-version }}') &&
+    actionSource.includes(`default: '${expectedVersion}'`)
+  );
 }
 
 export function workflowInstallsFrozenWorkspaceAfterSetup(source, path = '') {
@@ -73,103 +67,58 @@ export function workflowInstallsFrozenWorkspaceAfterSetup(source, path = '') {
     if (/^ {2}[A-Za-z0-9_-]+:\s*$/u.test(lines[index] ?? '')) {
       inPlanJob = ciPlanOnly && lines[index].trim() === 'plan:';
     }
-    if (inPlanJob) continue;
-    if (!/^\s*- uses: \.\/\.github\/actions\/setup-pnpm\s*$/u.test(lines[index] ?? '')) continue;
+    if (inPlanJob || !/^\s*- uses: \.\/\.github\/actions\/setup-bun\s*$/u.test(lines[index] ?? ''))
+      continue;
     const setupIndent = (lines[index]?.match(/^\s*/u)?.[0] ?? '').length;
     const nextStep = lines.findIndex(
       (line, lineIndex) => lineIndex > index && /^\s*-\s/u.test(line)
     );
-    if (nextStep < 0) return false;
-    const expectedIndent = ' '.repeat(setupIndent);
-    if (lines[nextStep]?.trim() !== '- name: Install frozen workspace dependencies') return false;
-    if (lines[nextStep]?.slice(0, setupIndent) !== expectedIndent) return false;
+    if (nextStep < 0 || lines[nextStep]?.trim() !== '- name: Install frozen workspace dependencies')
+      return false;
+    if (lines[nextStep]?.slice(0, setupIndent) !== ' '.repeat(setupIndent)) return false;
     const followingStep = lines.findIndex(
       (line, lineIndex) => lineIndex > nextStep && /^\s*-\s/u.test(line)
     );
     const stepLines = lines.slice(nextStep, followingStep < 0 ? undefined : followingStep);
-    if (
-      !stepLines.some((line) =>
-        /run:\s*pnpm install --frozen-lockfile --no-runtime\s*$/u.test(line)
-      )
-    )
+    if (!stepLines.some((line) => /run:\s*bun install --frozen-lockfile\s*$/u.test(line)))
       return false;
   }
   return true;
 }
 
-export function findPnpmVersionDrift(sources, packageManager) {
-  const expected = /^pnpm@(?<version>\d+\.\d+\.\d+)$/u.exec(packageManager)?.groups?.version;
-  if (!expected) {
+export function findBunVersionDrift(sources, packageManager) {
+  const expected = /^bun@(?<version>\d+\.\d+\.\d+)$/u.exec(packageManager)?.groups?.version;
+  if (!expected)
     return [
       {
         path: 'package.json',
         line: 1,
         reference: packageManager,
-        reason: 'must pin pnpm with an exact version',
+        reason: 'must pin Bun with an exact version',
       },
     ];
-  }
   const findings = [];
   for (const source of sources) {
     const lines = source.content.split(/\r?\n/u);
     for (let index = 0; index < lines.length; index += 1) {
-      const references = [
-        ...lines[index].matchAll(/pnpm-version:\s*['"]([^'"]+)['"]/gu),
-        ...lines[index].matchAll(/corepack prepare pnpm@([^\s]+)\s/gu),
-        ...lines[index].matchAll(/default:\s*['"](\d+\.\d+\.\d+)['"]/gu),
-      ];
-      for (const match of references) {
-        const actual = match[1];
-        if (actual !== expected) {
-          findings.push({
-            path: source.path,
-            line: index + 1,
-            reference: actual,
-            reason: `must match the root packageManager pnpm@${expected}`,
-          });
-        }
-      }
-    }
-  }
-  return findings;
-}
-
-/**
- * The root `engines.node` value is the one place the runtime line is declared, so
- * every workflow pin and every image tag has to agree with it.
- */
-export function findNodeVersionDrift(sources, enginesNode) {
-  const expected = /^(\d+)\.x$/u.exec(enginesNode ?? '')?.[1];
-  if (expected === undefined) {
-    return [
-      {
-        path: 'package.json',
-        line: 1,
-        reference: String(enginesNode ?? ''),
-        reason: 'engines.node must pin one exact major such as "22.x"',
-      },
-    ];
-  }
-  const findings = [];
-  for (const source of sources) {
-    const lines = source.content.split(/\r?\n/u);
-    for (let index = 0; index < lines.length; index += 1) {
-      const references = [
-        ...lines[index].matchAll(/node-version:\s*['"]([^'"\s]+)['"]/gu),
+      const versions = [
+        ...lines[index].matchAll(/bun-version:\s*['"]([^'"]+)['"]/gu),
         ...(source.path === 'Dockerfile'
-          ? [...lines[index].matchAll(/^FROM\s+node:(?<tag>[A-Za-z0-9._-]+)/giu)]
+          ? [
+              ...lines[index].matchAll(
+                /^FROM\s+oven\/bun:(?<version>\d+\.\d+\.\d+)(?:-[A-Za-z0-9._-]+)?/giu
+              ),
+            ]
           : []),
       ];
-      for (const match of references) {
-        const actual = match[1];
-        if (/^\$\{\{/u.test(actual)) continue;
-        const major = /^\d+/u.exec(actual)?.[0];
-        if (major === expected) continue;
+      for (const match of versions) {
+        const actual = match.groups?.version ?? match[1];
+        if (actual === expected || /^\$\{\{/u.test(actual)) continue;
         findings.push({
           path: source.path,
           line: index + 1,
           reference: actual,
-          reason: `must use the Node ${expected}.x line pinned by the root engines field`,
+          reason: `must match Bun ${expected} pinned by the root packageManager field`,
         });
       }
     }
@@ -186,49 +135,50 @@ async function main() {
     }))
   );
   const findings = findUnpinnedActions(sources);
+  const packageManifest = JSON.parse(await readFile(join(repositoryRoot, 'package.json'), 'utf8'));
+  findings.push(
+    ...findBunVersionDrift(
+      [
+        ...sources,
+        { path: 'Dockerfile', content: await readFile(join(repositoryRoot, 'Dockerfile'), 'utf8') },
+      ],
+      packageManifest.packageManager ?? ''
+    )
+  );
+  const actionSource =
+    sources.find((source) => source.path === '.github/actions/setup-bun/action.yml')?.content ?? '';
+  if (!bunSetupActionValid(actionSource, packageManifest.packageManager.slice('bun@'.length))) {
+    findings.push({
+      path: '.github/actions/setup-bun/action.yml',
+      line: 1,
+      reference: 'setup-bun',
+      reason: 'must install the exact root Bun version',
+    });
+  }
   for (const source of sources) {
     if (
       source.path.startsWith('.github/workflows/') &&
-      source.content.includes('uses: ./.github/actions/setup-pnpm') &&
+      source.content.includes('uses: ./.github/actions/setup-bun') &&
       !workflowInstallsFrozenWorkspaceAfterSetup(source.content, source.path)
     ) {
       findings.push({
         path: source.path,
         line: 1,
-        reference: 'setup-pnpm',
-        reason: 'must install frozen workspace dependencies in a separate visible step',
+        reference: 'setup-bun',
+        reason: 'must install frozen Bun dependencies in a separate visible step',
       });
     }
   }
-  const packageManifest = JSON.parse(await readFile(join(repositoryRoot, 'package.json'), 'utf8'));
-  findings.push(...findPnpmVersionDrift(sources, packageManifest.packageManager ?? ''));
-  const runtimeSources = [
-    ...sources,
-    { path: 'Dockerfile', content: await readFile(join(repositoryRoot, 'Dockerfile'), 'utf8') },
-  ];
-  findings.push(...findNodeVersionDrift(runtimeSources, packageManifest.engines?.node));
-  const pnpmSetup = sources.find(
-    (source) => source.path === '.github/actions/setup-pnpm/action.yml'
-  );
-  if (pnpmSetup && !pnpmSetupOrderValid(pnpmSetup.content)) {
-    findings.push({
-      path: pnpmSetup.path,
-      line: 15,
-      reference: 'pnpm/action-setup',
-      reason: 'Node must be selected before pnpm 11 is installed',
-    });
-  }
   if (findings.length > 0) {
-    for (const finding of findings) {
+    for (const finding of findings)
       process.stderr.write(
         `${finding.path}:${finding.line}: ${finding.reference} ${finding.reason}\n`
       );
-    }
     process.exitCode = 1;
     return;
   }
   process.stdout.write(
-    `Validated immutable external action references in ${paths.length} GitHub workflow/composite files.\n`
+    `Validated immutable external action references and Bun ${packageManifest.packageManager.slice('bun@'.length)} pins in ${paths.length} workflow/composite files.\n`
   );
 }
 

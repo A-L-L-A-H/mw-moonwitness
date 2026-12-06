@@ -1,0 +1,506 @@
+syntax = "proto3";
+
+package moonwitness.isp.cwmp.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/cwmp/v1;cwmpv1";
+
+import "moonwitness/isp/cwmp/v1/envelope.proto";
+import "moonwitness/base/v1/base.proto";
+import "google/protobuf/timestamp.proto";
+
+// ============================================================
+// Event Codes (CWMP / TR-069)
+// ============================================================
+
+// EventCode enumerates the CWMP/TR-069 Inform event codes.
+//
+// The numeric values are proto-internal identifiers offset by one from the
+// TR-069 token ordinal (value 0 is reserved for EVENT_CODE_UNSPECIFIED), so
+// they are not a CPE wire contract: the token actually exchanged with a CPE is
+// the string carried by EventStruct.event_code. The token shown in each
+// member comment is the authoritative Inform event token for that member.
+//
+// Numeric Inform tokens (0-10) and method-prefixed tokens (M ...) are
+// distinct events and therefore have distinct members.
+enum EventCode {
+  // Unspecified event code (default); not a TR-069 token.
+  EVENT_CODE_UNSPECIFIED = 0;
+  // "0 BOOTSTRAP" - CPE booted after provisioning.
+  EVENT_CODE_BOOTSTRAP = 1;
+  // "1 BOOT" - CPE rebooted.
+  EVENT_CODE_BOOT = 2;
+  // "2 PERIODIC" - periodic Inform.
+  EVENT_CODE_PERIODIC = 3;
+  // "3 SCHEDULED" - scheduled Inform.
+  EVENT_CODE_SCHEDULED = 4;
+  // "4 VALUE CHANGE" - a parameter value changed.
+  EVENT_CODE_VALUE_CHANGE = 5;
+  // "5 KICKED" - the CPE was kicked from its session.
+  EVENT_CODE_KICKED = 6;
+  // "6 CONNECTION REQUEST" - the CPE received a connection request.
+  EVENT_CODE_CONNECTION_REQUEST = 7;
+  // "7 TRANSFER COMPLETE" - an ACS-requested transfer completed.
+  EVENT_CODE_TRANSFER_COMPLETE = 8;
+  // "8 DIAGNOSTICS COMPLETE" - a diagnostics run completed.
+  EVENT_CODE_DIAGNOSTICS_COMPLETE = 9;
+  // "9 REQUEST DOWNLOAD" - the CPE asks the ACS to schedule a download.
+  EVENT_CODE_REQUEST_DOWNLOAD = 10;
+  // "10 AUTONOMOUS TRANSFER COMPLETE" - a CPE-initiated transfer completed.
+  EVENT_CODE_AUTONOMOUS_TRANSFER_COMPLETE = 11;
+  // "M REBOOT" - the CPE asks the ACS to schedule a reboot.
+  EVENT_CODE_METHOD_REBOOT = 12;
+  // "M SCHEDULEINFORM" - the CPE asks the ACS to schedule an Inform.
+  EVENT_CODE_METHOD_SCHEDULE_INFORM = 13;
+  // "M DOWNLOAD" - the CPE asks the ACS to schedule a file download.
+  EVENT_CODE_METHOD_DOWNLOAD = 14;
+  // "M UPLOAD" - the CPE asks the ACS to schedule a file upload.
+  EVENT_CODE_METHOD_UPLOAD = 15;
+}
+
+// ============================================================
+// Parameter Types (CWMP / TR-069)
+// ============================================================
+
+// ParameterValueStruct represents a name/value/type triple for CWMP parameters.
+// Used by Inform, GetParameterValues, SetParameterValues, GetParameterNames.
+message ParameterValueStruct {
+  // name is the data model parameter name (e.g., "InternetGatewayDevice.DeviceInfo.Manufacturer").
+  string name = 1;
+  // value_source carries either a nonsensitive literal value or an external SecretRef.
+  oneof value_source {
+    // value is a nonsensitive parameter value (stringified; complex types use XML-encoded value).
+    string value = 2;
+    // secret_ref references a sensitive parameter value held outside the payload.
+    moonwitness.base.v1.SecretRef secret_ref = 5;
+  }
+  // type is the CWMP parameter type (e.g., "string", "unsignedInt", "boolean", "dateTime").
+  string type = 3;
+  // sensitive marks values that producers and redactors must keep out of logs and telemetry.
+  bool sensitive = 4;
+}
+
+// ParameterInfoStruct describes a single parameter in the data model
+// (name, writability, notification, type) used by GetParameterNames.
+message ParameterInfoStruct {
+  // name is the data model parameter name.
+  string name = 1;
+  // writable reports whether the parameter can be set via SetParameterValues.
+  bool writable = 2;
+  // notification reports whether changes generate Inform events.
+  bool notification = 3;
+  // type is the CWMP parameter type.
+  string type = 4;
+}
+
+// ParameterAttributeStruct carries the attributes (notification, change notification)
+// applied to a parameter via SetParameterAttributes.
+message ParameterAttributeStruct {
+  // name is the data model parameter name.
+  string name = 1;
+  // notification is the notification setting (0 = none, 1 = passive, 2 = active).
+  uint32 notification = 2;
+  // change_notification is the legacy change notification setting.
+  uint32 change_notification = 3;
+  // notification_change indicates whether notification is being changed by this request.
+  bool notification_change = 4;
+  // access_list_change indicates whether access_list is being changed by this request.
+  bool access_list_change = 5;
+  // access_list lists entities permitted to modify this parameter.
+  repeated string access_list = 6;
+}
+
+// ============================================================
+// Extended Method Messages (M12.10)
+// ============================================================
+// These messages wrap the base messages defined in envelope.proto with
+// full identity, tenant, revision, command_id, SecretRef, and CommandKey
+// correlation fields required by M12.10.
+
+// InformRequestExtended is the full Inform request sent by a CPE to report
+// parameters and events. It extends InformRequest from envelope.proto.
+message InformRequestExtended {
+  // Embeds the base InformRequest from envelope.proto.
+  InformRequest base = 1;
+  // event_codes is the legacy event list; use events to retain each EventStruct CommandKey.
+  repeated EventCode event_codes = 2 [deprecated = true];
+  // command_key is a legacy request-level correlation key; TR-069 keys belong to each event.
+  string command_key = 3 [deprecated = true];
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 4;
+  // identity is the node identity of the reporting agent.
+  moonwitness.base.v1.NodeIdentity identity = 5;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 6;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 7;
+  // command_id is the idempotency key for this Inform.
+  moonwitness.base.v1.CommandId command_id = 8;
+  // cpe_id is the CPE-specific identifier (e.g., Manufacturer OUI + SerialNumber).
+  string cpe_id = 9;
+  // events carries each TR-069 EventStruct with its associated per-event CommandKey.
+  repeated EventStruct events = 10;
+}
+
+// InformResponseExtended is the ACS response to an Inform request,
+// extending InformResponse from envelope.proto with correlation and ack.
+message InformResponseExtended {
+  // Embeds the base InformResponse from envelope.proto.
+  InformResponse base = 1;
+  // command_key echoes the Inform's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the ACS rejects the Inform.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// GetParameterValuesRequestExtended extends GetParameterValuesRequest with
+// full identity, tenant, revision, and command_id fields.
+message GetParameterValuesRequestExtended {
+  // Embeds the base GetParameterValuesRequest from envelope.proto.
+  GetParameterValuesRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// GetParameterValuesResponseExtended extends GetParameterValuesResponse with
+// correlation and ack fields.
+message GetParameterValuesResponseExtended {
+  // Embeds the base GetParameterValuesResponse from envelope.proto.
+  GetParameterValuesResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the request fails (e.g., invalid parameter name).
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// SetParameterValuesRequestExtended extends SetParameterValuesRequest with
+// full identity, tenant, revision, and command_id fields.
+message SetParameterValuesRequestExtended {
+  // Embeds the base SetParameterValuesRequest from envelope.proto.
+  SetParameterValuesRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// SetParameterValuesResponseExtended extends SetParameterValuesResponse with
+// correlation and ack fields. Base status 0 means success; status 1 means values
+// were applied and a reboot is required; statuses >= 9000 indicate CWMP faults.
+message SetParameterValuesResponseExtended {
+  // Embeds the base SetParameterValuesResponse from envelope.proto.
+  SetParameterValuesResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when any parameter failed to set.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// GetParameterNamesRequestExtended extends GetParameterNamesRequest with
+// full identity, tenant, revision, and command_id fields.
+message GetParameterNamesRequestExtended {
+  // Embeds the base GetParameterNamesRequest from envelope.proto.
+  GetParameterNamesRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// GetParameterNamesResponseExtended extends GetParameterNamesResponse with
+// correlation and ack fields.
+message GetParameterNamesResponseExtended {
+  // Embeds the base GetParameterNamesResponse from envelope.proto.
+  GetParameterNamesResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the path is invalid or access is denied.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// GetParameterAttributesRequestExtended extends GetParameterAttributesRequest
+// with full identity, tenant, revision, and command_id fields.
+message GetParameterAttributesRequestExtended {
+  // Embeds the base GetParameterAttributesRequest from envelope.proto.
+  GetParameterAttributesRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// GetParameterAttributesResponseExtended extends GetParameterAttributesResponse
+// with correlation and ack fields.
+message GetParameterAttributesResponseExtended {
+  // Embeds the base GetParameterAttributesResponse from envelope.proto.
+  GetParameterAttributesResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when any parameter name is invalid.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// SetParameterAttributesRequestExtended extends SetParameterAttributesRequest
+// with full identity, tenant, revision, and command_id fields.
+message SetParameterAttributesRequestExtended {
+  // Embeds the base SetParameterAttributesRequest from envelope.proto.
+  SetParameterAttributesRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// SetParameterAttributesResponseExtended extends SetParameterAttributesResponse
+// with correlation and ack fields.
+message SetParameterAttributesResponseExtended {
+  // Embeds the base SetParameterAttributesResponse from envelope.proto.
+  SetParameterAttributesResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when any attribute change failed.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// AddObjectRequestExtended extends AddObjectRequest with full identity,
+// tenant, revision, and command_id fields.
+message AddObjectRequestExtended {
+  // Embeds the base AddObjectRequest from envelope.proto.
+  AddObjectRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// AddObjectResponseExtended extends AddObjectResponse with correlation and ack.
+message AddObjectResponseExtended {
+  // Embeds the base AddObjectResponse from envelope.proto.
+  AddObjectResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the object could not be added.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// DeleteObjectRequestExtended extends DeleteObjectRequest with full identity,
+// tenant, revision, and command_id fields.
+message DeleteObjectRequestExtended {
+  // Embeds the base DeleteObjectRequest from envelope.proto.
+  DeleteObjectRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// DeleteObjectResponseExtended extends DeleteObjectResponse with correlation.
+message DeleteObjectResponseExtended {
+  // Embeds the base DeleteObjectResponse from envelope.proto.
+  DeleteObjectResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the object could not be deleted.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// RebootRequestExtended extends RebootRequest with full identity, tenant,
+// revision, and command_id fields.
+message RebootRequestExtended {
+  // Embeds the base RebootRequest from envelope.proto.
+  RebootRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// RebootResponseExtended extends RebootResponse with correlation and ack.
+message RebootResponseExtended {
+  // Embeds the base RebootResponse from envelope.proto.
+  RebootResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the reboot could not be initiated.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// DownloadRequestExtended extends DownloadRequest with identity, tenant, revision,
+// and command_id. Credentials come from the base message's username_ref/password_ref.
+message DownloadRequestExtended {
+  // Embeds the base DownloadRequest from envelope.proto.
+  DownloadRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// DownloadResponseExtended extends DownloadResponse with correlation and ack.
+message DownloadResponseExtended {
+  // Embeds the base DownloadResponse from envelope.proto.
+  DownloadResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // start_time is when the CPE began the download.
+  google.protobuf.Timestamp start_time = 3;
+  // fault is set when the download could not be initiated.
+  CWMPFault fault = 4;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 5;
+}
+
+// UploadRequestExtended extends UploadRequest with identity, tenant, revision,
+// and command_id. Credentials come from the base message's username_ref/password_ref.
+message UploadRequestExtended {
+  // Embeds the base UploadRequest from envelope.proto.
+  UploadRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// UploadResponseExtended extends UploadResponse with correlation and ack.
+message UploadResponseExtended {
+  // Embeds the base UploadResponse from envelope.proto.
+  UploadResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // start_time is when the CPE began the upload.
+  google.protobuf.Timestamp start_time = 3;
+  // fault is set when the upload could not be initiated.
+  CWMPFault fault = 4;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 5;
+}
+
+// FactoryResetRequestExtended extends FactoryResetRequest with full identity,
+// tenant, revision, and command_id fields.
+message FactoryResetRequestExtended {
+  // Embeds the base FactoryResetRequest from envelope.proto.
+  FactoryResetRequest base = 1;
+  // command_key correlates this request with the CPE response.
+  string command_key = 2;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 3;
+  // identity is the ACS node identity.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for this request.
+  moonwitness.base.v1.CommandId command_id = 7;
+}
+
+// FactoryResetResponseExtended extends FactoryResetResponse with correlation.
+message FactoryResetResponseExtended {
+  // Embeds the base FactoryResetResponse from envelope.proto.
+  FactoryResetResponse base = 1;
+  // command_key echoes the request's command_key for correlation.
+  string command_key = 2;
+  // fault is set when the factory reset could not be initiated.
+  CWMPFault fault = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}

@@ -1,3 +1,14 @@
+---
+title: 'Kontrak roadmap, Issues, PR dan delivery'
+description: 'Setiap task roadmap mempunyai satu issue GitHub yang dapat ditelusuri ke source, bukti, commit, CI, PR, dan release. Push dev otomatis merekonsiliasi hanya task yang isi checklist, index, kartu, atau evidence berubah. Apply dibatasi lima task per run, menghitung ulang state remote sebelum menulis, d'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'issue', 'sync', 'contract', 'workflow', 'release', 'api', 'test']
+generated: false
+---
+
 # Kontrak roadmap, Issues, PR dan delivery
 
 ## Tujuan dan batas aktivasi

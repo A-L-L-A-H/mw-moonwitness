@@ -1,7 +1,18 @@
+---
+title: 'Security untuk developer dan operator'
+description: 'Local secrets, file upload limits, health probes, dan vulnerability scan exceptions.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['security', 'secrets', 'upload', 'health', 'vulnerability']
+generated: false
+---
+
 # Security untuk developer dan operator
 
 **Pembaca:** engineer yang mengatur environment, auth, atau upload. **Prasyarat:** paham environment
-deployment dan data test. **Verifikasi:** `pnpm --filter @moonwitness/api test -- tests/auth.test.ts`
+deployment dan data test. **Verifikasi:** `bun --filter @moonwitness/api test -- tests/auth.test.ts`
 dapat dipakai untuk auth-focused suite; seluruh package suite tetap menjadi cek utama.
 
 ## Local secrets
@@ -9,7 +20,7 @@ dapat dipakai untuk auth-focused suite; seluruh package suite tetap menjadi cek 
 Salin `.env.example` ke `.env`, simpan hanya di mesin lokal, dan jangan menempelkan isi file ke issue,
 terminal capture, atau dokumentasi. `JWT_SECRET` harus persistent dan acak minimal 32 karakter.
 `SUPERADMIN_PASSWORD` hanya bootstrap password akun superadmin jika field password masih kosong;
-mengubah `.env` setelah password terisi tidak mereset akun. Gunakan `pnpm reset:superadmin-password`
+mengubah `.env` setelah password terisi tidak mereset akun. Gunakan `bun run reset:superadmin-password`
 setelah menetapkan nilai baru lokal bila reset memang dibutuhkan.
 
 Hash password memakai scrypt; refresh credential disimpan sebagai hash dan dirotasi. Protected

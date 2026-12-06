@@ -11,9 +11,9 @@ test('release preparation is manual, restricted to dev, and guards the expected 
   assert.match(source, /if: github\.ref == 'refs\/heads\/dev'/u);
   assert.match(source, /EXPECTED_SOURCE_SHA: \$\{\{ inputs\.expected_dev_sha \}\}/u);
   assert.match(source, /ACTUAL_SOURCE_SHA: \$\{\{ github\.sha \}\}/u);
-  assert.match(source, /pnpm release:prepare -- --expected-head .*--apply/u);
+  assert.match(source, /bun run release:prepare -- --expected-head .*--apply/u);
   assert.match(source, /git ls-remote origin refs\/heads\/dev/u);
-  assert.match(source, /node scripts\/push-expected-ref\.mjs origin HEAD refs\/heads\/dev/u);
+  assert.match(source, /bun scripts\/push-expected-ref\.mjs origin HEAD refs\/heads\/dev/u);
   assert.match(
     source,
     /README\.md\|apps\/\*\/package\.json\|packages\/\*\/package\.json\|docs\/\*/u
@@ -22,7 +22,7 @@ test('release preparation is manual, restricted to dev, and guards the expected 
   assert.doesNotMatch(source, /refs\/heads\/release/u);
 });
 
-test('release preparation selects a channel and dispatches the trusted follow-ups after its push', async () => {
+test('release preparation selects a channel and lets the dev push trigger CI', async () => {
   const source = (await readFile(workflowUrl, 'utf8')).replace(/\r\n/gu, '\n');
   assert.match(
     source,
@@ -31,9 +31,13 @@ test('release preparation selects a channel and dispatches the trusted follow-up
   assert.match(source, /RELEASE_CHANNEL: \$\{\{ inputs\.channel \}\}/u);
   assert.match(source, /--channel "\$RELEASE_CHANNEL" --apply/u);
   assert.match(source, /actions: write/u);
-  assert.match(source, /if: steps\.publish\.outputs\.pushed == 'true'/u);
-  assert.match(source, /gh workflow run ci\.yml --repo "\$GH_REPO" --ref dev/u);
-  assert.match(source, /gh workflow run promote\.yml --repo "\$GH_REPO" --ref dev/u);
+  assert.match(source, /bun scripts\/push-expected-ref\.mjs origin HEAD refs\/heads\/dev/u);
+  assert.doesNotMatch(
+    source,
+    /gh workflow run/u,
+    'the push event starts CI without a second dispatch'
+  );
+  assert.doesNotMatch(source, /promote\.yml/u, 'removed promotion workflow is not invoked');
 });
 
 test('release preparation never publishes images or creates a GitHub release', async () => {

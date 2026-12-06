@@ -18,5 +18,7 @@ export default defineConfig({
     'import.meta.env.MW_DOCS_CHANNEL': JSON.stringify(process.env.MW_DOCS_CHANNEL ?? 'preview'),
   },
   plugins: [react()],
+  server: { port: 5175, host: true, strictPort: true },
+  preview: { port: 5175, host: true, strictPort: true },
   build: { outDir: 'dist', emptyOutDir: true },
 });

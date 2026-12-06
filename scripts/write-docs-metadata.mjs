@@ -4,7 +4,7 @@ import process from 'node:process';
 
 const [outputDirectory] = process.argv.slice(2);
 if (!outputDirectory) {
-  process.stderr.write('Usage: node scripts/write-docs-metadata.mjs <site-directory>\n');
+  process.stderr.write('Usage: bun scripts/write-docs-metadata.mjs <site-directory>\n');
   process.exit(2);
 }
 

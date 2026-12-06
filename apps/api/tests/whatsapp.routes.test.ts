@@ -78,7 +78,12 @@ describe('WhatsApp API GoWA bridge', () => {
   let schema: string;
   let deviceExists = false;
   let deviceLookupReturnsInternalError = false;
+  let deviceListUsesV96Shape = false;
   let providerConnected = false;
+  let providerLoggedIn: boolean | null = null;
+  let providerDeviceStatusJidMissing = false;
+  let providerAppStatusUnavailable = false;
+  let providerAppStatusDeviceIds: Array<string | null> = [];
   let providerStatusUnavailable = false;
   let providerStatusMissing = false;
   let onDeviceStatusRequest: (() => void) | null = null;
@@ -320,7 +325,12 @@ describe('WhatsApp API GoWA bridge', () => {
     delete process.env.WHATSAPP_WEBHOOK_SECRET;
     deviceExists = false;
     deviceLookupReturnsInternalError = false;
+    deviceListUsesV96Shape = false;
     providerConnected = false;
+    providerLoggedIn = null;
+    providerDeviceStatusJidMissing = false;
+    providerAppStatusUnavailable = false;
+    providerAppStatusDeviceIds = [];
     providerStatusUnavailable = false;
     providerStatusMissing = false;
     onDeviceStatusRequest = null;
@@ -434,6 +444,18 @@ describe('WhatsApp API GoWA bridge', () => {
       }
       if (url.pathname === '/devices' && method === 'GET') {
         deviceListCount++;
+        if (deviceListUsesV96Shape)
+          return json(
+            deviceExists
+              ? [
+                  {
+                    id: 'moonwitness-company-' + companyId,
+                    state: 'connected',
+                    jid: 'test@s.whatsapp.net',
+                  },
+                ]
+              : null
+          );
         return json(deviceExists ? [{ device_id: 'moonwitness-company-' + companyId }] : null);
       }
       if (/^\/devices\/[^/]+\/webhook$/u.test(url.pathname) && method === 'PATCH') {
@@ -457,8 +479,22 @@ describe('WhatsApp API GoWA bridge', () => {
         return json({
           device_id: 'moonwitness-company-' + companyId,
           is_connected: providerConnected,
-          is_logged_in: providerConnected,
-          jid: providerConnected ? '6281234567890@s.whatsapp.net' : '',
+          is_logged_in: providerLoggedIn ?? providerConnected,
+          jid:
+            !providerDeviceStatusJidMissing && (providerLoggedIn ?? providerConnected)
+              ? '6281234567890@s.whatsapp.net'
+              : '',
+        });
+      }
+      if (url.pathname === '/app/status') {
+        providerAppStatusDeviceIds.push(new Headers(init?.headers).get('x-device-id'));
+        if (providerAppStatusUnavailable)
+          return json({ message: 'optional account detail unavailable' }, 503);
+        return json({
+          device_id: new Headers(init?.headers).get('x-device-id'),
+          is_connected: providerConnected,
+          is_logged_in: providerLoggedIn ?? providerConnected,
+          jid: (providerLoggedIn ?? providerConnected) ? '6281234567890@s.whatsapp.net' : '',
         });
       }
       if (/^\/devices\/[^/]+\/login$/u.test(url.pathname)) {
@@ -1818,6 +1854,7 @@ describe('WhatsApp API GoWA bridge', () => {
       url: '/whatsapp/account',
       headers: { authorization: 'Bearer test' },
     });
+    expect(account.headers['cache-control']).toBe('no-store');
     expect(account.json().data).toMatchObject({
       status: 'qr',
       qr_code: 'data:image/png;base64,cXItaW1hZ2U=',
@@ -1878,6 +1915,137 @@ describe('WhatsApp API GoWA bridge', () => {
       status: 'qr',
       last_error: null,
     });
+  });
+
+  it('recovers the same linked account after disconnecting, reconnecting, and a gateway outage', async () => {
+    const headers = { authorization: 'Bearer test' };
+    const pairing = await app.inject({
+      method: 'POST',
+      url: '/whatsapp/connect',
+      headers,
+      payload: {},
+    });
+    expect(pairing.statusCode).toBe(202);
+    expect(pairing.json().data.status).toBe('qr');
+
+    const original = await db('whatsapp_accounts').where({ company_id: companyId }).first();
+    expect(original).toMatchObject({
+      status: 'qr',
+      gateway_device_id: `moonwitness-company-${companyId}`,
+    });
+    providerConnected = true;
+    providerLoggedIn = true;
+    const connected = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
+    expect(connected.json().data).toMatchObject({
+      status: 'connected',
+      phone_number: '6281234567890',
+    });
+
+    providerConnected = false;
+    const reconnecting = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
+    expect(reconnecting.json().data).toMatchObject({
+      status: 'reconnecting',
+      phone_number: '6281234567890',
+      qr_code: null,
+    });
+
+    providerStatusUnavailable = true;
+    const gatewayDown = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
+    expect(gatewayDown.json().data).toMatchObject({
+      status: 'error',
+      last_error: expect.stringContaining('tahap: device_status, HTTP 503'),
+    });
+
+    providerStatusUnavailable = false;
+    providerConnected = true;
+    const recovered = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
+    expect(recovered.json().data).toMatchObject({
+      id: original.id,
+      status: 'connected',
+      phone_number: '6281234567890',
+      qr_code: null,
+    });
+    await expect(
+      db('whatsapp_accounts').where({ company_id: companyId }).first()
+    ).resolves.toMatchObject({
+      id: original.id,
+      status: 'connected',
+      gateway_device_id: `moonwitness-company-${companyId}`,
+    });
+    expect(
+      await db('whatsapp_accounts').where({ company_id: companyId }).count({ count: '*' }).first()
+    ).toMatchObject({
+      count: 1,
+    });
+    expect(deviceCreateCount).toBe(1);
+  });
+
+  it('loads the linked phone from device-scoped app status when device status omits its JID', async () => {
+    const headers = { authorization: 'Bearer test' };
+    deviceExists = true;
+    providerConnected = true;
+    providerLoggedIn = true;
+    providerDeviceStatusJidMissing = true;
+
+    const connected = await app.inject({
+      method: 'POST',
+      url: '/whatsapp/connect',
+      headers,
+      payload: {},
+    });
+
+    expect(connected.statusCode).toBe(200);
+    expect(connected.json().data).toMatchObject({
+      status: 'connected',
+      phone_number: '6281234567890',
+    });
+    expect(providerAppStatusDeviceIds).toEqual([`moonwitness-company-${companyId}`]);
+    await expect(
+      db('whatsapp_accounts').where({ company_id: companyId }).first()
+    ).resolves.toMatchObject({
+      status: 'connected',
+      phone_number: '6281234567890',
+    });
+
+    const refreshed = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
+    expect(refreshed.json().data).toMatchObject({
+      status: 'connected',
+      phone_number: '6281234567890',
+    });
+    expect(providerAppStatusDeviceIds).toEqual([`moonwitness-company-${companyId}`]);
+
+    providerAppStatusUnavailable = true;
+    const optionalLookupFailed = await app.inject({
+      method: 'GET',
+      url: '/whatsapp/account',
+      headers,
+    });
+    expect(optionalLookupFailed.json().data).toMatchObject({
+      status: 'connected',
+      phone_number: '6281234567890',
+      last_error: null,
+    });
+    expect(providerAppStatusDeviceIds).toEqual([`moonwitness-company-${companyId}`]);
+
+    await db('whatsapp_accounts').where({ company_id: companyId }).update({ phone_number: null });
+    const missingPhoneLookupFailed = await app.inject({
+      method: 'GET',
+      url: '/whatsapp/account',
+      headers,
+    });
+    expect(missingPhoneLookupFailed.json().data).toMatchObject({
+      status: 'connected',
+      phone_number: null,
+      last_error: null,
+    });
+    expect(providerAppStatusDeviceIds).toEqual([
+      `moonwitness-company-${companyId}`,
+      `moonwitness-company-${companyId}`,
+    ]);
+
+    const retrySuppressed = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
+    expect(retrySuppressed.json().data.status).toBe('connected');
+    expect(providerAppStatusDeviceIds).toHaveLength(2);
   });
 
   it('reports an expired QR when status is unavailable and its image has expired', async () => {
@@ -2053,6 +2221,69 @@ describe('WhatsApp API GoWA bridge', () => {
     expect(qrLoginCount).toBe(1);
   });
 
+  it('returns safe, actionable pairing diagnostics for GoWA authentication and timeout failures', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ message: 'secret upstream detail' }), { status: 401 })
+      )
+    );
+    const unauthorized = await app.inject({
+      method: 'POST',
+      url: '/whatsapp/connect',
+      headers: { authorization: 'Bearer test' },
+    });
+    expect(unauthorized.statusCode).toBe(502);
+    expect(unauthorized.json().error).toContain('GoWA menolak autentikasi');
+    expect(unauthorized.json().error).toContain('tahap: device_lookup, HTTP 401');
+    expect(unauthorized.json().error).not.toContain('secret upstream detail');
+    await expect(
+      db('whatsapp_accounts').where({ company_id: companyId }).first()
+    ).resolves.toMatchObject({
+      status: 'error',
+      last_error: unauthorized.json().error,
+    });
+
+    await db('whatsapp_accounts').where({ company_id: companyId }).del();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        const error = new Error('network timeout');
+        error.name = 'TimeoutError';
+        throw error;
+      })
+    );
+    const timeout = await app.inject({
+      method: 'POST',
+      url: '/whatsapp/connect',
+      headers: { authorization: 'Bearer test' },
+    });
+    expect(timeout.statusCode).toBe(502);
+    expect(timeout.json().error).toContain('GoWA tidak merespons sebelum batas waktu');
+    expect(timeout.json().error).toContain('tahap: device_lookup');
+    expect(timeout.json().error).not.toContain('network timeout');
+  });
+
+  it('recognizes an existing device from the GoWA v9.6 device list response', async () => {
+    deviceExists = true;
+    deviceLookupReturnsInternalError = true;
+    deviceListUsesV96Shape = true;
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/whatsapp/connect',
+      headers: { authorization: 'Bearer test' },
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(202);
+    expect(response.json().data.status).toBe('qr');
+    expect(deviceListCount).toBe(1);
+    expect(deviceCreateCount).toBe(0);
+    expect(qrLoginCount).toBe(1);
+  });
+
   it('repairs a connected account with a missing GoWA device mapping and allows pairing again', async () => {
     const [account] = await db('whatsapp_accounts')
       .insert({
@@ -2117,8 +2348,38 @@ describe('WhatsApp API GoWA bridge', () => {
     const gatewayDown = await app.inject({ method: 'GET', url: '/whatsapp/account', headers });
     expect(gatewayDown.json().data).toMatchObject({
       status: 'error',
-      last_error: 'WhatsApp gateway is temporarily unavailable',
+      last_error: expect.stringContaining('GoWA tidak dapat dijangkau'),
     });
+    expect(gatewayDown.json().data.last_error).toContain('tahap: device_status');
+  });
+
+  it('keeps account polling diagnostics actionable without exposing GoWA response details', async () => {
+    await db('whatsapp_accounts').insert({
+      company_id: companyId,
+      status: 'connected',
+      gateway_device_id: `moonwitness-company-${companyId}`,
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ message: 'internal provider detail' }), { status: 401 })
+      )
+    );
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/whatsapp/account',
+      headers: { authorization: 'Bearer test' },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data).toMatchObject({
+      status: 'error',
+      last_error: expect.stringContaining('GoWA menolak autentikasi'),
+    });
+    expect(response.json().data.last_error).toContain('tahap: device_status, HTTP 401');
+    expect(response.json().data.last_error).not.toContain('internal provider detail');
   });
 
   it('keeps ordinary company members read-only unless the WhatsApp action grants are present', async () => {
@@ -4201,6 +4462,96 @@ describe('WhatsApp API GoWA bridge', () => {
     });
     expect(repeat.statusCode).toBe(410);
     expect(stored.size).toBe(0);
+  });
+
+  it('redownloads inbound media from GoWA when the cached attachment object is missing', async () => {
+    const accountId = await connectAndMarkReady();
+    const [conversation] = await db('whatsapp_conversations')
+      .insert({
+        company_id: companyId,
+        account_id: accountId,
+        jid: '628111111111@s.whatsapp.net',
+        name: 'Missing cached media contact',
+        is_group: false,
+      })
+      .returning(['id']);
+    const missingKey = 'missing-cached-whatsapp-media';
+    const [message] = await db('whatsapp_messages')
+      .insert({
+        company_id: companyId,
+        account_id: accountId,
+        conversation_id: conversation.id,
+        external_id: 'incoming-image-missing-cache',
+        direction: 'inbound',
+        message_type: 'image',
+        content: '',
+        status: 'received',
+        media_key: missingKey,
+        media_mime_type: 'image/png',
+        media_scan_status: 'pending',
+      })
+      .returning(['id']);
+    const expectedBytes = Buffer.from(providerDownloadBytes);
+
+    const media = await app.inject({
+      method: 'GET',
+      url: `/whatsapp/media/${message.id}`,
+      headers: { authorization: 'Bearer test' },
+    });
+
+    expect(media.statusCode).toBe(200);
+    expect(media.rawPayload).toEqual(expectedBytes);
+    expect(stored.has(missingKey)).toBe(false);
+    expect(stored.size).toBe(1);
+    const refreshed = await db('whatsapp_messages').where({ id: message.id }).first();
+    expect(refreshed).toMatchObject({ media_scan_status: 'clean', media_mime_type: 'image/png' });
+    expect(refreshed.media_key).not.toBe(missingKey);
+  });
+
+  it('keeps inbound media blocked when the cache object exists but malware scanning fails', async () => {
+    const accountId = await connectAndMarkReady();
+    const [conversation] = await db('whatsapp_conversations')
+      .insert({
+        company_id: companyId,
+        account_id: accountId,
+        jid: '628111111111@s.whatsapp.net',
+        name: 'Scanner failure contact',
+        is_group: false,
+      })
+      .returning(['id']);
+    const cachedKey = 'cached-whatsapp-media-scanner-failure';
+    stored.set(cachedKey, Buffer.from(providerDownloadBytes));
+    const [message] = await db('whatsapp_messages')
+      .insert({
+        company_id: companyId,
+        account_id: accountId,
+        conversation_id: conversation.id,
+        external_id: 'incoming-image-scanner-failure',
+        direction: 'inbound',
+        message_type: 'image',
+        content: '',
+        status: 'received',
+        media_key: cachedKey,
+        media_mime_type: 'image/png',
+        media_scan_status: 'pending',
+      })
+      .returning(['id']);
+    scannerUnavailable = true;
+
+    const media = await app.inject({
+      method: 'GET',
+      url: `/whatsapp/media/${message.id}`,
+      headers: { authorization: 'Bearer test' },
+    });
+
+    expect(media.statusCode).toBe(503);
+    expect(media.json().error).toContain('malware scanning');
+    expect(providerDownloadBytes).not.toEqual(media.rawPayload);
+    expect(stored.has(cachedKey)).toBe(true);
+    expect(await db('whatsapp_messages').where({ id: message.id }).first()).toMatchObject({
+      media_key: cachedKey,
+      media_scan_status: 'pending',
+    });
   });
 
   it('creates and caches company-scoped image thumbnails and video posters', async () => {

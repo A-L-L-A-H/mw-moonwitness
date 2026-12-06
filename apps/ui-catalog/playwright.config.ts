@@ -5,7 +5,7 @@ const repositoryRoot = resolve(import.meta.dirname, '../..');
 const flakeReporter = resolve(repositoryRoot, 'scripts/playwright-flake-reporter.mjs');
 const ci = process.env.CI === 'true';
 
-const baseURL = 'http://127.0.0.1:4174/moonwitness-xiv/components/';
+const baseURL = 'http://127.0.0.1:5174/moonwitness-xiv/components/';
 
 export default defineConfig({
   testDir: './tests',
@@ -30,7 +30,7 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
   },
   webServer: {
-    command: 'pnpm exec vite preview --host 127.0.0.1 --port 4174 --strictPort',
+    command: 'bunx vite preview --host 127.0.0.1 --port 5174 --strictPort',
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

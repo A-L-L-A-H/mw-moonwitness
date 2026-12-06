@@ -1,3 +1,14 @@
+---
+title: 'Workflow trigger and trust map'
+description: 'Events that start repository automation, trusted sources, write boundaries, downstream dispatches, and trust invariants.'
+audience: 'operator'
+status: 'active'
+owner: 'operations'
+lastVerified: '2026-12-03'
+tags: ['workflow', 'triggers', 'trust', 'github-actions', 'release', 'pages']
+generated: false
+---
+
 # Workflow trigger and trust map
 
 This map records which events start repository automation, what source each job trusts, and how jobs continue after a workflow-scoped `GITHUB_TOKEN` write. GitHub intentionally does not start most new workflow runs from a `GITHUB_TOKEN`-generated push, so downstream work is requested explicitly with `gh workflow run`.

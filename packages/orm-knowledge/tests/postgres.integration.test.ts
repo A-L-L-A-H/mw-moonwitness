@@ -21,14 +21,20 @@ import {
   readOwnedSyntheticWitness,
   appendOwnedSyntheticWitnessCorrection,
   readResearchReviewHistory,
+  recordConceptProfileReviewDecision,
+  recordTextualAlignmentCandidateReviewDecision,
   resolveConceptProfileEvidence,
+  resolveConceptProfileReviewDecision,
   readTextualAlignmentCandidateVersion,
+  resolveTextualAlignmentCandidateReviewDecision,
+  readStoryEpisode,
   readStoryVersion,
   syntheticWitnessSubjectRefSha256,
   type StoryMediaReference,
   type WitnessCorrectionSourceResolver,
   ResearchGraphRecord,
   storeTextualAlignmentCandidates,
+  storeStoryEpisode,
   storeStoryVersion,
   transitionResearchReview,
   storeConceptProfiles,
@@ -616,6 +622,55 @@ postgresDescribe('knowledge addon PostgreSQL integration', () => {
         profileId: 'mw:concept-profile:pg-synthetic-profile',
       })
     ).rejects.toThrow('unavailable in this company context');
+    await db('partners').insert({
+      name: 'Synthetic PostgreSQL profile reviewer',
+      company_id: companyId,
+      is_company: false,
+    });
+    await db('users').insert({
+      login: 'pg-profile-reviewer',
+      partner_id: (
+        await db('partners').where({ name: 'Synthetic PostgreSQL profile reviewer' }).first('id')
+      )?.id,
+      role: 'user',
+    });
+    const reviewerId = Number(
+      (await db('users').where({ login: 'pg-profile-reviewer' }).first('id'))?.id
+    );
+    await db('company_memberships').insert({
+      user_id: reviewerId,
+      company_id: companyId,
+      is_default: false,
+    });
+    const pgDecision = await recordConceptProfileReviewDecision(db, {
+      authenticatedReviewer: { userId: reviewerId, companyId, role: 'user' },
+      profileId: 'mw:concept-profile:pg-synthetic-profile',
+      proposalProfile: acceptedDocument.profiles[0],
+      outcome: 'accepted',
+      rationale: 'Synthetic PostgreSQL review of the accepted wording.',
+    });
+    await expect(
+      resolveConceptProfileReviewDecision(db, {
+        authenticatedReader: { userId: reviewerId, companyId, role: 'user' },
+        profileId: pgDecision.profile_id,
+        profileDigest: pgDecision.profile_digest,
+      })
+    ).resolves.toMatchObject({ id: pgDecision.id, outcome: 'accepted' });
+    const decisionRowId = Number(
+      (
+        await db('knowledge_concept_profile_review_decisions')
+          .where({ profile_digest: pgDecision.profile_digest })
+          .first('id')
+      )?.id
+    );
+    await expect(
+      db('knowledge_concept_profile_review_decisions')
+        .where({ id: decisionRowId })
+        .update({ outcome: 'rejected' })
+    ).rejects.toThrow('Concept profile review decisions are append-only');
+    await expect(
+      db('knowledge_concept_profile_review_decisions').where({ id: decisionRowId }).delete()
+    ).rejects.toThrow('Concept profile review decisions are append-only');
     await expect(
       db('knowledge_concept_profile_versions')
         .where({ profile_id: 'mw:concept-profile:pg-synthetic-profile' })
@@ -724,6 +779,56 @@ postgresDescribe('knowledge addon PostgreSQL integration', () => {
         candidateId: 'mw:textual-alignment-candidate:pg-synthetic-pair',
       })
     ).rejects.toThrow('unavailable in this company context');
+    await db('partners').insert({
+      name: 'Synthetic PostgreSQL alignment reviewer',
+      company_id: companyId,
+      is_company: false,
+    });
+    await db('users').insert({
+      login: 'pg-alignment-reviewer',
+      partner_id: (
+        await db('partners').where({ name: 'Synthetic PostgreSQL alignment reviewer' }).first('id')
+      )?.id,
+      role: 'user',
+    });
+    const alignmentReviewerId = Number(
+      (await db('users').where({ login: 'pg-alignment-reviewer' }).first('id'))?.id
+    );
+    await db('company_memberships').insert({
+      user_id: alignmentReviewerId,
+      company_id: companyId,
+      is_default: false,
+    });
+    const candidateDecision = await recordTextualAlignmentCandidateReviewDecision(db, {
+      authenticatedReviewer: { userId: alignmentReviewerId, companyId, role: 'user' },
+      candidateId: 'mw:textual-alignment-candidate:pg-synthetic-pair',
+      outcome: 'accepted',
+      rationale: 'Synthetic PostgreSQL review of the citation-only pairing.',
+    });
+    await expect(
+      resolveTextualAlignmentCandidateReviewDecision(db, {
+        authenticatedReader: { userId: alignmentReviewerId, companyId, role: 'user' },
+        candidateId: candidateDecision.candidate_id,
+        candidateDigest: candidateDecision.candidate_digest,
+      })
+    ).resolves.toMatchObject({ id: candidateDecision.id, reviewed_version: 2 });
+    const candidateDecisionRowId = Number(
+      (
+        await db('knowledge_textual_alignment_candidate_review_decisions')
+          .where({ candidate_digest: candidateDecision.candidate_digest })
+          .first('id')
+      )?.id
+    );
+    await expect(
+      db('knowledge_textual_alignment_candidate_review_decisions')
+        .where({ id: candidateDecisionRowId })
+        .update({ outcome: 'rejected' })
+    ).rejects.toThrow('Textual alignment candidate review decisions are append-only');
+    await expect(
+      db('knowledge_textual_alignment_candidate_review_decisions')
+        .where({ id: candidateDecisionRowId })
+        .delete()
+    ).rejects.toThrow('Textual alignment candidate review decisions are append-only');
     await expect(
       db('knowledge_textual_alignment_candidate_versions')
         .where({ candidate_id: 'mw:textual-alignment-candidate:pg-synthetic-pair' })
@@ -800,6 +905,39 @@ postgresDescribe('knowledge addon PostgreSQL integration', () => {
       .whereNotNull('media_ref_json')
       .first('media_ref_json');
     expect(JSON.parse(String(storedMedia?.media_ref_json))).toEqual(pgStoryMedia);
+    const pgEpisode = await storeStoryEpisode(db, {
+      authenticatedActor: actor,
+      episode: {
+        schema_version: 1,
+        episode_id: 'mw:story-episode:pg-synthetic-part-one',
+        version: 1,
+        title: 'Synthetic PostgreSQL episode one',
+        visibility: 'INTERNAL',
+        story_id: first.storyId,
+        story_version: 1,
+        story_digest: first.digest,
+        first_page_order: 1,
+        last_page_order: 2,
+      },
+      resolveMedia: resolvePgStoryMedia,
+    });
+    expect(pgEpisode.pages.map((page) => [page.page_order, page.original_text])).toEqual([
+      [1, firstText],
+      [2, 'Synthetic page two: Arabic علامة.'],
+    ]);
+    expect(
+      await readStoryEpisode(db, {
+        authenticatedReader: actor,
+        episodeId: pgEpisode.episodeId,
+        resolveMedia: resolvePgStoryMedia,
+      })
+    ).toMatchObject({ version: 1, previousDigest: null, idempotent: false });
+    expect(await db('knowledge_story_episode_versions')).toHaveLength(1);
+    await expect(
+      db('knowledge_story_episode_versions')
+        .where({ episode_id: pgEpisode.episodeId, version: 1 })
+        .delete()
+    ).rejects.toThrow('Knowledge story episodes are append-only');
     await expect(
       db('knowledge_story_versions').where({ story_id: first.storyId, version: 1 }).update({
         visibility: 'PUBLIC',

@@ -1,10 +1,20 @@
+---
+title: 'MoonWitness'
+description: 'Monorepo TypeScript untuk aplikasi bisnis metadata-driven. Model dideklarasikan sekali di addon; @moonwitness/orm menurunkan tipe, validasi, tabel, relasi, hak akses, REST/JSON-RPC, dan tampilan data dari deklarasi yang sama.'
+audience: 'user'
+status: 'active'
+owner: 'root'
+lastVerified: '2026-12-03'
+tags: ['moonwitness', 'monorepo', 'typescript', 'metadata-driven']
+generated: false
+---
+
 # MoonWitness
 
-![MoonWitness — every model, one board](packages/assets/brand/readme-banner.svg)
+![MoonWitness — every model, one board](https://unpkg.com/@moonwitness/assets@12.0.0/brand/readme-banner.svg)
 
 <p align="center">
-  <a href="https://pnpm.io"><img alt="pnpm 11.17" src="https://img.shields.io/badge/pnpm-11.17.0-F69220?logo=pnpm&logoColor=white" /></a>
-  <a href="https://nodejs.org"><img alt="Node.js 22" src="https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white" /></a>
+  <a href="https://bun.sh"><img alt="Bun 1.4.5" src="https://img.shields.io/badge/Bun-1.4.5-f9f1e1?logo=bun&logoColor=000" /></a>
   <a href="https://www.typescriptlang.org"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" /></a>
   <a href="https://www.postgresql.org"><img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" /></a>
   <a href="https://fastify.dev"><img alt="Fastify 5" src="https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white" /></a>
@@ -56,15 +66,14 @@ Mulai cepat: [Quickstart](#quickstart) · [Panduan developer](docs/guide/index.m
 
 ## Quickstart
 
-Prasyarat: **Node.js 22**, **pnpm 11.17**, dan **Docker Compose**.
+Prasyarat: **Bun 1.4.5** dan **Docker Compose**.
 
 ```bash
-corepack enable
-pnpm install --frozen-lockfile
+bun install --frozen-lockfile
 cp .env.example .env
 docker compose up -d postgres
-pnpm build
-pnpm dev
+bun run build
+bun run dev
 ```
 
 Isi `.env` minimal:
@@ -72,15 +81,15 @@ Isi `.env` minimal:
 - `JWT_SECRET` — string acak minimal 32 karakter dan persisten. Buat dengan:
 
   ```bash
-  node --input-type=module -e "import { randomBytes } from 'node:crypto'; console.log(randomBytes(48).toString('base64url'))"
+  bun -e "console.log(crypto.randomBytes(48).toString('base64url'))"
   ```
 
 - `SUPERADMIN_PASSWORD` — password awal `superadmin`; hanya diterapkan selama akun belum punya hash
   di database.
 
-`pnpm dev` menjalankan API, Board, dan outbox worker sekaligus. `docker compose up -d` tanpa nama
-service juga menyalakan OmniRoute, gateway LLM dev-only di `127.0.0.1:20128`; gunakan
-`docker compose up -d postgres` bila tidak diperlukan.
+`bun run dev` menjalankan API, Board, jobs worker, scheduler, dan outbox worker. `docker compose up -d`
+menyalakan PostgreSQL, ClamAV, dan Omniroute (gateway LLM lokal); gunakan `docker compose up -d postgres`
+bila hanya membutuhkan database.
 
 | Endpoint  | Default                        | Fungsi                                    |
 | --------- | ------------------------------ | ----------------------------------------- |
@@ -362,9 +371,9 @@ kooperatif, serta idempotency key. Handler tetap perlu idempotent karena proses 
 efek eksternal terjadi namun sebelum hasil tersimpan.
 
 ```sh
-pnpm jobs:worker
-pnpm jobs:scheduler
-pnpm jobs:outbox
+bun run jobs:worker
+bun run jobs:scheduler
+bun run jobs:outbox
 ```
 
 Scheduler mendukung timezone cron, misfire `skip`/`coalesce`/`catch_up`, dan concurrency
@@ -393,8 +402,8 @@ origin yang sama. Di development, Next.js meneruskan `/api`, `/auth`, `/jsonrpc`
 | `/board/whatsapp`                              | pairing dan inbox WhatsApp       |
 
 URL lama (`/profile`, `/settings`, `/m/...`) diarahkan ke route `/board/...`. Board memakai
-`@moonwitness/ui` untuk kontrol, token, dan pola komposisi; lihat [UI Bible](packages/ui/README.md)
-dan [TOKENS.md](packages/ui/TOKENS.md).
+`@moonwitness/ui` untuk kontrol, token, dan pola komposisi; lihat [UI Bible](https://unpkg.com/@moonwitness/ui@12.0.0/README.md)
+dan [TOKENS.md](https://unpkg.com/@moonwitness/ui@12.0.0/TOKENS.md).
 
 Build production memakai `output: 'standalone'`. Set `NEXT_PUBLIC_SITE_URL` ke origin kanonik
 sebelum build agar metadata, sitemap, dan robots benar. Halaman login dan area utama dipisah agar
@@ -419,43 +428,44 @@ Panduan pairing, webhook, dan batasan volume ada di
 
 ## Perintah penting
 
-| Kebutuhan                     | Perintah                                                          |
-| ----------------------------- | ----------------------------------------------------------------- |
-| API + Board + outbox          | `pnpm dev`                                                        |
-| API saja / Board saja         | `pnpm dev:api` / `pnpm dev:board`                                 |
-| Build seluruh workspace       | `pnpm build`                                                      |
-| Unit test                     | `pnpm test`                                                       |
-| Tes integrasi PostgreSQL      | `pnpm test:integration`                                           |
-| End-to-end                    | `pnpm test:e2e`                                                   |
-| Lint / cek format             | `pnpm lint` / `pnpm format:check`                                 |
-| Typecheck                     | `pnpm typecheck`                                                  |
-| Gerbang lengkap lokal         | `pnpm verify`                                                     |
-| Worker, scheduler, outbox     | `pnpm jobs:worker` / `pnpm jobs:scheduler` / `pnpm jobs:outbox`   |
-| Reset password superadmin     | `pnpm reset:superadmin-password`                                  |
-| Cabut seluruh sesi auth       | `pnpm revoke:auth-sessions`                                       |
-| Regenerate docs dan referensi | `pnpm docs:generate`                                              |
-| Regenerate diagram arsitektur | `pnpm architecture:generate`                                      |
-| Cek artefak generated         | `pnpm readme:check`, `pnpm docs:check`, `pnpm architecture:check` |
+| Kebutuhan                     | Perintah                                                                   |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| API + Board + outbox          | `bun run dev`                                                              |
+| API saja / Board saja         | `bun run dev:api` / `bun run dev:board`                                    |
+| Build seluruh workspace       | `bun run build`                                                            |
+| Unit test                     | `bun run test`                                                             |
+| Tes integrasi PostgreSQL      | `bun run test:integration`                                                 |
+| End-to-end                    | `bun run test:e2e`                                                         |
+| Lint / cek format             | `bun run lint` / `bun run format:check`                                    |
+| Typecheck                     | `bun run typecheck`                                                        |
+| Gerbang lengkap lokal         | `bun run verify`                                                           |
+| Worker, scheduler, outbox     | `bun run jobs:worker` / `bun run jobs:scheduler` / `bun run jobs:outbox`   |
+| Reset password superadmin     | `bun run reset:superadmin-password`                                        |
+| Cabut seluruh sesi auth       | `bun run revoke:auth-sessions`                                             |
+| Regenerate docs dan referensi | `bun run docs:generate`                                                    |
+| Regenerate diagram arsitektur | `bun run architecture:generate`                                            |
+| Cek artefak generated         | `bun run readme:check`, `bun run docs:check`, `bun run architecture:check` |
 
 Daftar lengkap script root dan workspace ada di
 [generated workspace reference](#generated-workspace-reference).
 
 ## Kualitas dan CI
 
-CI pada `.github/workflows/ci.yml` berjalan untuk pull request ke `dev`/`main`, push ke `main`, dan
-manual dispatch. Workflow menyediakan PostgreSQL 16 dan menjalankan lint, build, unit test, tes
-integrasi, serta drill backup/restore pada database uji disposable.
+CI pada `.github/workflows/ci.yml` berjalan untuk pull request dan push ke `dev`/`main`, serta
+manual dispatch. Gerbang `ci-gate` menjalankan lint, format, build/typecheck, unit test, dan pemeriksaan
+dokumentasi. Job container membangun serta memindai image secara terpisah. PostgreSQL integration test
+(`bun run test:integration`) dan backup/restore drill (`bun run test:restore-drill`) adalah pemeriksaan
+manual/release terpisah; keduanya tidak dijalankan oleh workflow CI umum.
 
 Tes PostgreSQL lokal:
 
 ```bash
-docker compose up -d postgres
-docker compose exec -T postgres createdb -U postgres moonwitness_local_test
-export POSTGRES_TEST_URL=postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_local_test
-pnpm test:integration
+bun run db:test:prepare
+export POSTGRES_TEST_URL=postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_test
+bun run test:integration
 ```
 
-`pnpm test` menjalankan unit test dengan SQLite. Tanpa `POSTGRES_TEST_URL`, tes PostgreSQL dilewati.
+`bun run test` menjalankan unit test dengan SQLite. Tanpa `POSTGRES_TEST_URL`, tes PostgreSQL dilewati.
 Gunakan database kosong bernama `test`/`e2e`/`ci` dan jangan arahkan ke database berisi data penting.
 Untuk memilih tes terkecil yang relevan, lihat
 [panduan verifikasi lokal](docs/testing/FLAKY-TESTS.md#choose-the-smallest-useful-local-check).
@@ -466,12 +476,12 @@ Inventaris paket, routes, model, diagram arsitektur, dan blok workspace di READM
 metadata. Setelah mengubah model, dependency, atau script:
 
 ```bash
-pnpm docs:generate
-pnpm architecture:generate
-pnpm readme:check
+bun run docs:generate
+bun run architecture:generate
+bun run readme:check
 ```
 
-Commit source dan artefak generated dalam perubahan yang sama. `pnpm verify` menjalankan lint, format,
+Commit source dan artefak generated dalam perubahan yang sama. `bun run verify` menjalankan lint, format,
 typecheck, unit test, architecture check, dan docs build.
 
 ## Deploy dan operasi
@@ -479,9 +489,9 @@ typecheck, unit test, architecture check, dan docs build.
 ### Build dan jalankan
 
 ```bash
-pnpm build
-pnpm --filter @moonwitness/api start
-pnpm --filter @moonwitness/board start
+bun run build
+bun --filter @moonwitness/api start
+bun --filter @moonwitness/board start
 ```
 
 API membaca `DATABASE_URL`, `API_HOST`, `API_PORT`, `JWT_SECRET`, serta password bootstrap dari
@@ -528,7 +538,7 @@ terbatas.
 
 Pulihkan dengan `bash scripts/restore-postgres.sh` setelah mengatur `BACKUP_FILE`, `DATABASE_URL`,
 dan `ALLOW_DATABASE_RESTORE=true`; skrip meminta operator mengetik nama database target sebelum
-mengubahnya. `pnpm test:restore-drill` menjalankan drill ke dua database bernama acak dan membuktikan
+mengubahnya. `bun run test:restore-drill` menjalankan drill ke dua database bernama acak dan membuktikan
 mismatch confirmation ditolak tanpa mengubah sentinel target. Drill ini tidak menetapkan RPO/RTO
 produksi: frekuensi backup off-host dan waktu provisioning/cutover harus ditetapkan serta diukur
 operator. Simpan backup produksi di luar server/database utama dan gunakan enkripsi storage yang
@@ -537,8 +547,8 @@ dikelola infrastruktur.
 ### Deployment dan insiden
 
 Deployment aplikasi dikelola operator di luar workflow GitHub repository ini. Sebelum mengganti
-image: pastikan CI hijau (termasuk PostgreSQL, backup/restore, dan image build), backup database, dan
-verifikasi provenance image. Setelah perubahan: periksa `/readyz`, `/livez`, login, alur mutasi,
+image: pastikan CI `ci-gate` hijau pada SHA yang tepat, jalankan PostgreSQL integration dan backup/restore
+drill sesuai prosedur, backup database, dan verifikasi provenance image. Setelah perubahan: periksa `/readyz`, `/livez`, login, alur mutasi,
 job/outbox, dan log; catat image, commit, waktu, backup, serta hasil smoke test.
 
 Saat insiden: kurangi traffic atau hentikan proses yang terdampak, simpan log dan metrik, periksa
@@ -575,47 +585,50 @@ Panduan lanjutan: [attachment storage](docs/operations/attachment-storage.md),
 | [Brand assets](docs/design/brand-assets.md) · [UI catalog](docs/design/ui-catalog.md) | Sumber brand, token, dan katalog komponen.                     |
 
 Referensi model, field, relasi, akses, environment, dan endpoint yang dihasilkan otomatis ada di
-[generated platform reference](docs/guide/reference/generated-platform.md).
+[generated platform reference](docs/guide/reference/generated/generated-platform.md).
 
 ---
 
-<!-- Blok di bawah dihasilkan dari docs/guide/reference/generated-platform.json. Jangan edit manual; jalankan `pnpm readme:generate`. -->
+<!-- Blok di bawah dihasilkan dari docs/guide/reference/generated/generated-platform.json. Jangan edit manual; jalankan `bun run readme:generate`. -->
 
 <!-- BEGIN GENERATED WORKSPACE REFERENCE -->
 
 ## Generated workspace reference
 
-Monorepo version: `1.0.0-rc.1` · metadata fingerprint: `61cc19022761469f65d169d76232a24222be60982c32e0d1b5f9ed90097679bf`.
+Monorepo version: `1.0.0-rc.1` · metadata fingerprint: `611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db`.
 
-| App/package                     | Kind    | Version      | Workspace scripts                                                                                                                                                                                   |
-| ------------------------------- | ------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@moonwitness/api`              | App     | `1.0.0-rc.1` | `attachments:reconcile`, `build`, `dev`, `jobs:outbox`, `jobs:scheduler`, `jobs:worker`, `reset:superadmin-password`, `revoke:auth-sessions`, `start`, `start:built`, `test`, `visual-audit:server` |
-| `@moonwitness/board`            | App     | `1.0.0-rc.1` | `build`, `dev`, `lint`, `preview`, `start`, `start:built`, `typecheck`                                                                                                                              |
-| `@moonwitness/docs`             | App     | `1.0.0-rc.1` | `dev`, `portal:build`, `portal:build:built`, `preview`, `test`, `typecheck`                                                                                                                         |
-| `@moonwitness/ui-catalog`       | App     | `1.0.0-rc.1` | `build`, `build:built`, `dev`, `preview`, `test`                                                                                                                                                    |
-| `@moonwitness/assets`           | Package | `1.0.0-rc.1` | `artwork:prepare`, `brand:prepare`, `fonts:prepare`                                                                                                                                                 |
-| `@moonwitness/auth`             | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/client`           | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/corpus`           | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                        |
-| `@moonwitness/eslint-config`    | Package | `1.0.0-rc.1` | —                                                                                                                                                                                                   |
-| `@moonwitness/jobs`             | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/knowledge`        | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                        |
-| `@moonwitness/local-ai`         | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                        |
-| `@moonwitness/logger`           | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm`              | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-base`         | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-integration`  | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-knowledge`    | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-notification` | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-organization` | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-request`      | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-storage`      | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/orm-workflow`     | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/research`         | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                        |
-| `@moonwitness/types`            | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
-| `@moonwitness/ui`               | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                     |
+| App/package                     | Kind    | Version      | Workspace scripts                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------- | ------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@moonwitness/api`              | App     | `1.0.0-rc.1` | `ai:import-providers`, `attachments:migrate-to-s3`, `attachments:reconcile`, `build`, `dev`, `jobs:outbox`, `jobs:scheduler`, `jobs:scheduler:built`, `jobs:worker`, `jobs:worker:built`, `reset:superadmin-password`, `revoke:auth-sessions`, `start`, `start:built`, `test`, `test:postgres`, `typecheck:integration`, `visual-audit:server` |
+| `@moonwitness/board`            | App     | `1.0.0-rc.1` | `build`, `dev`, `lint`, `preview`, `start`, `start:built`, `typecheck`                                                                                                                                                                                                                                                                         |
+| `@moonwitness/docs`             | App     | `1.0.0-rc.1` | `dev`, `portal:build`, `portal:build:built`, `preview`, `test`, `typecheck`                                                                                                                                                                                                                                                                    |
+| `@moonwitness/ui-catalog`       | App     | `1.0.0-rc.1` | `build`, `build:built`, `dev`, `preview`, `test`                                                                                                                                                                                                                                                                                               |
+| `@moonwitness/ai-routing`       | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
+| `@moonwitness/auth`             | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/client`           | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/cloud-contract`   | Package | `1.0.0-rc.1` | `build`, `conformance`, `test`, `test:watch`, `typecheck`                                                                                                                                                                                                                                                                                      |
+| `@moonwitness/corpus`           | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
+| `@moonwitness/eslint-config`    | Package | `1.0.0-rc.1` | —                                                                                                                                                                                                                                                                                                                                              |
+| `@moonwitness/jobs`             | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/knowledge`        | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
+| `@moonwitness/local-ai`         | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
+| `@moonwitness/logger`           | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm`              | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-ai-gateway`   | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-ai-routing`   | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-ai-usage`     | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-base`         | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-integration`  | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-knowledge`    | Package | `1.0.0-rc.1` | `build`, `test`, `test:postgres`                                                                                                                                                                                                                                                                                                               |
+| `@moonwitness/orm-notification` | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-organization` | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-request`      | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-storage`      | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-workflow`     | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/research`         | Package | `1.0.0-rc.1` | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
+| `@moonwitness/types`            | Package | `1.0.0-rc.1` | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 
-Root commands: `pnpm architecture:check`, `pnpm architecture:check:built`, `pnpm architecture:generate`, `pnpm assets:check:bounds`, `pnpm assets:check:docs`, `pnpm assets:export:docs`, `pnpm assets:generate`, `pnpm assets:generate:illustrations`, `pnpm assets:render`, `pnpm assets:validate`, `pnpm attachments:reconcile`, `pnpm audit:workspace`, `pnpm automation:check:action-pins`, `pnpm automation:check:action-tags`, `pnpm automation:check:roadmap`, `pnpm automation:check:secrets`, `pnpm automation:check:ubuntu-runner-candidate`, `pnpm automation:check:workflow-trust`, `pnpm board:budget`, `pnpm board:ui:check`, `pnpm board:visual:update`, `pnpm build`, `pnpm ci:affected`, `pnpm dependency:candidate`, `pnpm dependency:plan`, `pnpm dev`, `pnpm dev:api`, `pnpm dev:board`, `pnpm docs:build`, `pnpm docs:build:built`, `pnpm docs:change:classify`, `pnpm docs:check`, `pnpm docs:check:built`, `pnpm docs:examples:check`, `pnpm docs:examples:check:built`, `pnpm docs:generate`, `pnpm docs:links`, `pnpm docs:links:external`, `pnpm docs:publication:check`, `pnpm format`, `pnpm format:check`, `pnpm hooks:install`, `pnpm jobs:outbox`, `pnpm jobs:scheduler`, `pnpm jobs:worker`, `pnpm lint`, `pnpm lint:fix`, `pnpm platform:audit`, `pnpm promotion:approval-check`, `pnpm promotion:risk`, `pnpm readme:check`, `pnpm readme:generate`, `pnpm release:changelog`, `pnpm release:check`, `pnpm release:classify`, `pnpm release:dry-run`, `pnpm release:plan`, `pnpm release:preflight:built`, `pnpm release:prepare`, `pnpm release:verify-attestations`, `pnpm reset:superadmin-password`, `pnpm revoke:auth-sessions`, `pnpm roadmap:issues:audit`, `pnpm roadmap:issues:plan`, `pnpm roadmap:progress`, `pnpm start`, `pnpm start:built`, `pnpm test`, `pnpm test:action-pins`, `pnpm test:action-tags`, `pnpm test:addon-conformance`, `pnpm test:affected`, `pnpm test:architecture`, `pnpm test:artifact-safety`, `pnpm test:assets`, `pnpm test:assets:source`, `pnpm test:board-budget`, `pnpm test:board-csv`, `pnpm test:ci-gate`, `pnpm test:coverage-policy`, `pnpm test:dependency-candidate`, `pnpm test:dependency-plan`, `pnpm test:docs-navigation`, `pnpm test:docs-portal`, `pnpm test:docs-publication`, `pnpm test:e2e`, `pnpm test:e2e:built`, `pnpm test:e2e:diagnostics`, `pnpm test:e2e:visual`, `pnpm test:e2e:visual:matrix`, `pnpm test:expected-ref`, `pnpm test:flaky-policy`, `pnpm test:integration`, `pnpm test:integration:built`, `pnpm test:knowledge-cli:built`, `pnpm test:maintenance-incidents`, `pnpm test:package-manager`, `pnpm test:platform-audit`, `pnpm test:promotion-policy`, `pnpm test:promotion-report`, `pnpm test:release-asset-reconcile`, `pnpm test:release-classification`, `pnpm test:release-dry-run`, `pnpm test:release-image-publish`, `pnpm test:release-latest-policy`, `pnpm test:release-orchestration`, `pnpm test:release-plan`, `pnpm test:release-prepare`, `pnpm test:release-prepare-workflow`, `pnpm test:release-verify-attestations`, `pnpm test:release-workflow`, `pnpm test:render-changelog`, `pnpm test:restore-drill`, `pnpm test:roadmap`, `pnpm test:secrets`, `pnpm test:security-policy`, `pnpm test:ubuntu-runner-candidate`, `pnpm test:ui`, `pnpm test:ui-budget`, `pnpm test:ui-catalog`, `pnpm test:unit`, `pnpm test:unit-runner-policy`, `pnpm test:unit:built`, `pnpm test:unit:ci`, `pnpm test:versioned-docs`, `pnpm test:whatsapp`, `pnpm test:workflow-trust`, `pnpm test:workspace-version-policy`, `pnpm typecheck`, `pnpm ui:budget`, `pnpm ui:visual:update`, `pnpm verify`.
+Root commands: `bun run architecture:check`, `bun run architecture:check:built`, `bun run architecture:generate`, `bun run assets:check:docs`, `bun run assets:export:docs`, `bun run assets:generate`, `bun run assets:generate:illustrations`, `bun run attachments:migrate-to-s3`, `bun run attachments:production-preflight`, `bun run attachments:reconcile`, `bun run audit:workspace`, `bun run automation:check:action-pins`, `bun run automation:check:action-tags`, `bun run automation:check:roadmap`, `bun run automation:check:secrets`, `bun run automation:check:workflow-trust`, `bun run board:budget`, `bun run board:ui:check`, `bun run board:visual:update`, `bun run build`, `bun run ci:affected`, `bun run contract:check`, `bun run db:test:prepare`, `bun run dependency:candidate`, `bun run dependency:plan`, `bun run dev`, `bun run dev:api`, `bun run dev:avatar`, `bun run dev:board`, `bun run dev:docs`, `bun run dev:ui-catalog`, `bun run docs:build`, `bun run docs:build:built`, `bun run docs:change:classify`, `bun run docs:check`, `bun run docs:check:built`, `bun run docs:examples:check`, `bun run docs:examples:check:built`, `bun run docs:front-matter`, `bun run docs:front-matter:strict`, `bun run docs:gate`, `bun run docs:generate`, `bun run docs:index`, `bun run docs:index:check`, `bun run docs:links`, `bun run docs:links:external`, `bun run docs:publication:check`, `bun run format`, `bun run format:check`, `bun run hooks:install`, `bun run jobs:outbox`, `bun run jobs:scheduler`, `bun run jobs:worker`, `bun run lint`, `bun run lint:fix`, `bun run platform:audit`, `bun run ports:check`, `bun run promotion:approval-check`, `bun run promotion:risk`, `bun run readme:check`, `bun run readme:generate`, `bun run release:changelog`, `bun run release:check`, `bun run release:classify`, `bun run release:dry-run`, `bun run release:plan`, `bun run release:preflight:built`, `bun run release:prepare`, `bun run release:verify-attestations`, `bun run reset:superadmin-password`, `bun run revoke:auth-sessions`, `bun run roadmap:issues:audit`, `bun run roadmap:issues:plan`, `bun run roadmap:progress`, `bun run start`, `bun run start:built`, `bun run test`, `bun run test:action-pins`, `bun run test:action-tags`, `bun run test:addon-conformance`, `bun run test:affected`, `bun run test:architecture`, `bun run test:artifact-safety`, `bun run test:assets`, `bun run test:assets:source`, `bun run test:board-budget`, `bun run test:board-csv`, `bun run test:ci-gate`, `bun run test:ci-workflow`, `bun run test:coverage-policy`, `bun run test:dependency-candidate`, `bun run test:dependency-plan`, `bun run test:docs-navigation`, `bun run test:docs-portal`, `bun run test:docs-publication`, `bun run test:e2e`, `bun run test:e2e:built`, `bun run test:e2e:diagnostics`, `bun run test:e2e:visual`, `bun run test:e2e:visual:matrix`, `bun run test:expected-ref`, `bun run test:flaky-policy`, `bun run test:integration`, `bun run test:integration:built`, `bun run test:knowledge-cli:built`, `bun run test:maintenance-incidents`, `bun run test:package-manager`, `bun run test:platform-audit`, `bun run test:promotion-policy`, `bun run test:promotion-report`, `bun run test:release-asset-reconcile`, `bun run test:release-classification`, `bun run test:release-dry-run`, `bun run test:release-image-publish`, `bun run test:release-latest-policy`, `bun run test:release-orchestration`, `bun run test:release-plan`, `bun run test:release-prepare`, `bun run test:release-prepare-workflow`, `bun run test:release-verify-attestations`, `bun run test:release-workflow`, `bun run test:render-changelog`, `bun run test:restore-drill`, `bun run test:roadmap`, `bun run test:secrets`, `bun run test:security-policy`, `bun run test:ui`, `bun run test:ui-budget`, `bun run test:ui-catalog`, `bun run test:unit`, `bun run test:unit-runner-policy`, `bun run test:unit:built`, `bun run test:unit:ci`, `bun run test:versioned-docs`, `bun run test:whatsapp`, `bun run test:workflow-trust`, `bun run test:workspace-version-policy`, `bun run typecheck`, `bun run ui:budget`, `bun run ui:visual:update`, `bun run verify`, `bun run whatsapp:verify:deployment`.
 
 Generated model, field, relation, access, environment-name, and endpoint references are in the [developer guide](docs/guide/index.md).
 

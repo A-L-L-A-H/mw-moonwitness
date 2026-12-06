@@ -1,0 +1,196 @@
+{
+  "$schema": "../../conformance/schemas/radius-fixture.schema.json",
+  "description": "RADIUS Access-Request → Access-Accept happy path conformance fixture. Models a typical subscriber authentication flow using the moonwitness.isp.radius.v1 contract messages.",
+  "version": "1.0.0",
+  "scenario": "radius-access-accept-happy-path",
+  "request": {
+    "code": "RADIUS_CODE_ACCESS_REQUEST",
+    "identifier": 42,
+    "attributes": [
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_USER_NAME",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "dXNlckBleGFtcGxlLmNvbQ==",
+        "display_value": "user@example.com"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_USER_PASSWORD",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "REDACTED",
+        "display_value": "[REDACTED]",
+        "redaction_rule": "always_redact"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_NAS_IP_ADDRESS",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "CgAAAA==",
+        "display_value": "192.0.2.10"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_NAS_PORT",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAABg==",
+        "display_value": "5"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_SERVICE_TYPE",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAAEg==",
+        "display_value": "2"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_FRAMED_PROTOCOL",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAABg==",
+        "display_value": "1"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_CALLING_STATION_ID",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "MDA6MTE6MjI6MzM6NDQ6NTU=",
+        "display_value": "00:11:22:33:44:55"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_NAS_IDENTIFIER",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "bmFzLTAxLmV4YW1wbGUuY29t",
+        "display_value": "nas-01.example.com"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_EAP_MESSAGE",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAAAA==",
+        "display_value": "[EAP_START]"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_MESSAGE_AUTHENTICATOR",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "REDACTED",
+        "display_value": "[REDACTED]",
+        "redaction_rule": "always_redact"
+      }
+    ],
+    "authenticator_b64": "REDACTED",
+    "received_at": "2026-01-15T10:30:00.123Z",
+    "src_ip": "192.0.2.10",
+    "src_port": 1812,
+    "dst_ip": "192.0.2.100",
+    "dst_port": 1812
+  },
+  "expected_response": {
+    "code": "RADIUS_CODE_ACCESS_ACCEPT",
+    "identifier": 42,
+    "attributes": [
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_SERVICE_TYPE",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAAEg==",
+        "display_value": "2"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_FRAMED_PROTOCOL",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAABg==",
+        "display_value": "1"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_ADDRESS",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "CwAAAg==",
+        "display_value": "198.51.100.5"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_FRAMED_IP_NETMASK",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "CwgAAA==",
+        "display_value": "255.255.255.255"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_FILTER_ID",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "cHJvZmlsZS1zdGFuZGFyZA==",
+        "display_value": "profile-standard"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_SESSION_TIMEOUT",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAAIl0=",
+        "display_value": "3600"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_TERMINATION_ACTION",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAAAQ==",
+        "display_value": "1"
+      },
+      {
+        "type": "RADIUS_ATTRIBUTE_TYPE_EAP_MESSAGE",
+        "vendor_id": 0,
+        "vendor_type": 0,
+        "value_b64": "AAAAAA==",
+        "display_value": "[EAP_SUCCESS]"
+      }
+    ],
+    "authenticator_b64": "REDACTED",
+    "received_at": "2026-01-15T10:30:00.456Z",
+    "src_ip": "192.0.2.100",
+    "src_port": 1812,
+    "dst_ip": "192.0.2.10",
+    "dst_port": 1812
+  },
+  "redaction_rules": [
+    {
+      "attribute_type": "RADIUS_ATTRIBUTE_TYPE_USER_PASSWORD",
+      "action": "always_redact",
+      "description": "User-Password (PAP) must always be redacted per RFC 2865 security considerations"
+    },
+    {
+      "attribute_type": "RADIUS_ATTRIBUTE_TYPE_CHAP_PASSWORD",
+      "action": "always_redact",
+      "description": "CHAP-Password must always be redacted per RFC 2865 security considerations"
+    },
+    {
+      "attribute_type": "RADIUS_ATTRIBUTE_TYPE_TUNNEL_PASSWORD",
+      "action": "always_redact",
+      "description": "Tunnel-Password must always be redacted per RFC 2868 security considerations"
+    },
+    {
+      "attribute_type": "RADIUS_ATTRIBUTE_TYPE_MESSAGE_AUTHENTICATOR",
+      "action": "always_redact",
+      "description": "Message-Authenticator must be redacted as it can be used for offline dictionary attacks"
+    },
+    {
+      "field": "authenticator",
+      "action": "always_redact",
+      "description": "The 16-byte RADIUS authenticator must be redacted as it serves as a shared secret proof"
+    },
+    {
+      "attribute_type": "RADIUS_ATTRIBUTE_TYPE_EAP_MESSAGE",
+      "action": "redact_if_contains_credentials",
+      "description": "EAP-Message may contain embedded credentials (EAP-TLS client cert, EAP-TTLS inner auth); redact when inner payload detected"
+    }
+  ],
+  "validation_notes": {
+    "identifier_must_match": "Response identifier MUST equal request identifier (42) per RFC 2865 Section 3",
+    "code_transition": "Access-Request (1) → Access-Accept (2) is the expected success transition",
+    "message_authenticator_required": "If request contains Message-Authenticator, response MUST include one per RFC 3579",
+    "eap_success_expected": "When request contains EAP-Message with EAP-Start, response SHOULD include EAP-Success"
+  }
+}

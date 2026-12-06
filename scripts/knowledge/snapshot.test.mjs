@@ -3,7 +3,6 @@ import { spawnSync } from 'node:child_process';
 import { cp, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import process from 'node:process';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
 
@@ -24,7 +23,7 @@ async function withDataset(run) {
 }
 
 function snapshot(dataset) {
-  return spawnSync(process.execPath, [cli, dataset], { encoding: 'utf8' });
+  return spawnSync('bun', [cli, dataset], { encoding: 'utf8' });
 }
 
 test('snapshot is identical across repeated runs, file names, key and graph collection order', async () => {

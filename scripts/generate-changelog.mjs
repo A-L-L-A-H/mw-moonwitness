@@ -19,7 +19,7 @@ function repositoryUrlFromGit() {
 async function main(args) {
   const [planPath, date] = args;
   if (!planPath || !date || args.length !== 2) {
-    throw new Error('Usage: pnpm release:changelog <plan.json> <YYYY-MM-DD>');
+    throw new Error('Usage: bun run release:changelog <plan.json> <YYYY-MM-DD>');
   }
   const plan = JSON.parse(await readFile(planPath, 'utf8'));
   const baselineSha = resolveCommit(plan.source?.baselineSha ?? '');

@@ -11,7 +11,7 @@ test('raw Board form controls fail with a location, replacement, and rerun comma
   assert.equal(violations.length, 4);
   assert.match(violations[0], /apps\/board\/src\/form\.tsx:2: raw JSX <button>/u);
   assert.match(violations[0], /use Button from @moonwitness\/ui\/components\/button/u);
-  assert.match(violations[0], /pnpm board:ui:check/u);
+  assert.match(violations[0], /bun run board:ui:check/u);
   assert.match(violations[1], /use Input or Checkbox/u);
   assert.match(violations[2], /use SelectField/u);
   assert.match(violations[3], /use Textarea/u);
@@ -38,5 +38,5 @@ test('internal UI dist imports fail but public subpaths pass', () => {
 
   assert.equal(violations.length, 4);
   assert.ok(violations.every((violation) => /public @moonwitness\/ui subpath/u.test(violation)));
-  assert.ok(violations.every((violation) => /pnpm board:ui:check/u.test(violation)));
+  assert.ok(violations.every((violation) => /bun run board:ui:check/u.test(violation)));
 });

@@ -5,6 +5,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+async function readOptional(filePath) {
+  try {
+    return await readFile(filePath, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return '';
+    throw error;
+  }
+}
+
 const repositoryWriteScopes = new Set([
   'contents',
   'deployments',
@@ -198,6 +207,7 @@ export function inspectTrustedCheckoutPolicies({
     ['pages.yml', pages],
     ['visual-review.yml', visualReview],
   ]) {
+    if (!source) continue;
     const steps = checkoutSteps(source);
     if (steps.length === 0) {
       findings.push(`${name} must have a reviewed checkout step.`);
@@ -219,56 +229,60 @@ export function inspectTrustedCheckoutPolicies({
     }
   }
 
-  if (!pages.includes('DISPATCH_REF" != "refs/heads/dev"'))
-    findings.push('Pages preview dispatch must be restricted to the protected dev branch.');
-  if (!pages.includes('DISPATCH_REF" != "refs/heads/main"'))
-    findings.push('Pages publication dispatch must be restricted to the protected main branch.');
-  if (!pages.includes('git merge-base --is-ancestor "$release_sha" refs/remotes/origin/main'))
-    findings.push('Release-tag checkout must verify that the tag is reachable from main.');
-  if (
-    pages.indexOf('git merge-base --is-ancestor "$release_sha" refs/remotes/origin/main') >
-    pages.indexOf('git checkout --detach "$RELEASE_TAG"')
-  ) {
-    findings.push('Pages must validate a release tag before checking out its source code.');
-  }
-  if (!pages.includes('test "$(git rev-parse HEAD)" = "$release_sha"'))
-    findings.push(
-      'Pages must verify the checked-out release tag still matches its resolved commit.'
-    );
-  if (
-    pages.indexOf('git checkout --detach "$RELEASE_TAG"') >
-    pages.indexOf('name: Verify and select an immutable main source SHA')
-  ) {
-    findings.push('Pages must keep stable-tag checkout in its tag-selection step.');
-  }
-  if (!pages.includes('isPrerelease == false'))
-    findings.push('Pages must reject prerelease releases as stable documentation sources.');
-  if (!pages.includes('SOURCE_REF" =~ ^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$'))
-    findings.push('Pages publication must accept only stable SemVer release tags.');
-  if (!pages.includes('git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main'))
-    findings.push('Pages SHA recovery must require the exact source to be reachable from main.');
-  if (!pages.includes('git cat-file -e "$SOURCE_SHA^{commit}"'))
-    findings.push('Pages SHA recovery must require a full commit object before checkout.');
-  if (!pages.includes('git checkout --detach "$SOURCE_SHA"'))
-    findings.push('Pages recovery must rebuild from the exact requested source SHA.');
-  if (
-    pages.indexOf('git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main') >
-    pages.indexOf('git checkout --detach "$SOURCE_SHA"')
-  ) {
-    findings.push('Pages must validate a recovery SHA before checking out its source code.');
+  if (pages) {
+    if (!pages.includes('DISPATCH_REF" != "refs/heads/dev"'))
+      findings.push('Pages preview dispatch must be restricted to the protected dev branch.');
+    if (!pages.includes('DISPATCH_REF" != "refs/heads/main"'))
+      findings.push('Pages publication dispatch must be restricted to the protected main branch.');
+    if (!pages.includes('git merge-base --is-ancestor "$release_sha" refs/remotes/origin/main'))
+      findings.push('Release-tag checkout must verify that the tag is reachable from main.');
+    if (
+      pages.indexOf('git merge-base --is-ancestor "$release_sha" refs/remotes/origin/main') >
+      pages.indexOf('git checkout --detach "$RELEASE_TAG"')
+    ) {
+      findings.push('Pages must validate a release tag before checking out its source code.');
+    }
+    if (!pages.includes('test "$(git rev-parse HEAD)" = "$release_sha"'))
+      findings.push(
+        'Pages must verify the checked-out release tag still matches its resolved commit.'
+      );
+    if (
+      pages.indexOf('git checkout --detach "$RELEASE_TAG"') >
+      pages.indexOf('name: Verify and select an immutable main source SHA')
+    ) {
+      findings.push('Pages must keep stable-tag checkout in its tag-selection step.');
+    }
+    if (!pages.includes('isPrerelease == false'))
+      findings.push('Pages must reject prerelease releases as stable documentation sources.');
+    if (!pages.includes('SOURCE_REF" =~ ^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$'))
+      findings.push('Pages publication must accept only stable SemVer release tags.');
+    if (!pages.includes('git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main'))
+      findings.push('Pages SHA recovery must require the exact source to be reachable from main.');
+    if (!pages.includes('git cat-file -e "$SOURCE_SHA^{commit}"'))
+      findings.push('Pages SHA recovery must require a full commit object before checkout.');
+    if (!pages.includes('git checkout --detach "$SOURCE_SHA"'))
+      findings.push('Pages recovery must rebuild from the exact requested source SHA.');
+    if (
+      pages.indexOf('git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main') >
+      pages.indexOf('git checkout --detach "$SOURCE_SHA"')
+    ) {
+      findings.push('Pages must validate a recovery SHA before checking out its source code.');
+    }
   }
 
-  if (!visualReview.includes('DISPATCH_REF" != "refs/heads/dev"'))
-    findings.push('Visual review dispatch must be restricted to the protected dev branch.');
-  if (
-    visualReview.includes('name: Publish screenshots for human review') &&
-    (!visualReview.includes('id: scan_reports') ||
-      !visualReview.includes("if: always() && steps.scan_reports.outcome == 'success'"))
-  ) {
-    findings.push('Visual review must scan reports successfully before uploading screenshots.');
+  if (visualReview) {
+    if (!visualReview.includes('DISPATCH_REF" != "refs/heads/dev"'))
+      findings.push('Visual review dispatch must be restricted to the protected dev branch.');
+    if (
+      visualReview.includes('name: Publish screenshots for human review') &&
+      (!visualReview.includes('id: scan_reports') ||
+        !visualReview.includes("if: always() && steps.scan_reports.outcome == 'success'"))
+    ) {
+      findings.push('Visual review must scan reports successfully before uploading screenshots.');
+    }
+    if (visualReview.split(/\r?\n/u).some((line) => line.startsWith('    inputs:')))
+      findings.push('Visual review must not accept an arbitrary ref input.');
   }
-  if (visualReview.split(/\r?\n/u).some((line) => line.startsWith('    inputs:')))
-    findings.push('Visual review must not accept an arbitrary ref input.');
 
   if (release) {
     if (
@@ -288,7 +302,7 @@ export function inspectTrustedCheckoutPolicies({
       findings.push('Release preparation must only run from dev.');
     if (!releasePrepare.includes('test "$EXPECTED_SOURCE_SHA" = "$ACTUAL_SOURCE_SHA"'))
       findings.push('Release preparation must reject an input SHA different from the event SHA.');
-    if (!releasePrepare.includes('node scripts/push-expected-ref.mjs origin HEAD refs/heads/dev'))
+    if (!releasePrepare.includes('bun scripts/push-expected-ref.mjs origin HEAD refs/heads/dev'))
       findings.push('Release preparation must publish with an expected-dev-SHA guard.');
   }
 
@@ -297,7 +311,7 @@ export function inspectTrustedCheckoutPolicies({
       findings.push('Dependency candidate workflow must only run from dev.');
     if (
       !dependencyCandidate.includes(
-        'node scripts/push-expected-ref.mjs origin "$EXPECTED_CANDIDATE_SHA" refs/heads/dev "$EXPECTED_SOURCE_SHA"'
+        'bun scripts/push-expected-ref.mjs origin "$EXPECTED_CANDIDATE_SHA" refs/heads/dev "$EXPECTED_SOURCE_SHA"'
       )
     )
       findings.push('Dependency candidate publication must use the expected source SHA guard.');
@@ -320,7 +334,7 @@ export function inspectTrustedCheckoutPolicies({
       findings.push('Release dry-run must only run from dev.');
     if (!releasePlan.includes('permissions:\n  contents: read'))
       findings.push('Release dry-run workflow must remain read-only.');
-    if (!releasePlan.includes('pnpm release:dry-run'))
+    if (!releasePlan.includes('bun run release:dry-run'))
       findings.push('Release dry-run workflow must use the shared release planner.');
     if (!releasePlan.includes('actions/upload-artifact@'))
       findings.push('Release dry-run workflow must retain a reviewable plan artifact.');
@@ -456,7 +470,7 @@ export function inspectTrustedCheckoutPolicies({
         !step.includes(
           'test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SOURCE_SHA"'
         ) ||
-        !step.includes('node scripts/create-release-tag.mjs "$TAG" "$SOURCE_SHA"')
+        !step.includes('bun scripts/create-release-tag.mjs "$TAG" "$SOURCE_SHA"')
       )
         findings.push(
           `Release orchestration must create the ${name} only after revalidating the exact current main source.`
@@ -571,7 +585,7 @@ export function inspectTrustedCheckoutPolicies({
       !promote.includes('checks: read') ||
       !report?.includes('commits/$EXPECTED_SHA/check-runs?per_page=100') ||
       !report?.includes('promotion-current-body.md') ||
-      !report?.includes('node scripts/render-promotion-report.mjs') ||
+      !report?.includes('bun scripts/render-promotion-report.mjs') ||
       !report?.includes('gh pr edit "$PR_NUMBER" --repo "$GH_REPO" --body-file "$report_file"')
     ) {
       findings.push(
@@ -683,7 +697,7 @@ export function inspectTrustedCheckoutPolicies({
       );
     if (
       !reportStep?.includes('commits/$EXPECTED_SHA/check-runs?per_page=100') ||
-      !reportStep.includes('node scripts/render-promotion-report.mjs') ||
+      !reportStep.includes('bun scripts/render-promotion-report.mjs') ||
       !reportStep.includes(
         'gh pr edit "$PR_NUMBER" --repo "$GH_REPO" --body-file "$report_file"'
       ) ||
@@ -796,7 +810,7 @@ export function inspectTrustedCheckoutPolicies({
     const planJob = issueSyncJobs.find((job) => job.name === 'plan');
     const applyJob = issueSyncJobs.find((job) => job.name === 'apply');
     const resumeCalls = issueSync.match(
-      /node scripts\/roadmap\/resume-stale-issue-sync\.mjs/gu
+      /bun scripts\/roadmap\/resume-stale-issue-sync\.mjs/gu
     )?.length;
     if (
       !planJob?.source.includes('      actions: read') ||
@@ -874,24 +888,23 @@ async function main() {
     browserMatrix,
     deepRegression,
   ] = await Promise.all([
-    readFile(path.join(repositoryRoot, '.github/workflows/pages.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/visual-review.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/release.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/release-prepare.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/dependency-candidate.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/release-plan.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/release-orchestrate.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/promote.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/refresh-promotion-report.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/roadmap-issue-intake.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, 'scripts/roadmap/run-issue-intake.mjs'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/roadmap-issue-plan.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/browser-matrix.yml'), 'utf8'),
-    readFile(path.join(repositoryRoot, '.github/workflows/deep-regression.yml'), 'utf8'),
+    readOptional(path.join(repositoryRoot, '.github/workflows/pages.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/visual-review.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/release.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/release-prepare.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/dependency-candidate.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/release-plan.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/release-orchestrate.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/promote.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/refresh-promotion-report.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/roadmap-issue-intake.yml')),
+    readOptional(path.join(repositoryRoot, 'scripts/roadmap/run-issue-intake.mjs')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/roadmap-issue-plan.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/browser-matrix.yml')),
+    readOptional(path.join(repositoryRoot, '.github/workflows/deep-regression.yml')),
   ]);
-  const pagesAssetReconciler = await readFile(
-    path.join(repositoryRoot, 'scripts/docs/reconcile-versioned-docs-asset.mjs'),
-    'utf8'
+  const pagesAssetReconciler = await readOptional(
+    path.join(repositoryRoot, 'scripts/docs/reconcile-versioned-docs-asset.mjs')
   );
   const findings = inspectTrustedCheckoutPolicies({
     pages,

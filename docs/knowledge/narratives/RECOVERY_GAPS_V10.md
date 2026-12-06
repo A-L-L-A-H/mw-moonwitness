@@ -1,3 +1,14 @@
+---
+title: 'V10 Source Recovery, Conflicts and Non-Claims'
+description: 'Status: OPEN EDITORIAL GAP REGISTER • 2026-10-24 • Not a duplicate delivery backlog.'
+audience: 'developer'
+status: 'active'
+owner: 'knowledge'
+lastVerified: '2026-12-03'
+tags: ['knowledge', 'recovery', 'gaps', 'v10', 'release', 'model', 'roadmap', 'docs']
+generated: false
+---
+
 # V10 Source Recovery, Conflicts and Non-Claims
 
 **Status:** OPEN EDITORIAL GAP REGISTER • 2026-10-24 • Not a duplicate delivery backlog.

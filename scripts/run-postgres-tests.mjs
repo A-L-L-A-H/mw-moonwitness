@@ -3,6 +3,7 @@ import { argv, env, stderr, exit } from 'node:process';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { resolvePackageManager } from './package-manager.mjs';
+import { createPostgresTestCommands } from './postgres-test-plan.mjs';
 
 const args = argv.slice(2);
 const built = args.length === 1 && args[0] === '--built';
@@ -19,7 +20,7 @@ if (!connectionString) {
 const packageManager = resolvePackageManager();
 if (!packageManager) {
   stderr.write(
-    'Run test:integration through pnpm so the package manager can be resolved safely.\n'
+    'Run test:integration through bun run so the package manager can be resolved safely.\n'
   );
   exit(2);
 }
@@ -31,39 +32,7 @@ const childEnvironment = {
 const reportDirectory = resolve('test-results/junit');
 await mkdir(reportDirectory, { recursive: true });
 
-for (const args of [
-  ...(built ? [] : [['build']]),
-  [
-    '--filter',
-    '@moonwitness/orm-knowledge',
-    'exec',
-    'vitest',
-    'run',
-    'tests/postgres.integration.test.ts',
-    'tests/research-actor-identity.postgres.integration.test.ts',
-    'tests/privacy-revocation.postgres.integration.test.ts',
-    'tests/research-suggestion-store.postgres.integration.test.ts',
-    '--reporter=default',
-  ],
-  ['--filter', '@moonwitness/api', 'exec', 'tsc', '--noEmit', '-p', 'tsconfig.integration.json'],
-  // These suites share one PostgreSQL server; serial files avoid lock-test timeout contention.
-  [
-    '--filter',
-    '@moonwitness/api',
-    'exec',
-    'vitest',
-    'run',
-    'tests/postgres.integration.test.ts',
-    'tests/whatsapp-attachments-job.postgres.integration.test.ts',
-    'tests/postgres.performance.integration.test.ts',
-    'tests/local-retrieval.postgres.integration.test.ts',
-    'tests/local-ai-suggestion.postgres.integration.test.ts',
-    '--no-file-parallelism',
-    '--reporter=default',
-    '--reporter=junit',
-    `--outputFile.junit=${resolve(reportDirectory, 'postgres.xml')}`,
-  ],
-]) {
+for (const args of createPostgresTestCommands({ built, reportDirectory })) {
   const result = spawnSync(packageManager.command, [...packageManager.prefixArgs, ...args], {
     env: childEnvironment,
     stdio: 'inherit',

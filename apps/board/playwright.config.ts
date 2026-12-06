@@ -6,7 +6,7 @@ import { E2E_JWT_SECRET, E2E_SUPERADMIN_PASSWORD } from './e2e/constants.js';
 
 const repositoryRoot = resolve(import.meta.dirname, '../..');
 const apiPort = env.MW_E2E_API_PORT ?? '3010';
-const boardPort = env.MW_E2E_BOARD_PORT ?? '5174';
+const boardPort = env.MW_E2E_BOARD_PORT ?? '5173';
 const outboxPort = env.MW_E2E_OUTBOX_PORT ?? '3011';
 const clamavPort = env.MW_E2E_CLAMAV_PORT ?? '3312';
 const clamavHealthPort = env.MW_E2E_CLAMAV_HEALTH_PORT ?? '3313';
@@ -33,8 +33,8 @@ if (!Number.isInteger(maxRetries) || maxRetries < 0 || maxRetries > 1) {
 }
 const flakeReporter = resolve(repositoryRoot, 'scripts/playwright-flake-reporter.mjs');
 const apiCommand = buildApiBeforeE2E
-  ? `pnpm exec node "${buildScript}" && pnpm --filter @moonwitness/api dev`
-  : 'node apps/api/dist/server.js';
+  ? `bunx node "${buildScript}" && bun --filter @moonwitness/api dev`
+  : 'bun apps/api/dist/server.js';
 
 export default defineConfig({
   testDir: './e2e',
@@ -71,7 +71,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `node scripts/mock-clamd.mjs ${clamavPort} ${clamavHealthPort}`,
+      command: `bun scripts/mock-clamd.mjs ${clamavPort} ${clamavHealthPort}`,
       cwd: repositoryRoot,
       url: `http://127.0.0.1:${clamavHealthPort}/readyz`,
       timeout: 120_000,
@@ -98,7 +98,7 @@ export default defineConfig({
       },
     },
     {
-      command: `pnpm --filter @moonwitness/board exec next dev --hostname 127.0.0.1 --port ${boardPort}`,
+      command: `bun --filter @moonwitness/board next dev --hostname 127.0.0.1 --port ${boardPort}`,
       cwd: repositoryRoot,
       url: `${baseURL}/login`,
       timeout: 120_000,
@@ -112,7 +112,7 @@ export default defineConfig({
       },
     },
     {
-      command: 'pnpm jobs:outbox',
+      command: 'bun run jobs:outbox',
       cwd: repositoryRoot,
       url: `http://127.0.0.1:${outboxPort}/readyz`,
       timeout: 120_000,

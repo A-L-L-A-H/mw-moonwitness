@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import test from 'node:test';
 import { projectLifecycleSnapshot } from './lifecycle-snapshot.mjs';
@@ -189,7 +188,7 @@ test('marks missing hard dependencies blocked and rejects duplicate matching rem
 test('CLI documents that bounded issue writes require lifecycle evidence for close transitions', () => {
   const scriptPath = fileURLToPath(new URL('./sync-issues.mjs', import.meta.url));
   const result = spawnSync(
-    process.execPath,
+    'bun',
     [
       scriptPath,
       '--help',

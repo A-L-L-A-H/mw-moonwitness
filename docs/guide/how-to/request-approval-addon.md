@@ -1,3 +1,14 @@
+---
+title: 'Membuat alur request dan approval'
+description: 'Contoh fitur bisnis: purchase request dengan approval workflow, notifikasi, dan seed.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['request', 'approval', 'workflow', 'orm-request', 'example']
+generated: false
+---
+
 # Membuat alur request dan approval
 
 Addon `@moonwitness/orm-request` adalah contoh fitur bisnis yang dibangun melalui kontrak addon umum: model deklaratif, akses company-scoped, view Board, menu, manifest, dan seed. Approval memakai `@moonwitness/orm-workflow`; API tidak memiliki route khusus `request.purchase`.
@@ -12,4 +23,4 @@ Install addon menambahkan dua draft contoh, satu definisi approval, dan tiga tem
 
 API memasang addon dalam daftar runtime dan dependency resolver menentukan urutannya. Board membentuk list/form dari metadata model. Klien memulai alur pada resource yang dapat dibaca melalui `POST /workflows/instances`, kemudian mengirim keputusan ke `POST /workflows/instances/:id/actions`. Semua aksi memakai idempotency key; transisi juga membawa revision yang diharapkan.
 
-Jalankan `pnpm --filter @moonwitness/orm-request test` untuk seed, view, alur submit/approve/reject, notifikasi dan history. Jalankan `pnpm test:addon-conformance` untuk memeriksa manifest serta install ulang seluruh addon. Dokumentasi kontrak teknis tersedia di [addon request](../../addons/orm-request.md) dan [addon workflow](../../addons/orm-workflow.md).
+Jalankan `bun --filter @moonwitness/orm-request test` untuk seed, view, alur submit/approve/reject, notifikasi dan history. Jalankan `bun run test:addon-conformance` untuk memeriksa manifest serta install ulang seluruh addon. Dokumentasi kontrak teknis tersedia di [addon request](../../addons/orm-request.md) dan [addon workflow](../../addons/orm-workflow.md).

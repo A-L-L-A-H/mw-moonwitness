@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package moonwitness.isp.acs.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/acs/v1;acsv1";
+
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/cwmp/v1/envelope.proto";
+
+// ============================================================
+// CWMP Envelope Contract (TR-069 / Amendment 6)
+// ============================================================
+
+// ParameterValue carries a single parameter name/value pair used in CWMP messages.
+message ParameterValue {
+  // name is the data model parameter name (e.g., "InternetGatewayDevice.DeviceInfo.Manufacturer").
+  string name = 1;
+  // value is the parameter value (stringified; complex types use XML-encoded value).
+  // Must be empty when secret_ref is set.
+  string value = 2;
+  // type is the CWMP parameter type (e.g., "string", "unsignedInt", "boolean", "dateTime").
+  string type = 3;
+  // sensitive marks values that must be redacted from logs, fixtures, and telemetry.
+  bool sensitive = 4;
+  // secret_ref references sensitive credentials held outside the parameter payload.
+  moonwitness.base.v1.SecretRef secret_ref = 5;
+}
+
+// CWMPFault represents a CWMP fault response (TR-069 fault structure).
+// fault_code and fault_string are the legacy ACS-side summary; fault_details
+// carries the canonical structured cwmp.v1.CWMPFault (CWMPFaultCode, detail,
+// command_id) for operations routed through the canonical envelope contract.
+message CWMPFault {
+  // fault_code is the CWMP fault code (e.g., 9001 for invalid parameter name).
+  int32 fault_code = 1;
+  // fault_string is a human-readable fault description.
+  string fault_string = 2;
+  // fault_details carries the canonical structured fault from cwmp.v1 when
+  // the operation was executed through the canonical CWMP envelope contract.
+  moonwitness.isp.cwmp.v1.CWMPFault fault_details = 3;
+}
+
+// FileType enumerates the TR-069 file types for Download/Upload operations.
+enum FileType {
+  // Unspecified file type (default).
+  FILE_TYPE_UNSPECIFIED = 0;
+  // Firmware Upgrade Image.
+  FILE_TYPE_FIRMWARE_UPGRADE = 1;
+  // Web Content.
+  FILE_TYPE_WEB_CONTENT = 2;
+  // Vendor Configuration File.
+  FILE_TYPE_VENDOR_CONFIG = 3;
+  // Tone File.
+  FILE_TYPE_TONE = 4;
+  // Voicemail File.
+  FILE_TYPE_VOICEMAIL = 5;
+  // Certificates.
+  FILE_TYPE_CERTIFICATES = 6;
+  // CA Certificates.
+  FILE_TYPE_CA_CERTIFICATES = 7;
+  // CRL.
+  FILE_TYPE_CRL = 8;
+  // Script.
+  FILE_TYPE_SCRIPT = 9;
+}
+
+// RolloutStrategy enumerates the firmware rollout strategies.
+enum RolloutStrategy {
+  // Unspecified rollout strategy (default).
+  ROLLOUT_STRATEGY_UNSPECIFIED = 0;
+  // Immediate rollout to all devices.
+  ROLLOUT_STRATEGY_IMMEDIATE = 1;
+  // Staged rollout by percentage per day.
+  ROLLOUT_STRATEGY_STAGED = 2;
+  // Scheduled rollout in a specific time window.
+  ROLLOUT_STRATEGY_SCHEDULED = 3;
+  // Manual rollout requiring approval.
+  ROLLOUT_STRATEGY_MANUAL = 4;
+}
+
+// CWMPEnvelope wraps a CWMP request/response with identity, tenant, and correlation metadata.
+message CWMPEnvelope {
+  // method is the CWMP method being invoked or responded to.
+  moonwitness.isp.cwmp.v1.CWMPMethod method = 1;
+  // command_key correlates requests with responses (TR-069 CommandKey).
+  string command_key = 2;
+  // device_id is the CPE device serial/identifier (DeviceId from Inform).
+  string device_id = 3;
+  // identity is the node identity of the sender.
+  moonwitness.base.v1.NodeIdentity identity = 4;
+  // tenant scopes the device and parameters.
+  moonwitness.base.v1.TenantContext tenant = 5;
+  // revision carries the state revision for optimistic concurrency.
+  moonwitness.base.v1.Revision revision = 6;
+  // command_id is the idempotency key for mutating CWMP operations.
+  moonwitness.base.v1.CommandId command_id = 7;
+  // max_envelopes limits the number of envelopes in a multi-envelope session.
+  uint32 max_envelopes = 8;
+  // fault is set only for fault responses (oneof with payload below).
+  CWMPFault fault = 9;
+  // parameter_values are the parameter name/value pairs carried in this envelope.
+  repeated ParameterValue parameter_values = 10;
+  // timestamp is when the envelope was created.
+  google.protobuf.Timestamp timestamp = 11;
+}

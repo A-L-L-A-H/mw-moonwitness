@@ -1,0 +1,224 @@
+syntax = "proto3";
+package moonwitness.isp.radius.v1;
+
+option go_package = "github.com/A-L-L-A-H/mw-moonwitness/contracts/generated/go/isp/radius/v1;radiusv1";
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "moonwitness/base/v1/base.proto";
+import "moonwitness/isp/radius/v1/desired.proto";
+import "moonwitness/isp/radius/v1/observed.proto";
+import "moonwitness/isp/radius/v1/protocol.proto";
+
+// ============================================================
+// RADIUS Control Plane Service (Agent <-> Control Plane)
+// ============================================================
+
+// RADIUSControl is the control-plane RPC surface for RADIUS agents.
+// Every mutating RPC carries a CommandId so retries are idempotent.
+service RADIUSControl {
+  // Handshake negotiates protocol version, features, and the fencing token.
+  rpc Handshake(HandshakeRequest) returns (HandshakeResponse);
+  // WatchServers streams desired-state server specs until the client cancels.
+  rpc WatchServers(WatchServersRequest) returns (stream WatchServersResponse);
+  // ReportServerStatus publishes observed state for one or more servers.
+  rpc ReportServerStatus(ReportServerStatusRequest) returns (ReportServerStatusResponse);
+  // StreamPackets streams sampled RADIUS packets for tracing and debugging.
+  rpc StreamPackets(StreamPacketsRequest) returns (stream StreamPacketsResponse);
+  // SendCoA sends a Change of Authorization request to a NAS.
+  rpc SendCoA(SendCoARequest) returns (SendCoAResponse);
+  // SendDisconnect terminates an active session on a NAS.
+  rpc SendDisconnect(SendDisconnectRequest) returns (SendDisconnectResponse);
+  // RegisterClient registers or updates a dynamic RADIUS client.
+  rpc RegisterClient(RegisterClientRequest) returns (RegisterClientResponse);
+  // UnregisterClient removes a previously registered dynamic client.
+  rpc UnregisterClient(UnregisterClientRequest) returns (UnregisterClientResponse);
+}
+
+// HandshakeRequest is sent by an agent on first connection.
+message HandshakeRequest {
+  // identity is the immutable identity of the connecting agent node.
+  moonwitness.base.v1.NodeIdentity identity = 1;
+  // tenant scopes every resource the agent is allowed to serve.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // supported_auth_methods lists AuthMethodType names supported by the agent.
+  repeated string supported_auth_methods = 3;
+  // supported_transports lists TransportType names supported by the agent.
+  repeated string supported_transports = 4;
+  // min_control_version is the oldest control-plane version the agent accepts.
+  string min_control_version = 5;
+}
+
+// HandshakeResponse tells the agent whether it may serve traffic.
+message HandshakeResponse {
+  // accepted reports whether the control plane admitted the agent.
+  bool accepted = 1;
+  // control_version is the negotiated control-plane contract version.
+  string control_version = 2;
+  // fencing_token must be presented on every subsequent mutating call.
+  moonwitness.base.v1.FencingToken fencing_token = 3;
+  // supported_features lists optional control-plane features the agent may use.
+  repeated string supported_features = 4;
+  // message explains a rejected handshake.
+  string message = 5;
+}
+
+// WatchServersRequest selects which servers to watch.
+message WatchServersRequest {
+  // node_id is the agent node requesting the stream.
+  string node_id = 1;
+  // server_ids restricts the stream; an empty list means every assigned server.
+  repeated string server_ids = 2;
+  // include_unchanged emits the current spec immediately on subscribe.
+  bool include_unchanged = 3;
+}
+
+// WatchServersResponse carries one desired-state revision per stream message.
+message WatchServersResponse {
+  // revision is the desired-state revision these specs belong to.
+  moonwitness.base.v1.Revision revision = 1;
+  // servers are the desired-state specs the agent must converge to.
+  repeated RADIUSServerSpec servers = 2;
+  // deleted_server_ids lists servers removed in this revision.
+  repeated string deleted_server_ids = 3;
+  // full_snapshot marks the first message of a stream as a complete snapshot.
+  bool full_snapshot = 4;
+}
+
+// ReportServerStatusRequest publishes observed state.
+message ReportServerStatusRequest {
+  // node_id is the reporting agent node.
+  string node_id = 1;
+  // fencing_token proves the agent still holds leadership.
+  moonwitness.base.v1.FencingToken fencing_token = 2;
+  // statuses are the observed states to persist.
+  repeated RADIUSServerStatus statuses = 3;
+}
+
+// ReportServerStatusResponse acknowledges an observed-state report.
+message ReportServerStatusResponse {
+  // ack reports whether the report was stored.
+  moonwitness.base.v1.Ack ack = 1;
+  // stale_server_ids lists servers whose reported revision is behind desired.
+  repeated string stale_server_ids = 2;
+}
+
+// StreamPacketsRequest selects a sampled packet stream.
+message StreamPacketsRequest {
+  // node_id is the agent node producing the stream.
+  string node_id = 1;
+  // server_ids restricts the stream to specific servers.
+  repeated string server_ids = 2;
+  // sample_rate is the per-mille sampling rate applied before streaming.
+  uint32 sample_rate = 3;
+  // codes restricts the stream to specific RADIUS codes.
+  repeated RadiusCode codes = 4;
+}
+
+// StreamPacketsResponse carries one sampled RADIUS packet.
+message StreamPacketsResponse {
+  // packet is the sampled packet with credentials already redacted.
+  RadiusPacket packet = 1;
+  // server_id identifies the server that received the packet.
+  string server_id = 2;
+  // redacted_fields lists attribute types masked before streaming.
+  repeated string redacted_fields = 3;
+}
+
+// SendCoARequest asks a NAS to change authorization for a live session.
+message SendCoARequest {
+  // command_id is the idempotency key for this CoA attempt.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the target session.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // target_nas is the NAS identifier or address that owns the session.
+  string target_nas = 3;
+  // session_id is the Acct-Session-Id of the affected session.
+  string session_id = 4;
+  // attributes are the authorization attributes to apply.
+  repeated RadiusAttribute attributes = 5;
+  // timeout bounds how long the agent waits for the NAS response.
+  google.protobuf.Duration timeout = 6;
+}
+
+// SendCoAResponse reports the CoA outcome.
+message SendCoAResponse {
+  // success reports whether the NAS acknowledged the change.
+  bool success = 1;
+  // result_code is CoA-ACK, CoA-NAK, or a transport-level failure code.
+  RadiusCode result_code = 2;
+  // message explains a failure.
+  string message = 3;
+  // completed_at is when the attempt finished.
+  google.protobuf.Timestamp completed_at = 4;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 5;
+}
+
+// SendDisconnectRequest terminates an active session on a NAS.
+message SendDisconnectRequest {
+  // command_id is the idempotency key for this disconnect attempt.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the target session.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // target_nas is the NAS identifier or address that owns the session.
+  string target_nas = 3;
+  // session_id is the Acct-Session-Id to terminate.
+  string session_id = 4;
+  // terminate_cause is the RFC 2866 Acct-Terminate-Cause value to report.
+  uint32 terminate_cause = 5;
+  // timeout bounds how long the agent waits for the NAS response.
+  google.protobuf.Duration timeout = 6;
+}
+
+// SendDisconnectResponse reports the disconnect outcome.
+message SendDisconnectResponse {
+  // success reports whether the NAS acknowledged the disconnect.
+  bool success = 1;
+  // result_code is Disconnect-ACK, Disconnect-NAK, or a transport failure code.
+  RadiusCode result_code = 2;
+  // message explains a failure.
+  string message = 3;
+  // completed_at is when the attempt finished.
+  google.protobuf.Timestamp completed_at = 4;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 5;
+}
+
+// RegisterClientRequest registers a dynamic RADIUS client.
+message RegisterClientRequest {
+  // command_id is the idempotency key for this registration.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the client resource.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // client is the desired client definition; the shared secret is a reference.
+  RADIUSClientRef client = 3;
+}
+
+// RegisterClientResponse returns the registered client identity.
+message RegisterClientResponse {
+  // success reports whether the client is now active.
+  bool success = 1;
+  // client_id is the stable identifier assigned to the client.
+  string client_id = 2;
+  // message explains a failure.
+  string message = 3;
+  // ack echoes the idempotency outcome.
+  moonwitness.base.v1.Ack ack = 4;
+}
+
+// UnregisterClientRequest removes a dynamic RADIUS client.
+message UnregisterClientRequest {
+  // command_id is the idempotency key for this removal.
+  moonwitness.base.v1.CommandId command_id = 1;
+  // tenant scopes the client resource.
+  moonwitness.base.v1.TenantContext tenant = 2;
+  // client_id is the client to remove.
+  string client_id = 3;
+}
+
+// UnregisterClientResponse acknowledges the removal.
+message UnregisterClientResponse {
+  // ack reports whether the client was removed.
+  moonwitness.base.v1.Ack ack = 1;
+}

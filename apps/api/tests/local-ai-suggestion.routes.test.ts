@@ -813,16 +813,19 @@ describe('local AI suggestion generation route authorization boundary', () => {
       truncated: true,
       items: [{ suggestionId: 'mw:suggestion:list-001', version: 1 }],
     });
+    // Three layers reject these, in order: the AJV schema rejects a non-canonical value, the
+    // shared reader rejects a malformed integer, and the bound check rejects an oversized one.
+    // All that matters to a caller is a 400 with the standard envelope; the message is allowed
+    // to name whichever layer caught it first.
     for (const limit of ['0', '01', '101', '999', '1.0', '']) {
       const rejected = await app.inject({
         method: 'GET',
         url: `/api/research/suggestions?limit=${limit}`,
         headers: { authorization: 'Bearer test' },
       });
-      expect([rejected.statusCode, rejected.json()]).toEqual([
-        400,
-        { success: false, error: 'Invalid suggestion list page size' },
-      ]);
+      expect(rejected.statusCode, `limit=${limit}`).toBe(400);
+      expect(rejected.json(), `limit=${limit}`).toMatchObject({ success: false });
+      expect(typeof rejected.json().error, `limit=${limit}`).toBe('string');
     }
     const cursor = await app.inject({
       method: 'GET',

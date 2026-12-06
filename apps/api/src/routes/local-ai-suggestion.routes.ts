@@ -1,4 +1,4 @@
-import type { FastifyPluginAsync } from 'fastify';
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import { isRecord } from '@moonwitness/types';
 import { readQuranPassageSnapshot, readTextualWitnessPassageSnapshot } from '@moonwitness/corpus';
 import { generateLocalAiSuggestion } from '@moonwitness/local-ai';
@@ -16,6 +16,8 @@ import {
 import { resolveCorpusDataRoot } from './corpus.routes.js';
 import type { Knex } from 'knex';
 
+import { noStore } from '../http/headers.js';
+import { readPagination } from '../http/query.js';
 const sources = [
   {
     source_id: 'mw:source:tanzil-quran-text',
@@ -81,6 +83,18 @@ async function localPassage(selector: { source_id: string; edition_id: string; l
 export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
   const bodyWithAdditionalFields = new WeakSet<object>();
   const queryWithAdditionalFields = new WeakSet<object>();
+  /**
+   * Prefers the routed runtime so the provider catalog actually governs prompts.
+   *
+   * `fastify.ai` answers the same `generate({ prompt })` call with the same result union, and it
+   * reports `disabled` when `AI_ROUTING_MODE` is off, so this fallback only applies to a build
+   * that registered the routes without the routing plugin. Keeping a fallback rather than
+   * asserting the decorator means the route stays mountable in isolation for its own tests.
+   */
+  const aiRuntime = (): Pick<FastifyInstance, 'ai'>['ai'] =>
+    fastify.hasDecorator('ai')
+      ? fastify.ai
+      : (fastify.localAi as unknown as Pick<FastifyInstance, 'ai'>['ai']);
   fastify.get<{ Querystring: { limit?: string } }>(
     '/api/research/suggestions',
     {
@@ -144,7 +158,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (
@@ -155,16 +169,14 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
         !auth.companyId
       )
         return reply.code(403).send({ success: false, error: 'Suggestion list is unavailable' });
-      const limit = request.query.limit === undefined ? 50 : Number(request.query.limit);
-      if (
-        request.validationError ||
-        queryWithAdditionalFields.has(request) ||
-        (request.query.limit !== undefined && String(limit) !== request.query.limit) ||
-        !Number.isSafeInteger(limit) ||
-        limit < 1 ||
-        limit > researchSuggestionListMaxLimit
-      )
-        return reply.code(400).send({ success: false, error: 'Invalid suggestion list page size' });
+      const page = readPagination(request, reply, {
+        defaultLimit: 50,
+        maxLimit: researchSuggestionListMaxLimit,
+      });
+      if (!page) return reply;
+      const { limit } = page;
+      if (request.validationError || queryWithAdditionalFields.has(request))
+        return reply.code(400).send({ success: false, error: 'Invalid suggestion list page' });
       try {
         const page = await listResearchSuggestionVersions(fastify.db, {
           authenticatedReader: {
@@ -246,7 +258,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       const userId = auth.userId;
@@ -407,6 +419,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
     '/api/research/suggestions/generate',
     {
       attachValidation: true,
+      handlerTimeout: 300_000, // local inference may legitimately take up to five minutes
       config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
       preValidation: async (request) => {
         if (
@@ -485,7 +498,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
       },
     },
     async (request, reply) => {
-      reply.header('Cache-Control', 'private, no-store');
+      noStore(reply);
       const auth = request.auth;
       if (!auth) return reply.code(401).send({ success: false, error: 'Authentication required' });
       if (
@@ -632,7 +645,7 @@ export const localAiSuggestionRoutes: FastifyPluginAsync = async (fastify) => {
         });
         const resolver = createResolver(fastify.db);
         const result = await generateLocalAiSuggestion({
-          runtime: fastify.localAi,
+          runtime: aiRuntime(),
           request: { kind: body.kind as 'summary' | 'term' | 'duplicate', passages },
           validate: (value) => validateResearchSuggestionEnvelopeWithResolver(value, resolver),
         });

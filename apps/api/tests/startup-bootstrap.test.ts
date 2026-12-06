@@ -8,7 +8,7 @@ const apiRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 describe('API startup bootstrap', () => {
   it('reports sanitized diagnostics for configuration import failures', () => {
     const secret = 'short-metrics-secret-value';
-    const result = spawnSync(process.execPath, ['--import', 'tsx', 'src/server.ts'], {
+    const result = spawnSync('bun', ['src/server.ts'], {
       cwd: apiRoot,
       env: {
         ...process.env,

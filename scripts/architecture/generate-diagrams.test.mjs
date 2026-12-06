@@ -23,16 +23,12 @@ test('source fingerprints are stable across LF and CRLF checkouts', () => {
 test('workspace graph keeps only known internal dependencies and records their source', () => {
   const graph = createWorkspaceGraph([
     {
-      directory: 'apps/board',
+      directory: 'apps/ui-catalog',
       manifest: {
-        name: '@moonwitness/board',
+        name: '@moonwitness/ui-catalog',
         version: '1.0.0',
         dependencies: { '@moonwitness/ui': 'workspace:*', react: '^19.0.0' },
       },
-    },
-    {
-      directory: 'packages/ui',
-      manifest: { name: '@moonwitness/ui', version: '1.0.0' },
     },
   ]);
 

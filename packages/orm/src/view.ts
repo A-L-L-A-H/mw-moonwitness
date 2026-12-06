@@ -121,6 +121,11 @@ function hasFields(model: typeof BaseModel): model is typeof BaseModel & { field
   return typeof (model as { fields?: unknown }).fields === 'object';
 }
 
+/** Passwords stay discoverable as write-only fields; explicitly hidden fields never appear. */
+function fieldShouldBeHidden(key: string, field: Field, hiddenFields: readonly string[]): boolean {
+  return field.kind !== 'password' && (field.hidden === true || hiddenFields.includes(key));
+}
+
 function describeField(key: string, field: Field): FieldMeta {
   const type: FieldType =
     field.kind === 'belongsTo'
@@ -183,7 +188,9 @@ function describeFromSchema(model: typeof BaseModel): FieldMeta[] {
 /** Field metadata for a model: business fields first, then audit fields. */
 export function describeFields(model: typeof BaseModel): FieldMeta[] {
   const business = hasFields(model)
-    ? Object.entries(model.fields).map(([key, field]) => describeField(key, field))
+    ? Object.entries(model.fields)
+        .filter(([key]) => !fieldShouldBeHidden(key, model.fields[key], model.hiddenFields))
+        .map(([key, field]) => describeField(key, field))
     : describeFromSchema(model);
   return [...business, ...AUDIT_FIELDS.map((field) => ({ ...field }))];
 }

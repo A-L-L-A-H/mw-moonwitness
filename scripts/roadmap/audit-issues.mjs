@@ -101,6 +101,9 @@ function generatedLinkProblems(issue, task, repositoryUrl) {
  * Compare the projection the sync wrote into the managed block against the live
  * issue state and the source status of the task. Delivery evidence only exists
  * inside that block, so a stale block can never invent a closure claim here.
+ * `taskStates` is the master-roadmap state, which outranks a card `status`
+ * field; callers that read tasks.json status must normalise it the same way
+ * before using a diff to decide a closure is justified.
  */
 function lifecycleStateDrift(block, state, sourceStatus) {
   if (!sourceStatus) return null;
@@ -283,7 +286,7 @@ async function main() {
   const outputPath = outputIndex >= 0 ? args[outputIndex + 1] : undefined;
   if (args.includes('--help')) {
     process.stdout.write(
-      'Usage: node scripts/roadmap/audit-issues.mjs [--quiet] [--output <repository-relative-file>]\n'
+      'Usage: bun scripts/roadmap/audit-issues.mjs [--quiet] [--output <repository-relative-file>]\n'
     );
     return;
   }
@@ -298,11 +301,10 @@ async function main() {
   const repositoryId = process.env.GITHUB_REPOSITORY_ID;
   if (!repository || !repositoryId)
     throw new Error('Set GITHUB_REPOSITORY and GITHUB_REPOSITORY_ID.');
-  execFileSync(
-    process.execPath,
-    [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')],
-    { cwd: repositoryRoot, stdio: 'ignore' }
-  );
+  execFileSync('bun', [path.join(repositoryRoot, 'scripts/roadmap/validate-roadmap.mjs')], {
+    cwd: repositoryRoot,
+    stdio: 'ignore',
+  });
   const index = JSON.parse(
     await readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8')
   );

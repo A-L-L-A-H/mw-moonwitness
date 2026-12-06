@@ -76,12 +76,35 @@ test('historical scanner exceptions match only the seven exact false-positive so
       'duplicate checks, stale snapshots, revoked permissions, and malformed/untrusted webhook or issue events.',
     ].join(''),
   ];
-  const matchers = expectedAllowlistExpressions.slice(4).map((source) => new RegExp(source, 'u'));
+  const matchers = expectedAllowlistExpressions
+    .slice(4, 11)
+    .map((source) => new RegExp(source, 'u'));
 
   assert.equal(historicalLines.length, matchers.length);
   for (const [index, line] of historicalLines.entries()) {
     assert.match(line, matchers[index]);
     assert.doesNotMatch(`${line}extra`, matchers[index]);
+  }
+});
+
+test('rotated witness allowlist entries match only their exact historical line', () => {
+  const rotatedKeys = [
+    'synthetic-witness-scope-0007',
+    'synthetic-witness-owner-0101',
+    'synthetic-witness-scoped-001',
+  ];
+  const matchers = expectedAllowlistExpressions
+    .slice(11, 14)
+    .map((source) => new RegExp(source, 'u'));
+  for (const [index, key] of rotatedKeys.entries()) {
+    const line = `      external_key: '${key}',`;
+    assert.match(line, matchers[index]);
+    assert.match(`${line}\r`, matchers[index]);
+    assert.doesNotMatch(line.replace(key, `${key}-next`), matchers[index]);
+    assert.doesNotMatch(line.replace('external_key', 'externalKey'), matchers[index]);
+    for (const [otherIndex, otherMatcher] of matchers.entries()) {
+      if (otherIndex !== index) assert.doesNotMatch(line, otherMatcher);
+    }
   }
 });
 
@@ -108,7 +131,7 @@ test('rejects workflow trust-boundary and allowlist regressions', () => {
   assert.ok(
     validateGitleaksSetup(
       workflow,
-      config.replace('[A-Za-z0-9_+/=-]{32,}', '[A-Za-z0-9_-]{32,}')
+      config.replace('[A-Za-z0-9_+/=!-]{32,}', '[A-Za-z0-9_-]{32,}')
     ).some((issue) => /WhatsApp credentials/u.test(issue)),
     'a base64url-only value class must not pass the guard for padded session keys'
   );

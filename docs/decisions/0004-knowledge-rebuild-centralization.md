@@ -1,9 +1,21 @@
+---
+title: 'ADR 0004: XI knowledge rebuild boundaries and deployment review'
+description: 'The local AI rebuild plan proposes centralizing knowledge-domain development in this repository. It also describes a possible future application deployment scope. The accepted ADR 0001 currently excludes deployment of the running application to staging or production. This proposal'
+audience: 'developer'
+status: 'active'
+owner: 'decisions'
+lastVerified: '2026-12-03'
+tags:
+  ['decisions', '0004', 'knowledge', 'rebuild', 'centralization', 'workflow', 'release', 'security']
+generated: false
+---
+
 # ADR 0004: XI knowledge rebuild boundaries and deployment review
 
 - Status: accepted
 - Date: 2026-10-15 (storage selection recorded 2026-10-16)
 - Decision owners: MoonWitness maintainers (maintainer approval recorded 2026-10-15)
-- Related plan: `MOONWITNESS_XI_LOCAL_AI_REBUILD_PLAN_2026-10-15/MOONWITNESS_XI_MASTER_PLAN.md`
+- Related plan: [local AI rebuild track](../roadmap/12-local-ai-rebuild.md) and [task DAG](../roadmap/tasks.json)
 - Related task: K0-001
 - Supersedes: none; ADR 0001 remains the accepted delivery contract
 

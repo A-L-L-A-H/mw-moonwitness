@@ -1,8 +1,19 @@
+---
+title: 'Arsitektur'
+description: 'Batas komponen, alur request, dan diagram workspace untuk engineer yang mengubah kontrak.'
+audience: 'developer'
+status: 'active'
+owner: 'guide'
+lastVerified: '2026-12-03'
+tags: ['architecture', 'diagrams', 'components', 'dependencies']
+generated: false
+---
+
 # Arsitektur
 
 **Pembaca:** engineer yang perlu memahami batas komponen sebelum mengubah kontrak. **Prasyarat:**
-kenal TypeScript, pnpm workspace, Fastify, dan PostgreSQL. **Verifikasi:** jalankan
-`pnpm architecture:check`; hasil yang diharapkan adalah 14 artefak konsisten dengan package dan
+kenal TypeScript, bun run workspace, Fastify, dan PostgreSQL. **Verifikasi:** jalankan
+`bun run architecture:check`; hasil yang diharapkan adalah 14 artefak konsisten dengan package dan
 metadata model saat ini.
 
 ## Alur utama
@@ -28,8 +39,8 @@ diekspor ke README/docs tanpa runtime framework.
   dan [addon installation](../../architecture/diagrams/addon-install.svg) adalah alur konseptual yang
   diverifikasi terhadap sumber terkait.
 
-Diagram generated dapat dibuat dengan `pnpm architecture:generate` dan diperiksa tanpa menulis
-dengan `pnpm architecture:check`. Jika model atau dependency berubah, commit source metadata dan
+Diagram generated dapat dibuat dengan `bun run architecture:generate` dan diperiksa tanpa menulis
+dengan `bun run architecture:check`. Jika model atau dependency berubah, commit source metadata dan
 artefak generated dalam perubahan yang sama.
 
 ## Batas desain

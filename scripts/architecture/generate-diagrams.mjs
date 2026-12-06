@@ -525,7 +525,7 @@ export async function generateArchitectureDiagrams({ check = false } = {}) {
   }
   if (check && differences.length) {
     throw new Error(
-      `Architecture diagrams are stale: ${differences.join(', ')}. Run pnpm architecture:generate.`
+      `Architecture diagrams are stale: ${differences.join(', ')}. Run bun run architecture:generate.`
     );
   }
   return {

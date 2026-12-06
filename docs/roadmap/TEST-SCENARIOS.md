@@ -1,3 +1,14 @@
+---
+title: 'Matriks skenario minimum'
+description: 'Tabel ini melengkapi kartu task. Nilai HTTP/status aktual harus mengikuti kontrak API yang didokumentasikan. Jika kontrak saat ini belum jelas, tetapkan dalam test/ADR sebelum refactor, bukan memilih kode response sembarang.'
+audience: 'developer'
+status: 'active'
+owner: 'roadmap'
+lastVerified: '2026-12-03'
+tags: ['roadmap', 'test', 'scenarios', 'release', 'api']
+generated: false
+---
+
 # Matriks skenario minimum
 
 Tabel ini melengkapi kartu task. Nilai HTTP/status aktual harus mengikuti kontrak API yang didokumentasikan. Jika kontrak saat ini belum jelas, tetapkan dalam test/ADR sebelum refactor, bukan memilih kode response sembarang.

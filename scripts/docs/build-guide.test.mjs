@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createGuideBundle } from './build-guide.mjs';
+import { createGuideBundle, stripFrontMatter } from './build-guide.mjs';
 
 const navigation = {
   schemaVersion: 1,
@@ -14,6 +14,11 @@ const navigation = {
     },
   ],
 };
+
+test('front matter is stripped before pages enter the bundle', () => {
+  const input = '---\r\ntitle: Example\r\n---\r\n# Page\r\n\r\nBody.\r\n';
+  assert.equal(stripFrontMatter(input), '# Page\r\n\r\nBody.\r\n');
+});
 
 test('guide bundle is deterministic and retains navigation metadata and markdown', () => {
   const pages = { 'docs/guide/tutorials/quickstart.md': '# Quickstart\n\nRun the local app.\n' };
