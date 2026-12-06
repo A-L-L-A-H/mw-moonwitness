@@ -14,7 +14,12 @@
   "execution_policy": {
     "max_attempts_per_task": 3,
     "default_model_tier": "standard",
-    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
     "require_clean_scope": true,
     "auto_commit": false
   },
@@ -26,12 +31,12 @@
   },
   "summary": {
     "total": 311,
-    "done": 188,
-    "in_progress": 20,
+    "done": 190,
+    "in_progress": 18,
     "review": 0,
     "blocked": 2,
     "todo": 101,
-    "open": 123
+    "open": 121
   },
   "milestones": [
     {
@@ -57,7 +62,12 @@
       "title": "M1 — Governance Dua Branch",
       "file": "docs/roadmap/milestones/M1.json",
       "spec_file": "docs/roadmap/01-governance.md",
-      "depends_on": ["M0", "M2", "M7", "M8"],
+      "depends_on": [
+        "M0",
+        "M2",
+        "M7",
+        "M8"
+      ],
       "summary": {
         "total": 12,
         "done": 11,
@@ -67,15 +77,21 @@
         "todo": 1,
         "open": 1
       },
-      "open_ids": ["M1.08"],
-      "ready_ids": ["M1.08"]
+      "open_ids": [
+        "M1.08"
+      ],
+      "ready_ids": [
+        "M1.08"
+      ]
     },
     {
       "id": "M2",
       "title": "M2 — CI Terpusat & Paralel",
       "file": "docs/roadmap/milestones/M2.json",
       "spec_file": "docs/roadmap/02-ci.md",
-      "depends_on": ["M0"],
+      "depends_on": [
+        "M0"
+      ],
       "summary": {
         "total": 13,
         "done": 13,
@@ -93,7 +109,10 @@
       "title": "M3 — Board: Visual & E2E",
       "file": "docs/roadmap/milestones/M3.json",
       "spec_file": "docs/roadmap/03-board.md",
-      "depends_on": ["M0", "M2"],
+      "depends_on": [
+        "M0",
+        "M2"
+      ],
       "summary": {
         "total": 11,
         "done": 10,
@@ -103,15 +122,22 @@
         "todo": 0,
         "open": 1
       },
-      "open_ids": ["M3.11"],
-      "ready_ids": ["M3.11"]
+      "open_ids": [
+        "M3.11"
+      ],
+      "ready_ids": [
+        "M3.11"
+      ]
     },
     {
       "id": "M4",
       "title": "M4 — Backend, ORM, Base, Reliability",
       "file": "docs/roadmap/milestones/M4.json",
       "spec_file": "docs/roadmap/04-backend.md",
-      "depends_on": ["M0", "M2"],
+      "depends_on": [
+        "M0",
+        "M2"
+      ],
       "summary": {
         "total": 16,
         "done": 16,
@@ -129,7 +155,12 @@
       "title": "M5 — Design System & Assets",
       "file": "docs/roadmap/milestones/M5.json",
       "spec_file": "docs/roadmap/05-design-system.md",
-      "depends_on": ["M0", "M2", "M3", "M4"],
+      "depends_on": [
+        "M0",
+        "M2",
+        "M3",
+        "M4"
+      ],
       "summary": {
         "total": 17,
         "done": 17,
@@ -147,7 +178,12 @@
       "title": "M6 — Dokumentasi & GitHub Pages",
       "file": "docs/roadmap/milestones/M6.json",
       "spec_file": "docs/roadmap/06-documentation.md",
-      "depends_on": ["M0", "M4", "M5", "M7"],
+      "depends_on": [
+        "M0",
+        "M4",
+        "M5",
+        "M7"
+      ],
       "summary": {
         "total": 11,
         "done": 7,
@@ -157,15 +193,30 @@
         "todo": 3,
         "open": 4
       },
-      "open_ids": ["M6.07", "M6.08", "M6.10", "M6.11"],
-      "ready_ids": ["M6.07", "M6.08"]
+      "open_ids": [
+        "M6.07",
+        "M6.08",
+        "M6.10",
+        "M6.11"
+      ],
+      "ready_ids": [
+        "M6.07",
+        "M6.08"
+      ]
     },
     {
       "id": "M7",
       "title": "M7 — Version, Changelog, Release Otomatis",
       "file": "docs/roadmap/milestones/M7.json",
       "spec_file": "docs/roadmap/07-release.md",
-      "depends_on": ["M0", "M1", "M2", "M4", "M6", "M8"],
+      "depends_on": [
+        "M0",
+        "M1",
+        "M2",
+        "M4",
+        "M6",
+        "M8"
+      ],
       "summary": {
         "total": 16,
         "done": 6,
@@ -187,14 +238,24 @@
         "M7.14",
         "M7.16"
       ],
-      "ready_ids": ["M7.07", "M7.08"]
+      "ready_ids": [
+        "M7.07",
+        "M7.08"
+      ]
     },
     {
       "id": "M8",
       "title": "M8 — Security & Maintenance Automation",
       "file": "docs/roadmap/milestones/M8.json",
       "spec_file": "docs/roadmap/08-security-maintenance.md",
-      "depends_on": ["M0", "M1", "M2", "M3", "M4", "M7"],
+      "depends_on": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M7"
+      ],
       "summary": {
         "total": 11,
         "done": 5,
@@ -204,15 +265,31 @@
         "todo": 4,
         "open": 6
       },
-      "open_ids": ["M8.05", "M8.06", "M8.07", "M8.09", "M8.10", "M8.11"],
-      "ready_ids": ["M8.05", "M8.09", "M8.10", "M8.11"]
+      "open_ids": [
+        "M8.05",
+        "M8.06",
+        "M8.07",
+        "M8.09",
+        "M8.10",
+        "M8.11"
+      ],
+      "ready_ids": [
+        "M8.05",
+        "M8.09",
+        "M8.10",
+        "M8.11"
+      ]
     },
     {
       "id": "M9",
       "title": "M9 — Perluasan Addon",
       "file": "docs/roadmap/milestones/M9.json",
       "spec_file": "docs/roadmap/09-addons.md",
-      "depends_on": ["M0", "M4", "M8"],
+      "depends_on": [
+        "M0",
+        "M4",
+        "M8"
+      ],
       "summary": {
         "total": 8,
         "done": 4,
@@ -222,15 +299,32 @@
         "todo": 1,
         "open": 4
       },
-      "open_ids": ["M9.03", "M9.04", "M9.06", "M9.08"],
-      "ready_ids": ["M9.03"]
+      "open_ids": [
+        "M9.03",
+        "M9.04",
+        "M9.06",
+        "M9.08"
+      ],
+      "ready_ids": [
+        "M9.03"
+      ]
     },
     {
       "id": "M10",
       "title": "M10 — Acceptance & Siklus Nyata",
       "file": "docs/roadmap/milestones/M10.json",
       "spec_file": "docs/roadmap/10-acceptance.md",
-      "depends_on": ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"],
+      "depends_on": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
       "summary": {
         "total": 10,
         "done": 6,
@@ -240,15 +334,28 @@
         "todo": 3,
         "open": 4
       },
-      "open_ids": ["M10.01", "M10.07", "M10.09", "M10.10"],
-      "ready_ids": ["M10.01"]
+      "open_ids": [
+        "M10.01",
+        "M10.07",
+        "M10.09",
+        "M10.10"
+      ],
+      "ready_ids": [
+        "M10.01"
+      ]
     },
     {
       "id": "M11",
       "title": "M11 — Roadmap Issues, Commit & Auto-Promotion",
       "file": "docs/roadmap/milestones/M11.json",
       "spec_file": "docs/roadmap/11-issues-delivery.md",
-      "depends_on": ["M0", "M1", "M2", "M7", "M8"],
+      "depends_on": [
+        "M0",
+        "M1",
+        "M2",
+        "M7",
+        "M8"
+      ],
       "summary": {
         "total": 15,
         "done": 4,
@@ -271,7 +378,11 @@
         "M11.14",
         "M11.15"
       ],
-      "ready_ids": ["M11.03", "M11.07", "M11.13"]
+      "ready_ids": [
+        "M11.03",
+        "M11.07",
+        "M11.13"
+      ]
     },
     {
       "id": "M12",
@@ -296,7 +407,10 @@
       "title": "M13 — RADAR Network Analytics Integration",
       "file": "docs/roadmap/milestones/M13.json",
       "spec_file": "docs/roadmap/14-radar-integration.md",
-      "depends_on": ["M9", "M12"],
+      "depends_on": [
+        "M9",
+        "M12"
+      ],
       "summary": {
         "total": 12,
         "done": 0,
@@ -320,7 +434,9 @@
         "M13.11",
         "M13.12"
       ],
-      "ready_ids": ["M13.01"]
+      "ready_ids": [
+        "M13.01"
+      ]
     },
     {
       "id": "M14",
@@ -337,8 +453,20 @@
         "todo": 4,
         "open": 6
       },
-      "open_ids": ["M14.15", "M14.16", "M14.17", "M14.18", "M14.19", "M14.20"],
-      "ready_ids": ["M14.16", "M14.17", "M14.18", "M14.19"]
+      "open_ids": [
+        "M14.15",
+        "M14.16",
+        "M14.17",
+        "M14.18",
+        "M14.19",
+        "M14.20"
+      ],
+      "ready_ids": [
+        "M14.16",
+        "M14.17",
+        "M14.18",
+        "M14.19"
+      ]
     },
     {
       "id": "M18",
@@ -369,14 +497,24 @@
         "M18.17",
         "M18.18"
       ],
-      "ready_ids": ["M18.07", "M18.10", "M18.12", "M18.13", "M18.14", "M18.15", "M18.17"]
+      "ready_ids": [
+        "M18.07",
+        "M18.10",
+        "M18.12",
+        "M18.13",
+        "M18.14",
+        "M18.15",
+        "M18.17"
+      ]
     },
     {
       "id": "M19",
       "title": "M19 — AI DevOps Operator & HITL Triage",
       "file": "docs/roadmap/milestones/M19.json",
       "spec_file": "docs/roadmap/20-ai-devops-operator.md",
-      "depends_on": ["M18"],
+      "depends_on": [
+        "M18"
+      ],
       "summary": {
         "total": 8,
         "done": 0,
@@ -386,15 +524,29 @@
         "todo": 8,
         "open": 8
       },
-      "open_ids": ["M19.01", "M19.02", "M19.03", "M19.04", "M19.05", "M19.06", "M19.07", "M19.08"],
-      "ready_ids": ["M19.01"]
+      "open_ids": [
+        "M19.01",
+        "M19.02",
+        "M19.03",
+        "M19.04",
+        "M19.05",
+        "M19.06",
+        "M19.07",
+        "M19.08"
+      ],
+      "ready_ids": [
+        "M19.01"
+      ]
     },
     {
       "id": "M20",
       "title": "M20 — PaaS ISP Cloud-Agent Bridge",
       "file": "docs/roadmap/milestones/M20.json",
       "spec_file": "docs/roadmap/21-paas-cloud-agent-bridge.md",
-      "depends_on": ["M12", "M18"],
+      "depends_on": [
+        "M12",
+        "M18"
+      ],
       "summary": {
         "total": 8,
         "done": 0,
@@ -404,15 +556,28 @@
         "todo": 8,
         "open": 8
       },
-      "open_ids": ["M20.01", "M20.02", "M20.03", "M20.04", "M20.05", "M20.06", "M20.07", "M20.08"],
-      "ready_ids": ["M20.01"]
+      "open_ids": [
+        "M20.01",
+        "M20.02",
+        "M20.03",
+        "M20.04",
+        "M20.05",
+        "M20.06",
+        "M20.07",
+        "M20.08"
+      ],
+      "ready_ids": [
+        "M20.01"
+      ]
     },
     {
       "id": "M21",
       "title": "M21 — Multi-Tenant PaaS Quota & Billing",
       "file": "docs/roadmap/milestones/M21.json",
       "spec_file": "docs/roadmap/22-paas-multi-tenant-billing.md",
-      "depends_on": ["M18"],
+      "depends_on": [
+        "M18"
+      ],
       "summary": {
         "total": 7,
         "done": 0,
@@ -422,8 +587,18 @@
         "todo": 7,
         "open": 7
       },
-      "open_ids": ["M21.01", "M21.02", "M21.03", "M21.04", "M21.05", "M21.06", "M21.07"],
-      "ready_ids": ["M21.01"]
+      "open_ids": [
+        "M21.01",
+        "M21.02",
+        "M21.03",
+        "M21.04",
+        "M21.05",
+        "M21.06",
+        "M21.07"
+      ],
+      "ready_ids": [
+        "M21.01"
+      ]
     },
     {
       "id": "K0",
@@ -448,7 +623,9 @@
       "title": "K1 — Knowledge Schemas, Identity & Provenance",
       "file": "docs/roadmap/milestones/K1.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0"],
+      "depends_on": [
+        "K0"
+      ],
       "summary": {
         "total": 7,
         "done": 7,
@@ -466,7 +643,10 @@
       "title": "K2 — Offline Ingestion, Corpus & Source Lookup",
       "file": "docs/roadmap/milestones/K2.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0", "K1"],
+      "depends_on": [
+        "K0",
+        "K1"
+      ],
       "summary": {
         "total": 8,
         "done": 8,
@@ -484,7 +664,10 @@
       "title": "K3 — Assertions, Evidence Links & Review Graph",
       "file": "docs/roadmap/milestones/K3.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K1", "K2"],
+      "depends_on": [
+        "K1",
+        "K2"
+      ],
       "summary": {
         "total": 7,
         "done": 7,
@@ -502,7 +685,37 @@
       "title": "K4 — Lexical, Semantic & Alignment Engine",
       "file": "docs/roadmap/milestones/K4.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K2", "K3"],
+      "depends_on": [
+        "K2",
+        "K3"
+      ],
+      "summary": {
+        "total": 6,
+        "done": 5,
+        "in_progress": 0,
+        "review": 0,
+        "blocked": 0,
+        "todo": 1,
+        "open": 1
+      },
+      "open_ids": [
+        "K4-006"
+      ],
+      "ready_ids": [
+        "K4-006"
+      ]
+    },
+    {
+      "id": "K5",
+      "title": "K5 — Local Memory, Witness & Story Canon",
+      "file": "docs/roadmap/milestones/K5.json",
+      "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
+      "depends_on": [
+        "K0",
+        "K1",
+        "K2",
+        "K3"
+      ],
       "summary": {
         "total": 6,
         "done": 4,
@@ -510,35 +723,26 @@
         "review": 0,
         "blocked": 0,
         "todo": 1,
-        "open": 2
+        "open": 4
       },
-      "open_ids": ["K4-005", "K4-006"],
-      "ready_ids": ["K4-005"]
-    },
-    {
-      "id": "K5",
-      "title": "K5 — Local Memory, Witness & Story Canon",
-      "file": "docs/roadmap/milestones/K5.json",
-      "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0", "K1", "K2", "K3"],
-      "summary": {
-        "total": 6,
-        "done": 1,
-        "in_progress": 4,
-        "review": 0,
-        "blocked": 0,
-        "todo": 1,
-        "open": 5
-      },
-      "open_ids": ["K5-002", "K5-003", "K5-004", "K5-005", "K5-006"],
-      "ready_ids": ["K5-002", "K5-003"]
+      "open_ids": [
+        "K5-005",
+        "K5-006"
+      ],
+      "ready_ids": [
+        "K5-003"
+      ]
     },
     {
       "id": "K6",
       "title": "K6 — Mizan Evaluation & Case Workflow",
       "file": "docs/roadmap/milestones/K6.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0", "K3", "K5"],
+      "depends_on": [
+        "K0",
+        "K3",
+        "K5"
+      ],
       "summary": {
         "total": 5,
         "done": 0,
@@ -548,15 +752,27 @@
         "todo": 5,
         "open": 5
       },
-      "open_ids": ["K6-001", "K6-002", "K6-003", "K6-004", "K6-005"],
-      "ready_ids": ["K6-001"]
+      "open_ids": [
+        "K6-001",
+        "K6-002",
+        "K6-003",
+        "K6-004",
+        "K6-005"
+      ],
+      "ready_ids": [
+        "K6-001"
+      ]
     },
     {
       "id": "K7",
       "title": "K7 — Local AI Runtime & Safety Isolation",
       "file": "docs/roadmap/milestones/K7.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0", "K1", "K3"],
+      "depends_on": [
+        "K0",
+        "K1",
+        "K3"
+      ],
       "summary": {
         "total": 6,
         "done": 2,
@@ -566,15 +782,29 @@
         "todo": 0,
         "open": 4
       },
-      "open_ids": ["K7-002", "K7-004", "K7-005", "K7-006"],
-      "ready_ids": ["K7-002", "K7-004"]
+      "open_ids": [
+        "K7-002",
+        "K7-004",
+        "K7-005",
+        "K7-006"
+      ],
+      "ready_ids": [
+        "K7-002",
+        "K7-004"
+      ]
     },
     {
       "id": "K8",
       "title": "K8 — Knowledge Explorer, Workbench & Public Shell",
       "file": "docs/roadmap/milestones/K8.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0", "K2", "K3", "K5", "K6"],
+      "depends_on": [
+        "K0",
+        "K2",
+        "K3",
+        "K5",
+        "K6"
+      ],
       "summary": {
         "total": 6,
         "done": 0,
@@ -584,15 +814,28 @@
         "todo": 4,
         "open": 6
       },
-      "open_ids": ["K8-001", "K8-002", "K8-003", "K8-004", "K8-005", "K8-006"],
-      "ready_ids": ["K8-001"]
+      "open_ids": [
+        "K8-001",
+        "K8-002",
+        "K8-003",
+        "K8-004",
+        "K8-005",
+        "K8-006"
+      ],
+      "ready_ids": [
+        "K8-001"
+      ]
     },
     {
       "id": "K9",
       "title": "K9 — Knowledge CI, Security & Release Readiness",
       "file": "docs/roadmap/milestones/K9.json",
       "spec_file": "docs/roadmap/12-local-ai-rebuild.md",
-      "depends_on": ["K0", "K7", "K8"],
+      "depends_on": [
+        "K0",
+        "K7",
+        "K8"
+      ],
       "summary": {
         "total": 7,
         "done": 0,
@@ -602,7 +845,15 @@
         "todo": 7,
         "open": 7
       },
-      "open_ids": ["K9-001", "K9-002", "K9-003", "K9-004", "K9-005", "K9-006", "K9-007"],
+      "open_ids": [
+        "K9-001",
+        "K9-002",
+        "K9-003",
+        "K9-004",
+        "K9-005",
+        "K9-006",
+        "K9-007"
+      ],
       "ready_ids": []
     }
   ]
