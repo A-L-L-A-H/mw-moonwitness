@@ -62,6 +62,8 @@ Read only what is needed for the claimed task, in this exact order:
 
 Before committing `feat(<ID>): <summary>`, complete **all** of the following in order:
 
+- Use `docs(roadmap):` for documentation-only commits; `fix:` and `feat:` subjects are classified as release-affecting even when every changed file is Markdown, which fails the `Documentation Pages` docs-only guard.
+
 1. Create `docs/roadmap/evidence/<ID>.md` (mirroring `M12.01.md` / `M18.01.md` front-matter) recording exact commands run and observed PASS results.
 2. Check `[x]` for `<ID>` in `ROADMAP.md`.
 3. Set `"status": "complete"` and `"evidence": "docs/roadmap/evidence/<ID>.md"` in **both** `docs/roadmap/tasks.json` and `docs/roadmap/milestones/MXX.json`.
