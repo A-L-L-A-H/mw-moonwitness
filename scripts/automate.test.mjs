@@ -29,10 +29,26 @@ test('selectNextTask prefers in-progress, then priority, then dependency readine
     ['M3.01', { status: 'todo' }],
   ]);
   expect(selectNextTask(tasks, states).id).toBe('M3.01');
-  states.set('M1.07', { status: 'complete' });
+  states.set('M1.07', { status: 'done' });
   expect(selectNextTask(tasks, states).id).toBe('M1.08');
-  states.set('M1.08', { status: 'complete' });
+  states.set('M1.08', { status: 'skipped' });
   expect(selectNextTask(tasks, states).id).toBe('M2.11');
+});
+
+test('selectNextTask orders milestones numerically before K-series and skips cancelled/blocked', () => {
+  const tasks = [
+    { id: 'K0-001', milestone: 'K0', status: 'todo', priority: 'p1', dependsOn: [] },
+    { id: 'M10.01', milestone: 'M10', status: 'todo', priority: 'p1', dependsOn: [] },
+    { id: 'M2.01', milestone: 'M2', status: 'todo', priority: 'p1', dependsOn: [] },
+    { id: 'M1.01', milestone: 'M1', status: 'cancelled', priority: 'p0', dependsOn: [] },
+    { id: 'M1.02', milestone: 'M1', status: 'blocked', priority: 'p0', dependsOn: [] },
+  ];
+  const states = new Map(tasks.map((t) => [t.id, { status: t.status }]));
+  expect(selectNextTask(tasks, states).id).toBe('M2.01');
+  states.set('M2.01', { status: 'done' });
+  expect(selectNextTask(tasks, states).id).toBe('M10.01');
+  states.set('M10.01', { status: 'done' });
+  expect(selectNextTask(tasks, states).id).toBe('K0-001');
 });
 
 test('buildAutomationPlan emits a task-scoped handoff plan', () => {

@@ -57,6 +57,11 @@ const addonManifestPaths = [
     manifest: 'manifest.ts',
   },
   {
+    entry: 'packages/orm-project/dist/manifest.js',
+    sourceRoot: 'packages/orm-project/src',
+    manifest: 'manifest.ts',
+  },
+  {
     entry: 'packages/orm-integration/dist/manifest.js',
     sourceRoot: 'packages/orm-integration/src',
     manifest: 'manifest.ts',
@@ -432,6 +437,7 @@ async function createArtifacts({
   packageSourceHash,
   modelSourceHash,
   flows,
+  addons = [],
 }) {
   const packageMetadata = {
     schemaVersion: 1,
@@ -442,8 +448,8 @@ async function createArtifacts({
   };
   const modelMetadata = {
     schemaVersion: 1,
-    addons: ['auth', 'base', 'jobs', 'notification'],
-    generatedFrom: 'core addon manifests and model field metadata; no seed values included',
+    addons,
+    generatedFrom: 'addon manifests and model field metadata; no seed values included',
     sourceSha256: modelSourceHash,
     models: modelGraph.entities,
     relations: modelGraph.edges,
@@ -499,18 +505,18 @@ export async function generateArchitectureDiagrams({ check = false } = {}) {
       contents: await readFile(path.join(rootDirectory, relativePath), 'utf8'),
     }))
   );
-  const packageGraph = createWorkspaceGraph(packageManifests);
-  const modelGraph = createModelGraph(
-    addonModules.flatMap(
-      (module, index) => module[addonManifestPaths[index].exportName ?? 'manifest'].models
-    )
+  const loadedAddons = addonModules.map(
+    (module, index) => module[addonManifestPaths[index].exportName ?? 'manifest']
   );
+  const packageGraph = createWorkspaceGraph(packageManifests);
+  const modelGraph = createModelGraph(loadedAddons.flatMap((addon) => addon.models));
   const artifacts = await createArtifacts({
     packageGraph,
     modelGraph,
     packageSourceHash: hashWorkspaceGraph(packageGraph),
     modelSourceHash: hashSources(modelSources),
     flows: validateFlows(flowSource),
+    addons: loadedAddons.map((addon) => addon.name).sort(compareText),
   });
   const differences = [];
   for (const [name, contents] of artifacts) {

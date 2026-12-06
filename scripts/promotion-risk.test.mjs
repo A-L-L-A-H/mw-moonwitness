@@ -173,3 +173,19 @@ test('invalid source commit messages fail closed', () => {
   assert.equal(result.riskTier, 'commit-signal');
   assert.deepEqual(result.reasons, ['invalid-commit-message', 'risk-tier:commit-signal']);
 });
+
+test('agent governance instructions and roadmap execution contract classify as release-surface', () => {
+  for (const filePath of [
+    'AGENTS.md',
+    '.github/copilot-instructions.md',
+    '.github/instructions/roadmap.instructions.md',
+    'docs/roadmap/EXECUTION.md',
+  ]) {
+    const result = classifyPromotionRisk({
+      commits: [commit('h8', 'docs(governance): update agent contract')],
+      changes: [{ status: 'M', path: filePath }],
+    });
+    assert.equal(result.requiresApproval, true, filePath);
+    assert.equal(result.riskTier, 'release-surface', filePath);
+  }
+});

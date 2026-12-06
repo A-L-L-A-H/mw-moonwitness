@@ -8,6 +8,10 @@ on:
     paths:
       - 'docs/roadmap/**'
       - 'scripts/roadmap/**'
+      - 'ROADMAP.md'
+      - 'packages/types/src/workgraph.ts'
+      - 'packages/orm-project/**'
+      - 'apps/api/src/routes/project-plan-sync.routes.ts'
       - 'scripts/docs/build-guide.mjs'
       - 'scripts/docs/generate-openapi.mjs'
       - 'scripts/docs/build-search-index.mjs'
@@ -47,6 +51,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Validate roadmap graph and references
         run: bun run automation:check:roadmap
+      - name: Verify roadmap manifest index sync
+        run: bun run roadmap:reindex -- --check
       - name: Prepare progress report directory
         run: mkdir -p dist/roadmap-progress
       - name: Generate Markdown progress report

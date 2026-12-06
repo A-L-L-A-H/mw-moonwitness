@@ -4,8 +4,10 @@ import { installAddons } from '@moonwitness/orm';
 import { manifest as baseManifest } from '@moonwitness/orm-base';
 import type { OrmPlanSyncPayload } from '@moonwitness/types';
 import {
+  backfillProjectCompanyId,
   exportOrmPlanSyncSnapshot,
   manifest as projectManifest,
+  Project,
   ProjectTask,
   ProjectTaskDependency,
   SyncLog,
@@ -172,5 +174,62 @@ describe('orm-project WorkGraph plan-sync service', () => {
     expect(snapshot!.tasks[1]!.work_status).toBe('done');
     expect(snapshot!.tasks[1]!.evidence_ref).toBe('docs/roadmap/evidence/M14.02.md');
     expect(snapshot!.tasks[1]!.depends_on).toEqual(['roadmap.M14_01']);
+  });
+
+  it('persists execution_policy_json on project update, exports proof_sha256, sets write_uid, and supports company_id backfill', async () => {
+    const initial = samplePayload('todo');
+    await syncPlanBundleToOrm(db, initial);
+
+    // Backfill null company_id rows to company 1
+    const backfilled = await backfillProjectCompanyId(db, 1);
+    expect(backfilled.projects_updated).toBeGreaterThanOrEqual(1);
+    expect(backfilled.tasks_updated).toBeGreaterThanOrEqual(2);
+
+    // Update existing project with execution_policy
+    const updatedPayload: OrmPlanSyncPayload = {
+      ...samplePayload('in_progress'),
+      project: {
+        ...initial.project,
+        execution_policy: {
+          max_attempts_per_task: 5,
+          default_model_tier: 'standard',
+          escalation_chain: ['fast', 'standard', 'deep'],
+          require_clean_scope: true,
+          auto_commit: false,
+        },
+      },
+    };
+    await syncPlanBundleToOrm(db, updatedPayload, { companyId: 1 });
+    const projectRow = await db(Project.tableName).where({ code: 'roadmap' }).first();
+    expect(projectRow.company_id).toBe(1);
+    expect(JSON.parse(projectRow.execution_policy_json).max_attempts_per_task).toBe(5);
+
+    const proofHex = 'a'.repeat(64);
+    const superadminId = Number((await db('users').where({ login: 'superadmin' }).first('id'))?.id);
+    await updateTaskWorkContract(
+      db,
+      'M14.02',
+      {
+        task_urn: 'urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14/M14_02',
+        status: 'done',
+        work_status: 'done',
+        delivery_stage: 'verified_dev',
+        model_tier: 'standard',
+        attempts: 2,
+        proof_sha256: proofHex,
+      },
+      { authorId: superadminId, companyId: 1 }
+    );
+
+    const taskRow = await db(ProjectTask.tableName).where({ code: 'roadmap.M14_02' }).first();
+    expect(taskRow.write_uid).toBe(superadminId);
+    expect(taskRow.proof_sha256).toBe(proofHex);
+
+    const snapshot = await exportOrmPlanSyncSnapshot(db, 'roadmap', { companyId: 1 });
+    expect(snapshot).not.toBeNull();
+    expect(snapshot!.tasks[1]!.proof_sha256).toBe(proofHex);
+
+    const wrongCompanySnapshot = await exportOrmPlanSyncSnapshot(db, 'roadmap', { companyId: 999 });
+    expect(wrongCompanySnapshot).toBeNull();
   });
 });

@@ -171,6 +171,11 @@
           "path": "docs/guide/reference/generated/models/orm-whatsapp.md"
         },
         {
+          "title": "Model: project",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/project.md"
+        },
+        {
           "title": "Model: request",
           "kind": "reference",
           "path": "docs/guide/reference/generated/models/request.md"

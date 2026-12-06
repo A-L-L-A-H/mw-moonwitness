@@ -3,7 +3,17 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadRoadmapIndex } from './roadmap/load-roadmap-index.mjs';
+import {
+  compareMilestoneIds,
+  isTaskDoneStatus,
+  loadMilestoneShard,
+  loadRoadmapIndex,
+  loadRoadmapManifest,
+  normalizeWorkStatus,
+  parseRoadmapCheckboxes,
+  resolveEffectiveTaskStatus,
+} from './roadmap/load-roadmap-index.mjs';
+import { parseTaskId } from './roadmap/task-ids.mjs';
 import { parseRoadmapTaskStates } from './roadmap/collect-lifecycle-snapshot.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -52,12 +62,32 @@ function priorityRank(task) {
   return { p0: 0, p1: 1, p2: 2, p3: 3 }[value] ?? 4;
 }
 
+function milestoneOfTask(task) {
+  if (typeof task.milestone === 'string' && task.milestone.length > 0) return task.milestone;
+  return parseTaskId(task.id)?.milestone ?? String(task.id);
+}
+
+function compareTaskIds(left, right) {
+  const milestoneOrder = compareMilestoneIds(milestoneOfTask(left), milestoneOfTask(right));
+  if (milestoneOrder !== 0) return milestoneOrder;
+  const leftOrdinal = parseTaskId(left.id)?.ordinal;
+  const rightOrdinal = parseTaskId(right.id)?.ordinal;
+  if (leftOrdinal !== undefined && rightOrdinal !== undefined) {
+    return leftOrdinal - rightOrdinal;
+  }
+  return String(left.id).localeCompare(String(right.id), 'en');
+}
+
 function isReady(task, states) {
-  if (task.status === 'complete') return false;
   const state = states.get(task.id);
-  if (state?.status === 'blocked') return false;
-  if (state?.status === 'in_progress') return true;
-  return task.status === 'todo' || state?.status === 'todo';
+  const taskStatus = normalizeWorkStatus(task.status);
+  const stateStatus = state ? normalizeWorkStatus(state.status) : undefined;
+  if (isTaskDoneStatus(task.status) || (state && isTaskDoneStatus(state.status))) return false;
+  if (taskStatus === 'cancelled' || stateStatus === 'cancelled') return false;
+  if (taskStatus === 'blocked' || stateStatus === 'blocked') return false;
+  if (stateStatus === 'in_progress' || taskStatus === 'in_progress') return true;
+  if (stateStatus === 'review' || taskStatus === 'review') return true;
+  return taskStatus === 'todo' || stateStatus === 'todo';
 }
 
 export function selectNextTask(tasks, states) {
@@ -67,19 +97,22 @@ export function selectNextTask(tasks, states) {
     (task.dependsOn ?? []).every((dependency) => {
       const dependencyTask = byId.get(dependency);
       return (
-        dependencyTask?.status === 'complete' ||
-        states.get(dependency)?.status === 'complete' ||
+        isTaskDoneStatus(dependencyTask?.status) ||
+        isTaskDoneStatus(states.get(dependency)?.status) ||
         states.get(dependency)?.acceptanceVerified === true
       );
     })
   );
   const pool = candidates.length > 0 ? candidates : ready;
   pool.sort((left, right) => {
-    const stateRank = (task) => (states.get(task.id)?.status === 'in_progress' ? 0 : 1);
+    const stateRank = (task) => {
+      const status = normalizeWorkStatus(states.get(task.id)?.status ?? task.status);
+      return status === 'in_progress' || status === 'review' ? 0 : 1;
+    };
     return (
       stateRank(left) - stateRank(right) ||
       priorityRank(left) - priorityRank(right) ||
-      String(left.id).localeCompare(String(right.id))
+      compareTaskIds(left, right)
     );
   });
   return pool[0];
@@ -134,6 +167,68 @@ export function buildAutomationPlan({ task, branch, sha, dirty, generatedAt }) {
   };
 }
 
+async function loadSelectedTask(options, roadmap) {
+  const manifest = await loadRoadmapManifest(repositoryRoot);
+  if (Array.isArray(manifest.tasks)) {
+    const states = parseRoadmapTaskStates(roadmap, manifest.tasks);
+    const task = options.taskId
+      ? manifest.tasks.find((candidate) => candidate.id === options.taskId)
+      : selectNextTask(manifest.tasks, states);
+    if (options.taskId && !task) throw new Error(`Unknown roadmap task: ${options.taskId}`);
+    return task;
+  }
+
+  const checkboxMap = parseRoadmapCheckboxes(roadmap);
+  if (options.taskId) {
+    const guessedMilestone = parseTaskId(options.taskId)?.milestone;
+    let task;
+    if (guessedMilestone) {
+      try {
+        const shard = await loadMilestoneShard(repositoryRoot, guessedMilestone);
+        task = shard.tasks?.find((candidate) => candidate.id === options.taskId);
+      } catch {
+        task = undefined;
+      }
+    }
+    if (!task) {
+      const index = await loadRoadmapIndex(repositoryRoot);
+      task = index.tasks.find((candidate) => candidate.id === options.taskId);
+    }
+    if (!task) throw new Error(`Unknown roadmap task: ${options.taskId}`);
+    return task;
+  }
+
+  const entries = manifest.milestones ?? [];
+  const candidateEntries = entries.filter(
+    (entry) =>
+      (entry.ready_ids?.length ?? 0) > 0 ||
+      (entry.summary?.in_progress ?? 0) > 0 ||
+      (entry.summary?.review ?? 0) > 0
+  );
+  if (candidateEntries.length > 0) {
+    const shards = await Promise.all(
+      candidateEntries.map((entry) => loadMilestoneShard(repositoryRoot, entry.id))
+    );
+    const candidateTasks = shards.flatMap((shard) => shard.tasks ?? []);
+    const states = new Map();
+    for (const [id, checked] of checkboxMap.entries()) {
+      if (checked) states.set(id, { status: 'done', acceptanceVerified: true });
+    }
+    for (const candidate of candidateTasks) {
+      states.set(candidate.id, {
+        status: resolveEffectiveTaskStatus(candidate, checkboxMap),
+        acceptanceVerified: checkboxMap.get(candidate.id) === true,
+      });
+    }
+    const selected = selectNextTask(candidateTasks, states);
+    if (selected) return selected;
+  }
+
+  const index = await loadRoadmapIndex(repositoryRoot);
+  const states = parseRoadmapTaskStates(roadmap, index.tasks);
+  return selectNextTask(index.tasks, states);
+}
+
 async function main() {
   const options = parseAutomateArgs(process.argv.slice(2));
   if (options.help) {
@@ -155,15 +250,8 @@ async function main() {
       'automate requires a clean working tree unless --dirty or --inspect is passed.'
     );
 
-  const [index, roadmap] = await Promise.all([
-    loadRoadmapIndex(repositoryRoot),
-    readFile(path.join(repositoryRoot, 'ROADMAP.md'), 'utf8'),
-  ]);
-  const states = parseRoadmapTaskStates(roadmap, index.tasks);
-  const task = options.taskId
-    ? index.tasks.find((candidate) => candidate.id === options.taskId)
-    : selectNextTask(index.tasks, states);
-  if (options.taskId && !task) throw new Error(`Unknown roadmap task: ${options.taskId}`);
+  const roadmap = await readFile(path.join(repositoryRoot, 'ROADMAP.md'), 'utf8');
+  const task = await loadSelectedTask(options, roadmap);
 
   const plan = buildAutomationPlan({
     task,

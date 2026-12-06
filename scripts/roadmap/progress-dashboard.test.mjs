@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  buildOrmPlanSyncPayload,
   buildProjectsProjection,
   buildRoadmapProgress,
   renderRoadmapProgressMarkdown,
@@ -138,4 +139,61 @@ test('labels a dirty checkout so a base commit SHA is never presented as the exa
   });
   assert.equal(report.sourceDirty, true);
   assert.match(renderRoadmapProgressMarkdown(report), /Source tree: dirty/u);
+});
+
+test('normalizes underscored and hyphenated delivery stages and builds orm-plan-sync payloads', () => {
+  const lifecycleByTask = new Map([
+    [
+      'M1.01',
+      { workStatus: 'done', deliveryStage: 'verified_dev', verifiedOnDevSha: sha, blockers: [] },
+    ],
+    ['M1.02', { workStatus: 'in_progress', deliveryStage: 'in-main', blockers: [] }],
+    ['M2.01', { workStatus: 'todo', deliveryStage: 'planned', blockers: [] }],
+  ]);
+  const report = buildRoadmapProgress({
+    tasks,
+    roadmap,
+    sourceSha: sha,
+    generatedAt: '2026-10-07T12:00:00.000Z',
+    lifecycleByTask,
+  });
+  assert.deepEqual(report.totals.delivery, {
+    verified: 1,
+    main: 1,
+    released: 0,
+    planned: 1,
+    unknown: 0,
+  });
+  assert.equal(report.items[0].deliveryStage, 'verified_dev');
+  assert.equal(report.items[1].deliveryStage, 'in_main');
+
+  const payload = buildOrmPlanSyncPayload({
+    tasks: [
+      { ...tasks[0], detailFile: 'docs/roadmap/01-governance.md', owner_files: ['a.ts'] },
+      { ...tasks[1], dependsOn: ['M1.01'], detailFile: 'docs/roadmap/01-governance.md' },
+      { ...tasks[2], detailFile: 'docs/roadmap/02-ci.md' },
+    ],
+    roadmap,
+    manifest: {
+      schema_version: '2.0.0',
+      plan_id: 'roadmap',
+      title: 'Test Roadmap',
+      repo: { org: 'moonwitness', name: 'mw-moonwitness', target_branch: 'dev' },
+      projections: { orm_project_code: 'roadmap' },
+      milestones: [
+        { id: 'M1', title: 'M1', spec_file: 'docs/roadmap/01-governance.md', depends_on: [] },
+        { id: 'M2', title: 'M2', spec_file: 'docs/roadmap/02-ci.md', depends_on: ['M1'] },
+      ],
+    },
+    lifecycleByTask,
+  });
+  assert.equal(payload.project.code, 'roadmap');
+  assert.equal(payload.milestones.length, 2);
+  assert.equal(payload.tasks.length, 3);
+  assert.equal(payload.tasks[0].code, 'roadmap.M1_01');
+  assert.equal(payload.tasks[0].delivery_stage, 'verified_dev');
+  assert.equal(payload.tasks[0].commit_sha, sha);
+  assert.equal(payload.tasks[1].delivery_stage, 'in_main');
+  assert.deepEqual(payload.tasks[1].depends_on, ['roadmap.M1_01']);
+  assert.equal(payload.tasks[2].delivery_stage, 'local');
 });

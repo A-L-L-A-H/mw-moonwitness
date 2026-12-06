@@ -14,6 +14,23 @@ import {
   type UploadProgressOptions,
   type UploadProgress,
 } from './repository.js';
+import {
+  getProjectBoard as fetchProjectBoard,
+  getProjectPlanSync as fetchProjectPlanSync,
+  ingestAgentTelemetry as postAgentTelemetry,
+  resolveProjectEscalation as postResolveProjectEscalation,
+  syncProjectPlan as postSyncProjectPlan,
+  updateTaskWorkContract as postUpdateTaskWorkContract,
+  type AgentTelemetryEventPayload,
+  type AgentTelemetryIngestResponse,
+  type ProjectBoardEscalation,
+  type ProjectBoardSnapshot,
+  type ProjectPlanSyncRequest,
+  type ProjectPlanSyncResponse,
+  type ResolveProjectEscalationRequest,
+  type TaskWorkContractRequest,
+  type TaskWorkContractResponse,
+} from './workgraph.js';
 import type {
   AuthTokens,
   CorpusPassage,
@@ -807,5 +824,42 @@ export class MoonWitnessClient implements HttpClient {
       }
     }
     return json as T;
+  }
+
+  getProjectPlanSync(projectCode: string): Promise<ProjectPlanSyncRequest> {
+    return fetchProjectPlanSync(this, projectCode);
+  }
+
+  syncProjectPlan(
+    projectCode: string,
+    payload: ProjectPlanSyncRequest
+  ): Promise<ProjectPlanSyncResponse> {
+    return postSyncProjectPlan(this, projectCode, payload);
+  }
+
+  updateTaskWorkContract(
+    taskCode: string,
+    payload: TaskWorkContractRequest
+  ): Promise<TaskWorkContractResponse> {
+    return postUpdateTaskWorkContract(this, taskCode, payload);
+  }
+
+  getProjectBoard(projectCode: string): Promise<ProjectBoardSnapshot> {
+    return fetchProjectBoard(this, projectCode);
+  }
+
+  ingestAgentTelemetry(
+    projectCode: string,
+    payload: AgentTelemetryEventPayload | { events: AgentTelemetryEventPayload[] },
+    options?: { idempotencyKey?: string }
+  ): Promise<{ deduplicated: boolean; data: AgentTelemetryIngestResponse }> {
+    return postAgentTelemetry(this, projectCode, payload, options);
+  }
+
+  resolveProjectEscalation(
+    escalationId: number,
+    payload: ResolveProjectEscalationRequest
+  ): Promise<ProjectBoardEscalation> {
+    return postResolveProjectEscalation(this, escalationId, payload);
   }
 }

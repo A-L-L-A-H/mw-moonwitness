@@ -7,3 +7,4 @@ export * from './pull-request.js';
 export * from './discussion.js';
 export * from './view-field.js';
 export * from './sync.js';
+export * from './agent-telemetry.js';

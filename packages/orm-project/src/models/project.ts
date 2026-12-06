@@ -1,5 +1,8 @@
-import { defineModel, fields } from '@moonwitness/orm';
+import { defineModel, fields, type BaseModel } from '@moonwitness/orm';
+import { Company } from '@moonwitness/orm-base';
 import { Repository } from './repository.js';
+
+const CompanyRef = (): typeof BaseModel => Company;
 
 /**
  * Project / Repository (GitHub Project v2 or Repository)
@@ -9,6 +12,7 @@ export const Project = defineModel('project.project', {
   order: 'name asc',
   fields: {
     name: fields.string({ required: true, unique: true, label: 'Name' }),
+    company: fields.belongsTo(CompanyRef, { label: 'Company' }),
     code: fields.string({ unique: true, label: 'WorkGraph Code' }),
     external_ref: fields.string({ unique: true, label: 'External Ref / URN' }),
     source_kind: fields.enum(['manual', 'github', 'plan_taskos', 'roadmap'], {
@@ -52,6 +56,8 @@ export const Project = defineModel('project.project', {
 
     last_synced_at: fields.string({ label: 'Last Synced At' }),
     sync_status: fields.enum(['synced', 'pending', 'error', 'never'], { default: 'never' }),
+    rev: fields.string({ label: 'Revision Hash' }),
+    sync_origin: fields.enum(['git', 'brain', 'board'], { label: 'Sync Origin' }),
   },
 });
 

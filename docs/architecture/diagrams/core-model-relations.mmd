@@ -57,11 +57,33 @@ flowchart LR
   model55["paas.action_log"]
   model56["paas.connector"]
   model57["paas.workload"]
-  model58["request.purchase"]
-  model59["workflow.approval"]
-  model60["workflow.definition"]
-  model61["workflow.event"]
-  model62["workflow.instance"]
+  model58["project.comment"]
+  model59["project.discussion"]
+  model60["project.discussion_category"]
+  model61["project.field"]
+  model62["project.iteration"]
+  model63["project.label"]
+  model64["project.milestone"]
+  model65["project.pr_assignee"]
+  model66["project.pr_label"]
+  model67["project.pr_reviewer"]
+  model68["project.project"]
+  model69["project.pull_request"]
+  model70["project.repository"]
+  model71["project.status"]
+  model72["project.sync_log"]
+  model73["project.task"]
+  model74["project.task_assignee"]
+  model75["project.task_dependency"]
+  model76["project.task_label"]
+  model77["project.task_subscriber"]
+  model78["project.view"]
+  model79["project.webhook_event"]
+  model80["request.purchase"]
+  model81["workflow.approval"]
+  model82["workflow.definition"]
+  model83["workflow.event"]
+  model84["workflow.instance"]
   model0 -->|user N:1| model26
   model2 -->|assigned_to N:1| model26
   model5 -->|country N:1| model8
@@ -155,13 +177,83 @@ flowchart LR
   model56 -->|company N:1| model6
   model57 -->|company N:1| model6
   model57 -->|connector N:1| model56
-  model58 -->|company N:1| model6
-  model58 -->|currency N:1| model11
-  model58 -->|vendor N:1| model18
-  model59 -->|actor N:1| model26
-  model59 -->|instance N:1| model62
-  model61 -->|actor N:1| model26
-  model61 -->|instance N:1| model62
-  model62 -->|company N:1| model6
-  model62 -->|definition N:1| model60
-  model62 -->|started_by N:1| model26
+  model58 -->|author N:1| model26
+  model58 -->|discussion N:1| model59
+  model58 -->|parent_comment N:1| model58
+  model58 -->|pull_request N:1| model69
+  model58 -->|replies 1:N| model58
+  model58 -->|task N:1| model73
+  model59 -->|answer_chosen_by N:1| model26
+  model59 -->|answers 1:N| model58
+  model59 -->|author N:1| model26
+  model59 -->|category N:1| model60
+  model59 -->|project N:1| model68
+  model59 -->|repository N:1| model70
+  model60 -->|project N:1| model68
+  model60 -->|repository N:1| model70
+  model61 -->|project N:1| model68
+  model62 -->|project N:1| model68
+  model63 -->|project N:1| model68
+  model63 -->|repository N:1| model70
+  model64 -->|project N:1| model68
+  model64 -->|repository N:1| model70
+  model65 -->|pull_request N:1| model69
+  model65 -->|user N:1| model26
+  model66 -->|label N:1| model63
+  model66 -->|pull_request N:1| model69
+  model67 -->|pull_request N:1| model69
+  model67 -->|user N:1| model26
+  model68 -->|company N:1| model6
+  model69 -->|assignees 1:N| model65
+  model69 -->|author N:1| model26
+  model69 -->|labels 1:N| model66
+  model69 -->|linked_task N:1| model73
+  model69 -->|merged_by N:1| model26
+  model69 -->|milestone N:1| model64
+  model69 -->|project N:1| model68
+  model69 -->|repository N:1| model70
+  model69 -->|reviewers 1:N| model67
+  model71 -->|project N:1| model68
+  model72 -->|project N:1| model68
+  model72 -->|repository N:1| model70
+  model72 -->|triggered_by N:1| model26
+  model73 -->|assignees 1:N| model74
+  model73 -->|author N:1| model26
+  model73 -->|company N:1| model6
+  model73 -->|dependencies 1:N| model75
+  model73 -->|iteration N:1| model62
+  model73 -->|labels 1:N| model76
+  model73 -->|milestone N:1| model64
+  model73 -->|parent_task N:1| model73
+  model73 -->|project N:1| model68
+  model73 -->|pull_requests 1:N| model69
+  model73 -->|repository N:1| model70
+  model73 -->|status N:1| model71
+  model73 -->|sub_tasks 1:N| model73
+  model73 -->|subscribers 1:N| model77
+  model74 -->|assigned_by N:1| model26
+  model74 -->|task N:1| model73
+  model74 -->|user N:1| model26
+  model75 -->|depends_on_task N:1| model73
+  model75 -->|task N:1| model73
+  model76 -->|added_by N:1| model26
+  model76 -->|label N:1| model63
+  model76 -->|task N:1| model73
+  model77 -->|task N:1| model73
+  model77 -->|user N:1| model26
+  model78 -->|created_by N:1| model26
+  model78 -->|project N:1| model68
+  model79 -->|project N:1| model68
+  model79 -->|pull_request N:1| model69
+  model79 -->|repository N:1| model70
+  model79 -->|task N:1| model73
+  model80 -->|company N:1| model6
+  model80 -->|currency N:1| model11
+  model80 -->|vendor N:1| model18
+  model81 -->|actor N:1| model26
+  model81 -->|instance N:1| model84
+  model83 -->|actor N:1| model26
+  model83 -->|instance N:1| model84
+  model84 -->|company N:1| model6
+  model84 -->|definition N:1| model82
+  model84 -->|started_by N:1| model26

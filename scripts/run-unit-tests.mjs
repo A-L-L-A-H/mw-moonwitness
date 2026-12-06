@@ -161,6 +161,7 @@ const suites = [
     coverage: ['src/validation.ts'],
   },
   { name: 'orm-paas', packageName: '@moonwitness/orm-paas', typecheck: true },
+  { name: 'orm-project', packageName: '@moonwitness/orm-project', typecheck: true },
   {
     name: 'orm-knowledge',
     packageName: '@moonwitness/orm-knowledge',

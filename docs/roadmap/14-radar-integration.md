@@ -1,6 +1,6 @@
 ---
 title: 'M13 — RADAR Network Analytics Integration'
-description: 'Milestone untuk mengintegrasikan RADAR (MikroTik network analytics) ke dalam ekosistem MoonWitness sebagai telemetry collector dan network visibility layer. Radar membawa discovery DHCP/ARP/syslog, DNS classification, dan local analytics; MoonWitness menyediakan kontrak telemetry envelope, multi-tenant tenancy, dan pipeline enrichment.'
+description: 'Integrate RADAR (MikroTik network analytics) into MoonWitness as telemetry collector and network visibility layer. RADAR provides DHCP/ARP/syslog discovery, DNS classification, and local analytics; MoonWitness supplies telemetry envelope, multi-tenant tenancy, and enrichment pipeline.'
 audience: 'developer'
 status: 'active'
 owner: 'roadmap'

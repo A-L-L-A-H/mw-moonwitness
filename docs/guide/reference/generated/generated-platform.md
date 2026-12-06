@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `848e30c5d1e147015d6cb506d24f452170b8b043c973842feb7272377b2bfb8c`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `7ee13073cb49047313d39a65bd40682977ce317bd118fba8d8b108b9fc09a930`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -120,6 +120,8 @@ Value categories are inferred from variable names and example syntax; requiredne
 
 ## Root commands
 
+- `bun run addon:new`
+- `bun run arch:check`
 - `bun run architecture:check`
 - `bun run architecture:check:built`
 - `bun run architecture:generate`
@@ -131,6 +133,7 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run attachments:production-preflight`
 - `bun run attachments:reconcile`
 - `bun run audit:workspace`
+- `bun run automate:next`
 - `bun run automation:check:action-pins`
 - `bun run automation:check:action-tags`
 - `bun run automation:check:roadmap`
@@ -203,10 +206,12 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run test:action-tags`
 - `bun run test:addon-conformance`
 - `bun run test:affected`
+- `bun run test:arch-boundaries`
 - `bun run test:architecture`
 - `bun run test:artifact-safety`
 - `bun run test:assets`
 - `bun run test:assets:source`
+- `bun run test:automate`
 - `bun run test:board-budget`
 - `bun run test:board-csv`
 - `bun run test:ci-gate`
@@ -263,4 +268,6 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run ui:budget`
 - `bun run ui:visual:update`
 - `bun run verify`
+- `bun run verify:fast`
+- `bun run verify:preflight`
 - `bun run whatsapp:verify:deployment`

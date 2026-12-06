@@ -25,6 +25,16 @@ export type LegacyRoadmapStatus = 'todo' | 'in_progress' | 'blocked' | 'complete
 
 export type DeliveryStage = 'local' | 'verified_dev' | 'in_main' | 'released' | 'na';
 
+export const DELIVERY_STAGES: readonly DeliveryStage[] = [
+  'local',
+  'verified_dev',
+  'in_main',
+  'released',
+  'na',
+] as const;
+
+export const SYNC_ORIGINS = ['git', 'brain', 'board'] as const;
+
 export type WorkPriority = 'p0' | 'p1' | 'p2' | 'p3';
 
 export type OrmProjectPriority = 'critical' | 'high' | 'medium' | 'low' | 'none';

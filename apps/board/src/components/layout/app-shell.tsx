@@ -24,6 +24,8 @@ import {
   UserIcon,
   MessageIcon,
   PartnerIcon,
+  AddonIcon,
+  WorkflowIcon,
 } from '@moonwitness/ui/icons';
 import { useQuery } from '@tanstack/react-query';
 import { client } from '@/lib/client';
@@ -98,12 +100,14 @@ function ModelNavigation({
   isLoading,
   canReadResearch,
   canEditStories,
+  canManageAI,
   onNavigate,
 }: {
   groups: Array<[string, ModelInfo[]]>;
   isLoading: boolean;
   canReadResearch: boolean;
   canEditStories: boolean;
+  canManageAI: boolean;
   onNavigate?: () => void;
 }) {
   return (
@@ -126,7 +130,16 @@ function ModelNavigation({
         />
       )}
       <NavItem to="/board/whatsapp" label="WhatsApp" icon={MessageIcon} onNavigate={onNavigate} />
+      <NavItem to="/board/projects" label="Projects" icon={WorkflowIcon} onNavigate={onNavigate} />
       <NavItem to="/board/paas" label="PaaS" icon={GlobeIcon} onNavigate={onNavigate} />
+      {canManageAI && (
+        <NavItem
+          to="/board/ai-gateway"
+          label="AI Gateway"
+          icon={AddonIcon}
+          onNavigate={onNavigate}
+        />
+      )}
       {isLoading &&
         Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-8 bg-ink/10" />)}
       {groups.map(([group, items]) => (
@@ -164,6 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const researchAccess = canReadResearch(user?.role, client.getCompanyId());
   const canEditStories =
     (user?.role === 'user' || user?.role === 'superadmin') && Boolean(client.getCompanyId());
+  const canManageAI = user?.role === 'superadmin';
   const [developmentMode, setDevelopmentMode] = useState(readDevelopmentMode);
 
   const toggleDevelopmentMode = useCallback(() => {
@@ -335,6 +349,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           isLoading={isLoading}
           canReadResearch={researchAccess}
           canEditStories={canEditStories}
+          canManageAI={canManageAI}
         />
         <div className="border-t-2 border-dashed border-ink/20 p-3">
           <Button
@@ -386,6 +401,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 isLoading={isLoading}
                 canReadResearch={researchAccess}
                 canEditStories={canEditStories}
+                canManageAI={canManageAI}
                 onNavigate={() => setMobileNavOpen(false)}
               />
               <div className="border-t-2 border-dashed border-ink/20 p-3">
