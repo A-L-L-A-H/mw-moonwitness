@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `848e30c5d1e147015d6cb506d24f452170b8b043c973842feb7272377b2bfb8c`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `7ee13073cb49047313d39a65bd40682977ce317bd118fba8d8b108b9fc09a930`. Seed values and field defaults are intentionally omitted.
 
 Each addon has a dedicated page. The table below is generated from the same manifest catalog and stays in addon-name order.
 
@@ -19,5 +19,6 @@ Each addon has a dedicated page. The table below is generated from the same mani
 | `orm-storage`     | 1.0.0   |      0 |     0 |     0 |         0 | [Details](./orm-storage.md)     |
 | `orm-whatsapp`    | 1.14.0  |     13 |     3 |     4 |         8 | [Details](./orm-whatsapp.md)    |
 | `paas`            | 1.0.0   |      3 |     3 |     3 |         4 | [Details](./paas.md)            |
+| `project`         | 1.0.0   |     24 |    24 |    24 |        63 | [Details](./project.md)         |
 | `request`         | 1.0.0   |      1 |     1 |     1 |         7 | [Details](./request.md)         |
 | `workflow`        | 1.2.0   |      4 |     4 |     4 |         6 | [Details](./workflow.md)        |
