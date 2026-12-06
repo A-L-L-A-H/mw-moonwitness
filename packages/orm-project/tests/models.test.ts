@@ -17,8 +17,10 @@ import {
   manifest as projectManifest,
   Milestone,
   Project,
+  ProjectAgentSession,
   ProjectComment,
   ProjectDiscussion,
+  ProjectEscalation,
   ProjectField,
   ProjectStatus,
   ProjectTask,
@@ -59,6 +61,8 @@ const models = [
   ProjectField,
   WebhookEvent,
   SyncLog,
+  ProjectAgentSession,
+  ProjectEscalation,
 ] as const;
 
 const hasOwn = (object: object, key: string): boolean => Object.hasOwn(object, key);
@@ -123,10 +127,10 @@ describe('project models', () => {
     await db.destroy();
   });
 
-  it('declares exactly 22 unique models with matching tables, schemas, and relations', () => {
-    expect(models).toHaveLength(22);
-    expect(new Set(models.map((model) => model.modelName)).size).toBe(22);
-    expect(new Set(models.map((model) => model.tableName)).size).toBe(22);
+  it('declares exactly 24 unique models with matching tables, schemas, and relations', () => {
+    expect(models).toHaveLength(24);
+    expect(new Set(models.map((model) => model.modelName)).size).toBe(24);
+    expect(new Set(models.map((model) => model.tableName)).size).toBe(24);
 
     for (const model of models) {
       expect(projectManifest.models).toContain(model);
@@ -325,6 +329,20 @@ describe('project models', () => {
         received_at: '2026-02-01T10:00:00Z',
       },
       [SyncLog.modelName]: { type: 'manual', started_at: '2026-02-01T10:00:00Z' },
+      [ProjectAgentSession.modelName]: {
+        project_id: projectId,
+        task_id: taskId,
+        session_key: 'sess_crud_01',
+        agent_name: 'crud-agent',
+        status: 'running',
+      },
+      [ProjectEscalation.modelName]: {
+        project_id: projectId,
+        task_id: taskId,
+        severity: 'warn',
+        reason: 'CRUD escalation test',
+        state: 'open',
+      },
     };
 
     for (const model of models) {

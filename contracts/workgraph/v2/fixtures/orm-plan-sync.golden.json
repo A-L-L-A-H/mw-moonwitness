@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "sync_mode": "full",
+  "prune_missing": false,
+  "origin": "git",
+  "rev": "rev-plan-v2-0001",
+  "base_rev": "rev-plan-v2-0000",
+  "project": {
+    "code": "w2-golden",
+    "name": "WorkGraph v2 Golden Contract Plan",
+    "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden",
+    "source_kind": "plan_taskos",
+    "schema_version": "2.0.0",
+    "target_branch": "dev",
+    "adr_file": "docs/decisions/0001-platform-contracts.md",
+    "execution_policy": {
+      "max_attempts_per_task": 3,
+      "default_model_tier": "standard",
+      "escalation_chain": ["fast", "standard", "deep", "human"],
+      "require_clean_scope": true,
+      "auto_commit": false
+    }
+  },
+  "milestones": [
+    {
+      "code": "w2-golden:W2",
+      "name": "Wave 2 — WorkGraph v2 Contract Parity",
+      "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2",
+      "spec_file": ".plan/w2-golden/specs/W2.md",
+      "depends_on": [],
+      "sort_order": 1,
+      "rev": "rev-ms-w2-0001",
+      "origin": "git",
+      "deleted_at": null
+    }
+  ],
+  "tasks": [
+    {
+      "code": "w2-golden.W2_01",
+      "display_code": "W2.01",
+      "title": "Publish shared golden WorkGraph v2 fixtures and conformance checks",
+      "parent_code": null,
+      "milestone_code": "w2-golden:W2",
+      "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+      "status": "done",
+      "work_status": "done",
+      "delivery_stage": "verified_dev",
+      "priority": "p0",
+      "model_tier": "standard",
+      "risk_tier": "R1",
+      "attempts": 1,
+      "evidence_ref": "docs/roadmap/evidence/M14.01.md",
+      "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+      "proof_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "labels": ["contracts", "workgraph-v2"],
+      "assignee": "w2-contracts",
+      "scope_json": {
+        "owner_files": ["packages/types/src/workgraph.ts"],
+        "owner_globs": ["contracts/workgraph/v2/fixtures/*.json"],
+        "verify_commands": ["bun test scripts/roadmap/workgraph-contract.test.mjs"],
+        "spec_ref": ".plan/w2-golden/specs/W2.md#W2_01"
+      },
+      "acceptance_criteria": [
+        {
+          "text": "All golden fixtures validate against JSON schemas in both repositories",
+          "done": true
+        },
+        {
+          "text": "DeliveryStage includes na in both @moonwitness/types and mw-taskos",
+          "done": true
+        }
+      ],
+      "depends_on": [],
+      "rev": "rev-task-w201-0001",
+      "spec_rev": "spec-w201-0001",
+      "runtime_rev": "run-w201-0001",
+      "board_rev": "brd-w201-0001",
+      "origin": "git",
+      "deleted_at": null
+    },
+    {
+      "code": "w2-golden.W2_02",
+      "display_code": "W2.02",
+      "title": "Enforce split-authority CAS sync roundtrip without git working-tree drift",
+      "parent_code": null,
+      "milestone_code": "w2-golden:W2",
+      "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_02",
+      "status": "todo",
+      "work_status": "todo",
+      "delivery_stage": "na",
+      "priority": "p1",
+      "model_tier": "fast",
+      "risk_tier": "R2",
+      "attempts": 0,
+      "evidence_ref": null,
+      "commit_sha": null,
+      "proof_sha256": null,
+      "labels": ["sync-engine"],
+      "assignee": null,
+      "scope_json": {
+        "owner_files": ["packages/orm-project/src/services/plan-sync.ts"],
+        "owner_globs": [],
+        "verify_commands": ["bun --filter @moonwitness/orm-project test"],
+        "spec_ref": ".plan/w2-golden/specs/W2.md#W2_02"
+      },
+      "acceptance_criteria": [
+        {
+          "text": "apply -> pull -> apply yields an empty semantic diff",
+          "done": false
+        },
+        {
+          "text": "stale base_rev returns HTTP 409 SYNC_CONFLICT",
+          "done": false
+        }
+      ],
+      "depends_on": ["w2-golden.W2_01"],
+      "rev": "rev-task-w202-0001",
+      "spec_rev": "spec-w202-0001",
+      "runtime_rev": "run-w202-0001",
+      "board_rev": "brd-w202-0001",
+      "origin": "git",
+      "deleted_at": null
+    }
+  ],
+  "tombstones": []
+}

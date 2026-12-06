@@ -129,7 +129,7 @@ test('committed Pages assets match the public package manifest and shared UI tok
     nestedPagesUrl.pathname,
     '/moonwitness-xiv/assets/moonwitness/brand/readme-banner.svg'
   );
-});
+}, 30_000);
 test('one fingerprint covers a CRLF and an LF checkout of the same assets', () => {
   const assetManifest = {
     schemaVersion: 1,

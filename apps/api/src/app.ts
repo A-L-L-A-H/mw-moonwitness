@@ -17,6 +17,7 @@ import { notificationRoutes } from './routes/notification.routes.js';
 import { whatsappRoutes } from './routes/whatsapp.routes.js';
 import { workflowRoutes } from './routes/workflow.routes.js';
 import { projectPlanSyncRoutes } from './routes/project-plan-sync.routes.js';
+import { projectTelemetryRoutes } from './routes/project-telemetry.routes.js';
 import { corpusRoutes } from './routes/corpus.routes.js';
 import { evidenceRoutes } from './routes/evidence.routes.js';
 import { researchExplanationRoutes } from './routes/research-explanation.routes.js';
@@ -373,6 +374,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(notificationRoutes);
   await app.register(workflowRoutes);
   await app.register(projectPlanSyncRoutes);
+  await app.register(projectTelemetryRoutes);
   await app.register(corpusRoutes);
   await app.register(evidenceRoutes);
   await app.register(researchExplanationRoutes);

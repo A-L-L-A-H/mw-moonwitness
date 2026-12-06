@@ -22,6 +22,8 @@ import {
   ProjectField,
   WebhookEvent,
   SyncLog,
+  ProjectAgentSession,
+  ProjectEscalation,
 } from './models/project-task.js';
 import { data } from './data.js';
 import { setupProjectAddon } from './setup.js';
@@ -55,6 +57,8 @@ export const manifest = defineAddon({
     ProjectField,
     WebhookEvent,
     SyncLog,
+    ProjectAgentSession,
+    ProjectEscalation,
   ],
   data,
   views,
@@ -122,5 +126,19 @@ export const manifest = defineAddon({
     { model: 'project.task_label', group: 'Projects', sequence: 180, developmentOnly: true },
     { model: 'project.task_subscriber', group: 'Projects', sequence: 190, developmentOnly: true },
     { model: 'project.task_dependency', group: 'Projects', sequence: 195, developmentOnly: true },
+    {
+      model: 'project.agent_session',
+      label: 'Agent Sessions',
+      group: 'Projects',
+      sequence: 220,
+      developmentOnly: true,
+    },
+    {
+      model: 'project.escalation',
+      label: 'Escalations',
+      group: 'Projects',
+      sequence: 230,
+      developmentOnly: true,
+    },
   ],
 });

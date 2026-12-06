@@ -22,6 +22,8 @@ import {
   ProjectField,
   WebhookEvent,
   SyncLog,
+  ProjectAgentSession,
+  ProjectEscalation,
 } from './models/project-task.js';
 
 export const views = [
@@ -33,7 +35,20 @@ export const views = [
     },
     form: {
       sections: [
-        { title: 'Project', fields: ['name', 'description', 'type', 'visibility', 'template'] },
+        {
+          title: 'Project',
+          fields: [
+            'name',
+            'code',
+            'external_ref',
+            'source_kind',
+            'target_branch',
+            'description',
+            'type',
+            'visibility',
+            'template',
+          ],
+        },
         {
           title: 'GitHub',
           fields: ['github_id', 'github_number', 'github_url', 'github_owner', 'github_repository'],
@@ -259,6 +274,21 @@ export const views = [
         { title: 'Project v2', fields: ['project_item_id', 'project_number'] },
         { title: 'Time Tracking', fields: ['estimated_hours', 'logged_hours', 'remaining_hours'] },
         { title: 'Flags', fields: ['is_pinned', 'is_archived', 'locked', 'lock_reason'] },
+        {
+          title: 'WorkGraph v2',
+          fields: [
+            'code',
+            'display_code',
+            'work_status',
+            'delivery_stage',
+            'model_tier',
+            'risk_tier',
+            'attempts',
+            'evidence_ref',
+            'proof_sha256',
+            'commit_sha',
+          ],
+        },
         { title: 'Sync', fields: ['last_synced_at', 'sync_status'] },
       ],
     },
@@ -635,5 +665,106 @@ export const views = [
       ],
     },
     search: { fields: ['trigger_reason', 'last_error'] },
+  }),
+
+  defineView(ProjectAgentSession, {
+    title: 'Agent Sessions',
+    list: {
+      columns: [
+        'session_key',
+        'agent_name',
+        'project',
+        'task',
+        'model_tier',
+        'model_id',
+        'status',
+        'attempt',
+        'tokens_in',
+        'tokens_out',
+        'cost_usd',
+        'heartbeat_at',
+      ],
+      order: 'heartbeat_at desc, id desc',
+    },
+    form: {
+      sections: [
+        {
+          title: 'Session',
+          fields: [
+            'company',
+            'project',
+            'task',
+            'session_key',
+            'parent_session_key',
+            'agent_name',
+            'status',
+            'attempt',
+          ],
+        },
+        {
+          title: 'Model & Usage',
+          fields: ['model_tier', 'model_id', 'tokens_in', 'tokens_out', 'cost_usd'],
+        },
+        {
+          title: 'Runtime',
+          fields: ['pid', 'host_id', 'started_at', 'heartbeat_at', 'ended_at', 'summary'],
+        },
+      ],
+    },
+    search: {
+      fields: ['session_key', 'agent_name', 'model_id', 'host_id', 'summary'],
+      filters: [
+        { label: 'Running', domain: [['status', '=', 'running']] },
+        { label: 'Stalled', domain: [['status', '=', 'stalled']] },
+        { label: 'Failed', domain: [['status', '=', 'failed']] },
+      ],
+    },
+  }),
+
+  defineView(ProjectEscalation, {
+    title: 'Escalations',
+    list: {
+      columns: [
+        'project',
+        'task',
+        'session',
+        'severity',
+        'state',
+        'decision',
+        'from_tier',
+        'to_tier',
+        'resolved_by',
+        'resolved_at',
+      ],
+      order: 'id desc',
+    },
+    form: {
+      sections: [
+        {
+          title: 'Escalation',
+          fields: [
+            'company',
+            'project',
+            'task',
+            'session',
+            'severity',
+            'reason',
+            'from_tier',
+            'to_tier',
+          ],
+        },
+        {
+          title: 'Resolution',
+          fields: ['state', 'decision', 'resolved_by', 'resolved_at', 'resolution_note'],
+        },
+      ],
+    },
+    search: {
+      fields: ['reason', 'resolution_note'],
+      filters: [
+        { label: 'Open', domain: [['state', '=', 'open']] },
+        { label: 'Critical', domain: [['severity', '=', 'critical']] },
+      ],
+    },
   }),
 ];

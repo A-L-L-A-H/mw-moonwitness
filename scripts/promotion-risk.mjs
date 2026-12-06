@@ -10,7 +10,10 @@ const riskTiers = [
     rank: 0,
     patterns: [
       /^\.github\/(?:workflows|actions)\//,
-      /^\.github\/(?:dependabot\.yml|codeowners|actionlint\.yaml)$/,
+      /^\.github\/(?:dependabot\.yml|codeowners|actionlint\.yaml|copilot-instructions\.md)$/,
+      /^\.github\/instructions\//,
+      /^agents\.md$/,
+      /^docs\/roadmap\/execution\.md$/,
     ],
   },
   {
@@ -42,13 +45,16 @@ function normalizedPath(value) {
 
 function pathRiskTier(value) {
   const filePath = normalizedPath(value ?? '').toLowerCase();
-  if (!filePath || isDocumentationContent(filePath)) return undefined;
-  return riskTiers.find(({ patterns }) =>
+  if (!filePath) return undefined;
+  const matchedTier = riskTiers.find(({ patterns }) =>
     patterns.some((pattern) => {
       if (!pattern.test(filePath)) return false;
       return !(filePath.startsWith('scripts/') && nonShippingScript.test(filePath));
     })
   )?.tier;
+  if (matchedTier === 'release-surface') return matchedTier;
+  if (isDocumentationContent(filePath)) return undefined;
+  return matchedTier;
 }
 
 function changeRiskTier(change) {

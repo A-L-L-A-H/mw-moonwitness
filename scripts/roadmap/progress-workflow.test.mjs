@@ -34,6 +34,11 @@ test(
     assert.doesNotMatch(workflow, /^\s+(?:issues|pull-requests|contents):\s+write\s*$/mu);
     assert.match(
       workflow,
+      /name: Verify roadmap manifest index sync\n\s+run: bun run roadmap:reindex -- --check/u
+    );
+    assert.match(workflow, /'packages\/orm-project\/\*\*'/u);
+    assert.match(
+      workflow,
       /name: Generate Markdown progress report\n\s+run: bun scripts\/roadmap\/progress-dashboard\.mjs --output dist\/roadmap-progress\/roadmap-progress\.md/u
     );
     assert.match(

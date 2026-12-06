@@ -5,7 +5,14 @@ import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { projectLifecycleSnapshot } from './lifecycle-snapshot.mjs';
 import { parseRoadmapTaskStates } from './collect-lifecycle-snapshot.mjs';
-import { loadRoadmapIndex } from './load-roadmap-index.mjs';
+import {
+  DEFAULT_ROADMAP_REPO,
+  compareMilestoneIds,
+  hydrateTaskContractFields,
+  loadRoadmapIndex,
+  normalizeWorkCode,
+  normalizeWorkStatus,
+} from './load-roadmap-index.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const workKeys = ['todo', 'running', 'blocked', 'complete'];
@@ -23,11 +30,26 @@ function canonicalWorkStatus(status) {
 }
 
 function canonicalDeliveryStage(stage) {
-  if (stage === 'verified-dev') return 'verified';
-  if (stage === 'in-main') return 'main';
+  if (stage === 'verified-dev' || stage === 'verified_dev') return 'verified_dev';
+  if (stage === 'in-main' || stage === 'in_main') return 'in_main';
   if (stage === 'released') return 'released';
   if (stage === 'planned') return 'planned';
+  if (stage === 'local') return 'local';
   return 'unknown';
+}
+
+function deliveryBucketKey(stage) {
+  if (stage === 'verified_dev') return 'verified';
+  if (stage === 'in_main') return 'main';
+  if (stage === 'released') return 'released';
+  if (stage === 'planned' || stage === 'local') return 'planned';
+  return 'unknown';
+}
+
+function toOrmDeliveryStage(stage, workStatus) {
+  if (stage === 'verified_dev' || stage === 'in_main' || stage === 'released') return stage;
+  if (workStatus === 'cancelled' || workStatus === 'skipped') return 'na';
+  return 'local';
 }
 
 /** Build a source-SHA-bound report. Delivery stays unknown without trusted lifecycle evidence. */
@@ -54,7 +76,7 @@ export function buildRoadmapProgress({
     };
     milestone.taskCount += 1;
     milestone.work[workStatus] += 1;
-    milestone.delivery[deliveryStage] += 1;
+    milestone.delivery[deliveryBucketKey(deliveryStage)] += 1;
     milestones.set(task.milestone, milestone);
     return {
       taskId: task.id,
@@ -151,6 +173,101 @@ export function renderRoadmapProgressMarkdown(report) {
   ].join('\n');
 }
 
+/**
+ * Build a WorkGraph v2 `OrmPlanSyncPayload` matching `@moonwitness/types` and
+ * `POST /api/projects/:code/plan-sync`.
+ */
+export function buildOrmPlanSyncPayload({ tasks, roadmap, manifest, lifecycleByTask }) {
+  const states = parseRoadmapTaskStates(roadmap, tasks);
+  const repoOrg = manifest?.repo?.org ?? DEFAULT_ROADMAP_REPO.org;
+  const repoName = manifest?.repo?.name ?? DEFAULT_ROADMAP_REPO.name;
+  const targetBranch = manifest?.repo?.target_branch ?? DEFAULT_ROADMAP_REPO.target_branch;
+  const planId = manifest?.plan_id ?? 'roadmap';
+  const projectCode = manifest?.projections?.orm_project_code ?? planId;
+
+  const manifestMilestones = Array.isArray(manifest?.milestones) ? manifest.milestones : [];
+  const milestoneMap = new Map(manifestMilestones.map((entry) => [entry.id, entry]));
+  for (const task of tasks) {
+    if (task.milestone && !milestoneMap.has(task.milestone)) {
+      milestoneMap.set(task.milestone, { id: task.milestone, title: task.milestone });
+    }
+  }
+  const orderedMilestones = [...milestoneMap.values()].sort((left, right) =>
+    compareMilestoneIds(left.id, right.id)
+  );
+
+  const milestones = orderedMilestones.map((entry, index) => ({
+    code: `${projectCode}:${entry.id}`,
+    name: entry.title ?? entry.id,
+    external_ref: `urn:mw:work:${repoOrg}/${repoName}:${planId}:${normalizeWorkCode(entry.id)}`,
+    spec_file: entry.spec_file ?? null,
+    depends_on: (entry.depends_on ?? []).map((dep) => `${projectCode}:${dep}`),
+    sort_order: index + 1,
+  }));
+
+  const ormTasks = tasks.map((task) => {
+    const hydrated = hydrateTaskContractFields(task, { org: repoOrg, repo: repoName, planId });
+    const state = states.get(task.id);
+    const lifecycle = lifecycleByTask?.get(task.id);
+    const workStatus = normalizeWorkStatus(lifecycle?.workStatus ?? state?.status ?? task.status);
+    const deliveryStage = toOrmDeliveryStage(
+      canonicalDeliveryStage(lifecycle?.deliveryStage ?? task.delivery_stage),
+      workStatus
+    );
+    const taskCode = `${projectCode}.${hydrated.code}`;
+    const rawAc = Array.isArray(task.acceptance_criteria) ? task.acceptance_criteria : [];
+    const acceptanceCriteria = rawAc.map((criterion) =>
+      typeof criterion === 'string'
+        ? { text: criterion, done: workStatus === 'done' || workStatus === 'skipped' }
+        : { text: String(criterion?.text ?? ''), done: Boolean(criterion?.done) }
+    );
+    return {
+      code: taskCode,
+      display_code: hydrated.display_code ?? task.id,
+      title: task.title,
+      parent_code: null,
+      milestone_code: task.milestone ? `${projectCode}:${task.milestone}` : null,
+      external_ref:
+        hydrated.urn ??
+        `urn:mw:work:${repoOrg}/${repoName}:${planId}:${normalizeWorkCode(task.milestone ?? 'M0')}/${hydrated.code}`,
+      status: workStatus,
+      work_status: workStatus,
+      delivery_stage: deliveryStage,
+      ...(task.priority ? { priority: task.priority } : {}),
+      ...(task.model_tier ? { model_tier: task.model_tier } : {}),
+      ...(task.risk_tier ? { risk_tier: task.risk_tier } : {}),
+      attempts: Number.isInteger(task.attempts) ? task.attempts : 0,
+      evidence_ref: task.evidence ?? state?.evidencePath ?? null,
+      ...(lifecycle?.verifiedOnDevSha ? { commit_sha: lifecycle.verifiedOnDevSha } : {}),
+      labels: [...(task.labels ?? [])].sort(),
+      scope_json: {
+        owner_files: Array.isArray(task.owner_files) ? task.owner_files : [],
+        owner_globs: Array.isArray(task.owner_globs) ? task.owner_globs : [],
+        verify_commands: Array.isArray(task.verify_commands) ? task.verify_commands : [],
+        spec_ref: task.detailFile ?? null,
+      },
+      acceptance_criteria: acceptanceCriteria,
+      depends_on: (task.dependsOn ?? []).map((dep) => `${projectCode}.${normalizeWorkCode(dep)}`),
+    };
+  });
+
+  return {
+    schema_version: manifest?.schema_version ?? '2.0.0',
+    project: {
+      code: projectCode,
+      name: manifest?.title ?? 'MoonWitness Master Delivery Roadmap',
+      external_ref: `urn:mw:work:${repoOrg}/${repoName}:${planId}`,
+      source_kind: 'roadmap',
+      schema_version: manifest?.schema_version ?? '2.0.0',
+      target_branch: targetBranch,
+      adr_file: manifest?.adr_file ?? null,
+      execution_policy: manifest?.execution_policy ?? null,
+    },
+    milestones,
+    tasks: ormTasks,
+  };
+}
+
 function git(args) {
   return execFileSync('git', args, { cwd: repositoryRoot, encoding: 'utf8' }).trim();
 }
@@ -165,7 +282,7 @@ async function main() {
   const format = formatIndex >= 0 ? args[formatIndex + 1] : 'markdown';
   if (args.includes('--help')) {
     process.stdout.write(
-      'Usage: bun run roadmap:progress [--lifecycle-snapshot <file>] [--format markdown|json] [--output <file>]\n'
+      'Usage: bun run roadmap:progress [--lifecycle-snapshot <file>] [--format markdown|json|orm-plan-sync] [--output <file>]\n'
     );
     return;
   }
@@ -181,8 +298,9 @@ async function main() {
   if (outputIndex >= 0 && (!outputPath || outputPath.startsWith('--')))
     throw new Error('--output requires a repository-relative path.');
   if (formatIndex >= 0 && (!format || format.startsWith('--')))
-    throw new Error('--format must be markdown or json.');
-  if (!['markdown', 'json'].includes(format)) throw new Error('--format must be markdown or json.');
+    throw new Error('--format must be markdown, json, or orm-plan-sync.');
+  if (!['markdown', 'json', 'orm-plan-sync'].includes(format))
+    throw new Error('--format must be markdown, json, or orm-plan-sync.');
   const resolveInsideRepository = (relativePath, flag) => {
     const absolutePath = path.resolve(repositoryRoot, relativePath);
     if (absolutePath === repositoryRoot || !absolutePath.startsWith(`${repositoryRoot}${path.sep}`))
@@ -214,18 +332,29 @@ async function main() {
     cwd: repositoryRoot,
     stdio: 'ignore',
   });
-  const report = buildRoadmapProgress({
-    tasks: index.tasks,
-    roadmap,
-    sourceSha: sha,
-    sourceDirty,
-    generatedAt,
-    lifecycleByTask,
-  });
-  const output =
-    format === 'json'
-      ? `${JSON.stringify(report, null, 2)}\n`
-      : renderRoadmapProgressMarkdown(report);
+  let output;
+  if (format === 'orm-plan-sync') {
+    const payload = buildOrmPlanSyncPayload({
+      tasks: index.tasks,
+      roadmap,
+      manifest: index.manifest,
+      lifecycleByTask,
+    });
+    output = `${JSON.stringify(payload, null, 2)}\n`;
+  } else {
+    const report = buildRoadmapProgress({
+      tasks: index.tasks,
+      roadmap,
+      sourceSha: sha,
+      sourceDirty,
+      generatedAt,
+      lifecycleByTask,
+    });
+    output =
+      format === 'json'
+        ? `${JSON.stringify(report, null, 2)}\n`
+        : renderRoadmapProgressMarkdown(report);
+  }
   if (outputPath) {
     await writeFile(resolveInsideRepository(outputPath, '--output'), output, 'utf8');
     process.stdout.write(`Wrote roadmap progress report for ${sha}.\n`);

@@ -4,8 +4,20 @@ description: 'Project merupakan Bun monorepo dengan API Fastify, ORM Objection/K
 audience: 'developer'
 status: 'active'
 owner: 'roadmap'
-lastVerified: '2026-12-03'
-tags: ['roadmap', 'execution', 'workflow', 'release', 'security', 'addon', 'api', 'test']
+lastVerified: '2026-12-06'
+tags:
+  [
+    'roadmap',
+    'execution',
+    'workflow',
+    'release',
+    'security',
+    'addon',
+    'api',
+    'test',
+    'workgraph',
+    'observatory',
+  ]
 generated: false
 ---
 
@@ -17,7 +29,18 @@ Project merupakan Bun monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQ
 
 Scope aktif adalah menuntaskan jalur rilis pertama pada [active release plan](ACTIVE-PLAN.md). Seluruh roadmap (148 M-series + 65 K-series) tetap menjadi tujuan jangka panjang, tetapi kartu post-release tidak dikerjakan sebagai antrean prasyarat rilis. Ikuti [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang menunggu pemicu; jangan mengulang pekerjaan backlog tanpa pemicu tersebut.
 
+Wave 6 telah menutup arsitektur tiga domain—control plane/WorkGraph, ORM/project state, dan observability/local runtime—tanpa mengubah aturan `dev`/`main` atau verification ladder di bawah. Gunakan [kontrak agen](../../AGENTS.md) sebagai ringkasan stabil; source, milestone shard, dan evidence tetap menjadi authority untuk detail.
+
 Jika pelaksanaan sudah diminta, kerjakan kartu dalam scope yang diotorisasi. Tidak perlu menanyakan kembali keputusan yang sudah eksplisit: dua branch main/dev, tidak ada deploy aplikasi, typed strict, programmatic schema/seed, dan identitas UI reusable. Keputusan stable release pertama tetap ditangani sesuai M7.03.
+
+### Wave 6 — arsitektur tiga domain (selesai)
+
+- **Control plane/WorkGraph:** `docs/roadmap/tasks.json` adalah manifest Tier-0 WorkGraph v2 (`schemaVersion: 2`, `schema_version: "2.0.0"`) yang di-token-slice per wave. Detail task berada di `docs/roadmap/milestones/*.json`; `ROADMAP.md` memegang checkbox accepted; evidence membuktikan penyelesaian. Jadikan slice/wave shard yang diminta sebagai konteks agen, bukan salinan seluruh roadmap.
+- **ORM/SDK/Board:** [@moonwitness/orm-project](../../packages/orm-project/) menyimpan project, milestone, task, dependency, session, escalation, dan sync state. [@moonwitness/client](../../packages/client/) mengekspos typed WorkGraph SDK (plan-sync, work contract, board snapshot, telemetry, escalation). [Board `/board/projects`](../../apps/board/) memproyeksikan portfolio, kanban, DAG, dan telemetry; bukan source of truth kepemilikan task.
+- **Sync I1–I6:** [golden contract](../../contracts/workgraph/v2/fixtures/sync-roundtrip.golden.json) menetapkan I1 split-authority git/brain/board, I2 CAS `base_rev` → `409 SYNC_CONFLICT`, I3 echo suppression, I4 pull safety (runtime tidak boleh menulis roadmap JSON), I5 soft tombstone, dan I6 fixed point `apply → pull → apply` dengan diff kosong.
+- **Observability/local runtime:** Observatory menampilkan enam workspace, termasuk control plane MoonWitness dan TaskOS Observatory lokal di `127.0.0.1:4550`; p5.js Live Flow Studio merender graph sebagai visualisasi, bukan authority. [ADR 0005](../decisions/0005-ai-provider-catalog-and-egress.md) menetapkan default AI local-only/offline: `AI_ROUTING_MODE=disabled`, `AI_ROUTING_EGRESS=loopback`, egress remote hanya lewat allowlist eksplisit, tanpa fallback tersembunyi atau plaintext credential.
+
+`packages/orm-project/` bukan lagi WIP yang dikecualikan; perlakukan sebagai addon biasa dengan aturan addon-first dan verifikasi yang sama seperti package lain.
 
 ## 2. Pilih batch lokal berikutnya tanpa menunggu CI
 
@@ -41,14 +64,15 @@ Jika pelaksanaan sudah diminta, kerjakan kartu dalam scope yang diotorisasi. Tid
 
 ### Verification ladder untuk menghindari suite berulang
 
-| Jenis perubahan                    | Gate lokal yang cukup untuk batch                                | Naikkan ke gate lebih luas hanya jika                                                                 |
-| ---------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Docs, roadmap, evidence            | Prettier pada file berubah, validator/test roadmap, link checker | Generator/output docs atau public guide berubah                                                       |
-| Script satu package / planner      | Test file/script terkait dan lint/typecheck yang tersedia        | Kontrak lintas package atau parser/input publik berubah                                               |
-| API, ORM, auth, seed               | Test perilaku paling sempit + lint/typecheck package             | Query, transaksi, permission, seed atau schema programmatic berubah; tambahkan PostgreSQL integration |
-| Board UI                           | Component/page test + Board lint/typecheck                       | User journey, routing atau server contract berubah; jalankan E2E terkait                              |
-| Dependency, runtime, shared build  | Install frozen + focused tests + build affected workspace        | Candidate exact-SHA; jalankan required suite/security/container sekali                                |
-| Release, workflow, security policy | Policy/unit tests untuk workflow/script yang berubah             | Kandidat exact-SHA; jalankan semua required hosted gates tanpa bypass                                 |
+| Jenis perubahan                    | Gate lokal yang cukup untuk batch                                                                                                                                                | Naikkan ke gate lebih luas hanya jika                                                                 |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Docs, roadmap, evidence            | `bun run docs:links && bun run docs:gate && bun run automation:check:roadmap` + Prettier pada file berubah                                                                       | Generator/output docs atau public guide berubah                                                       |
+| Script satu package / planner      | Test file/script terkait dan lint/typecheck yang tersedia                                                                                                                        | Kontrak lintas package atau parser/input publik berubah                                               |
+| API, ORM, auth, seed               | Test perilaku paling sempit + lint/typecheck package                                                                                                                             | Query, transaksi, permission, seed atau schema programmatic berubah; tambahkan PostgreSQL integration |
+| Board UI                           | Component/page test + Board lint/typecheck                                                                                                                                       | User journey, routing atau server contract berubah; jalankan E2E terkait                              |
+| WorkGraph v2 / plan-sync           | `bun test scripts/roadmap/workgraph-contract.test.mjs` + `bun --filter @moonwitness/orm-project test -- tests/plan-sync-invariants.test.ts` + `bun run automation:check:roadmap` | Kontrak lintas package, route, atau payload sync berubah; jalankan test SDK/Board terkait             |
+| Dependency, runtime, shared build  | Install frozen + focused tests + build affected workspace                                                                                                                        | Candidate exact-SHA; jalankan required suite/security/container sekali                                |
+| Release, workflow, security policy | Policy/unit tests untuk workflow/script yang berubah                                                                                                                             | Kandidat exact-SHA; jalankan semua required hosted gates tanpa bypass                                 |
 
 Jangan mengulang gate yang input, source terdampak, dan runtime-nya identik dengan bukti yang masih berlaku. Catat hubungan source SHA ke evidence; perubahan source yang tidak terkait tidak membatalkan semua evidence. Jika Windows tidak mendukung atau memperlambat scanner/container yang ditetapkan Linux, jalankan scan exact-source pada runner Linux resmi; jangan mengganti scanner atau menyatakan pass dari scan parsial.
 

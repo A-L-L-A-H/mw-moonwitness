@@ -56,6 +56,7 @@ describe('project plan-sync API routes', () => {
   let app: ReturnType<typeof Fastify>;
   let superadminId: number;
   let regularUserId: number;
+  let companyBId: number;
 
   beforeEach(async () => {
     db = knex({
@@ -65,6 +66,12 @@ describe('project plan-sync API routes', () => {
     });
     await installAddons(db, [baseManifest, projectManifest]);
     superadminId = Number((await db('users').where({ login: 'superadmin' }).first('id'))?.id);
+    const companyIds = await db('companies')
+      .insert({ name: 'Tenant B Corp', active: true })
+      .returning('id');
+    companyBId = Number(
+      typeof companyIds[0] === 'object' ? companyIds[0].id : (companyIds[0] as number)
+    );
     const partnerIds = await db('partners').insert({ name: 'Route test user' }).returning('id');
     const partnerId =
       typeof partnerIds[0] === 'object' ? partnerIds[0].id : (partnerIds[0] as number);
@@ -85,11 +92,38 @@ describe('project plan-sync API routes', () => {
     app.addHook('onRequest', async (request) => {
       const auth = request.headers.authorization;
       if (!auth) return;
-      const isUser = auth === 'Bearer user';
+      if (auth === 'Bearer user') {
+        request.auth = {
+          userId: regularUserId,
+          companyId: 1,
+          role: 'user',
+          groupPermissions: [],
+        };
+        return;
+      }
+      if (auth === 'Bearer user-company-b') {
+        request.auth = {
+          userId: regularUserId,
+          companyId: companyBId,
+          role: 'user',
+          groupPermissions: [
+            { model_name: 'project.project', read: true, create: true, write: true, unlink: false },
+            {
+              model_name: 'project.milestone',
+              read: true,
+              create: true,
+              write: true,
+              unlink: false,
+            },
+            { model_name: 'project.task', read: true, create: true, write: true, unlink: false },
+          ],
+        };
+        return;
+      }
       request.auth = {
-        userId: isUser ? regularUserId : superadminId,
+        userId: superadminId,
         companyId: 1,
-        role: isUser ? 'user' : 'superadmin',
+        role: 'superadmin',
         groupPermissions: [],
       };
     });
@@ -103,6 +137,7 @@ describe('project plan-sync API routes', () => {
 
   const adminHeaders = { authorization: 'Bearer admin' };
   const userHeaders = { authorization: 'Bearer user' };
+  const userCompanyBHeaders = { authorization: 'Bearer user-company-b' };
 
   it('rejects unauthenticated requests with 401 and unauthorized writes with 403', async () => {
     const unauthPost = await app.inject({
@@ -199,5 +234,83 @@ describe('project plan-sync API routes', () => {
       headers: userHeaders,
     });
     expect(missingGet.statusCode).toBe(404);
+
+    // Verify audit_logs rows were written for plan_sync and work_contract
+    const audits = await db('audit_logs').orderBy('id', 'asc');
+    expect(audits.some((a) => a.operation === 'plan_sync' && a.model === 'project.project')).toBe(
+      true
+    );
+    expect(audits.some((a) => a.operation === 'work_contract' && a.model === 'project.task')).toBe(
+      true
+    );
+  });
+
+  it('enforces cross-tenant isolation and rejects mismatched task URN / invalid SHAs with 400', async () => {
+    // Sync project under company 1
+    const syncRes = await app.inject({
+      method: 'POST',
+      url: '/api/projects/roadmap/plan-sync',
+      headers: adminHeaders,
+      payload: createPayload('todo'),
+    });
+    expect(syncRes.statusCode).toBe(200);
+
+    // User from company B cannot read or write company 1 project
+    const crossGet = await app.inject({
+      method: 'GET',
+      url: '/api/projects/roadmap/plan-sync',
+      headers: userCompanyBHeaders,
+    });
+    expect(crossGet.statusCode).toBe(403);
+
+    const crossPost = await app.inject({
+      method: 'POST',
+      url: '/api/projects/roadmap/plan-sync',
+      headers: userCompanyBHeaders,
+      payload: createPayload('in_progress'),
+    });
+    expect(crossPost.statusCode).toBe(403);
+
+    const crossWc = await app.inject({
+      method: 'POST',
+      url: '/api/projects/tasks/M14.01/work-contract',
+      headers: userCompanyBHeaders,
+      payload: {
+        task_urn: 'urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14/M14_01',
+        status: 'done',
+        model_tier: 'standard',
+        attempts: 1,
+      },
+    });
+    expect(crossWc.statusCode).toBe(403);
+
+    // Route :code mismatch with task_urn -> 400
+    const mismatchWc = await app.inject({
+      method: 'POST',
+      url: '/api/projects/tasks/M14.99/work-contract',
+      headers: adminHeaders,
+      payload: {
+        task_urn: 'urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14/M14_01',
+        status: 'done',
+        model_tier: 'standard',
+        attempts: 1,
+      },
+    });
+    expect(mismatchWc.statusCode).toBe(400);
+
+    // Invalid commit_sha / proof_sha256 -> 400
+    const badShaWc = await app.inject({
+      method: 'POST',
+      url: '/api/projects/tasks/M14.01/work-contract',
+      headers: adminHeaders,
+      payload: {
+        task_urn: 'urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14/M14_01',
+        status: 'done',
+        model_tier: 'standard',
+        attempts: 1,
+        commit_sha: 'not-a-40-char-sha',
+      },
+    });
+    expect(badShaWc.statusCode).toBe(400);
   });
 });

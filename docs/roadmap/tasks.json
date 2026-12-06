@@ -26,12 +26,12 @@
   },
   "summary": {
     "total": 311,
-    "done": 190,
-    "in_progress": 18,
+    "done": 191,
+    "in_progress": 17,
     "review": 0,
     "blocked": 2,
     "todo": 101,
-    "open": 121
+    "open": 120
   },
   "milestones": [
     {
@@ -505,15 +505,15 @@
       "depends_on": ["K2", "K3"],
       "summary": {
         "total": 6,
-        "done": 5,
-        "in_progress": 0,
+        "done": 4,
+        "in_progress": 1,
         "review": 0,
         "blocked": 0,
         "todo": 1,
-        "open": 1
+        "open": 2
       },
-      "open_ids": ["K4-006"],
-      "ready_ids": ["K4-006"]
+      "open_ids": ["K4-005", "K4-006"],
+      "ready_ids": ["K4-005"]
     },
     {
       "id": "K5",
@@ -528,10 +528,10 @@
         "review": 0,
         "blocked": 0,
         "todo": 1,
-        "open": 4
+        "open": 2
       },
       "open_ids": ["K5-005", "K5-006"],
-      "ready_ids": ["K5-003"]
+      "ready_ids": ["K5-005", "K5-006"]
     },
     {
       "id": "K6",

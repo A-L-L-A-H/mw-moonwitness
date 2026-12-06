@@ -25,6 +25,7 @@ const LAYER_ORDER = new Map([
   ['orm-integration', 3],
   ['orm-organization', 3],
   ['orm-paas', 3],
+  ['orm-project', 3],
   ['orm-request', 3],
   ['orm-storage', 3],
   ['orm-knowledge', 3],
@@ -174,7 +175,6 @@ export async function addonContractIssues(manifests) {
     const relativePath = manifest.relativePath;
     if (!isTracked(relativePath)) continue;
     if (!manifest.name.startsWith('@moonwitness/orm-')) continue;
-    if (isUntrackedOrmProject(relativePath)) continue;
     if (manifest.json.version !== rootVersion) {
       warnings.push(
         `${manifest.name} version ${manifest.json.version} != root version ${rootVersion} (pre-existing ratchet)`

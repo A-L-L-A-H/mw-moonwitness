@@ -19,8 +19,10 @@ Your goal is to execute the next unblocked task from the project roadmap or back
 
 ### Step 1: Discover Next Task
 
-Run the deterministic task selector:
-`bun scripts/automate.mjs --next --inspect --json`
+Run the lightweight Tier-0 ready query or deterministic task selector:
+
+- `bun run roadmap:query -- --ready`
+- `bun scripts/automate.mjs --next --inspect --json`
 
 - Parse the output JSON.
 - If no tasks are pending or ready, report completion and exit cleanly.
@@ -45,18 +47,21 @@ Run only the affected tests and verification gates for the modified surfaces:
 ### Step 4: Record Evidence & Update Task Status
 
 1. Write or update the evidence file documenting summary of changes, rationale, and real test execution evidence.
-2. Update the task status to `completed` in the milestone/roadmap file.
-3. Verify roadmap progress.
+2. Update the task status to the canonical `"complete"` value in the milestone shard (`docs/roadmap/milestones/<M>.json`) and check off the task in `ROADMAP.md`. Never write the legacy `"completed"` string; it is not a valid roadmap status. The WorkGraph v2 lifecycle value `done` belongs to `work_status`, not the legacy roadmap `status` field.
+3. Reindex the manifest, run the focused docs/automation gates, and verify roadmap status before committing:
+   `bun run roadmap:reindex && bun run automation:check:roadmap`
+   `bun run docs:links && bun run docs:gate`
+4. Confirm no `"status": "completed"` remains in the task/milestone files you touched; if one exists, correct it to `"complete"` before staging. Verify all tests pass with exit code 0 before proceeding.
 
 ### Step 5: Surgical Commit & Push to Dev
 
-1. Stage ONLY the specific files touched by this task:
-   `git add <file1> <file2> docs/roadmap/evidence/...`
+1. Stage ONLY the specific files touched by this task (including updated `docs/roadmap/tasks.json` when roadmap state changed):
+   `git add <file1> <file2> docs/roadmap/milestones/... docs/roadmap/tasks.json docs/roadmap/evidence/...`
    (NEVER run `git add .` or `git add -A`).
 2. Commit following Conventional Commits format:
    `<type>(<scope>): <concise summary> (<TASK-ID>)`
-   Include trailer:
-   `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`
+   Include a neutral trailer if your runner requires co-authorship:
+   `Co-authored-by: MoonWitness Automation <automation@users.noreply.github.com>`
 3. Push to `dev`:
    `git push origin dev`
 4. Inspect CI run:

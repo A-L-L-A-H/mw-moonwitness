@@ -4,6 +4,7 @@ const sourceLinePattern =
   /^\s*[-*]\s*(?:Source(?: code)? SHA|Source and final test SHA|Source commit pushed|Implementation commit|Local source SHA for test changes|Current source head(?: at evidence capture)?)\s*:\s*[^\r\n]*?\b([a-f0-9]{40})\b[^\r\n]*$/gimu;
 const versionPattern =
   /^v?(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$/u;
+import { isTaskDoneStatus } from './load-roadmap-index.mjs';
 import { taskIdSource } from './task-ids.mjs';
 
 /**
@@ -150,15 +151,16 @@ export function parseRoadmapTaskStates(markdown, tasks) {
       if (entries.length !== 1)
         throw new Error(`${task.id} must have exactly one master roadmap checkbox.`);
       const status = task.status ?? (entries[0].checked ? 'complete' : 'todo');
-      if (entries[0].checked && status !== 'complete')
+      const isDone = isTaskDoneStatus(status);
+      if (entries[0].checked && !isDone)
         throw new Error(`${task.id} is checked complete but task status is ${status}.`);
-      if (!entries[0].checked && status === 'complete')
-        throw new Error(`${task.id} status is complete but its master checkbox is open.`);
+      if (!entries[0].checked && isDone)
+        throw new Error(`${task.id} status is ${status} but its master checkbox is open.`);
       return [
         task.id,
         {
           status,
-          acceptanceVerified: entries[0].checked && status === 'complete',
+          acceptanceVerified: entries[0].checked && isDone,
           ...(entries[0].evidencePath ? { evidencePath: entries[0].evidencePath } : {}),
         },
       ];

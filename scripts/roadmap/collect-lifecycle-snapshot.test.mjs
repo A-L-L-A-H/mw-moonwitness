@@ -391,6 +391,45 @@ test('parses K-series checkboxes through the shared lifecycle snapshot path', ()
   assert.deepEqual(states.get('K0-001'), { status: 'complete', acceptanceVerified: true });
 });
 
+test('supports all canonical WorkGraph v2 task statuses without throwing on checked/open states', () => {
+  const tasks = [
+    { id: 'M1.01', dependsOn: [], status: 'done' },
+    { id: 'M1.02', dependsOn: [], status: 'complete' },
+    { id: 'M1.03', dependsOn: [], status: 'skipped' },
+    { id: 'M1.04', dependsOn: [], status: 'cancelled' },
+    { id: 'M1.05', dependsOn: [], status: 'blocked' },
+    { id: 'M1.06', dependsOn: [], status: 'in_progress' },
+    { id: 'M1.07', dependsOn: [], status: 'review' },
+    { id: 'M1.08', dependsOn: [], status: 'todo' },
+    { id: 'M1.09', dependsOn: [], status: 'backlog' },
+  ];
+  const md = [
+    '- [x] M1.01 Done.',
+    '- [x] M1.02 Complete.',
+    '- [x] M1.03 Skipped.',
+    '- [ ] M1.04 Cancelled.',
+    '- [ ] M1.05 Blocked.',
+    '- [ ] M1.06 In progress.',
+    '- [ ] M1.07 Review.',
+    '- [ ] M1.08 Todo.',
+    '- [ ] M1.09 Backlog.',
+  ].join('\n');
+  const states = parseRoadmapTaskStates(md, tasks);
+  assert.equal(states.get('M1.01')?.acceptanceVerified, true);
+  assert.equal(states.get('M1.02')?.acceptanceVerified, true);
+  assert.equal(states.get('M1.03')?.acceptanceVerified, true);
+  for (const id of ['M1.04', 'M1.05', 'M1.06', 'M1.07', 'M1.08', 'M1.09']) {
+    assert.equal(states.get(id)?.acceptanceVerified, false);
+  }
+  assert.throws(
+    () =>
+      parseRoadmapTaskStates('- [ ] M1.01 Open done.\n', [
+        { id: 'M1.01', dependsOn: [], status: 'done' },
+      ]),
+    /master checkbox is open/u
+  );
+});
+
 test('collects current checks and ancestry without confusing evidence SHA with implementation SHA', async () => {
   const partialSourceSha = 'f'.repeat(40);
   const snapshot = await collectLifecycleSnapshot({

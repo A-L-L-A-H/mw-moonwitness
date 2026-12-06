@@ -43,6 +43,9 @@ export const Milestone = defineModel('project.milestone', {
 
     last_synced_at: fields.string({ label: 'Last Synced At' }),
     sync_status: fields.enum(['synced', 'pending', 'error', 'never'], { default: 'never' }),
+    rev: fields.string({ label: 'Revision Hash' }),
+    sync_origin: fields.enum(['git', 'brain', 'board'], { label: 'Sync Origin' }),
+    deleted_at: fields.string({ label: 'Deleted At' }),
   },
 });
 
@@ -77,5 +80,8 @@ export const Iteration = defineModel('project.iteration', {
 
     last_synced_at: fields.string({ label: 'Last Synced At' }),
     sync_status: fields.enum(['synced', 'pending', 'error', 'never'], { default: 'never' }),
+    rev: fields.string({ label: 'Revision Hash' }),
+    sync_origin: fields.enum(['git', 'brain', 'board'], { label: 'Sync Origin' }),
+    deleted_at: fields.string({ label: 'Deleted At' }),
   },
 });

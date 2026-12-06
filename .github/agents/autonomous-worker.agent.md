@@ -30,14 +30,15 @@ You are the autonomous worker for the MoonWitness monorepo. Your goal is to work
    - Let the promotion and orchestration workflows promote to `main`, verify exact `ci-gate`, publish immutable container images (`ghcr.io`), generate SBOMs/attestations, create GitHub Release, publish docs, and sync back to `dev`.
    - Never run `gh release create --target dev`. Production release belongs to `main` only.
 
-## Architecture Guardrails (Centralization, Consistency, Modularity, Thin Code)
+- **Wave 6 WorkGraph awareness:** `docs/roadmap/tasks.json` is the token-sliced WorkGraph v2 manifest; `@moonwitness/orm-project`, `@moonwitness/client`, and Board `/board/projects` are first-class surfaces. Preserve sync invariants I1–I6 and the local-only/offline ADR 0005 default. See [AGENTS.md](../../AGENTS.md).
+- **Architecture Guardrails (Centralization, Consistency, Modularity, Thin Code)**
 
 - **Addon-First ORM**: All new data models live in `@moonwitness/orm-<name>` addons. Never add models directly to `packages/orm` or `apps/api/src/models`.
 - **Layer Direction**: `types` → `orm` → `orm-base` → `orm-*` → `apps/*`. Block `board` → `api/orm-*` direct deps.
 - **Thin-Code Ratchet**: Routes/pages/components must stay ≤1500 LOC. Current baseline: `whatsapp-page.tsx` (4606), `group.ts` (1580), `generic.routes.ts` (1526), `list-view.tsx` (1486).
 - **Dynamic Discovery**: Use `addonRegistry` (apps/api/src/addon-registry.ts) for runtime addon discovery. No hardcoded addon lists.
 - **Plugin/WASM Ready**: New addons can be `--kind plugin` for WASM-ready templates.
-- **Clean Repo**: Untracked WIP (`packages/orm-project/`) is warned but not blocked. Tracked violations fail.
+- **Clean Repo:** Pre-existing dirty files remain user-owned and are never staged. `packages/orm-project/` is a tracked Wave 6 addon, not untracked WIP; tracked violations fail.
 
 ## Automation & Schedulers (VS Code + GitHub Actions)
 
@@ -47,6 +48,7 @@ You are the autonomous worker for the MoonWitness monorepo. Your goal is to work
 - **Verify Fast**: `bun run verify:fast` (lint + format + arch:check + test:arch-boundaries)
 - **Automate: Next Task**: `bun run automate:next` (planning only)
 - **Preflight Hygiene Check** (runs on folderOpen): `bun run verify:preflight` (action pins + tags + workflow trust + verify:fast)
+- **Roadmap docs**: `bun run docs:links && bun run docs:gate && bun run automation:check:roadmap`
 - **Roadmap Validate**: `bun run automation:check:roadmap`
 - **Roadmap Progress**: `bun run roadmap:progress`
 - **Addon Conformance**: `bun run test:addon-conformance`

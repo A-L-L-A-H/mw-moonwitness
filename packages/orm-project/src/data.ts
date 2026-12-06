@@ -23,6 +23,8 @@ import {
   ProjectField,
   WebhookEvent,
   SyncLog,
+  ProjectAgentSession,
+  ProjectEscalation,
 } from './models/project-task.js';
 
 export const data = [
@@ -589,6 +591,8 @@ export const data = [
     ProjectField,
     WebhookEvent,
     SyncLog,
+    ProjectAgentSession,
+    ProjectEscalation,
   ].flatMap((model) =>
     seed(ModelAccess, `project.access_user_${model.modelName.replaceAll('.', '_')}_read`, {
       group: ref('base.group_user'),

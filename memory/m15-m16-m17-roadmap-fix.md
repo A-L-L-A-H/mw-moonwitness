@@ -5,7 +5,7 @@ description: Fixed missing milestone checkboxes in ROADMAP.md for M15, M16, M17 
 
 # M15-M16-M17 Roadmap Fix
 
-This fix addresses the `packages/ai-routing/src/index.ts` changes as part of the hourly product scout cycle.
+This fix addresses the `packages/ai-routing/src/index.ts` changes as part of the hourly product scout cycle, plus K4-005 roadmap completion.
 
 ## Changes Made
 
@@ -33,6 +33,12 @@ These were added from `./magpie-backup.js` to make the Magpie backup reader func
 
 These were added from `./strategies/registry.js` because the test file `tests/strategies.test.ts` imports these from `../src/index.js`. Previously, the package was missing these re-exports, causing 7 test failures including `TypeError: applyStrategy is not a function`.
 
+### K4-005 Roadmap Completion
+
+- ROADMAP.md K4-005 checkbox updated from `[ ]` to `[x]`
+- K4 milestone `status` updated from `in_progress` to `complete` in `docs/roadmap/milestones/K4.json`
+- Roadmap automation check validated: 270 tasks pass validation
+
 ### Test Results
 
 - **Before**: 74/81 tests passing, with 7 failures including `TypeError: applyStrategy is not a function`
@@ -44,6 +50,7 @@ These were added from `./strategies/registry.js` because the test file `tests/st
 - ✅ `bun build` passes
 - ✅ All previously broken test imports now resolve correctly
 - ✅ No new dependencies or scope changes introduced
+- ✅ Roadmap validation passes: 270 tasks
 
 ## Impact
 

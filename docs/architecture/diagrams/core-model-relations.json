@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
-  "addons": ["auth", "base", "jobs", "notification"],
-  "generatedFrom": "core addon manifests and model field metadata; no seed values included",
-  "sourceSha256": "9e6d785ba356c63ebee28a92486597100092af11cc5377a80596ea6c14cdc382",
+  "addons": [
+    "auth",
+    "base",
+    "jobs",
+    "knowledge",
+    "notification",
+    "organization",
+    "orm-integration",
+    "orm-storage",
+    "paas",
+    "project",
+    "request",
+    "workflow"
+  ],
+  "generatedFrom": "addon manifests and model field metadata; no seed values included",
+  "sourceSha256": "8643a745cf537adb911d7ea253c79a4475715d53985fc31d85ee730cefc7acf8",
   "models": [
     {
       "name": "auth.refresh_token",
@@ -235,6 +248,94 @@
     {
       "name": "paas.workload",
       "table": "paas_workloads"
+    },
+    {
+      "name": "project.comment",
+      "table": "project_comments"
+    },
+    {
+      "name": "project.discussion",
+      "table": "project_discussions"
+    },
+    {
+      "name": "project.discussion_category",
+      "table": "project_discussion_categories"
+    },
+    {
+      "name": "project.field",
+      "table": "project_fields"
+    },
+    {
+      "name": "project.iteration",
+      "table": "project_iterations"
+    },
+    {
+      "name": "project.label",
+      "table": "project_labels"
+    },
+    {
+      "name": "project.milestone",
+      "table": "project_milestones"
+    },
+    {
+      "name": "project.pr_assignee",
+      "table": "project_pull_request_assignees"
+    },
+    {
+      "name": "project.pr_label",
+      "table": "project_pull_request_labels"
+    },
+    {
+      "name": "project.pr_reviewer",
+      "table": "project_pull_request_reviewers"
+    },
+    {
+      "name": "project.project",
+      "table": "project_projects"
+    },
+    {
+      "name": "project.pull_request",
+      "table": "project_pull_requests"
+    },
+    {
+      "name": "project.repository",
+      "table": "project_repositories"
+    },
+    {
+      "name": "project.status",
+      "table": "project_statuses"
+    },
+    {
+      "name": "project.sync_log",
+      "table": "project_sync_logs"
+    },
+    {
+      "name": "project.task",
+      "table": "project_tasks"
+    },
+    {
+      "name": "project.task_assignee",
+      "table": "project_task_assignees"
+    },
+    {
+      "name": "project.task_dependency",
+      "table": "project_task_dependencies"
+    },
+    {
+      "name": "project.task_label",
+      "table": "project_task_labels"
+    },
+    {
+      "name": "project.task_subscriber",
+      "table": "project_task_subscribers"
+    },
+    {
+      "name": "project.view",
+      "table": "project_views"
+    },
+    {
+      "name": "project.webhook_event",
+      "table": "project_webhook_events"
     },
     {
       "name": "request.purchase",
@@ -906,6 +1007,496 @@
       "from": "paas.workload",
       "field": "connector",
       "to": "paas.connector",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.comment",
+      "field": "author",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.comment",
+      "field": "discussion",
+      "to": "project.discussion",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.comment",
+      "field": "parent_comment",
+      "to": "project.comment",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.comment",
+      "field": "pull_request",
+      "to": "project.pull_request",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.comment",
+      "field": "replies",
+      "to": "project.comment",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.comment",
+      "field": "task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion",
+      "field": "answer_chosen_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion",
+      "field": "answers",
+      "to": "project.comment",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.discussion",
+      "field": "author",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion",
+      "field": "category",
+      "to": "project.discussion_category",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion_category",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.discussion_category",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.field",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.iteration",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.label",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.label",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.milestone",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.milestone",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pr_assignee",
+      "field": "pull_request",
+      "to": "project.pull_request",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pr_assignee",
+      "field": "user",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pr_label",
+      "field": "label",
+      "to": "project.label",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pr_label",
+      "field": "pull_request",
+      "to": "project.pull_request",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pr_reviewer",
+      "field": "pull_request",
+      "to": "project.pull_request",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pr_reviewer",
+      "field": "user",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.project",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "assignees",
+      "to": "project.pr_assignee",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "author",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "labels",
+      "to": "project.pr_label",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "linked_task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "merged_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "milestone",
+      "to": "project.milestone",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.pull_request",
+      "field": "reviewers",
+      "to": "project.pr_reviewer",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.status",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.sync_log",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.sync_log",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.sync_log",
+      "field": "triggered_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "assignees",
+      "to": "project.task_assignee",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.task",
+      "field": "author",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "dependencies",
+      "to": "project.task_dependency",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.task",
+      "field": "iteration",
+      "to": "project.iteration",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "labels",
+      "to": "project.task_label",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.task",
+      "field": "milestone",
+      "to": "project.milestone",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "parent_task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "pull_requests",
+      "to": "project.pull_request",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.task",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "status",
+      "to": "project.status",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task",
+      "field": "sub_tasks",
+      "to": "project.task",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.task",
+      "field": "subscribers",
+      "to": "project.task_subscriber",
+      "cardinality": "1:N",
+      "kind": "hasMany"
+    },
+    {
+      "from": "project.task_assignee",
+      "field": "assigned_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_assignee",
+      "field": "task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_assignee",
+      "field": "user",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_dependency",
+      "field": "depends_on_task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_dependency",
+      "field": "task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_label",
+      "field": "added_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_label",
+      "field": "label",
+      "to": "project.label",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_label",
+      "field": "task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_subscriber",
+      "field": "task",
+      "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.task_subscriber",
+      "field": "user",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.view",
+      "field": "created_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.view",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.webhook_event",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.webhook_event",
+      "field": "pull_request",
+      "to": "project.pull_request",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.webhook_event",
+      "field": "repository",
+      "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.webhook_event",
+      "field": "task",
+      "to": "project.task",
       "cardinality": "N:1",
       "kind": "belongsTo"
     },

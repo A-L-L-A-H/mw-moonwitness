@@ -1,5 +1,5 @@
 import { defineModel, fields, type BaseModel } from '@moonwitness/orm';
-import { User } from '@moonwitness/orm-base';
+import { Company, User } from '@moonwitness/orm-base';
 import { Project, ProjectStatus, Label } from './project.js';
 import { Repository } from './repository.js';
 import { Milestone, Iteration } from './milestone-iteration.js';
@@ -7,6 +7,7 @@ import { PullRequest } from './pull-request.js';
 import { ProjectTaskDependency } from './task-dependency.js';
 
 // Forward reference helpers to break circular TypeScript inference cleanly
+const CompanyRef = (): typeof BaseModel => Company;
 const ProjectRef = (): typeof BaseModel => Project;
 const RepositoryRef = (): typeof BaseModel => Repository;
 const MilestoneRef = (): typeof BaseModel => Milestone;
@@ -107,6 +108,7 @@ export const ProjectTask = defineModel('project.task', {
     attempts: fields.integer({ default: 0, label: 'Attempts' }),
 
     // Project & Repository Context
+    company: fields.belongsTo(CompanyRef, { label: 'Company' }),
     project: fields.belongsTo(ProjectRef, { required: true, label: 'Project' }),
     repository: fields.belongsTo(RepositoryRef, { label: 'Repository' }),
 
@@ -220,6 +222,9 @@ export const ProjectTask = defineModel('project.task', {
       label: 'Sync Status',
     }),
     sync_error: fields.text({ hidden: true, label: 'Sync Error' }),
+    rev: fields.string({ label: 'Revision Hash' }),
+    sync_origin: fields.enum(['git', 'brain', 'board'], { label: 'Sync Origin' }),
+    deleted_at: fields.string({ label: 'Deleted At' }),
   },
 });
 

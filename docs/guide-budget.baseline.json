@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 227258,
+  "totalBytes": 309988,
   "pages": [
     {
       "path": "docs/guide/index.md",
@@ -126,6 +126,10 @@
     {
       "path": "docs/guide/reference/generated/models/orm-whatsapp.md",
       "bytes": 24469
+    },
+    {
+      "path": "docs/guide/reference/generated/models/project.md",
+      "bytes": 82730
     },
     {
       "path": "docs/guide/reference/generated/models/request.md",

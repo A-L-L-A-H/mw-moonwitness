@@ -1,0 +1,15 @@
+{
+  "task_urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+  "status": "done",
+  "work_status": "done",
+  "delivery_stage": "verified_dev",
+  "model_tier": "standard",
+  "attempts": 1,
+  "evidence_ref": "docs/roadmap/evidence/M14.01.md",
+  "proof_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+  "rev": "rev-wc-w201-0002",
+  "base_rev": "rev-wc-w201-0001",
+  "origin": "brain",
+  "deleted_at": null
+}

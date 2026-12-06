@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "w2-golden",
+  "wave_id": "W2",
+  "title": "Wave 2 — WorkGraph v2 Contract Parity",
+  "spec_file": ".plan/w2-golden/specs/W2.md",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+      "code": "W2_01",
+      "display_code": "W2.01",
+      "kind": "task",
+      "title": "Publish shared golden WorkGraph v2 fixtures and conformance checks",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "priority": "p0",
+        "model_tier": "standard",
+        "risk_tier": "R1",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": ["packages/types/src/workgraph.ts"],
+        "owner_globs": ["contracts/workgraph/v2/fixtures/*.json"],
+        "invariants": [
+          {
+            "id": "INV-001",
+            "rule": "DeliveryStage and WorkStatus unions must match across mw-moonwitness and mw-taskos."
+          }
+        ],
+        "do_not": ["Mutate docs/roadmap/*.json during --pull"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/w2-golden/specs/W2.md#W2_01"],
+        "adr_files": ["docs/decisions/0001-platform-contracts.md"],
+        "invariant_urns": ["urn:mw:inv:INV-001"],
+        "doc_urns": ["urn:mw:doc:moonwitness/mw-moonwitness:w2-contract"]
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test scripts/roadmap/workgraph-contract.test.mjs",
+            "cwd": ".",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "All golden fixtures validate against JSON schemas in both repositories",
+          "DeliveryStage includes na in both @moonwitness/types and mw-taskos"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_01",
+        "github_issue_number": 42,
+        "orm_task_code": "w2-golden.W2_01",
+        "external_ref": "W2.01",
+        "evidence_ref": "docs/roadmap/evidence/M14.01.md",
+        "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+        "labels": ["contracts", "workgraph-v2"],
+        "assignee": "w2-contracts"
+      }
+    },
+    {
+      "urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_02",
+      "code": "W2_02",
+      "display_code": "W2.02",
+      "kind": "task",
+      "title": "Enforce split-authority CAS sync roundtrip without git working-tree drift",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "na",
+        "priority": "p1",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["packages/orm-project/src/services/plan-sync.ts"],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-002",
+            "rule": "Split-authority planes never overwrite fields owned by another plane."
+          }
+        ]
+      },
+      "graph": {
+        "depends_on": ["W2_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/w2-golden/specs/W2.md#W2_02"],
+        "invariant_urns": ["urn:mw:inv:INV-002"]
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun --filter @moonwitness/orm-project test",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "apply -> pull -> apply yields an empty semantic diff",
+          "stale base_rev returns HTTP 409 SYNC_CONFLICT"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_02",
+        "github_issue_number": null,
+        "orm_task_code": "w2-golden.W2_02",
+        "external_ref": "W2.02",
+        "commit_sha": null,
+        "labels": ["sync-engine"],
+        "assignee": null
+      }
+    }
+  ]
+}

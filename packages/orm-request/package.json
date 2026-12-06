@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/orm-request",
-  "version": "2.0.0-rc.1",
+  "version": "2.1.0-rc.1",
   "description": "Reference purchase request addon demonstrating generic ORM and workflow extension",
   "type": "module",
   "main": "./dist/index.js",

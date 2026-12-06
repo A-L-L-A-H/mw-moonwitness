@@ -1,6 +1,6 @@
 # Addon `ai-routing`
 
-Source fingerprint: `54e39c872b575b8a21f12740ceb5161670194ed92f124448c30f2f0ff2ee2add`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `7ee13073cb49047313d39a65bd40682977ce317bd118fba8d8b108b9fc09a930`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 

@@ -1,7 +1,7 @@
 {
   "name": "moonwitness-monorepo",
   "private": true,
-  "version": "2.0.0-rc.1",
+  "version": "2.1.0-rc.1",
   "type": "module",
   "scripts": {
     "dev": "bun scripts/run-local-services.mjs dev",
@@ -52,6 +52,13 @@
     "test:package-manager": "bun test scripts/package-manager.test.mjs",
     "test:unit-runner-policy": "bun test scripts/unit-runner-policy.test.mjs",
     "board:visual:update": "bun run test:e2e --grep 'responsive screen audit|responsive protected screens' --update-snapshots",
+    "arch:check": "bun scripts/check-architecture-boundaries.mjs",
+    "test:arch-boundaries": "bun test scripts/architecture/*.test.mjs",
+    "test:automate": "bun test scripts/automate.test.mjs",
+    "automate:next": "bun scripts/automate.mjs --next --dry-run",
+    "addon:new": "bun scripts/scaffold-addon.mjs --name",
+    "verify:fast": "bun run lint && bun run format:check && bun run arch:check && bun run test:arch-boundaries",
+    "verify:preflight": "bun run automation:check:action-pins && bun run automation:check:action-tags && bun run automation:check:workflow-trust && bun run verify:fast",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

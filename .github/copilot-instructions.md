@@ -18,6 +18,8 @@ You are an AI assistant working on **MoonWitness** (`A-L-L-A-H/mw-moonwitness`),
   - `services/cloud-agent/`: Go binary service (not inside Bun workspace; managed via Go modules).
   - All `.proto` field declarations **must end with `;`**. Use `SecretRef` / `CertificateRef` for credentials.
 
+- **Wave 6 architecture:** WorkGraph v2 token-sliced `docs/roadmap/tasks.json`, `@moonwitness/orm-project`, `@moonwitness/client` typed WorkGraph SDK, Board `/board/projects`, CAS sync invariants I1–I6, Observatory six workspaces with p5.js Live Flow Studio, and local-only/offline ADR 0005 are stable surfaces. See [AGENTS.md](../AGENTS.md).
+
 ---
 
 ## 2. Core Repository Safety Guardrails (Zero-Tolerance)
@@ -63,14 +65,14 @@ Every commit must follow **Conventional Commits** so that the automated release 
 
 Before pushing, verify only the affected surfaces. Do not run the entire repository suite for localized changes:
 
-| Surface Changed             | Local Verification Command                                                                    |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| **Roadmap / Docs**          | `bun run automation:check:roadmap` + `bun run test:roadmap` + `bunx prettier --check <files>` |
-| **API & Backend**           | `bun --filter @moonwitness/api test -- <test-file>` + `bun run lint`                          |
-| **ORM & Database**          | `bun --filter @moonwitness/orm-base test` + `bun run test:integration` (if DB modified)       |
-| **Board UI**                | `bun --filter @moonwitness/board typecheck` + `bun run board:budget`                          |
-| **Contracts & Proto**       | `cd contracts && buf lint && buf generate`                                                    |
-| **Shared / Candidate Gate** | `bun run test:unit:ci` + `bun run format:check` + `bun run typecheck`                         |
+| Surface Changed       | Local Verification Command                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Roadmap / Docs**    | `bun run automation:check:roadmap` + `bun run docs:links && bun run docs:gate` + `bun run test:roadmap` + `bunx prettier --check <files>`   |
+| **API & Backend**     | `bun --filter @moonwitness/api test -- <test-file>` + `bun run lint`                                                                        |
+| **ORM & Database**    | `bun --filter @moonwitness/orm-base test` + `bun run test:integration` (if DB modified)                                                     |
+| **Board UI**          | `bun --filter @moonwitness/board typecheck` + `bun run board:budget`                                                                        |
+| **Contracts & Proto** | `cd contracts && buf lint && buf generate`                                                                                                  |
+| **WorkGraph / Sync**  | `bun test scripts/roadmap/workgraph-contract.test.mjs` + `bun --filter @moonwitness/orm-project test -- tests/plan-sync-invariants.test.ts` |
 
 ---
 
@@ -108,7 +110,7 @@ flowchart LR
 - **Thin-Code Ratchet**: Routes/pages/components must stay ≤1500 LOC. Current baseline: `whatsapp-page.tsx` (4606), `group.ts` (1580), `generic.routes.ts` (1526), `list-view.tsx` (1486).
 - **Dynamic Discovery**: Use `addonRegistry` (apps/api/src/addon-registry.ts) for runtime addon discovery. No hardcoded addon lists.
 - **Plugin/WASM Ready**: New addons can be `--kind plugin` for WASM-ready templates.
-- **Clean Repo**: Untracked WIP (`packages/orm-project/`) is warned but not blocked. Tracked violations fail.
+- **Clean Repo**: Pre-existing dirty files remain user-owned and are never staged. `packages/orm-project/` is a tracked Wave 6 addon, not untracked WIP; tracked violations fail.
 
 ## 7. Automation & Schedulers
 
