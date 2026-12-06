@@ -29,7 +29,7 @@ Project merupakan Bun monorepo dengan API Fastify, ORM Objection/Knex, PostgreSQ
 
 Scope aktif adalah menuntaskan jalur rilis pertama pada [active release plan](ACTIVE-PLAN.md). Seluruh roadmap (148 M-series + 65 K-series) tetap menjadi tujuan jangka panjang, tetapi kartu post-release tidak dikerjakan sebagai antrean prasyarat rilis. Ikuti [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang menunggu pemicu; jangan mengulang pekerjaan backlog tanpa pemicu tersebut.
 
-Wave 6 telah menutup arsitektur tiga domain—control plane/WorkGraph, ORM/project state, dan observability/local runtime—tanpa mengubah aturan `dev`/`main` atau verification ladder di bawah. Gunakan [kontrak agen](../../AGENTS.md) sebagai ringkasan stabil; source, milestone shard, dan evidence tetap menjadi authority untuk detail.
+Wave 6 telah menutup arsitektur tiga domain—control plane/WorkGraph, ORM/project state, dan observability/local runtime—tanpa mengubah aturan `dev`/`main` atau verification ladder di bawah. Kontrak agen yang stabil (branching, staging, ownership boundary, security default, definition of done) kini berada di [AGENTS.md](../../AGENTS.md); baca file itu sebelum bekerja dan jangan duplikasi aturannya di sini.
 
 Jika pelaksanaan sudah diminta, kerjakan kartu dalam scope yang diotorisasi. Tidak perlu menanyakan kembali keputusan yang sudah eksplisit: dua branch main/dev, tidak ada deploy aplikasi, typed strict, programmatic schema/seed, dan identitas UI reusable. Keputusan stable release pertama tetap ditangani sesuai M7.03.
 
@@ -76,7 +76,7 @@ Jika pelaksanaan sudah diminta, kerjakan kartu dalam scope yang diotorisasi. Tid
 
 Jangan mengulang gate yang input, source terdampak, dan runtime-nya identik dengan bukti yang masih berlaku. Catat hubungan source SHA ke evidence; perubahan source yang tidak terkait tidak membatalkan semua evidence. Jika Windows tidak mendukung atau memperlambat scanner/container yang ditetapkan Linux, jalankan scan exact-source pada runner Linux resmi; jangan mengganti scanner atau menyatakan pass dari scan parsial.
 
-Version bump mengikuti release planner dan substantive release batch, bukan setiap commit. Jangan membuat empty commit atau memasukkan file pengguna yang tidak terkait. `main` hanya lewat protected PR setelah required checks dan review; jangan deploy aplikasi. Lihat [kontrak delivery](ISSUE-SYNC-CONTRACT.md).
+Version bump mengikuti release planner dan substantive release batch, bukan setiap commit. Jangan membuat empty commit atau memasukkan file pengguna yang tidak terkait. Aturan branch (`dev` untuk kerja, `main` hanya lewat promotion PR), explicit staging, dan definition of done tercantum di [AGENTS.md](../../AGENTS.md). Lihat [kontrak delivery](ISSUE-SYNC-CONTRACT.md).
 
 ### Instruksi agen dan review
 
