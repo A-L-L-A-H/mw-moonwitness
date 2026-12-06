@@ -138,7 +138,9 @@ describe('per-key concurrency limit', () => {
   /** Resolves the stored id for a raw gateway key, for slot-row assertions. */
   async function keyIdOf(raw: string): Promise<number> {
     const { hashGatewayKey } = await import('../src/ai/gateway-keys.js');
-    const row = await db('ai_api_keys').where({ hash: hashGatewayKey(raw) }).first('id');
+    const row = await db('ai_api_keys')
+      .where({ hash: hashGatewayKey(raw) })
+      .first('id');
     if (!row) throw new Error('gateway key row not found');
     return Number(row.id);
   }
