@@ -10,7 +10,7 @@
       "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@playwright/test": "^1.63.0",
-        "cross-spawn": "7.1.0",
+        "cross-spawn": "7.1.1",
         "eslint": "^10.11.0",
         "eslint-config-prettier": "^10.1.8",
         "pino-pretty": "^13.1.3",
@@ -21,7 +21,7 @@
     },
     "apps/api": {
       "name": "@moonwitness/api",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@fastify/cors": "11.3.1",
         "@fastify/jwt": "10.2.4",
@@ -76,7 +76,7 @@
     },
     "apps/board": {
       "name": "@moonwitness/board",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/assets": "12.0.0",
         "@moonwitness/client": "workspace:*",
@@ -110,7 +110,7 @@
     },
     "apps/docs": {
       "name": "@moonwitness/docs",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/assets": "12.0.0",
         "@moonwitness/ui": "12.0.0",
@@ -135,7 +135,7 @@
     },
     "apps/ui-catalog": {
       "name": "@moonwitness/ui-catalog",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/assets": "12.0.0",
         "@moonwitness/ui": "12.0.0",
@@ -160,19 +160,20 @@
     },
     "apps/web-avatar": {
       "name": "@moonwitness/web-avatar",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@avatar/db": "workspace:*",
-        "@avatar/ui": "workspace:*",
         "@base-ui/react": "^1.5.0",
         "@google/genai": "^3.7.0",
-        "@moonwitness/assets": "13.0.0",
+        "@moonwitness/assets": "14.0.0",
+        "@moonwitness/ui": "14.0.0",
         "@vercel/analytics": "1.6.1",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.16.0",
         "motion": "^15.0.1",
         "next": "16.4.6",
+        "pixelfx": "github:patch-gg/pixelfx",
         "react": "^19",
         "react-dom": "^19",
         "shadcn": "^4.11.0",
@@ -198,7 +199,7 @@
     },
     "packages/ai-routing": {
       "name": "@moonwitness/ai-routing",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "devDependencies": {
         "@types/node": "^26.6.4",
         "typescript": "~5.7.3",
@@ -207,7 +208,7 @@
     },
     "packages/auth": {
       "name": "@moonwitness/auth",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -249,7 +250,7 @@
     },
     "packages/client": {
       "name": "@moonwitness/client",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "devDependencies": {
         "@types/node": "^26.6.4",
         "typescript": "~5.7.3",
@@ -258,7 +259,7 @@
     },
     "packages/cloud-contract": {
       "name": "@moonwitness/cloud-contract",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "ajv": "^8.20.0",
         "ajv-formats": "^3.0.1",
@@ -271,7 +272,7 @@
     },
     "packages/corpus": {
       "name": "@moonwitness/corpus",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/knowledge": "workspace:*",
       },
@@ -283,7 +284,7 @@
     },
     "packages/eslint-config": {
       "name": "@moonwitness/eslint-config",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@eslint/js": "^10.0.1",
         "eslint-config-prettier": "^10.1.8",
@@ -295,7 +296,7 @@
     },
     "packages/jobs": {
       "name": "@moonwitness/jobs",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-ai-gateway": "workspace:*",
@@ -313,7 +314,7 @@
     },
     "packages/knowledge": {
       "name": "@moonwitness/knowledge",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "ajv": "^8.20.0",
         "ajv-formats": "^3.0.1",
@@ -326,7 +327,7 @@
     },
     "packages/local-ai": {
       "name": "@moonwitness/local-ai",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "devDependencies": {
         "@types/node": "^26.6.4",
         "typescript": "~5.7.3",
@@ -335,7 +336,7 @@
     },
     "packages/logger": {
       "name": "@moonwitness/logger",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "pino": "^9.14.0",
         "pino-pretty": "^13.1.3",
@@ -348,7 +349,7 @@
     },
     "packages/orm": {
       "name": "@moonwitness/orm",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/types": "workspace:*",
         "knex": "^3.3.0",
@@ -362,7 +363,7 @@
     },
     "packages/orm-ai-gateway": {
       "name": "@moonwitness/orm-ai-gateway",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -379,7 +380,7 @@
     },
     "packages/orm-ai-routing": {
       "name": "@moonwitness/orm-ai-routing",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/ai-routing": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -398,7 +399,7 @@
     },
     "packages/orm-ai-usage": {
       "name": "@moonwitness/orm-ai-usage",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/ai-routing": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -417,7 +418,7 @@
     },
     "packages/orm-base": {
       "name": "@moonwitness/orm-base",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "objection": "^3.1.5",
@@ -432,7 +433,7 @@
     },
     "packages/orm-integration": {
       "name": "@moonwitness/orm-integration",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/jobs": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -451,7 +452,7 @@
     },
     "packages/orm-knowledge": {
       "name": "@moonwitness/orm-knowledge",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/corpus": "workspace:*",
         "@moonwitness/knowledge": "workspace:*",
@@ -474,7 +475,7 @@
     },
     "packages/orm-notification": {
       "name": "@moonwitness/orm-notification",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/jobs": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -491,7 +492,7 @@
     },
     "packages/orm-organization": {
       "name": "@moonwitness/orm-organization",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -507,7 +508,7 @@
     },
     "packages/orm-paas": {
       "name": "@moonwitness/orm-paas",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -525,7 +526,7 @@
     },
     "packages/orm-project": {
       "name": "@moonwitness/orm-project",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
@@ -542,7 +543,7 @@
     },
     "packages/orm-request": {
       "name": "@moonwitness/orm-request",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/jobs": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -562,7 +563,7 @@
     },
     "packages/orm-storage": {
       "name": "@moonwitness/orm-storage",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@aws-sdk/client-s3": "^3.1156.0",
         "@aws-sdk/lib-storage": "^3.1156.0",
@@ -580,7 +581,7 @@
     },
     "packages/orm-workflow": {
       "name": "@moonwitness/orm-workflow",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/jobs": "workspace:*",
         "@moonwitness/orm": "workspace:*",
@@ -600,7 +601,7 @@
     },
     "packages/research": {
       "name": "@moonwitness/research",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "dependencies": {
         "@moonwitness/knowledge": "workspace:*",
         "ajv": "^8.20.0",
@@ -613,7 +614,7 @@
     },
     "packages/types": {
       "name": "@moonwitness/types",
-      "version": "1.0.0-rc.1",
+      "version": "2.1.0-rc.1",
       "devDependencies": {
         "typescript": "~5.7.3",
       },
@@ -626,7 +627,7 @@
   "overrides": {
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "cross-spawn": "7.1.0",
+    "cross-spawn": "7.1.1",
     "fast-jwt": "6.3.4",
     "ip-address": "^10.7.4",
     "typescript": "~5.7.3",
@@ -1792,7 +1793,7 @@
 
     "cron-parser": ["cron-parser@5.10.1", "", { "dependencies": { "luxon": "3.7.2" } }, "sha512-pKRrRagItwk9rGIStcUyMxFX34x56zoX3KDf9HJ4ttwkXIK1qxK63EvXvEDmlxI9AdPJ+Y7TEKRftRlW5eSS7A=="],
 
-    "cross-spawn": ["cross-spawn@7.1.0", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw=="],
+    "cross-spawn": ["cross-spawn@7.1.1", "", { "dependencies": { "path-key": "^3.1.0", "shebang-command": "^2.0.0", "which": "^2.0.1" } }, "sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA=="],
 
     "csstype": ["csstype@3.2.3", "", {}, "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ=="],
 
@@ -2462,6 +2463,8 @@
 
     "pino-std-serializers": ["pino-std-serializers@7.1.0", "", {}, "sha512-BndPH67/JxGExRgiX1dX0w1FvZck5Wa4aal9198SrRhZjH3GxKQUKIBnYJTdj2HDN3UQAS06HlfcSbQj2OHmaw=="],
 
+    "pixelfx": ["pixelfx@github:patch-gg/pixelfx#5294518", {}, "patch-gg-pixelfx-5294518", "sha512-22I/9XT3F5mK2tloPW+G4kweXIIHfY3TWQr9HZo3Sv5WDsJnlLcg4fNt2OUYrr/ZhjirIIkj1iFJG7hiyWRQoA=="],
+
     "pkg-up": ["pkg-up@3.1.0", "", { "dependencies": { "find-up": "^3.0.0" } }, "sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA=="],
 
     "playwright": ["playwright@1.63.0", "", { "dependencies": { "playwright-core": "1.63.0" }, "bin": { "playwright": "cli.js" } }, "sha512-+7ziBLidS4NaNCdt57SUDT+wYmmd5fmiQejUic/kb+YsYSCPyOOE9sebzMjNmQrsnNpDJqd4WHvV/8lfKfUDUg=="],
@@ -2934,7 +2937,9 @@
 
     "@moonwitness/ui-catalog/vite": ["vite@8.3.5", "", { "dependencies": { "lightningcss": "1.33.0", "picomatch": "4.0.7", "postcss": "8.5.31", "rolldown": "1.2.15", "tinyglobby": "0.2.17" }, "optionalDependencies": { "fsevents": "2.3.3" }, "peerDependencies": { "@types/node": "^20.19.0 || >=22.12.0", "@vitejs/devtools": "^0.7.1 || ^0.8.0", "esbuild": "^0.27.0 || ^0.28.0", "jiti": ">=1.21.0", "less": "^4.0.0", "sass": "^1.70.0", "sass-embedded": "^1.70.0", "stylus": ">=0.54.8", "sugarss": "^5.0.0", "terser": "^5.16.0", "tsx": "^4.8.1", "yaml": "^2.4.2" }, "optionalPeers": ["@types/node", "@vitejs/devtools", "esbuild", "jiti", "less", "sass", "sass-embedded", "stylus", "sugarss", "terser", "tsx", "yaml"], "bin": { "vite": "bin/vite.js" } }, "sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ=="],
 
-    "@moonwitness/web-avatar/@moonwitness/assets": ["@moonwitness/assets@13.0.0", "", {}, "sha512-cI0LayJb5NUqIV4pHKCFRKaB3iVFhB2sEDpftXdTLyixhcnQnU0/wG7fEUb6hcIuNzXrGRUcTPmuq0U8uLvOXA=="],
+    "@moonwitness/web-avatar/@moonwitness/assets": ["@moonwitness/assets@14.0.0", "", {}, "sha512-ElFyyM/J8yA8AruvKn6O4irYaviQ/PmL5+LS2HnqwmrkEaJeSO/az5EazewtobRAli/GqVZVwJdiqGJvy973Sg=="],
+
+    "@moonwitness/web-avatar/@moonwitness/ui": ["@moonwitness/ui@14.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-TP/nGkte6GnskNzEXaLQwuQA7ZjWU/1HR/oAw7XUYEctLX58lIPSVILcig6yu/VCwA8GhYf8jUcxcilOw1uByQ=="],
 
     "@moonwitness/web-avatar/@types/node": ["@types/node@24.19.4", "", { "dependencies": { "undici-types": ">=7.24.0 <7.24.7" } }, "sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw=="],
 

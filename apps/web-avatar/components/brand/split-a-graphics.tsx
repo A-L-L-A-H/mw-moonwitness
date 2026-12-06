@@ -11,7 +11,7 @@ const MONOLITH_STAMPS = {
 
 /**
  * Interactive Sang Saka Merah + Perak Kapur Split-A specimen plate for the Home hero.
- * Uses semantic CSS custom properties so Light & Dark surfaces stay synchronized with @avatar/ui tokens.
+ * Uses semantic CSS custom properties so Light & Dark surfaces stay synchronized with @moonwitness/ui tokens.
  */
 export function SplitAMonolith({ locale }: { locale: Locale }) {
   const [stampIdx, setStampIdx] = useState(0);

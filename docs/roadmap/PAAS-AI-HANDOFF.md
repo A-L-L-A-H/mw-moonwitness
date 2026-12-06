@@ -15,11 +15,21 @@ Any AI agent (Claude, Codex, Copilot, Gemini, Cursor, or Magpie) picking up PaaS
 
 ## Step 1: Query the Next Unblocked `todo` Task
 
-Run this deterministic query from the repository root on branch `dev` (never `main`) to find every `M18`–`M21` task whose `status` is not `'complete'` and whose `dependsOn` tasks are all `'complete'`:
+Run this deterministic query from the repository root on branch `dev` (never `main`) to find every task whose `status` is not `'complete'` and whose `dependsOn` tasks are all `'complete'`:
 
 ```bash
-bun -e "const d = JSON.parse(require('fs').readFileSync('docs/roadmap/tasks.json','utf8')); const m = new Set(['M18','M19','M20','M21']); const done = new Set(d.tasks.filter(t => t.status === 'complete').map(t => t.id)); console.log(d.tasks.filter(t => m.has(t.milestone) && t.status !== 'complete' && t.dependsOn.every(id => done.has(id))).map(t => ({ id: t.id, priority: t.priority, title: t.title, detailFile: t.detailFile, output: t.output })));"
+bun scripts/roadmap/query-roadmap.mjs --ready --limit 200 --json
 ```
+
+`docs/roadmap/tasks.json` is the **Tier-0 index** and does not contain a `tasks` array — ready-state lives in the milestone shards (`docs/roadmap/milestones/*.json`) and is precomputed into each milestone's `ready_ids` by `bun run roadmap:reindex`. Never read `tasks.json` for per-task status; always go through the CLI above.
+
+Narrow to the PaaS chain by filtering on `milestone`:
+
+```bash
+bun scripts/roadmap/query-roadmap.mjs --ready --limit 200 --json | bun -e "const r = JSON.parse(await Bun.stdin.text()).ready; console.log(r.filter(t => /^(M1[89]|M2[01])$/.test(t.milestone)));"
+```
+
+For deeper inspection use `--milestone M18`, `--task M18.07`, or `--summary`.
 
 Claim **one** unblocked task at a time (preferring `p0` over `p1`), check `git status` and `git log -n 5 --oneline` first, and do not modify unrelated milestones.
 
@@ -51,6 +61,8 @@ Read only what is needed for the claimed task, in this exact order:
 ## Step 4: Definition of Done (Before `feat(MXX.YY): <summary>`)
 
 Before committing `feat(<ID>): <summary>`, complete **all** of the following in order:
+
+- Use `docs(roadmap):` for documentation-only commits; `fix:` and `feat:` subjects are classified as release-affecting even when every changed file is Markdown, which fails the `Documentation Pages` docs-only guard.
 
 1. Create `docs/roadmap/evidence/<ID>.md` (mirroring `M12.01.md` / `M18.01.md` front-matter) recording exact commands run and observed PASS results.
 2. Check `[x]` for `<ID>` in `ROADMAP.md`.

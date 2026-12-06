@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { AvatarSectionKicker } from '@avatar/ui';
+import { AvatarSectionKicker } from '@moonwitness/ui/components/avatar-primitives';
 import { ContactForm } from '@/components/site-shell';
 import { RadarWorkbench } from '@/components/radar-workbench';
 import { EispWorkbench } from '@/components/eisp-workbench';

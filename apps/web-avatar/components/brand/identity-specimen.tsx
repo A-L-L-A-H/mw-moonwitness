@@ -22,7 +22,7 @@ import {
   ShutterMarkGlyph,
   SplitSlashGlyph,
   type AvatarThemeMode,
-} from '@avatar/ui';
+} from '@moonwitness/ui';
 import type { Locale } from '@/lib/i18n';
 
 type DemoState = 'default' | 'loading' | 'disabled' | 'ok' | 'warn' | 'alert' | 'empty';
@@ -188,8 +188,8 @@ export function IdentitySpecimen({ locale }: { locale: Locale }) {
           </h2>
           <p>
             {isId
-              ? 'Paruh atas Sang Saka Merah dan paruh bawah Perak Kapur (#E6E2D8) dikunci palang miring 22°. Seluruh varian dirender dari satu sumber tunggal @avatar/ui.'
-              : 'Upper Sang Saka Merah and lower Perak Kapur (#E6E2D8) locked by the 22° crossbar. Every variant renders from a single @avatar/ui source of truth.'}
+              ? 'Paruh atas Sang Saka Merah dan paruh bawah Perak Kapur (#E6E2D8) dikunci palang miring 22°. Seluruh varian dirender dari satu sumber tunggal @moonwitness/ui.'
+              : 'Upper Sang Saka Merah and lower Perak Kapur (#E6E2D8) locked by the 22° crossbar. Every variant renders from a single @moonwitness/ui source of truth.'}
           </p>
         </div>
 
@@ -436,13 +436,13 @@ export function IdentitySpecimen({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 05 · LIVE @avatar/ui COMPONENT STATE BENCH */}
+      {/* 05 · LIVE @moonwitness/ui COMPONENT STATE BENCH */}
       <section className="section-pad identity-specimen-section" id="component-bench">
         <AvatarSectionKicker
           left={
             isId
-              ? '05 · MEJA UJI KOMPONEN @avatar/ui'
-              : '05 · LIVE @avatar/ui COMPONENT STATE BENCH'
+              ? '05 · MEJA UJI KOMPONEN @moonwitness/ui'
+              : '05 · LIVE @moonwitness/ui COMPONENT STATE BENCH'
           }
           right="ZERO PILLS · 44PX TOUCH · ALL STATES"
         />
@@ -455,8 +455,8 @@ export function IdentitySpecimen({ locale }: { locale: Locale }) {
             </h2>
             <p>
               {isId
-                ? 'Ganti status di kanan untuk menguji perilaku Default, Loading, Disabled, OK, Warn, Alert, dan Empty State pada primitif @avatar/ui.'
-                : 'Switch states to inspect Default, Loading, Disabled, OK, Warn, Alert, and Empty states across live @avatar/ui primitives.'}
+                ? 'Ganti status di kanan untuk menguji perilaku Default, Loading, Disabled, OK, Warn, Alert, dan Empty State pada primitif @moonwitness/ui.'
+                : 'Switch states to inspect Default, Loading, Disabled, OK, Warn, Alert, and Empty states across live @moonwitness/ui primitives.'}
             </p>
           </div>
           <div className="specimen-state-bar" role="group" aria-label="Component demo state">

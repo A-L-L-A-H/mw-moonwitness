@@ -8,13 +8,13 @@ WORKDIR /workspace
 COPY package.json bun.lock bunfig.toml ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/docs/package.json ./apps/docs/package.json
+COPY packages/avatar-ui/package.json ./packages/avatar-ui/package.json
 COPY apps/board/package.json ./apps/board/package.json
 COPY apps/ui-catalog/package.json ./apps/ui-catalog/package.json
 COPY apps/web-avatar/package.json ./apps/web-avatar/package.json
 COPY packages/ai-routing/package.json ./packages/ai-routing/package.json
 COPY packages/auth/package.json ./packages/auth/package.json
 COPY packages/avatar-db/package.json ./packages/avatar-db/package.json
-COPY packages/avatar-ui/package.json ./packages/avatar-ui/package.json
 COPY packages/client/package.json ./packages/client/package.json
 COPY packages/cloud-contract/package.json ./packages/cloud-contract/package.json
 COPY packages/corpus/package.json ./packages/corpus/package.json

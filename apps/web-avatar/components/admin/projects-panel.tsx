@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Flag, Plus, Search, Trash2 } from 'lucide-react';
-import { AvatarEmptyState, AvatarStatusLabel, type StatusTone } from '@avatar/ui';
+import { AvatarEmptyState, AvatarStatusLabel, type StatusTone } from '@moonwitness/ui';
 import {
   computeProjectProgress,
   filterProjects,

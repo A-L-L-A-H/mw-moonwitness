@@ -56,10 +56,19 @@ export interface ProjectPlanSyncRequest {
 export interface ProjectPlanSyncResponse {
   project_id: number;
   project_code: string;
-  milestones_upserted: number;
-  tasks_upserted: number;
+  milestones_created: number;
+  milestones_updated: number;
+  tasks_created: number;
+  tasks_updated: number;
   dependencies_synced: number;
-  snapshot_rev?: string;
+  total_tasks: number;
+  rev: string;
+  sync_origin?: 'git' | 'brain' | 'board';
+  tasks_tombstoned?: number;
+  deleted_items?: number;
+  skipped_items?: number;
+  dependencies_added?: number;
+  dependencies_removed?: number;
 }
 
 export interface TaskWorkContractRequest {
@@ -231,11 +240,21 @@ interface ApiEnvelope<T> {
   deduplicated?: boolean;
 }
 
+export type ProjectPlanSyncSnapshot = ProjectPlanSyncRequest & {
+  rev: string;
+  tombstones: Array<{
+    kind: 'task' | 'milestone';
+    code: string;
+    external_ref: string;
+    deleted_at: string;
+  }>;
+};
+
 export async function getProjectPlanSync(
   http: HttpClient,
   projectCode: string
-): Promise<ProjectPlanSyncRequest> {
-  const res = await http.request<ApiEnvelope<ProjectPlanSyncRequest>>(
+): Promise<ProjectPlanSyncSnapshot> {
+  const res = await http.request<ApiEnvelope<ProjectPlanSyncSnapshot>>(
     `/api/projects/${encodeURIComponent(projectCode)}/plan-sync`,
     { method: 'GET' }
   );

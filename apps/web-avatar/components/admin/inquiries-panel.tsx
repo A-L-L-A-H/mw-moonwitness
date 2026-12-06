@@ -11,7 +11,7 @@ import {
   Square,
   Trash2,
 } from 'lucide-react';
-import { AvatarEmptyState, AvatarStatusLabel, type StatusTone } from '@avatar/ui';
+import { AvatarEmptyState, AvatarStatusLabel, type StatusTone } from '@moonwitness/ui';
 import {
   filterInquiries,
   INQUIRY_CATEGORIES,

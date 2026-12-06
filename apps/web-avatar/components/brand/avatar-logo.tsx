@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AvatarMarkGlyph, type AvatarMarkVariant } from '@avatar/ui';
+import { AvatarMarkGlyph, type AvatarMarkVariant } from '@moonwitness/ui/components/avatar-glyphs';
 
 type LogoProps = {
   className?: string;
@@ -17,7 +17,7 @@ type AvatarLogoProps = LogoProps & {
 
 /**
  * AVATAR Two-Tone Split-A Emblem.
- * Delegates directly to @avatar/ui AvatarMarkGlyph so Sang Saka Merah (#CE1126 / #E51932)
+ * Delegates directly to @moonwitness/ui AvatarMarkGlyph so Sang Saka Merah (#CE1126 / #E51932)
  * and canonical Perak Kapur (#E6E2D8 / #ECE8DF) stay unified across every surface.
  */
 export function AvatarMark({
