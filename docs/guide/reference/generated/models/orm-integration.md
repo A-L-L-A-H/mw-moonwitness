@@ -1,6 +1,6 @@
 # Addon `orm-integration`
 
-Source fingerprint: `6a7ce35d82bcea70c74f62fe28334df3d36ece196108c75fa8f2d7385d7a66e9`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 

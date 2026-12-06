@@ -260,6 +260,7 @@
       "dependsOn": ["M12.18", "M12.19", "M12.20"],
       "output": "packages/cloud-contract conformance runner using fixtures",
       "detailFile": "docs/roadmap/13-isp-infrastructure.md",
+      "evidence": "docs/roadmap/evidence/M12.22.md",
       "labels": ["isp", "conformance", "typescript"],
       "priority": "p1",
       "status": "complete"

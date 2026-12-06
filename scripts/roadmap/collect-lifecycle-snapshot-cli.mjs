@@ -13,6 +13,7 @@ import {
   isExactDevMainPullRequest,
   selectExactDevPullRequestCiRun,
 } from './collect-lifecycle-snapshot.mjs';
+import { loadRoadmapIndex } from './load-roadmap-index.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const execFileAsync = promisify(execFile);
@@ -158,9 +159,7 @@ async function main() {
   const currentSha = git(['rev-parse', 'HEAD']);
   if (currentSha !== eventSha)
     throw new Error('Checkout HEAD does not match the workflow event SHA.');
-  const index = JSON.parse(
-    await readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8')
-  );
+  const index = await loadRoadmapIndex(repositoryRoot);
   const roadmap = await readFile(path.join(repositoryRoot, 'ROADMAP.md'), 'utf8');
   const branchHeads = {
     dev: git(['rev-parse', 'refs/remotes/origin/dev']),

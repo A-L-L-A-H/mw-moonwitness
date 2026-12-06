@@ -176,7 +176,6 @@
       "dependsOn": ["M14.14"],
       "output": "docs/roadmap/evidence/M14.15.md (to be created when owner provides backup)",
       "detailFile": "docs/roadmap/15-ai-gateway-magpie.md",
-      "evidence": "docs/roadmap/evidence/M14.15.md",
       "labels": ["ai-gateway", "e2e", "verification", "pending"],
       "priority": "p1",
       "status": "blocked"

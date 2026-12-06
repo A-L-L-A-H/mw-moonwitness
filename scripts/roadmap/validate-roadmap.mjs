@@ -3,10 +3,18 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { milestonePattern, parseTaskId, taskIdPattern, taskIdSource } from './task-ids.mjs';
+import {
+  getManifestShardEntries,
+  isTaskDoneStatus,
+  loadRoadmapIndex,
+} from './load-roadmap-index.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const allowedTaskKeys = new Set([
   'id',
+  'urn',
+  'code',
+  'display_code',
   'title',
   'milestone',
   'dependsOn',
@@ -16,9 +24,31 @@ const allowedTaskKeys = new Set([
   'priority',
   'assignee',
   'status',
+  'delivery_stage',
+  'model_tier',
+  'risk_tier',
+  'owner_files',
+  'owner_globs',
+  'verify_commands',
+  'acceptance_criteria',
   'evidence',
 ]);
-const allowedRootKeys = new Set(['schemaVersion', 'description', 'tasks']);
+const allowedRootKeys = new Set([
+  '$schema',
+  'schemaVersion',
+  'schema_version',
+  'plan_id',
+  'title',
+  'description',
+  'repo',
+  'adr_file',
+  'execution_policy',
+  'projections',
+  'summary',
+  'milestones',
+  'waves',
+  'tasks',
+]);
 
 /** @typedef {'todo' | 'in_progress' | 'blocked' | 'complete'} TaskStatus */
 /** @typedef {'p0' | 'p1' | 'p2' | 'p3'} TaskPriority */
@@ -125,9 +155,24 @@ export function validateRoadmapIndex(input, roadmap, documents) {
   for (const key of Object.keys(input)) {
     if (!allowedRootKeys.has(key)) problems.push(`Task index has unsupported property "${key}".`);
   }
-  if (input.schemaVersion !== 1) problems.push('Task index schemaVersion must equal 1.');
+  if (input.schemaVersion !== 1 && input.schemaVersion !== 2) {
+    problems.push('Task index schemaVersion must equal 1 or 2.');
+  }
   if (typeof input.description !== 'string' || input.description.trim().length === 0) {
     problems.push('Task index description must be a non-empty string.');
+  }
+  if (input.schemaVersion === 2) {
+    const entries = getManifestShardEntries(input);
+    if (entries.length === 0) {
+      problems.push('Task index v2 manifest must declare a non-empty milestones array.');
+    }
+    for (const entry of entries) {
+      if (!isSafeRoadmapPath(entry.file, 'docs/roadmap/milestones/')) {
+        problems.push(
+          `Milestone ${entry.id ?? '(unknown)'} file must be under docs/roadmap/milestones/.`
+        );
+      }
+    }
   }
   if (!Array.isArray(input.tasks)) return [...problems, 'Task index tasks must be an array.'];
 
@@ -213,7 +258,17 @@ export function validateRoadmapIndex(input, roadmap, documents) {
     }
     if (
       candidate.status !== undefined &&
-      !['todo', 'in_progress', 'blocked', 'complete'].includes(candidate.status)
+      ![
+        'backlog',
+        'todo',
+        'in_progress',
+        'review',
+        'blocked',
+        'done',
+        'complete',
+        'skipped',
+        'cancelled',
+      ].includes(candidate.status)
     ) {
       problems.push(`${id}.status is not a supported source status.`);
     }
@@ -293,11 +348,11 @@ export function validateRoadmapIndex(input, roadmap, documents) {
           `${task.id} is checked complete but has no linked evidence file for this task.`
         );
       }
-      if (task.status !== undefined && task.status !== 'complete') {
+      if (task.status !== undefined && !isTaskDoneStatus(task.status)) {
         problems.push(`${task.id} is checked complete but tasks.json status is ${task.status}.`);
       }
-    } else if (task.status === 'complete') {
-      problems.push(`${task.id} status is complete but its master roadmap checkbox is open.`);
+    } else if (task.status !== undefined && isTaskDoneStatus(task.status)) {
+      problems.push(`${task.id} status is ${task.status} but its master roadmap checkbox is open.`);
     }
   }
   for (const id of roadmapEntries.keys()) {
@@ -342,7 +397,18 @@ async function loadRepository() {
       `tasks.json contains duplicate object keys: ${[...new Set(duplicateKeys)].join(', ')}`
     );
   }
-  const index = JSON.parse(indexSource);
+  const rawManifest = JSON.parse(indexSource);
+  for (const entry of getManifestShardEntries(rawManifest)) {
+    if (typeof entry.file !== 'string' || !isSafeRoadmapPath(entry.file, 'docs/roadmap/')) continue;
+    const shardSource = await readFile(path.join(repositoryRoot, entry.file), 'utf8');
+    const shardDuplicates = findDuplicateJsonObjectKeys(shardSource);
+    if (shardDuplicates.length > 0) {
+      throw new Error(
+        `${entry.file} contains duplicate object keys: ${[...new Set(shardDuplicates)].join(', ')}`
+      );
+    }
+  }
+  const index = await loadRoadmapIndex(repositoryRoot);
   const roadmap = await readFile(roadmapPath, 'utf8');
   /** @type {Map<string, string>} */
   const documents = new Map();

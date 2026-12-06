@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import test from 'node:test';
-import { URL, URLSearchParams } from 'node:url';
+import { fileURLToPath, URL, URLSearchParams } from 'node:url';
+import { loadRoadmapIndex } from './load-roadmap-index.mjs';
 import {
   applyIssuePlan,
   createGitHubIssuesClient,
@@ -983,8 +985,8 @@ test('requested assignees are resolved as GitHub accounts and invalid names fail
 });
 
 test('all indexed tasks render implementation steps and acceptance from their roadmap cards', async () => {
-  const indexUrl = new URL('../../docs/roadmap/tasks.json', import.meta.url);
-  const index = JSON.parse(await readFile(indexUrl, 'utf8'));
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const index = await loadRoadmapIndex(repoRoot);
   const cards = new Map();
   const cardDetailsByTask = new Map();
   for (const task of index.tasks) {

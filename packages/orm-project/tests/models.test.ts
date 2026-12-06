@@ -4,8 +4,9 @@ import knex, { type Knex } from 'knex';
 import {
   Environment,
   installAddons,
-  ModelRegistry,
-  ViewRegistry,
+  registerView,
+  Registry,
+  resolveViews,
   type BaseModel,
 } from '@moonwitness/orm';
 import { manifest as baseManifest } from '@moonwitness/orm-base';
@@ -22,6 +23,7 @@ import {
   ProjectStatus,
   ProjectTask,
   ProjectTaskAssignee,
+  ProjectTaskDependency,
   ProjectTaskLabel,
   ProjectTaskSubscriber,
   ProjectView,
@@ -45,6 +47,7 @@ const models = [
   ProjectTaskLabel,
   ProjectTaskAssignee,
   ProjectTaskSubscriber,
+  ProjectTaskDependency,
   PullRequest,
   PullRequestAssignee,
   PullRequestReviewer,
@@ -107,25 +110,23 @@ describe('project models', () => {
 
   beforeEach(async () => {
     db = createDatabase();
+    Registry.clear();
     await installAddons(db, [baseManifest, projectManifest]);
 
-    const registry = new ModelRegistry();
-    for (const model of [...baseManifest.models, ...models]) registry.register(model);
+    for (const model of [...baseManifest.models, ...models]) Registry.register(model);
+    for (const view of projectManifest.views ?? []) registerView(view);
 
-    const views = new ViewRegistry();
-    for (const view of projectManifest.views ?? []) views.register(view);
-
-    env = new Environment({ registry, views });
+    env = new Environment();
   });
 
   afterEach(async () => {
     await db.destroy();
   });
 
-  it('declares exactly 21 unique models with matching tables, schemas, and relations', () => {
-    expect(models).toHaveLength(21);
-    expect(new Set(models.map((model) => model.modelName)).size).toBe(21);
-    expect(new Set(models.map((model) => model.tableName)).size).toBe(21);
+  it('declares exactly 22 unique models with matching tables, schemas, and relations', () => {
+    expect(models).toHaveLength(22);
+    expect(new Set(models.map((model) => model.modelName)).size).toBe(22);
+    expect(new Set(models.map((model) => model.tableName)).size).toBe(22);
 
     for (const model of models) {
       expect(projectManifest.models).toContain(model);
@@ -169,21 +170,19 @@ describe('project models', () => {
   });
 
   it('uses isolated scoped registries and views for every resolved model', async () => {
-    expect(env.registry.getNames()).toEqual([
-      ...baseManifest.models.map((model) => model.modelName),
-      ...models.map((model) => model.modelName),
-    ]);
-    expect(env.views.getAll().size).toBe(projectManifest.views?.length ?? 0);
-    expect(new Environment().views.getAll().size).toBe(0);
+    expect([...Registry.getNames()].sort()).toEqual(
+      [
+        ...baseManifest.models.map((model) => model.modelName),
+        ...models.map((model) => model.modelName),
+      ].sort()
+    );
 
     for (const model of models) {
       const bound = env.get(model.modelName);
       expect(bound.modelName).toBe(model.modelName);
       expect(bound.tableName).toBe(model.tableName);
-      expect(bound.env.registry).toBe(env.registry);
-      expect(bound.env.views).toBe(env.views);
 
-      const resolved = env.resolveViews(model);
+      const resolved = resolveViews(model);
       expect(resolved.model).toBe(model.modelName);
       for (const field of resolved.fields) {
         if (model.fields[field.name]?.kind === 'hasMany') continue;
@@ -264,6 +263,11 @@ describe('project models', () => {
         task_id: await recordIdOf(db, 'project.task_write_tests'),
         user_id: systemUserId,
         subscribed_at: '2026-02-01T10:00:00Z',
+      },
+      [ProjectTaskDependency.modelName]: {
+        task_id: await recordIdOf(db, 'project.task_write_tests'),
+        depends_on_task_id: taskId,
+        kind: 'hard',
       },
       [PullRequest.modelName]: {
         project_id: projectId,

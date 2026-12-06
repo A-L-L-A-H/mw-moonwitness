@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `6a7ce35d82bcea70c74f62fe28334df3d36ece196108c75fa8f2d7385d7a66e9`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -194,6 +194,8 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run roadmap:issues:audit`
 - `bun run roadmap:issues:plan`
 - `bun run roadmap:progress`
+- `bun run roadmap:query`
+- `bun run roadmap:reindex`
 - `bun run start`
 - `bun run start:built`
 - `bun run test`

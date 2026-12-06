@@ -11,10 +11,17 @@ export const Milestone = defineModel('project.milestone', {
   unique: [
     ['project', 'github_number'],
     ['repository', 'github_number'],
+    ['project', 'code'],
   ],
   fields: {
     project: fields.belongsTo(Project, { required: true, label: 'Project' }),
     repository: fields.belongsTo(Repository, { label: 'Repository' }),
+
+    code: fields.string({ label: 'Milestone / Wave Code' }),
+    external_ref: fields.string({ unique: true, label: 'External Ref / URN' }),
+    spec_file: fields.string({ label: 'Spec File' }),
+    depends_on_json: fields.text({ hidden: true, label: 'Depends On JSON' }),
+    sort_order: fields.integer({ default: 0, label: 'Sort Order' }),
 
     github_id: fields.string({ unique: true, label: 'GitHub Milestone ID' }),
     github_number: fields.integer({ label: 'GitHub Milestone Number' }),

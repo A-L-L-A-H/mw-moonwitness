@@ -9,6 +9,16 @@ export const Project = defineModel('project.project', {
   order: 'name asc',
   fields: {
     name: fields.string({ required: true, unique: true, label: 'Name' }),
+    code: fields.string({ unique: true, label: 'WorkGraph Code' }),
+    external_ref: fields.string({ unique: true, label: 'External Ref / URN' }),
+    source_kind: fields.enum(['manual', 'github', 'plan_taskos', 'roadmap'], {
+      default: 'manual',
+      label: 'Source Kind',
+    }),
+    schema_version: fields.string({ label: 'Schema Version' }),
+    target_branch: fields.string({ label: 'Target Branch' }),
+    adr_file: fields.string({ label: 'ADR File' }),
+    execution_policy_json: fields.text({ hidden: true, label: 'Execution Policy JSON' }),
     description: fields.text({ label: 'Description' }),
     description_html: fields.text({ hidden: true, label: 'Description HTML' }),
 

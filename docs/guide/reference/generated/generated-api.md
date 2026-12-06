@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `6a7ce35d82bcea70c74f62fe28334df3d36ece196108c75fa8f2d7385d7a66e9`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -67,6 +67,9 @@ Extracted from literal Fastify route declarations. Source fingerprint: `6a7ce35d
 | GET    | `/api/paas/workloads/:id/envs`                           |
 | POST   | `/api/paas/workloads/:id/envs`                           |
 | GET    | `/api/paas/workloads/:id/logs`                           |
+| GET    | `/api/projects/:code/plan-sync`                          |
+| POST   | `/api/projects/:code/plan-sync`                          |
+| POST   | `/api/projects/tasks/:code/work-contract`                |
 | POST   | `/api/research/actor-identities`                         |
 | GET    | `/api/research/concept-profiles/:profileId`              |
 | GET    | `/api/research/duplicate-candidates`                     |

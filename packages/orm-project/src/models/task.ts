@@ -4,6 +4,7 @@ import { Project, ProjectStatus, Label } from './project.js';
 import { Repository } from './repository.js';
 import { Milestone, Iteration } from './milestone-iteration.js';
 import { PullRequest } from './pull-request.js';
+import { ProjectTaskDependency } from './task-dependency.js';
 
 // Forward reference helpers to break circular TypeScript inference cleanly
 const ProjectRef = (): typeof BaseModel => Project;
@@ -15,22 +16,29 @@ const ProjectTaskRef = (): typeof BaseModel => ProjectTask;
 const ProjectTaskAssigneeRef = (): typeof BaseModel => ProjectTaskAssignee;
 const ProjectTaskLabelRef = (): typeof BaseModel => ProjectTaskLabel;
 const ProjectTaskSubscriberRef = (): typeof BaseModel => ProjectTaskSubscriber;
+const ProjectTaskDependencyRef = (): typeof BaseModel => ProjectTaskDependency;
 const PullRequestRef = (): typeof BaseModel => PullRequest;
 
 /**
- * Project Task / Issue Model (Aligned with GitHub Issues & Projects v2)
+ * Project Task / Issue Model (Aligned with GitHub Issues, Projects v2 & WorkGraph v2)
  */
 export const ProjectTask = defineModel('project.task', {
   table: 'project_tasks',
   order: 'position asc, id desc',
-  unique: [['project', 'number']],
+  unique: [
+    ['project', 'number'],
+    ['project', 'code'],
+  ],
   fields: {
-    // Core Identity (GitHub Issue compatible)
+    // Core Identity (GitHub Issue + WorkGraph v2 compatible)
     number: fields.integer({
       required: true,
       label: 'Issue Number',
       help: 'Sequential number within the project/repository (like GitHub #123)',
     }),
+    code: fields.string({ label: 'WorkGraph Code' }),
+    display_code: fields.string({ label: 'Display Code' }),
+    external_ref: fields.string({ unique: true, label: 'External Ref / URN' }),
     title: fields.string({
       required: true,
       label: 'Title',
@@ -84,6 +92,19 @@ export const ProjectTask = defineModel('project.task', {
     state_reason: fields.enum(['completed', 'not_planned', 'duplicate', 'reopened'], {
       label: 'Close Reason',
     }),
+    work_status: fields.enum(
+      ['backlog', 'todo', 'in_progress', 'review', 'blocked', 'done', 'skipped', 'cancelled'],
+      { default: 'todo', label: 'WorkGraph Status' }
+    ),
+    delivery_stage: fields.enum(['local', 'verified_dev', 'in_main', 'released', 'na'], {
+      default: 'local',
+      label: 'Delivery Stage',
+    }),
+    model_tier: fields.enum(['fast', 'standard', 'deep', 'human', 'flash', 'neon', 'argon'], {
+      label: 'Model Tier',
+    }),
+    risk_tier: fields.enum(['R0', 'R1', 'R2', 'R3', 'R4'], { label: 'Risk Tier' }),
+    attempts: fields.integer({ default: 0, label: 'Attempts' }),
 
     // Project & Repository Context
     project: fields.belongsTo(ProjectRef, { required: true, label: 'Project' }),
@@ -160,6 +181,10 @@ export const ProjectTask = defineModel('project.task', {
     // Hierarchy & PR link
     parent_task: fields.belongsTo(ProjectTaskRef, { label: 'Parent Task' }),
     sub_tasks: fields.hasMany(ProjectTaskRef, { foreignKey: 'parent_task_id', label: 'Sub-tasks' }),
+    dependencies: fields.hasMany(ProjectTaskDependencyRef, {
+      foreignKey: 'task_id',
+      label: 'Dependencies',
+    }),
     pull_requests: fields.hasMany(PullRequestRef, {
       foreignKey: 'linked_task_id',
       label: 'Pull Requests',
@@ -182,7 +207,13 @@ export const ProjectTask = defineModel('project.task', {
     locked: fields.boolean({ default: false, label: 'Locked' }),
     lock_reason: fields.string({ label: 'Lock Reason' }),
 
-    // Sync
+    // Sync & WorkContract metadata
+    scope_json: fields.text({ hidden: true, label: 'WorkGraph Scope JSON' }),
+    acceptance_criteria_json: fields.text({ hidden: true, label: 'Acceptance Criteria JSON' }),
+    evidence_ref: fields.string({ label: 'Evidence Ref' }),
+    proof_sha256: fields.string({ label: 'Proof SHA-256' }),
+    commit_sha: fields.string({ label: 'Commit SHA' }),
+    authority_hashes_json: fields.text({ hidden: true, label: 'Authority Hashes JSON' }),
     last_synced_at: fields.string({ label: 'Last Synced At' }),
     sync_status: fields.enum(['synced', 'pending', 'conflict', 'error', 'never'], {
       default: 'never',

@@ -1,12 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import knex, { type Knex } from 'knex';
-import {
-  defineAddon,
-  installAddons,
-  ModelRegistry,
-  ViewRegistry,
-  Environment,
-} from '@moonwitness/orm';
+import { Environment, Registry, installAddons, registerView, resolveViews } from '@moonwitness/orm';
+import { defineAddon } from '@moonwitness/orm';
 import { manifest as baseManifest } from '@moonwitness/orm-base';
 import { manifest as projectManifest } from '../src/index.js';
 
@@ -52,11 +47,10 @@ function createDatabase(): Knex {
 }
 
 function scopedEnvironment(): Environment {
-  const registry = new ModelRegistry();
-  for (const model of [...baseManifest.models, ...projectManifest.models]) registry.register(model);
-  const views = new ViewRegistry();
-  for (const view of projectManifest.views ?? []) views.register(view);
-  return new Environment({ registry, views });
+  Registry.clear();
+  for (const model of [...baseManifest.models, ...projectManifest.models]) Registry.register(model);
+  for (const view of projectManifest.views ?? []) registerView(view);
+  return new Environment();
 }
 
 describe('project addon upgrade 1.0.0 -> 1.1.0', () => {
@@ -111,7 +105,7 @@ describe('project addon upgrade 1.0.0 -> 1.1.0', () => {
 
     const env = scopedEnvironment();
     expect(env.get('project.project').modelName).toBe('project.project');
-    expect(env.resolveViews(env.get('project.project')).model).toBe('project.project');
+    expect(resolveViews(env.get('project.project')).model).toBe('project.project');
 
     await installAddons(db, [baseManifest, upgraded]);
     expect(upgradeRan).toEqual(['started', 'completed']);

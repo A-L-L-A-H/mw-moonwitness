@@ -10,6 +10,7 @@ import {
   ProjectTaskLabel,
   ProjectTaskAssignee,
   ProjectTaskSubscriber,
+  ProjectTaskDependency,
   PullRequest,
   PullRequestAssignee,
   PullRequestReviewer,
@@ -42,6 +43,7 @@ export const manifest = defineAddon({
     ProjectTaskLabel,
     ProjectTaskAssignee,
     ProjectTaskSubscriber,
+    ProjectTaskDependency,
     PullRequest,
     PullRequestAssignee,
     PullRequestReviewer,
@@ -119,5 +121,6 @@ export const manifest = defineAddon({
     { model: 'project.task_assignee', group: 'Projects', sequence: 170, developmentOnly: true },
     { model: 'project.task_label', group: 'Projects', sequence: 180, developmentOnly: true },
     { model: 'project.task_subscriber', group: 'Projects', sequence: 190, developmentOnly: true },
+    { model: 'project.task_dependency', group: 'Projects', sequence: 195, developmentOnly: true },
   ],
 });

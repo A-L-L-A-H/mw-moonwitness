@@ -34,11 +34,11 @@ describe('@moonwitness/orm-project', () => {
     await db.destroy();
   });
 
-  it('installs all 21 project_ tables, seeds idempotently, and enforces append-only logs', async () => {
+  it('installs all 22 project_ tables, seeds idempotently, and enforces append-only logs', async () => {
     await installAddons(db, [baseManifest, projectManifest]);
     await installAddons(db, [baseManifest, projectManifest]);
 
-    expect(projectManifest.models).toHaveLength(21);
+    expect(projectManifest.models).toHaveLength(22);
     for (const model of projectManifest.models) {
       expect(model.tableName.startsWith('project_')).toBe(true);
       expect(await db.schema.hasTable(model.tableName)).toBe(true);

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findDuplicateJsonObjectKeys, validateRoadmapIndex } from './validate-roadmap.mjs';
+import { loadRoadmapIndex } from './load-roadmap-index.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const schema = JSON.parse(await readFile(path.join(root, 'docs/roadmap/task.schema.json'), 'utf8'));
@@ -48,7 +49,8 @@ function fixture() {
 }
 
 test('schema declares versioned tasks and optional prioritization/assignment fields', () => {
-  assert.equal(schema.properties.schemaVersion.const, 1);
+  assert.ok(Array.isArray(schema.oneOf));
+  assert.equal(schema.oneOf[0].properties.schemaVersion.const, 1);
   assert.deepEqual(schema.$defs.task.required, [
     'id',
     'title',
@@ -60,6 +62,7 @@ test('schema declares versioned tasks and optional prioritization/assignment fie
   assert.deepEqual(schema.$defs.task.properties.priority.enum, ['p0', 'p1', 'p2', 'p3']);
   assert.ok(schema.$defs.task.properties.assignee);
   assert.ok(schema.$defs.task.properties.labels);
+  assert.ok(schema.$defs.task.properties.urn);
   assert.match(schema.$defs.task.properties.id.pattern, /K\(\?:0/u);
 });
 
@@ -220,7 +223,7 @@ test('rejects a roadmap checkbox without an index record or a duplicate checkbox
 });
 
 test('validates the live roadmap task index against cards, evidence and master checkboxes', async () => {
-  const index = JSON.parse(await readFile(path.join(root, 'docs/roadmap/tasks.json'), 'utf8'));
+  const index = await loadRoadmapIndex(root);
   const roadmap = await readFile(path.join(root, 'ROADMAP.md'), 'utf8');
   const documents = new Map();
   const linkedEvidence = [

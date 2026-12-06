@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import knex, { type Knex } from 'knex';
-import { Environment, ModelRegistry, ViewRegistry, installAddons } from '@moonwitness/orm';
+import { Environment, Registry, installAddons, registerView, resolveViews } from '@moonwitness/orm';
 import { manifest as baseManifest, ModelAccess } from '@moonwitness/orm-base';
 import { manifest as projectManifest } from '../src/index.js';
 
@@ -43,14 +43,13 @@ describe('project addon conformance', () => {
 
   beforeEach(async () => {
     db = createDatabase();
+    Registry.clear();
     await installAddons(db, [baseManifest, projectManifest]);
 
-    const registry = new ModelRegistry();
     for (const model of [...baseManifest.models, ...projectManifest.models])
-      registry.register(model);
-    const views = new ViewRegistry();
-    for (const view of projectManifest.views ?? []) views.register(view);
-    env = new Environment({ registry, views });
+      Registry.register(model);
+    for (const view of projectManifest.views ?? []) registerView(view);
+    env = new Environment();
   });
 
   afterEach(async () => {
@@ -121,9 +120,9 @@ describe('project addon conformance', () => {
       }
 
       const bound = env.get(view.model);
-      const resolved = env.resolveViews(bound);
+      const resolved = resolveViews(bound);
       expect(resolved.list.columns).toEqual(view.spec.list?.columns ?? []);
-      const resolvedNames = new Set(resolved.fields.map((field) => field.name));
+      const resolvedNames = new Set(resolved.fields.map((field: { name: string }) => field.name));
       for (const column of resolved.list.columns) {
         expect(resolvedNames.has(column), `${view.model}.resolved.list.${column}`).toBe(true);
       }

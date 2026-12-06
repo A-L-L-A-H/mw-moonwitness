@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moonwitness.dev/schemas/workgraph/milestone.schema.json",
+  "title": "MoonWitness Unified WorkGraph Milestone Shard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["milestone", "tasks"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "enum": ["1.0.0", "2.0.0"] },
+    "plan_id": { "type": "string", "minLength": 1 },
+    "milestone": {
+      "type": "string",
+      "pattern": "^(?:M(?:0|[1-9][0-9]*)|K(?:0|[1-9][0-9]*))$"
+    },
+    "wave_id": {
+      "type": "string",
+      "pattern": "^(?:M(?:0|[1-9][0-9]*)|K(?:0|[1-9][0-9]*))$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "spec_file": { "type": "string", "pattern": "^docs/roadmap/[a-z0-9-]+\\.md$" },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "./task.schema.json#/$defs/task" }
+    }
+  }
+}

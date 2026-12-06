@@ -10,6 +10,7 @@ export {
   ProjectTaskLabel,
   ProjectTaskAssignee,
   ProjectTaskSubscriber,
+  ProjectTaskDependency,
   PullRequest,
   PullRequestAssignee,
   PullRequestReviewer,
@@ -22,3 +23,9 @@ export {
   WebhookEvent,
   SyncLog,
 } from './models/project-task.js';
+export {
+  syncPlanBundleToOrm,
+  exportOrmPlanSyncSnapshot,
+  updateTaskWorkContract,
+  type SyncPlanBundleOptions,
+} from './services/plan-sync.js';

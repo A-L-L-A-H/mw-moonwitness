@@ -245,6 +245,32 @@ Microtask untuk integrasi RADAR (MikroTik network analytics) ke MoonWitness seba
 - [ ] M13.11 Documentation: radar integration guide. [Bukti](docs/roadmap/evidence/M13.11.md)
 - [ ] M13.12 Master checklist update and evidence reconciliation. [Bukti](docs/roadmap/evidence/M13.12.md)
 
+## M14 — AI Gateway & Magpie Integration
+
+Microtask untuk routing AI Gateway (`Seat` + `Strategy` registry) dan import backup Magpie (`.magpie-backup`) ke encrypted vault. Detail: [15-ai-gateway-magpie.md](docs/roadmap/15-ai-gateway-magpie.md).
+
+- [x] M14.01 Magpie backup format parser and fixture. [Bukti](docs/roadmap/evidence/M14.01.md)
+- [x] M14.02 Seat and Strategy types with registry. [Bukti](docs/roadmap/evidence/M14.02.md)
+- [x] M14.03 Built-in strategies (ordered, cheapest, round_robin) ported to registry. [Bukti](docs/roadmap/evidence/M14.03.md)
+- [x] M14.04 Runtime integration — orderProviders uses registry. [Bukti](docs/roadmap/evidence/M14.04.md)
+- [x] M14.05 Encrypted vault for provider keys (AES-256-GCM, scrypt). [Bukti](docs/roadmap/evidence/M14.05.md)
+- [x] M14.06 Magpie import mapper (bundle → catalog rows, keys → vault). [Bukti](docs/roadmap/evidence/M14.06.md)
+- [x] M14.07 CLI command for Magpie backup import (dry-run + apply). [Bukti](docs/roadmap/evidence/M14.07.md)
+- [x] M14.08 REST endpoint POST /api/ai/magpie/import (superadmin, multipart). [Bukti](docs/roadmap/evidence/M14.08.md)
+- [x] M14.09 ORM schema — add secret_vault_path to ai_providers. [Bukti](docs/roadmap/evidence/M14.09.md)
+- [x] M14.10 Plugin integration — resolveVaultSecret in rebuild(). [Bukti](docs/roadmap/evidence/M14.10.md)
+- [x] M14.11 Board UI — AI Gateway page with Providers, Keys, Routing, Import tabs. [Bukti](docs/roadmap/evidence/M14.11.md)
+- [x] M14.12 ADR 0007 — Magpie backup import decisions. [Bukti](docs/roadmap/evidence/M14.12.md)
+- [x] M14.13 Product plan updated with Magpie routing shape and import flow. [Bukti](docs/roadmap/evidence/M14.13.md)
+- [x] M14.14 Full test suite green (ai-routing, orm-ai-routing, api). [Bukti](docs/roadmap/evidence/M14.14.md)
+- [ ] M14.15 End-to-end verification with user's real Magpie backup (pending permission).
+- [ ] M14.16 Routing groups entity (Magpie groups → activatable route plan). [Bukti](docs/roadmap/evidence/M14.16.md)
+- [ ] M14.17 Multiple models per provider (carry remaining models from Magpie). [Bukti](docs/roadmap/evidence/M14.17.md)
+- [ ] M14.18 Per-tenant vault (blast radius isolation for paying customers). [Bukti](docs/roadmap/evidence/M14.18.md)
+- [ ] M14.19 Allowance model (Magpie pace, credits, windows, lapsing, renewal). [Bukti](docs/roadmap/evidence/M14.19.md)
+- [ ] M14.20 Owner confirmation on ADR 0006 vs stale exporter files. [Bukti](docs/roadmap/evidence/M14.20.md)
+- [x] M14.21 Documentation indexes rebuilt (decisions, engineering). [Bukti](docs/roadmap/evidence/M14.21.md)
+
 ## K — Local AI Knowledge Rebuild (K0–K9)
 
 Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12-local-ai-rebuild.md).

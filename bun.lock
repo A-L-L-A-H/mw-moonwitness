@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "moonwitness-monorepo",
+      "dependencies": {
+        "@moonwitness/ui": "^13.0.0",
+      },
       "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@playwright/test": "^1.63.0",
@@ -44,6 +47,7 @@
         "@moonwitness/orm-notification": "workspace:*",
         "@moonwitness/orm-organization": "workspace:*",
         "@moonwitness/orm-paas": "workspace:*",
+        "@moonwitness/orm-project": "workspace:*",
         "@moonwitness/orm-request": "workspace:*",
         "@moonwitness/orm-storage": "workspace:*",
         "@moonwitness/orm-workflow": "workspace:*",
@@ -525,6 +529,7 @@
       "dependencies": {
         "@moonwitness/orm": "workspace:*",
         "@moonwitness/orm-base": "workspace:*",
+        "@moonwitness/types": "workspace:*",
         "objection": "^3.1.5",
       },
       "devDependencies": {
@@ -1133,7 +1138,7 @@
 
     "@moonwitness/types": ["@moonwitness/types@workspace:packages/types"],
 
-    "@moonwitness/ui": ["@moonwitness/ui@12.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-minPr2eWBsErKDf6Tokzgv1i9YMTNRLXnhzsn/BhQy0HEmdUank77ftpDFUEyN8SpWbJCA8gyrLK11wpb3g1iw=="],
+    "@moonwitness/ui": ["@moonwitness/ui@13.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-8SSkZGn7sFXCBwQMk1kuniztvqjieRbs5FuRLQ/AJMEz6bAozK9y7fNnx/7l8vZHDsUIfvgVoxm3WxqIJ998ww=="],
 
     "@moonwitness/ui-catalog": ["@moonwitness/ui-catalog@workspace:apps/ui-catalog"],
 
@@ -2901,11 +2906,15 @@
 
     "@grpc/proto-loader/yargs": ["yargs@17.7.3", "", { "dependencies": { "cliui": "^8.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "require-directory": "^2.1.1", "string-width": "^4.2.3", "y18n": "^5.0.5", "yargs-parser": "^21.1.1" } }, "sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g=="],
 
+    "@moonwitness/board/@moonwitness/ui": ["@moonwitness/ui@12.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-minPr2eWBsErKDf6Tokzgv1i9YMTNRLXnhzsn/BhQy0HEmdUank77ftpDFUEyN8SpWbJCA8gyrLK11wpb3g1iw=="],
+
     "@moonwitness/board/motion": ["motion@13.5.0", "", { "dependencies": { "framer-motion": "13.5.0", "tslib": "2.8.1" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" }, "optionalPeers": ["react", "react-dom"] }, "sha512-W/Vj6RDg9f9yJoaS+ohRYtl1j3Rb86fOCCjzn3M3M10Dg7ap3M7sMUeQs9wTsLQwHHmhioYsJLRRRTXxvhtHDA=="],
 
     "@moonwitness/board/react": ["react@19.3.0", "", {}, "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog=="],
 
     "@moonwitness/board/react-dom": ["react-dom@19.3.0", "", { "dependencies": { "scheduler": "0.28.0" }, "peerDependencies": { "react": "^19.3.0" } }, "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q=="],
+
+    "@moonwitness/docs/@moonwitness/ui": ["@moonwitness/ui@12.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-minPr2eWBsErKDf6Tokzgv1i9YMTNRLXnhzsn/BhQy0HEmdUank77ftpDFUEyN8SpWbJCA8gyrLK11wpb3g1iw=="],
 
     "@moonwitness/docs/@vitejs/plugin-react": ["@vitejs/plugin-react@6.1.1", "", { "dependencies": { "@rolldown/pluginutils": "1.0.1" }, "peerDependencies": { "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0", "babel-plugin-react-compiler": "^1.0.0", "oxc-transform-react": "^0.145.0", "vite": "^8.0.0" }, "optionalPeers": ["@rolldown/plugin-babel", "babel-plugin-react-compiler", "oxc-transform-react"] }, "sha512-yxLaQV9gkhS8ezJqCM6+ndU7mDY6gqAg75NQ+0IjwEI8IYOmQCgkRwHKVSfWXW076DsqMo0Dk+0FK1U+M5RgFw=="],
 
@@ -2914,6 +2923,8 @@
     "@moonwitness/docs/react-dom": ["react-dom@19.3.0", "", { "dependencies": { "scheduler": "0.28.0" }, "peerDependencies": { "react": "^19.3.0" } }, "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q=="],
 
     "@moonwitness/docs/vite": ["vite@8.3.5", "", { "dependencies": { "lightningcss": "1.33.0", "picomatch": "4.0.7", "postcss": "8.5.31", "rolldown": "1.2.15", "tinyglobby": "0.2.17" }, "optionalDependencies": { "fsevents": "2.3.3" }, "peerDependencies": { "@types/node": "^20.19.0 || >=22.12.0", "@vitejs/devtools": "^0.7.1 || ^0.8.0", "esbuild": "^0.27.0 || ^0.28.0", "jiti": ">=1.21.0", "less": "^4.0.0", "sass": "^1.70.0", "sass-embedded": "^1.70.0", "stylus": ">=0.54.8", "sugarss": "^5.0.0", "terser": "^5.16.0", "tsx": "^4.8.1", "yaml": "^2.4.2" }, "optionalPeers": ["@types/node", "@vitejs/devtools", "esbuild", "jiti", "less", "sass", "sass-embedded", "stylus", "sugarss", "terser", "tsx", "yaml"], "bin": { "vite": "bin/vite.js" } }, "sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ=="],
+
+    "@moonwitness/ui-catalog/@moonwitness/ui": ["@moonwitness/ui@12.0.0", "", { "peerDependencies": { "cmdk": ">=1.1.1", "pixelfx": ">=0.1.0", "radix-ui": ">=1.6.7", "react": ">=18", "react-dom": ">=18", "sonner": ">=2" }, "optionalPeers": ["cmdk", "pixelfx", "sonner"] }, "sha512-minPr2eWBsErKDf6Tokzgv1i9YMTNRLXnhzsn/BhQy0HEmdUank77ftpDFUEyN8SpWbJCA8gyrLK11wpb3g1iw=="],
 
     "@moonwitness/ui-catalog/@vitejs/plugin-react": ["@vitejs/plugin-react@6.1.1", "", { "dependencies": { "@rolldown/pluginutils": "1.0.1" }, "peerDependencies": { "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0", "babel-plugin-react-compiler": "^1.0.0", "oxc-transform-react": "^0.145.0", "vite": "^8.0.0" }, "optionalPeers": ["@rolldown/plugin-babel", "babel-plugin-react-compiler", "oxc-transform-react"] }, "sha512-yxLaQV9gkhS8ezJqCM6+ndU7mDY6gqAg75NQ+0IjwEI8IYOmQCgkRwHKVSfWXW076DsqMo0Dk+0FK1U+M5RgFw=="],
 

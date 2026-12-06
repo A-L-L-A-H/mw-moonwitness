@@ -18,6 +18,7 @@
   "dependencies": {
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
+    "@moonwitness/types": "workspace:*",
     "objection": "^3.1.5"
   },
   "devDependencies": {

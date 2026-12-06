@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "302b5bcdb33cfde11ccb2cf1f9ae2d9d61c21920ebb7d85f49b4acfc816d0c83",
+  "sourceSha256": "9095db571da1cfa3243561a2fe14a7fb0b4f7a690772ace5e451870a3357e0ea",
   "packages": [
     {
       "name": "@avatar/db",
@@ -313,6 +313,12 @@
     },
     {
       "from": "@moonwitness/api",
+      "to": "@moonwitness/orm-project",
+      "kind": "runtime",
+      "manifest": "apps/api"
+    },
+    {
+      "from": "@moonwitness/api",
       "to": "@moonwitness/orm-request",
       "kind": "runtime",
       "manifest": "apps/api"
@@ -596,6 +602,12 @@
     {
       "from": "@moonwitness/orm-project",
       "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-project"
+    },
+    {
+      "from": "@moonwitness/orm-project",
+      "to": "@moonwitness/types",
       "kind": "runtime",
       "manifest": "packages/orm-project"
     },
