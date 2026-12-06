@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/ai-routing",
-  "version": "2.1.0-rc.1",
+  "version": "2.1.0-rc.2",
   "description": "Loopback-first multi-provider AI routing contract with fallback, breaker and budget",
   "type": "module",
   "main": "./dist/index.js",

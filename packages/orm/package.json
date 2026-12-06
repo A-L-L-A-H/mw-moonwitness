@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/orm",
-  "version": "2.1.0-rc.1",
+  "version": "2.1.0-rc.2",
   "description": "Core Base ORM engine built on Objection.js and Knex with Polish notation domain parser and Environment container",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

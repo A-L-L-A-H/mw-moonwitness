@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootVersion": "2.1.0-rc.1",
+  "rootVersion": "2.1.0-rc.2",
   "safety": {
     "applicationStarted": false,
     "databaseConnected": false,
@@ -11,7 +11,7 @@
   "packages": [
     {
       "name": "@moonwitness/api",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "apps/api",
       "scripts": [
         "ai:import-providers",
@@ -36,37 +36,37 @@
     },
     {
       "name": "@moonwitness/board",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "apps/board",
       "scripts": ["build", "dev", "lint", "preview", "start", "start:built", "typecheck"]
     },
     {
       "name": "@moonwitness/docs",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "apps/docs",
       "scripts": ["dev", "portal:build", "portal:build:built", "preview", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/ui-catalog",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "apps/ui-catalog",
       "scripts": ["build", "build:built", "dev", "preview", "test"]
     },
     {
       "name": "@moonwitness/web-avatar",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "apps/web-avatar",
       "scripts": ["build", "dev", "lint", "start", "typecheck"]
     },
     {
       "name": "@moonwitness/ai-routing",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/ai-routing",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/auth",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/auth",
       "scripts": ["build", "test"]
     },
@@ -84,145 +84,145 @@
     },
     {
       "name": "@moonwitness/client",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/client",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/cloud-contract",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/cloud-contract",
       "scripts": ["build", "conformance", "test", "test:watch", "typecheck"]
     },
     {
       "name": "@moonwitness/corpus",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/corpus",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/eslint-config",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/eslint-config",
       "scripts": []
     },
     {
       "name": "@moonwitness/jobs",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/jobs",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/knowledge",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/knowledge",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/local-ai",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/local-ai",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/logger",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/logger",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-gateway",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-ai-gateway",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-routing",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-ai-routing",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-usage",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-ai-usage",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-base",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-base",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-integration",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-integration",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-knowledge",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-knowledge",
       "scripts": ["build", "test", "test:postgres"]
     },
     {
       "name": "@moonwitness/orm-notification",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-notification",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-organization",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-organization",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-paas",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-paas",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-project",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-project",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-request",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-request",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-storage",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-storage",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-workflow",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/orm-workflow",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/research",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/research",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/types",
-      "version": "2.1.0-rc.1",
+      "version": "2.1.0-rc.2",
       "directory": "packages/types",
       "scripts": ["build", "test"]
     }
@@ -15562,5 +15562,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "7ee13073cb49047313d39a65bd40682977ce317bd118fba8d8b108b9fc09a930"
+  "generatedFromSha256": "94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39"
 }

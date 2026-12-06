@@ -2,6 +2,21 @@
 
 Notable changes to MoonWitness are recorded here. Versions follow SemVer; release tags use the `vMAJOR.MINOR.PATCH` format.
 
+## [2.1.0-rc.2] - 2026-12-06
+
+<!-- BEGIN MOONWITNESS GENERATED RELEASE NOTES -->
+<!-- release-source-sha: 8600635cf03878440271ac46502e5bec1963feac; baseline: a812b3d262869711e1fbf496459452681d3d2c26; input: 957d54049cfe6410acbafaf6bb5fca144e4d3728577198d2e4778e7745d83f46 -->
+
+### Fixed
+
+- bump cross-spawn to 7.1.1 (GHSA-w3gc-668g-rf8f) ([179abd8](https://github.com/A-L-L-A-H/mw-moonwitness/commit/179abd8a750d29479331914832a4d7b6d128879d))
+- migrate to @moonwitness/ui 14.0.0 ([0df9358](https://github.com/A-L-L-A-H/mw-moonwitness/commit/0df9358b26a2cdad2a2c0989f5d74979a903ac78))
+- align plan sync response types ([eeaedb6](https://github.com/A-L-L-A-H/mw-moonwitness/commit/eeaedb64d2218e5e0e3a03b22ba0658493002700))
+- install Bun in release publish and attest jobs ([356a4f1](https://github.com/A-L-L-A-H/mw-moonwitness/commit/356a4f177588da469369f3fbdd6bed2937bc9e3a))
+- use query-roadmap CLI in PaaS AI handoff protocol ([a935f9b](https://github.com/A-L-L-A-H/mw-moonwitness/commit/a935f9be351461f5d68cf7a8695d1231a03ff1f5))
+
+<!-- END MOONWITNESS GENERATED RELEASE NOTES -->
+
 ## [2.1.0-rc.1] - 2026-12-06
 
 <!-- BEGIN MOONWITNESS GENERATED RELEASE NOTES -->

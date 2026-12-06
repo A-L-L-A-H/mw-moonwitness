@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/cloud-contract",
-  "version": "2.1.0-rc.1",
+  "version": "2.1.0-rc.2",
   "description": "TypeScript conformance runner for ISP infrastructure contracts (RADIUS, ACS, Telemetry)",
   "type": "module",
   "main": "./dist/index.js",
