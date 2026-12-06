@@ -2,7 +2,7 @@
 
 Sumber utama rencana lintas milestone (2026-10-04). Checkbox kosong = belum diverifikasi selesai.
 
-**Panduan lengkap:** [docs/roadmap/README.md](docs/roadmap/README.md) (184 M-series + 65 K-series ID). Baca [EXECUTION.md](docs/roadmap/EXECUTION.md) sebelum ambil tugas. Dependensi: [tasks.json](docs/roadmap/tasks.json). Active plan: [ACTIVE-PLAN.md](docs/roadmap/ACTIVE-PLAN.md). `pnpm roadmap:progress` untuk status hidup.
+**Panduan lengkap:** [docs/roadmap/README.md](docs/roadmap/README.md) (225 M-series + 65 K-series ID). Baca [EXECUTION.md](docs/roadmap/EXECUTION.md) sebelum ambil tugas. Dependensi: [tasks.json](docs/roadmap/tasks.json). Active plan: [ACTIVE-PLAN.md](docs/roadmap/ACTIVE-PLAN.md). `pnpm roadmap:progress` untuk status hidup.
 
 **Aturan tetap:**
 
@@ -314,6 +314,67 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [ ] K9-005 Measured performance & capacity decision.
 - [ ] K9-006 Protected promotion & rollback-ready release.
 - [ ] K9-007 Publication-production go/no-go assessment.
+
+## M18 — PaaS Control Plane & Coolify Adapter (v1 + v2)
+
+Control plane PaaS pluggable (Coolify v4, Dokploy, Portainer, Docker SSH), service blueprints, HMAC webhooks, approval gate, dan backup Garage/S3. Detail: [19-paas-control-plane.md](docs/roadmap/19-paas-control-plane.md).
+
+- [x] M18.01 ADR 0008 & @moonwitness/orm-paas ORM catalog. [Bukti](docs/roadmap/evidence/M18.01.md)
+- [x] M18.02 Pluggable PaasDriverRegistry, egress guard, AES-256-GCM vault & cloud_agent stub. [Bukti](docs/roadmap/evidence/M18.02.md)
+- [x] M18.03 Coolify v4 REST adapter with circuit breaker, log redaction & masked envs. [Bukti](docs/roadmap/evidence/M18.03.md)
+- [x] M18.04 Fastify /api/paas/* control-plane routes, protected_self guard & offline tests. [Bukti](docs/roadmap/evidence/M18.04.md)
+- [x] M18.05 Board /board/paas UI (Connectors, Services, Audit Log) & navigation wiring. [Bukti](docs/roadmap/evidence/M18.05.md)
+- [x] M18.06 Workspace CI, Dockerfile manifests, docs/diagrams & architecture boundary wiring. [Bukti](docs/roadmap/evidence/M18.06.md)
+- [ ] M18.07 ORM paas.blueprint & paas.provision_job models in @moonwitness/orm-paas.
+- [ ] M18.08 Coolify v4 provisioning driver & 1-click service catalog recipes.
+- [ ] M18.09 Provisioning API route & Board 1-click Service Catalog deploy wizard.
+- [ ] M18.10 Coolify HMAC webhook receiver & real-time workload status sync.
+- [ ] M18.11 Scheduled PaaS sync job & WhatsApp/notification deploy-failure alerting.
+- [ ] M18.12 Production Approval Gate integrating orm-workflow/orm-request.
+- [ ] M18.13 Dokploy REST connector driver registered in PaasDriverRegistry.
+- [ ] M18.14 Portainer API connector driver for Docker/Swarm stacks.
+- [ ] M18.15 Agentless docker_ssh connector driver for bare Linux VPS hosts.
+- [ ] M18.16 Cloudflare DNS & Tunnel companion hook for automated service ingress.
+- [ ] M18.17 Live Coolify v4 operator onboarding runbook, smoke check & protected_self lock.
+- [ ] M18.18 Unified PaaS database backup to Garage/S3 & automated restore-drill.
+
+## M19 — AI DevOps Operator & HITL Triage
+
+Root-cause triage insiden PaaS via Own AI Gateway dengan sanitasi log dan human-in-the-loop approval. Detail: [20-ai-devops-operator.md](docs/roadmap/20-ai-devops-operator.md).
+
+- [ ] M19.01 ORM paas.incident & paas.remediation_proposal models.
+- [ ] M19.02 Container log sanitizer & prompt-injection isolation boundary.
+- [ ] M19.03 Auto Root-Cause Triage worker via Own AI Gateway (@moonwitness/ai-routing).
+- [ ] M19.04 Human-in-the-Loop Action Proposal engine (non-destructive proposals only).
+- [ ] M19.05 Fastify /api/paas/incidents & proposal approve/reject routes with RBAC.
+- [ ] M19.06 Board /board/paas AI Incident Triage panel & Approve/Dismiss Action Card.
+- [ ] M19.07 WhatsApp & notification incident digest with safe Board approval deep-links.
+- [ ] M19.08 Adversarial prompt-injection & AI DevOps safety-harness test suite.
+
+## M20 — PaaS ISP Cloud-Agent Bridge
+
+Bridge mTLS/gRPC driver cloud_agent ke kontrak ISP M12/M13 (RADIUS/AAA, ACS/TR-069, Telemetry) tanpa overlap dengan Coolify. Detail: [21-paas-cloud-agent-bridge.md](docs/roadmap/21-paas-cloud-agent-bridge.md).
+
+- [ ] M20.01 cloud_agent mTLS/gRPC transport contract with FencingToken & Revision.
+- [ ] M20.02 Implement live cloud_agent testConnection & ISP edge workload discovery.
+- [ ] M20.03 RADIUS/AAA control bridge mapping M12 RadiusControlService contracts.
+- [ ] M20.04 ACS/TR-069 CWMP bridge mapping M12 AcsControlService contracts.
+- [ ] M20.05 Flow Telemetry query bridge mapping M12 TelemetryQueryService.
+- [ ] M20.06 Unified /board/paas ISP Edge view alongside Coolify workloads.
+- [ ] M20.07 End-to-end M12 conformance fixture suite for cloud_agent driver.
+- [ ] M20.08 Coolify + Go cloud-agent fleet co-existence operations guide.
+
+## M21 — Multi-Tenant PaaS Quota & Billing
+
+Kebijakan kuota per-company, ledger usage metering, agregasi billing terpadu, dan portal white-label tenant. Detail: [22-paas-multi-tenant-billing.md](docs/roadmap/22-paas-multi-tenant-billing.md).
+
+- [ ] M21.01 ORM paas.quota_policy & paas.usage_event ledger models.
+- [ ] M21.02 Per-company PaaS quota enforcement & usage metering middleware.
+- [ ] M21.03 Unified tenant usage & billing summary API (AI + WhatsApp + S3 + PaaS).
+- [ ] M21.04 White-label tenant API projection hiding upstream PaaS hosts & credentials.
+- [ ] M21.05 White-label tenant PaaS self-service portal UI in Board.
+- [ ] M21.06 Cross-tenant isolation & privilege-escalation negative security test suite.
+- [ ] M21.07 Multi-tenant PaaS operations guide & WIP module hygiene disposition.
 
 ## Pemeliharaan Jangka Panjang
 

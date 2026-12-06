@@ -1,0 +1,93 @@
+{
+  "milestone": "M19",
+  "tasks": [
+    {
+      "id": "M19.01",
+      "title": "ORM paas.incident & paas.remediation_proposal models",
+      "milestone": "M19",
+      "dependsOn": ["M18.06"],
+      "output": "packages/orm-paas/src/models.ts, packages/orm-paas/src/manifest.ts, packages/orm-paas/tests/incidents.test.ts",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "orm", "incidents", "schema"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M19.02",
+      "title": "Container log sanitizer & prompt-injection isolation boundary",
+      "milestone": "M19",
+      "dependsOn": ["M19.01", "M18.11"],
+      "output": "apps/api/src/paas/log-sanitizer.ts, apps/api/tests/paas-log-sanitizer.test.ts",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "security", "sanitization", "prompt-injection"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M19.03",
+      "title": "Auto Root-Cause Triage worker via Own AI Gateway (@moonwitness/ai-routing)",
+      "milestone": "M19",
+      "dependsOn": ["M19.02"],
+      "output": "apps/api/src/paas/ai-triage.ts, apps/api/tests/paas-ai-triage.test.ts",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "ai-gateway", "triage", "worker"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M19.04",
+      "title": "Human-in-the-Loop Action Proposal engine (non-destructive proposals only)",
+      "milestone": "M19",
+      "dependsOn": ["M19.03"],
+      "output": "apps/api/src/paas/remediation-engine.ts, apps/api/tests/paas-remediation.test.ts",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "hitl", "remediation", "security"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M19.05",
+      "title": "Fastify /api/paas/incidents & proposal approve/reject routes with RBAC",
+      "milestone": "M19",
+      "dependsOn": ["M19.04"],
+      "output": "apps/api/src/routes/paas-incidents.routes.ts, apps/api/tests/paas-incidents.routes.test.ts",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "api", "rbac", "routes"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M19.06",
+      "title": "Board /board/paas AI Incident Triage panel & Approve/Dismiss Action Card",
+      "milestone": "M19",
+      "dependsOn": ["M19.05"],
+      "output": "apps/board/src/board-pages/paas-incidents-panel.tsx, apps/board/src/board-pages/paas-page.tsx",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "board", "ui", "hitl"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M19.07",
+      "title": "WhatsApp & notification incident digest with safe Board approval deep-links",
+      "milestone": "M19",
+      "dependsOn": ["M19.05"],
+      "output": "apps/api/src/paas/incident-notifier.ts, apps/api/tests/paas-incident-notifier.test.ts",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "whatsapp", "notifications", "alerts"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M19.08",
+      "title": "Adversarial prompt-injection & AI DevOps safety-harness test suite",
+      "milestone": "M19",
+      "dependsOn": ["M19.06", "M19.07"],
+      "output": "apps/api/tests/paas-ai-safety-harness.test.ts, docs/testing/paas-ai-safety.md",
+      "detailFile": "docs/roadmap/20-ai-devops-operator.md",
+      "labels": ["paas", "ai-devops", "security", "testing", "prompt-injection"],
+      "priority": "p0",
+      "status": "todo"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ generated: true
 |------|-------|--------|----------|------|
 | `roadmap/EXECUTION-BACKLOG.md` | Backlog eksekusi yang ditunda | ✅ active | developer | roadmap, execution, backlog, workflow, release, security, addon, api |
 | `roadmap/SELF-EVOLUTION-CONTRACT.md` | Contract evolusi mandiri yang terkendali | ✅ active | developer | roadmap, automation, self-evolution, scope, delivery |
+| `roadmap/PAAS-AI-HANDOFF.md` | Cross-AI Continuation & Handoff Protocol (M18-M21) | ✅ active | developer | roadmap, paas, handoff, ai-agents, protocol |
 | `roadmap/M12_WORKER_PROMPT.md` | Global autonomous worker dan release prompt | ✅ active | developer | roadmap, worker, automation, release, ci, bugfix, feature |
 | `roadmap/ACTIVE-PLAN.md` | Jalur rilis aktif | ✅ active | developer | roadmap, active, plan, workflow, release, security, addon, api |
 | `roadmap/AUTOMATION-CONTRACTS.md` | Kontrak automation yang harus diimplementasikan | ✅ active | developer | roadmap, automation, contracts, workflow, release, security, api, model |
@@ -35,7 +36,11 @@ generated: true
 | `roadmap/16-ui-visual-transformation.md` | M15 — UI Visual Transformation | ✅ active | developer | roadmap, ui, visual, board, homepage, workbench, design-system |
 | `roadmap/17-s3-compatible-storage.md` | M16 — S3-Compatible Storage | ✅ active | developer | roadmap, storage, s3, garage, rustfs, orm, attachments |
 | `roadmap/18-whatsapp.md` | M17 — WhatsApp (GoWA) | ✅ active | developer | roadmap, whatsapp, gowa, integration, backlog, operations |
+| `roadmap/19-paas-control-plane.md` | M18 — PaaS Control Plane & Connector Architecture | ✅ active | developer | roadmap, paas, coolify, blueprints, webhooks, approvals, backup |
+| `roadmap/20-ai-devops-operator.md` | M19 — AI DevOps Operator & HITL Triage | ✅ active | developer | roadmap, paas, ai-devops, hitl, triage, security, ai-gateway |
 | `roadmap/02-ci.md` | M2 — Kartu kerja terperinci | ✅ active | developer | roadmap, workflow, release, security, addon, api, test, docs |
+| `roadmap/21-paas-cloud-agent-bridge.md` | M20 — PaaS Cloud-Agent Bridge (ISP Control) | ✅ active | developer | roadmap, paas, cloud-agent, isp, grpc, radius, acs, telemetry |
+| `roadmap/22-paas-multi-tenant-billing.md` | M21 — Multi-Tenant PaaS Governance, Quotas & Billing | ✅ active | developer | roadmap, paas, multi-tenant, quota, billing, security, isolation |
 | `roadmap/03-board.md` | M3 — Kartu kerja terperinci | ✅ active | developer | roadmap, board, workflow, api, model, test, docs |
 | `roadmap/04-backend.md` | M4 — Kartu kerja terperinci | ✅ active | developer | roadmap, backend, release, security, addon, api, model, storage |
 | `roadmap/05-design-system.md` | M5 — Kartu kerja terperinci | ✅ active | developer | roadmap, design, system, workflow, release, security, addon, api |

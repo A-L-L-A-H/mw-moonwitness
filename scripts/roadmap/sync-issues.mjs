@@ -113,9 +113,17 @@ export function renderIssuePlanSummary(plan) {
 
 function subsection(markdown, heading) {
   const lines = markdown.split(/\r?\n/u);
-  const start = lines.findIndex((line) => line.trim() === `### ${heading}`);
+  const start = lines.findIndex((line) => {
+    const trimmed = line.trim();
+    return trimmed === `### ${heading}` || trimmed === `#### ${heading}`;
+  });
   if (start < 0) return '';
-  const end = lines.findIndex((line, index) => index > start && /^#{1,3}\s/u.test(line));
+  const level = lines[start].trim().startsWith('####') ? 4 : 3;
+  const end = lines.findIndex((line, index) => {
+    if (index <= start) return false;
+    const match = /^(#{1,4})\s/u.exec(line);
+    return match !== null && match[1].length <= level;
+  });
   return lines
     .slice(start + 1, end < 0 ? lines.length : end)
     .join('\n')
@@ -124,13 +132,20 @@ function subsection(markdown, heading) {
 
 export function renderTaskCardDetails(markdown, taskId) {
   const card = taskCardSection(markdown, taskId);
+  const lines = card.split(/\r?\n/u);
   const field = (name) => {
-    const line = card.split(/\r?\n/u).find((entry) => entry.startsWith(`- ${name}:`));
+    const line = lines.find((entry) => entry.startsWith(`- ${name}:`));
     return line?.slice(name.length + 3).trim() ?? '';
   };
-  const deliverable = field('Deliverable');
+  const boldField = (name) => {
+    const prefix = `- **${name}:**`;
+    const line = lines.find((entry) => entry.startsWith(prefix));
+    return line?.slice(prefix.length).trim() ?? '';
+  };
+  const deliverable = field('Deliverable') || boldField('Owned files / Output');
   const fileScope = field('File scope');
   const verification = field('Verification target');
+  const verificationCommands = subsection(card, 'Verification Commands');
   return {
     steps:
       subsection(card, 'Langkah pelaksanaan') ||
@@ -138,10 +153,14 @@ export function renderTaskCardDetails(markdown, taskId) {
         deliverable && `Deliver: ${deliverable}`,
         fileScope && `Stay within file scope: ${fileScope}`,
         verification && `Verify with: ${verification}`,
+        verificationCommands && `Verify with:\n${verificationCommands}`,
       ]
         .filter(Boolean)
         .join('\n'),
-    acceptance: subsection(card, 'Verifikasi dan syarat selesai') || field('Acceptance'),
+    acceptance:
+      subsection(card, 'Verifikasi dan syarat selesai') ||
+      subsection(card, 'Acceptance Criteria') ||
+      field('Acceptance'),
   };
 }
 

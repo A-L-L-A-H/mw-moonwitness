@@ -1,0 +1,93 @@
+{
+  "milestone": "M20",
+  "tasks": [
+    {
+      "id": "M20.01",
+      "title": "cloud_agent mTLS/gRPC transport contract with FencingToken & Revision",
+      "milestone": "M20",
+      "dependsOn": ["M12.22", "M18.02"],
+      "output": "apps/api/src/paas/cloud-agent-transport.ts, apps/api/tests/cloud-agent-transport.test.ts",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "grpc", "mtls"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M20.02",
+      "title": "Implement live cloud_agent testConnection & ISP edge workload discovery",
+      "milestone": "M20",
+      "dependsOn": ["M20.01"],
+      "output": "apps/api/src/paas/cloud-agent-driver.ts, apps/api/tests/cloud-agent-driver.test.ts",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "driver", "discovery"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M20.03",
+      "title": "RADIUS/AAA control bridge mapping M12 RadiusControlService contracts",
+      "milestone": "M20",
+      "dependsOn": ["M20.02"],
+      "output": "apps/api/src/paas/isp-radius-bridge.ts, apps/api/src/routes/paas-isp.routes.ts, apps/api/tests/paas-isp-radius.test.ts",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "radius", "bridge"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M20.04",
+      "title": "ACS/TR-069 CWMP bridge mapping M12 AcsControlService contracts",
+      "milestone": "M20",
+      "dependsOn": ["M20.02"],
+      "output": "apps/api/src/paas/isp-acs-bridge.ts, apps/api/src/routes/paas-isp.routes.ts, apps/api/tests/paas-isp-acs.test.ts",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "acs", "bridge"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M20.05",
+      "title": "Flow Telemetry query bridge mapping M12 TelemetryQueryService",
+      "milestone": "M20",
+      "dependsOn": ["M20.02"],
+      "output": "apps/api/src/paas/isp-telemetry-bridge.ts, apps/api/src/routes/paas-isp.routes.ts, apps/api/tests/paas-isp-telemetry.test.ts",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "telemetry", "bridge"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M20.06",
+      "title": "Unified /board/paas ISP Edge view alongside Coolify workloads",
+      "milestone": "M20",
+      "dependsOn": ["M20.03", "M20.04", "M20.05"],
+      "output": "apps/board/src/board-pages/paas-isp-panel.tsx, apps/board/src/board-pages/paas-page.tsx",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "board", "ui"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M20.07",
+      "title": "End-to-end M12 conformance fixture suite for cloud_agent driver",
+      "milestone": "M20",
+      "dependsOn": ["M20.03", "M20.04", "M20.05"],
+      "output": "apps/api/tests/paas-cloud-agent-conformance.test.ts",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "conformance", "testing"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M20.08",
+      "title": "Coolify + Go cloud-agent fleet co-existence operations guide",
+      "milestone": "M20",
+      "dependsOn": ["M20.06", "M20.07"],
+      "output": "docs/operations/paas-cloud-agent-coexistence.md",
+      "detailFile": "docs/roadmap/21-paas-cloud-agent-bridge.md",
+      "labels": ["paas", "cloud-agent", "isp", "operations", "docs"],
+      "priority": "p1",
+      "status": "todo"
+    }
+  ]
+}
