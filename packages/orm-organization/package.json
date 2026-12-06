@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/orm-organization",
-  "version": "1.0.0-rc.1",
+  "version": "2.0.0-rc.1",
   "description": "Company-scoped departments, teams, positions and memberships addon",
   "type": "module",
   "main": "./dist/index.js",

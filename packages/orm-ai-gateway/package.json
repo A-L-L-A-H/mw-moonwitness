@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/orm-ai-gateway",
-  "version": "1.0.0-rc.1",
+  "version": "2.0.0-rc.1",
   "description": "Gateway billing addon: customer API keys, quota periods, and per-token prices",
   "type": "module",
   "main": "./dist/index.js",
