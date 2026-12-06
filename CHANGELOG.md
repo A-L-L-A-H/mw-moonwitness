@@ -2,6 +2,21 @@
 
 Notable changes to MoonWitness are recorded here. Versions follow SemVer; release tags use the `vMAJOR.MINOR.PATCH` format.
 
+## [2.1.0-rc.1] - 2026-12-06
+
+<!-- BEGIN MOONWITNESS GENERATED RELEASE NOTES -->
+<!-- release-source-sha: 43a5988abf0dbb0ab649da80ed31433965325e64; baseline: 7921e8a66a37d1061f0bc61b089b279abf2126e3; input: 7b7773a68492c809ff7b4e2c2ca245d875b5cff96d1e9ac8b66958641421a056 -->
+
+### Added
+
+- mark K5-004 complete — story, episode, page/media manifest contracts (K5-004) ([3225cc2](https://github.com/A-L-L-A-H/mw-moonwitness/commit/3225cc24f671ac829869086af3782bc2151d6b52))
+
+### Fixed
+
+- add setup-bun to attest-artifact job ([0f78b49](https://github.com/A-L-L-A-H/mw-moonwitness/commit/0f78b497a93640adad026f57981e47e81b30675e))
+
+<!-- END MOONWITNESS GENERATED RELEASE NOTES -->
+
 ## [2.0.0-rc.1] - 2026-12-06
 
 <!-- BEGIN MOONWITNESS GENERATED RELEASE NOTES -->
