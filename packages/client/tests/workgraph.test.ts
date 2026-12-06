@@ -86,9 +86,13 @@ describe('@moonwitness/client WorkGraph SDK', () => {
           data: {
             project_id: 1,
             project_code: 'moonwitness',
-            milestones_upserted: 1,
-            tasks_upserted: 1,
+            milestones_created: 1,
+            milestones_updated: 0,
+            tasks_created: 1,
+            tasks_updated: 0,
             dependencies_synced: 0,
+            total_tasks: 1,
+            rev: 'rev-1',
           },
         });
       }
@@ -143,6 +147,9 @@ describe('@moonwitness/client WorkGraph SDK', () => {
       tasks: [],
     });
     expect(syncRes.project_code).toBe('moonwitness');
+    expect(syncRes.milestones_created).toBe(1);
+    expect(syncRes.tasks_created).toBe(1);
+    expect(syncRes.rev).toBe('rev-1');
 
     const contractRes = await client.updateTaskWorkContract('moonwitness.T01', {
       task_urn: 'urn:mw:work:moonwitness/T01',
