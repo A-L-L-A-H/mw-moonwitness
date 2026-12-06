@@ -5,10 +5,15 @@
       "id": "K5-001",
       "title": "Local-only memory/archive ingestion manifest",
       "milestone": "K5",
-      "dependsOn": ["K1-004", "K0-005"],
+      "dependsOn": [
+        "K1-004",
+        "K0-005"
+      ],
       "output": "Opt-in import from user-supplied exports with source kind/time/consent and checksum",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "labels": ["local-ai-rebuild"],
+      "labels": [
+        "local-ai-rebuild"
+      ],
       "priority": "p0",
       "status": "complete",
       "evidence": "docs/roadmap/evidence/K5-001.md"
@@ -17,10 +22,14 @@
       "id": "K5-002",
       "title": "Privacy redaction, revocation and retention controls",
       "milestone": "K5",
-      "dependsOn": ["K5-001"],
+      "dependsOn": [
+        "K5-001"
+      ],
       "output": "Sensitive record access and delete/redact policy, audit semantics",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "labels": ["local-ai-rebuild"],
+      "labels": [
+        "local-ai-rebuild"
+      ],
       "priority": "p0",
       "status": "complete",
       "evidence": "docs/roadmap/evidence/K5-002.md"
@@ -29,22 +38,32 @@
       "id": "K5-003",
       "title": "Witness original/correction/provenance domain",
       "milestone": "K5",
-      "dependsOn": ["K5-001", "K3-001"],
+      "dependsOn": [
+        "K5-001",
+        "K3-001"
+      ],
       "output": "First-person testimony plus correction chain, separate interpretation and evidence links",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "labels": ["local-ai-rebuild"],
+      "labels": [
+        "local-ai-rebuild"
+      ],
       "priority": "p0",
-      "status": "in_progress",
+      "status": "complete",
       "evidence": "docs/roadmap/evidence/K5-003.md"
     },
     {
       "id": "K5-004",
       "title": "Story, episode, page/media manifest contracts",
       "milestone": "K5",
-      "dependsOn": ["K5-003", "K2-003"],
+      "dependsOn": [
+        "K5-003",
+        "K2-003"
+      ],
       "output": "Versioned content story/page and 1 image/file per page optional render",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "labels": ["local-ai-rebuild"],
+      "labels": [
+        "local-ai-rebuild"
+      ],
       "priority": "p0",
       "status": "in_progress",
       "evidence": "docs/roadmap/evidence/K5-004.md"
@@ -53,10 +72,15 @@
       "id": "K5-005",
       "title": "Character canon and personal terminology reconciliation",
       "milestone": "K5",
-      "dependsOn": ["K5-003", "K3-003"],
+      "dependsOn": [
+        "K5-003",
+        "K3-003"
+      ],
       "output": "Typed persona aliases and source-backed narrative roles",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "labels": ["local-ai-rebuild"],
+      "labels": [
+        "local-ai-rebuild"
+      ],
       "priority": "p0",
       "status": "in_progress",
       "evidence": "docs/roadmap/evidence/K5-005.md"
@@ -65,10 +89,15 @@
       "id": "K5-006",
       "title": "33-BUG registry recovery and alias conflict review",
       "milestone": "K5",
-      "dependsOn": ["K5-003", "K3-007"],
+      "dependsOn": [
+        "K5-003",
+        "K3-007"
+      ],
       "output": "33 planned slots; reviewed partial title/code mapping; missing/conflicts shown",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "labels": ["local-ai-rebuild"],
+      "labels": [
+        "local-ai-rebuild"
+      ],
       "priority": "p0"
     }
   ]
