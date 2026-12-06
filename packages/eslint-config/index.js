@@ -17,6 +17,6 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/.env*'],
+    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', '**/.env*', '.plan/**'],
   }
 );

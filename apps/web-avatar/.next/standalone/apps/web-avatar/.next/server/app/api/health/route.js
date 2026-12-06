@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/health/route.js")
+R.c("server/chunks/apps_web-avatar_lib_inquiry-webhook_ts_1py4bcjdnxg4k._.js")
+R.c("server/chunks/apps_web-avatar_lib_workshop-utils_ts_1mcq4_7059c9n._.js")
+R.c("server/chunks/[root-of-the-server]__0-erzngreg2s4._.js")
+R.c("server/chunks/packages_avatar-db_src_domain_operations_ts_0gcc4s2sdgq_s._.js")
+R.c("server/chunks/_0ns0yorega6iu._.js")
+R.c("server/chunks/[root-of-the-server]__08nwb52fq0bur._.js")
+R.c("server/chunks/[root-of-the-server]__1t7ui19an5lut._.js")
+R.c("server/chunks/apps_web-avatar__next-internal_server_app_api_health_route_actions_1ye_207umtmy4.js")
+R.m(30563)
+module.exports=R.m(30563).exports

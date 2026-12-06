@@ -1,0 +1,10 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/calo/route.js")
+R.c("server/chunks/[root-of-the-server]__04x-c04oglktr._.js")
+R.c("server/chunks/apps_web-avatar_lib_workshop-utils_ts_1mcq4_7059c9n._.js")
+R.c("server/chunks/[root-of-the-server]__0cmv1w6w7gh72._.js")
+R.c("server/chunks/[root-of-the-server]__1in9z4zrzqa8e._.js")
+R.c("server/chunks/[root-of-the-server]__1t7ui19an5lut._.js")
+R.c("server/chunks/_1q0_0t8oia8c7._.js")
+R.c("server/chunks/apps_web-avatar__next-internal_server_app_api_calo_route_actions_1rw7cxxg42kpq.js")
+R.m(75467)
+module.exports=R.m(75467).exports

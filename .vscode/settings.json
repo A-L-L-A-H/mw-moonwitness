@@ -1,0 +1,43 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "prettier.singleQuote": true,
+  "prettier.semi": true,
+  "prettier.trailingComma": "es5",
+  "prettier.printWidth": 100,
+  "eslint.enable": true,
+  "eslint.alwaysShowStatus": true,
+  "eslint.formatOnSave": true,
+  "bun.enable": true,
+  "terminal.integrated.env.windows": {
+    "BUN_INSTALL": "~/.bun",
+    "PATH": "${PATH}:~/.bun/bin"
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.gitignore": true,
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.bun": true
+  },
+  "search.exclude": {
+    "**/.git": true,
+    "**/node_modules": true
+  },
+  "git.autodetectedFiles": false,
+  "git.enableIndex": true,
+  "window.zoomLevel": 0,
+  "workbench.startupEditor": "newUntitled",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enableAutoPreview": false,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewline": true,
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "editor.rulers": [100],
+  "prettier.arrowParens": "avoid",
+  "prettier.endOfLine": "auto",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "eslint.validate": ["javascript", "typescript", "javascriptreact", "typescriptreact"]
+}

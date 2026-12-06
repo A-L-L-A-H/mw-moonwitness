@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "claude-magpie-delivery-optimization",
+  "title": "Claude+Magpie Delivery Optimization",
+  "repo": {
+    "org": "local",
+    "name": "A-L-L-A-H",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md",
+  "execution_policy": {
+    "max_attempts_per_task": 2,
+    "default_model_tier": "fast",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "claude-magpie-delivery-optimization",
+    "orm_project_code": "claude-magpie-delivery-optimization"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0: Foundation audit (read-only)",
+      "wave_file": ".plan/claude-magpie-delivery-optimization/waves/W0.json",
+      "spec_file": ".plan/claude-magpie-delivery-optimization/specs/W0.md",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Wave 1: Fix plan-taskos MCP wiring",
+      "wave_file": ".plan/claude-magpie-delivery-optimization/waves/W1.json",
+      "spec_file": ".plan/claude-magpie-delivery-optimization/specs/W1.md",
+      "depends_on": ["W0"]
+    },
+    {
+      "id": "W2",
+      "title": "Wave 2: Triage mw-moonwitness baseline",
+      "wave_file": ".plan/claude-magpie-delivery-optimization/waves/W2.json",
+      "spec_file": ".plan/claude-magpie-delivery-optimization/specs/W2.md",
+      "depends_on": ["W1"]
+    },
+    {
+      "id": "W3",
+      "title": "Wave 3: Cut hook latency",
+      "wave_file": ".plan/claude-magpie-delivery-optimization/waves/W3.json",
+      "spec_file": ".plan/claude-magpie-delivery-optimization/specs/W3.md",
+      "depends_on": ["W2"]
+    },
+    {
+      "id": "W4",
+      "title": "Wave 4: Adopt single delivery loop",
+      "wave_file": ".plan/claude-magpie-delivery-optimization/waves/W4.json",
+      "spec_file": ".plan/claude-magpie-delivery-optimization/specs/W4.md",
+      "depends_on": ["W3"]
+    }
+  ],
+  "documents": []
+}

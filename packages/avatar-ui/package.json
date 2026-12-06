@@ -1,0 +1,41 @@
+{
+  "name": "@avatar/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "tokens.css",
+    "tokens.json"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('tokens.css','dist/styles.css')\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.7.3",
+    "vite": "^8.4.0",
+    "motion": "^15.0.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

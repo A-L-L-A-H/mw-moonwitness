@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "docs-sync-cloudflare",
+  "wave_id": "W1",
+  "title": "Wave 1: Search index",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W1/T05",
+      "code": "T05",
+      "kind": "task",
+      "title": "Add heading search index generator",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/docs/build-search-index.mjs",
+          "scripts/docs/build-search-index.test.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-09",
+            "rule": "Search anchors match rehype-slug output"
+          }
+        ],
+        "do_not": ["Never add guide Markdown", "Never edit apps/docs/src"]
+      },
+      "graph": {
+        "depends_on": ["T08"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W1.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test scripts/docs/build-search-index.test.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "every guide page has one search index entry",
+          "heading anchors include at least one non-hash slug",
+          "two runs produce byte identical output"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T05"
+      }
+    }
+  ]
+}

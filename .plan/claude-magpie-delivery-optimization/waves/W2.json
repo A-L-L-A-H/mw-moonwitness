@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "claude-magpie-delivery-optimization",
+  "wave_id": "W2",
+  "title": "Wave 2: Triage mw-moonwitness baseline",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W2/T04",
+      "code": "T04",
+      "kind": "task",
+      "title": "Inventory Bucket A: commit-worthy real work",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["docs/roadmap/evidence/M0.01.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never stage or commit user-owned baseline files"]
+      },
+      "graph": {
+        "depends_on": ["T03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W2.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cat docs/roadmap/evidence/M0.01.md 2>/dev/null | head -c 200",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Evidence file exists at docs/roadmap/evidence/M0.01.md with list of apps/web-avatar source, contracts ISP protos, .gitignore/.githooks changes",
+          "no git state modified"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T04"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W2/T05",
+      "code": "T05",
+      "kind": "task",
+      "title": "Inventory Bucket B: mid-flight refactor needing decision",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["docs/roadmap/evidence/M0.01.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Do not decide extract vs restore autonomously"]
+      },
+      "graph": {
+        "depends_on": ["T04"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W2.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cat docs/roadmap/evidence/M0.01.md 2>/dev/null | grep -c 'Bucket B' || echo 0",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Evidence file documents packages/ui extraction vs restore, packages/assets staged deletion",
+          "explicit user decision recorded"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T05"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W2/T06",
+      "code": "T06",
+      "kind": "task",
+      "title": "Inventory Bucket J: junk to ignore (gitignored artifacts)",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["docs/roadmap/evidence/M0.01.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Do not delete user artifacts"]
+      },
+      "graph": {
+        "depends_on": ["T05"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W2.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cat docs/roadmap/evidence/M0.01.md 2>/dev/null | grep -c 'Bucket J' || echo 0",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Evidence file lists apps/web-avatar/.next/** (384 files), temp dirs, mixed untracked",
+          "marked as gitignored/junk"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T06"
+      }
+    }
+  ]
+}

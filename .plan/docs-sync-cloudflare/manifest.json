@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "docs-sync-cloudflare",
+  "title": "Docs sync and Cloudflare deployment",
+  "repo": {
+    "org": "local",
+    "name": "mw-moonwitness",
+    "target_branch": "dev"
+  },
+  "adr_file": ".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md",
+  "execution_policy": {
+    "max_attempts_per_task": 2,
+    "default_model_tier": "standard",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false,
+    "model_routing": {
+      "fast": "tier:fast",
+      "standard": "tier:standard",
+      "deep": "tier:deep"
+    }
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "docs-sync-cloudflare",
+    "orm_project_code": "docs-sync-cloudflare"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0: Foundation repairs",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W0.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W0.md",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Wave 1: Search index",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W1.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W1.md",
+      "depends_on": ["W0"]
+    },
+    {
+      "id": "W2",
+      "title": "Wave 2: Portal surfaces",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W2.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W2.md",
+      "depends_on": ["W1"]
+    },
+    {
+      "id": "W3",
+      "title": "Wave 3: Scripts and metadata",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W3.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W3.md",
+      "depends_on": ["W1"]
+    },
+    {
+      "id": "W4",
+      "title": "Wave 4: Workflows and Cloudflare deploy",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W4.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W4.md",
+      "depends_on": ["W3"]
+    },
+    {
+      "id": "W5",
+      "title": "Wave 5: Documentation updates",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W5.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W5.md",
+      "depends_on": ["W2", "W4"]
+    },
+    {
+      "id": "W6",
+      "title": "Wave 6: Verification",
+      "wave_file": ".plan/docs-sync-cloudflare/waves/W6.json",
+      "spec_file": ".plan/docs-sync-cloudflare/specs/W6.md",
+      "depends_on": ["W5"]
+    }
+  ],
+  "documents": []
+}

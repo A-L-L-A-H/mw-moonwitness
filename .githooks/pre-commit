@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+echo "Running fast pre-commit hygiene checks..."
+
+# Action pins & trust
+bun run automation:check:action-pins
+bun run automation:check:workflow-trust
+
+# Architecture boundaries
+bun run arch:check
+
+# Secret scan
+bun run automation:check:secrets
+
+echo "Pre-commit checks passed."

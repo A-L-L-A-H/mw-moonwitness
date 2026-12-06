@@ -29,6 +29,12 @@ export {
   type WireDialect,
 } from './types.js';
 export {
+  MagpieBundle,
+  MagpieProvider,
+  MagpieBackupError,
+  openMagpieBackup,
+} from './magpie-backup.js';
+export {
   assertAllowedEndpoint,
   hasNoCredentials,
   isAllowedEndpoint,
@@ -47,6 +53,7 @@ export {
   type ExtractedText,
   type RequestPayload,
 } from './wire.js';
+export { applyStrategy, findStrategy, isStrategyServed, registerStrategy, type Seat, type Strategy } from './strategies/registry.js';
 export { createBreaker, createLedger, type Breaker, type Ledger } from './ledger.js';
 export { promptDigest } from './digest.js';
 export {

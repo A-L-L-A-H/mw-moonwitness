@@ -1,0 +1,107 @@
+{
+  "milestone": "M3",
+  "tasks": [
+    {
+      "id": "M3.01",
+      "title": "Siapkan browser automation yang dapat dijalankan lokal dan GitHub runner; gunakan API dan PostgreSQL sungguhan untuk alur kritis.",
+      "milestone": "M3",
+      "dependsOn": ["M2.07"],
+      "output": "E2E config, fixtures dan smoke test",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.01.md"
+    },
+    {
+      "id": "M3.02",
+      "title": "Audit desktop/mobile, light/dark, overflow, fokus keyboard, kontras, label, dan navigasi screen reader dasar.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01"],
+      "output": "Visual audit report dan fixes",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.02.md"
+    },
+    {
+      "id": "M3.03",
+      "title": "Test login sukses/gagal, logout, reload, expiry, refresh bersamaan, sesi dicabut, dan user nonaktif.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01"],
+      "output": "auth-session E2E spec",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.03.md"
+    },
+    {
+      "id": "M3.04",
+      "title": "Test sidebar, command palette, dashboard, direct URL, Development Mode dan persistensinya; semua mengikuti metadata/akses yang sama.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01"],
+      "output": "navigation-access E2E spec",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.04.md"
+    },
+    {
+      "id": "M3.05",
+      "title": "Test profil sendiri, language/timezone, ganti password, login ulang, dan error validasi.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01"],
+      "output": "account-settings E2E spec",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.05.md"
+    },
+    {
+      "id": "M3.06",
+      "title": "Test list/search/filter/sort/pagination/count, termasuk regresi `partner,language` dan count PostgreSQL.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01", "M2.06"],
+      "output": "data-list E2E regression",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.06.md"
+    },
+    {
+      "id": "M3.07",
+      "title": "Test create/edit/archive/delete sesuai kebijakan model, field relasi, serta filter country/state.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01"],
+      "output": "record-edit E2E spec",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.07.md"
+    },
+    {
+      "id": "M3.08",
+      "title": "Test import/export, attachment, activities, dan fitur Board lain jika ditemukan dalam inventarisasi.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01", "M0.01"],
+      "output": "extended-board E2E specs",
+      "detailFile": "docs/roadmap/03-board.md",
+      "evidence": "docs/roadmap/evidence/M3.08.md"
+    },
+    {
+      "id": "M3.09",
+      "title": "Uji error/empty/loading states, jaringan terputus, stale data, double submit, dan pencegahan kebocoran cache antar-user/company.",
+      "milestone": "M3",
+      "dependsOn": ["M3.01"],
+      "output": "resilience E2E dan cache fixes",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M3.09.md",
+      "detailFile": "docs/roadmap/03-board.md"
+    },
+    {
+      "id": "M3.10",
+      "title": "Simpan screenshot/trace saat gagal; buat visual baseline setelah audit manusia dan jangan auto-accept perubahan baseline.",
+      "milestone": "M3",
+      "dependsOn": ["M3.02"],
+      "output": "Visual regression suite",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M3.10.md",
+      "detailFile": "docs/roadmap/03-board.md"
+    },
+    {
+      "id": "M3.11",
+      "title": "Jalankan browser utama pada perubahan rutin dan browser tambahan pada regresi terjadwal; dokumentasikan coverage browser.",
+      "milestone": "M3",
+      "dependsOn": ["M3.03", "M3.06", "M0.06"],
+      "output": "Browser matrix workflow",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/M3.11.md",
+      "detailFile": "docs/roadmap/03-board.md"
+    }
+  ]
+}

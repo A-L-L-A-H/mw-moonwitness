@@ -1,0 +1,83 @@
+name: Roadmap progress report
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  push:
+    branches: [dev]
+    paths:
+      - 'docs/roadmap/**'
+      - 'scripts/roadmap/**'
+      - 'scripts/docs/build-guide.mjs'
+      - 'scripts/docs/generate-openapi.mjs'
+      - 'scripts/docs/build-search-index.mjs'
+      - 'scripts/docs/build-changelog.mjs'
+      - 'apps/docs/public/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roadmap-progress-report
+  cancel-in-progress: true
+
+jobs:
+  report:
+    name: generate source-bound progress artifact
+    if: github.event_name == 'schedule' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Capture dev HEAD SHA for source-bound lifecycle
+        id: dev_head_sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.4.5'
+      - name: Install frozen workspace dependencies
+        run: bun install --frozen-lockfile
+      - name: Validate roadmap graph and references
+        run: bun run automation:check:roadmap
+      - name: Prepare progress report directory
+        run: mkdir -p dist/roadmap-progress
+      - name: Generate Markdown progress report
+        run: bun scripts/roadmap/progress-dashboard.mjs --output dist/roadmap-progress/roadmap-progress.md
+      - name: Generate JSON progress report
+        run: bun scripts/roadmap/progress-dashboard.mjs --format json --output dist/roadmap-progress/roadmap-progress.json
+      - name: Write roadmap progress summary
+        run: cat dist/roadmap-progress/roadmap-progress.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload read-only roadmap progress artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: roadmap-progress-${{ github.run_id }}
+          path: dist/roadmap-progress/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Collect lifecycle snapshot for docs build
+        if: github.event_name == 'schedule' || github.ref == 'refs/heads/dev'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+          SOURCE_SHA: ${{ steps.dev_head_sha.outputs.sha }}
+        run: |
+          set -euo pipefail
+          bun scripts/roadmap/collect-lifecycle-snapshot-cli.mjs
+      - name: Upload lifecycle snapshot artifact
+        if: always() && (github.event_name == 'schedule' || github.ref == 'refs/heads/dev')
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: lifecycle-snapshot-${{ steps.dev_head_sha.outputs.sha }}
+          path: .roadmap-lifecycle-snapshot.json
+          if-no-files-found: ignore
+          retention-days: 7

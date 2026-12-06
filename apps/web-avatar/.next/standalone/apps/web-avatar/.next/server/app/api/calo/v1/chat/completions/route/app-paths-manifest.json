@@ -1,0 +1,3 @@
+{
+  "/api/calo/v1/chat/completions/route": "app/api/calo/v1/chat/completions/route.js"
+}

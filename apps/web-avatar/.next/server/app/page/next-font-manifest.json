@@ -1,0 +1,17 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/apps/web-avatar/app/page": [
+      "static/media/066ba92c8fc1c222-s.p.3lj349bs9hfu1.woff2",
+      "static/media/2da4f60ed3b00b11-s.p.0xxdg0o7uh536.woff2",
+      "static/media/26cfda139e115385-s.p.2oeto2j5aaelm.woff2",
+      "static/media/36990ae99f0644f7-s.p.2zhff3cxreb6s.woff2",
+      "static/media/48eea41d8317494f-s.p.0wiir8udbzjvx.woff2",
+      "static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+      "static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2",
+      "static/media/a036da9e181f7bda-s.p.17c61zbdzi3u-.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

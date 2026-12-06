@@ -1,0 +1,122 @@
+{
+  "milestone": "M2",
+  "tasks": [
+    {
+      "id": "M2.01",
+      "title": "Sediakan reusable setup/workflow agar CI, release, dan scheduled checks memakai konfigurasi yang sama.",
+      "milestone": "M2",
+      "dependsOn": ["M0.03", "M0.06"],
+      "output": "Reusable setup dan verification workflow",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.01.md"
+    },
+    {
+      "id": "M2.02",
+      "title": "Standarkan root scripts: typecheck, lint, format:check, test:unit, test:integration, test:e2e, docs:check, verify.",
+      "milestone": "M2",
+      "dependsOn": ["M0.01", "M0.03"],
+      "output": "Root command contract dan scripts",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.02.md"
+    },
+    {
+      "id": "M2.03",
+      "title": "Sertakan typecheck dan lint Board secara eksplisit; selaraskan ESLint/Oxlint agar aturan tidak saling bertentangan.",
+      "milestone": "M2",
+      "dependsOn": ["M0.03"],
+      "output": "Lint config dan cleanup terukur",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.03.md"
+    },
+    {
+      "id": "M2.04",
+      "title": "Pisahkan job quality, unit, PostgreSQL integration, browser, security, docs, container, dan release integrity.",
+      "milestone": "M2",
+      "dependsOn": ["M2.01", "M2.02"],
+      "output": "CI job graph",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.04.md"
+    },
+    {
+      "id": "M2.05",
+      "title": "Tambahkan `ci-gate` yang memahami success/failure/cancelled/skipped dan menjadi keputusan akhir.",
+      "milestone": "M2",
+      "dependsOn": ["M2.04"],
+      "output": "ci-gate dan decision tests",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.05.md"
+    },
+    {
+      "id": "M2.06",
+      "title": "Required PostgreSQL tests harus gagal jika konfigurasi test hilang; tidak boleh diam-diam skipped pada CI wajib.",
+      "milestone": "M2",
+      "dependsOn": ["M0.03"],
+      "output": "Strict integration preflight",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.06.md"
+    },
+    {
+      "id": "M2.07",
+      "title": "Pakai database dan akun fixture terisolasi per run; seed deterministik, cleanup, dan jangan menyentuh database pengguna.",
+      "milestone": "M2",
+      "dependsOn": ["M0.01"],
+      "output": "Shared test environment helpers",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.07.md"
+    },
+    {
+      "id": "M2.08",
+      "title": "Cache dependency/build; affected testing memperhitungkan transitive dependents dan shared config. Promosi menjalankan suite penuh.",
+      "milestone": "M2",
+      "dependsOn": ["M2.04", "M0.01"],
+      "output": "Affected selection dan cache config",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.08.md"
+    },
+    {
+      "id": "M2.09",
+      "title": "Atur timeout, concurrency, pembatalan run usang, dan serialisasi penulisan branch/release.",
+      "milestone": "M2",
+      "dependsOn": ["M2.04"],
+      "output": "Concurrency policy dan race test",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.09.md"
+    },
+    {
+      "id": "M2.10",
+      "title": "Hasilkan test report, coverage, job summary, serta log/trace yang disanitasi dengan retensi terbatas.",
+      "milestone": "M2",
+      "dependsOn": ["M2.04"],
+      "output": "Test artifact layout dan summary generator",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.10.md"
+    },
+    {
+      "id": "M2.11",
+      "title": "Validasi YAML/workflow dan shell scripts; periksa lockfile frozen dan reproducibility generator.",
+      "milestone": "M2",
+      "dependsOn": ["M2.01"],
+      "output": "Automation lint job",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.11.md"
+    },
+    {
+      "id": "M2.12",
+      "title": "Terapkan kebijakan flaky tests: diagnosis, pemilik, tenggat; retry terbatas tidak boleh menyembunyikan regresi.",
+      "milestone": "M2",
+      "dependsOn": ["M2.10"],
+      "output": "Flake policy dan tracking",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.12.md"
+    },
+    {
+      "id": "M2.13",
+      "title": "Ukur baseline coverage bagian kritis dan tetapkan threshold bertahap yang bermakna, bukan angka global arbitrer.",
+      "milestone": "M2",
+      "dependsOn": ["M0.03"],
+      "output": "Coverage policy dan CI threshold",
+      "detailFile": "docs/roadmap/02-ci.md",
+      "evidence": "docs/roadmap/evidence/M2.13.md"
+    }
+  ]
+}

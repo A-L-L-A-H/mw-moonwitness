@@ -1,0 +1,69 @@
+{
+  "milestone": "K8",
+  "tasks": [
+    {
+      "id": "K8-001",
+      "title": "Knowledge explorer in existing Board",
+      "milestone": "K8",
+      "dependsOn": ["K3-006", "K2-007"],
+      "output": "Source/edition/assertion/evidence/graph navigation with roles",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "evidence": "docs/roadmap/evidence/K8-001.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "in_progress"
+    },
+    {
+      "id": "K8-002",
+      "title": "Witness/editorial workbench and poster pages",
+      "milestone": "K8",
+      "dependsOn": ["K5-004", "K8-001"],
+      "output": "Original vs derived story revision, page text and media management",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "evidence": "docs/roadmap/evidence/K8-002.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "in_progress"
+    },
+    {
+      "id": "K8-003",
+      "title": "Approved publication read API",
+      "milestone": "K8",
+      "dependsOn": ["K6-004", "K3-005"],
+      "output": "Read-only published snapshot endpoints",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K8-004",
+      "title": "Public website minimal knowledge shell",
+      "milestone": "K8",
+      "dependsOn": ["K8-003", "K0-001"],
+      "output": "Public sources, cases/stories and provenance previews",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K8-005",
+      "title": "Role-safe case/status and submission prototype",
+      "milestone": "K8",
+      "dependsOn": ["K6-005", "K8-001"],
+      "output": "Safe case progress UI and limited public proposal form, if policy permits",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K8-006",
+      "title": "Editorial/publication revision and takedown support",
+      "milestone": "K8",
+      "dependsOn": ["K8-003", "K8-004"],
+      "output": "Publish/retract/supersede snapshots and auditable permissions",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    }
+  ]
+}

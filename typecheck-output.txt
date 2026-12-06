@@ -1,0 +1,485 @@
+@moonwitness/client build: Exited with code 0
+@moonwitness/types build: Exited with code 0
+@moonwitness/client build: Exited with code 0
+@moonwitness/ai-routing build: Exited with code 0
+@moonwitness/logger build: Exited with code 0
+@moonwitness/local-ai build: Exited with code 0
+@avatar/ui build: [36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+@avatar/ui build: transforming...
+@avatar/ui build: ✓ 5 modules transformed.
+@avatar/ui build: rendering chunks...
+@avatar/ui build: computing gzip size...
+@avatar/ui build: dist/index.js  18.51 kB │ gzip: 4.78 kB
+@avatar/ui build: 
+@avatar/ui build: [32m✓ built in 183ms[39m
+@moonwitness/knowledge build: Exited with code 0
+@moonwitness/orm build: Exited with code 0
+@avatar/ui build: src/icons.tsx(72,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(72,5): error TS7016: Could not find a declaration file for module 'react/jsx-runtime'. 'Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/react@19.3.1/node_modules/react/jsx-runtime.js' implicitly has an 'any' type.
+@avatar/ui build:   Try `npm i --save-dev @types/react` if it exists or add a new declaration (.d.ts) file containing `declare module 'react/jsx-runtime';`
+@avatar/ui build: src/icons.tsx(81,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(82,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(83,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(84,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(85,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(86,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(87,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(88,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(90,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(91,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(92,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(93,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(95,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(96,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(97,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(98,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(102,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(108,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(117,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(121,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(128,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(141,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(142,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(143,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(144,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(151,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(152,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(153,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(154,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(155,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(156,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(157,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(164,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(165,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(166,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(167,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(168,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(169,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(170,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(177,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(178,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(179,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(180,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(181,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(182,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(183,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(184,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(185,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(192,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(193,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(194,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(195,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(196,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(197,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(204,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(205,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(206,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(207,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/icons.tsx(208,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(1,54): error TS7016: Could not find a declaration file for module 'react'. 'Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/react@19.3.1/node_modules/react/index.js' implicitly has an 'any' type.
+@avatar/ui build:   Try `npm i --save-dev @types/react` if it exists or add a new declaration (.d.ts) file containing `declare module 'react';`
+@avatar/ui build: src/primitives.tsx(16,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(16,5): error TS7016: Could not find a declaration file for module 'react/jsx-runtime'. 'Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/react@19.3.1/node_modules/react/jsx-runtime.js' implicitly has an 'any' type.
+@avatar/ui build:   Try `npm i --save-dev @types/react` if it exists or add a new declaration (.d.ts) file containing `declare module 'react/jsx-runtime';`
+@avatar/ui build: src/primitives.tsx(17,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(17,19): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(18,16): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(18,29): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(19,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(33,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(34,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(35,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(35,20): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(36,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(52,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(53,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(53,52): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(54,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(54,54): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(55,15): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(55,58): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(56,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(72,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(73,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(73,44): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(74,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(74,18): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(75,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(75,23): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(76,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(76,62): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(77,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(97,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(98,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(99,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(99,23): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(100,17): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(100,29): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(101,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(102,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(102,55): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(104,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(105,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(105,35): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(106,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(106,36): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(107,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(109,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(127,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(128,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(129,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(129,60): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(131,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(132,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(132,57): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(133,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(150,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(151,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(153,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(154,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(154,53): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(155,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(161,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(162,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(163,16): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(163,62): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(164,7): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(165,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(179,3): error TS2339: Property 'disabled' does not exist on type 'AvatarButtonProps'.
+@avatar/ui build: src/primitives.tsx(180,3): error TS2339: Property 'className' does not exist on type 'AvatarButtonProps'.
+@avatar/ui build: src/primitives.tsx(181,3): error TS2339: Property 'children' does not exist on type 'AvatarButtonProps'.
+@avatar/ui build: src/primitives.tsx(182,3): error TS2339: Property 'type' does not exist on type 'AvatarButtonProps'.
+@avatar/ui build: src/primitives.tsx(195,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(204,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(205,11): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(205,43): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: src/primitives.tsx(210,5): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+@avatar/ui build: Exited with code 2
+@moonwitness/corpus build: Exited with code 0
+@moonwitness/research build: Exited with code 0
+@moonwitness/orm-base build: Exited with code 0
+@moonwitness/orm-ai-routing build: Exited with code 0
+@moonwitness/auth build: Exited with code 0
+@moonwitness/orm-ai-gateway build: Exited with code 0
+@moonwitness/orm-organization build: Exited with code 0
+@moonwitness/orm-project build: Exited with code 0
+@moonwitness/orm-ai-usage build: Exited with code 0
+@moonwitness/jobs build: Exited with code 0
+@moonwitness/orm-storage build: Exited with code 0
+@moonwitness/orm-integration build: Exited with code 0
+@moonwitness/ui-catalog build: [36mvite v8.3.5 [32mbuilding client environment for production...[36m[39m
+@moonwitness/ui-catalog build: transforming...
+@moonwitness/orm-notification build: Exited with code 0
+@moonwitness/web-avatar build: ▲ Next.js 16.4.6 (Turbopack)
+@moonwitness/web-avatar build: - Environments: .env.local
+@moonwitness/board build: ▲ Next.js 16.4.6 (Turbopack)
+@moonwitness/web-avatar build: ✓ Running next.config.mjs took 1959ms
+@moonwitness/ui-catalog build: ✓ 291 modules transformed.
+@moonwitness/board build: ✓ Running next.config.ts took 3.8s
+@moonwitness/ui-catalog build: rendering chunks...
+@moonwitness/ui-catalog build: computing gzip size...
+@moonwitness/ui-catalog build: dist/index.html                                       0.63 kB │ gzip:   0.37 kB
+@moonwitness/ui-catalog build: dist/assets/JetBrainsMono-latin-ext-DIC32ArD.woff2   11.62 kB
+@moonwitness/ui-catalog build: dist/assets/Anton-latin-Byf51wtH.woff2               18.61 kB
+@moonwitness/ui-catalog build: dist/assets/SpaceGrotesk-latin-ext-D9tNdqV9.woff2    18.94 kB
+@moonwitness/ui-catalog build: dist/assets/MoonWitnessGrunge-latin-CavNGYuI.woff2   19.62 kB
+@moonwitness/ui-catalog build: dist/assets/SpaceGrotesk-latin-BhU9QXUp.woff2        22.28 kB
+@moonwitness/ui-catalog build: dist/assets/Anton-latin-ext-SyiqE2Jt.woff2           31.35 kB
+@moonwitness/ui-catalog build: dist/assets/JetBrainsMono-latin-6fWv1k7M.woff2       31.43 kB
+@moonwitness/ui-catalog build: dist/assets/RoadRage-latin-ROer9lmX.woff2            55.71 kB
+@moonwitness/ui-catalog build: dist/assets/moonwitness-lockup-dark-C2zkugfX.svg     89.74 kB │ gzip:  24.82 kB
+@moonwitness/ui-catalog build: dist/assets/moonwitness-lockup-light-DYtq0GrS.svg    89.74 kB │ gzip:  24.82 kB
+@moonwitness/ui-catalog build: dist/assets/board-masthead-DMqSW4Iw.webp            171.87 kB
+@moonwitness/ui-catalog build: dist/assets/home-hero-mobile-C2302Q6s.webp          214.25 kB
+@moonwitness/ui-catalog build: dist/assets/home-hero-desktop-BUWH7buZ.webp         359.61 kB
+@moonwitness/ui-catalog build: dist/assets/index-B7WBaMdR.css                      238.21 kB │ gzip:  38.52 kB
+@moonwitness/ui-catalog build: dist/assets/ui-DZ5Q9e84.js                            0.12 kB │ gzip:   0.12 kB
+@moonwitness/ui-catalog build: dist/assets/index-DvJmu8AL.js                       477.22 kB │ gzip: 143.47 kB
+@moonwitness/ui-catalog build: 
+@moonwitness/ui-catalog build: [32m✓ built in 8.78s[39m
+@moonwitness/ui-catalog build: [33m[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 8.1s of this 8.6s build (94%).
+@moonwitness/ui-catalog build: The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+@moonwitness/ui-catalog build:   - plugin vite:css transform (70%, 6.1s, 1 call)
+@moonwitness/ui-catalog build: Additional callback time came from the callbacks below and from callbacks under 1s.
+@moonwitness/ui-catalog build: 1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+@moonwitness/ui-catalog build:   - plugin vite:asset load (6 calls)
+@moonwitness/ui-catalog build: See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+@moonwitness/ui-catalog build: [39m
+@moonwitness/ui-catalog build: Exited with code 0
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build:   Creating an optimized production build ...
+@moonwitness/board build: 
+@moonwitness/board build:   Creating an optimized production build ...
+@moonwitness/orm-workflow build: Exited with code 0
+@moonwitness/orm-request build: Exited with code 0
+@moonwitness/orm-knowledge build: Exited with code 0
+@moonwitness/web-avatar build: 954 | 		 */
+@moonwitness/web-avatar build: 955 | 		const finishWithoutResolve = (message, log) => {
+@moonwitness/web-avatar build: 956 | 			/**
+@moonwitness/web-avatar build: 957 | 			 * @type {ErrorWithDetail}
+@moonwitness/web-avatar build: 958 | 			 */
+@moonwitness/web-avatar build: 959 | 			const error = new Error(`Can't ${message}`);
+@moonwitness/web-avatar build:                            ^
+@moonwitness/web-avatar build: error: Can't resolve '../../../packages/ui/tokens.css' in 'Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\apps\web-avatar\app'
+@moonwitness/web-avatar build:  details: "resolve '../../../packages/ui/tokens.css' in 'Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\apps\\web-avatar\\app'\n  using description file: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\apps\\web-avatar\\package.json (relative path: ./app)\n    using description file: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\package.json (relative path: ./packages/ui/tokens.css)\n      no extension\n        Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\packages\\ui\\tokens.css doesn't exist\n      .css\n        Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\packages\\ui\\tokens.css.css doesn't exist\n      as directory\n        Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\packages\\ui\\tokens.css doesn't exist",
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build:       at finishWithoutResolve (Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\node_modules\.bun\enhanced-resolve@5.26.0\node_modules\enhanced-resolve\lib\Resolver.js:959:22)
+@moonwitness/web-avatar build:       at <anonymous> (Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\node_modules\.bun\enhanced-resolve@5.26.0\node_modules\enhanced-resolve\lib\Resolver.js:1139:5)
+@moonwitness/web-avatar build:       at <anonymous> (file:///Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/tapable@2.3.3/node_modules/tapable/lib/HookCodeFactory.js:15:10)
+@moonwitness/web-avatar build:       at <anonymous> (Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\node_modules\.bun\enhanced-resolve@5.26.0\node_modules\enhanced-resolve\lib\Resolver.js:1139:5)
+@moonwitness/web-avatar build:       at <anonymous> (file:///Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/tapable@2.3.3/node_modules/tapable/lib/HookCodeFactory.js:27:10)
+@moonwitness/web-avatar build:       at <anonymous> (Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\node_modules\.bun\enhanced-resolve@5.26.0\node_modules\enhanced-resolve\lib\Resolver.js:1139:5)
+@moonwitness/web-avatar build:       at <anonymous> (file:///Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/tapable@2.3.3/node_modules/tapable/lib/HookCodeFactory.js:15:10)
+@moonwitness/web-avatar build:       at <anonymous> (Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\node_modules\.bun\enhanced-resolve@5.26.0\node_modules\enhanced-resolve\lib\Resolver.js:1139:5)
+@moonwitness/web-avatar build:       at <anonymous> (file:///Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/node_modules/.bun/tapable@2.3.3/node_modules/tapable/lib/HookCodeFactory.js:15:10)
+@moonwitness/web-avatar build:       at <anonymous> (Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness\node_modules\.bun\enhanced-resolve@5.26.0\node_modules\enhanced-resolve\lib\Resolver.js:1139:5)
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: > Build error occurred
+@moonwitness/web-avatar build: Error: Turbopack build failed with 10 errors:
+@moonwitness/web-avatar build: ./apps/web-avatar/lib/inquiry-webhook.ts:1:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve '../../../packages/db/src/index'
+@moonwitness/web-avatar build: [31m[1m>[0m [90m1 |[0m [36mimport[0m { cleanText } [36mfrom[0m [32m'../../../packages/db/src/index'[0m
+@moonwitness/web-avatar build:   [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m2 |[0m
+@moonwitness/web-avatar build:   [90m3 |[0m [36mexport[0m [36minterface[0m [33mInquiryWebhookPayload[0m {
+@moonwitness/web-avatar build:   [90m4 |[0m   referenceCode: string
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./apps/web-avatar/lib/calo-server.ts:1:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve '@google/genai'
+@moonwitness/web-avatar build: [31m[1m>[0m [90m1 |[0m [36mimport[0m { [33mGoogleGenAI[0m, [33mThinkingLevel[0m } [36mfrom[0m [32m'@google/genai'[0m
+@moonwitness/web-avatar build:   [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m2 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m3 |[0m   buildSimulatedCaloReply,
+@moonwitness/web-avatar build:   [90m4 |[0m   [33mCALO_ALIASES[0m,
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./packages/avatar-db/src/adapters/firebase/client.ts:3:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'firebase/app'
+@moonwitness/web-avatar build:   [90m1 |[0m ...[32mlient'[0m
+@moonwitness/web-avatar build:   [90m2 |[0m ...
+@moonwitness/web-avatar build: [31m[1m>[0m [90m3 |[0m ... { initializeApp, getApps, getApp, [36mtype[0m [33mFirebaseApp[0m, [36mtype[0m [33mFirebaseOptions[0m } [36mfrom[0m [32m'fireba...[0m
+@moonwitness/web-avatar build:   [90m  |[0m    [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m4 |[0m ... {
+@moonwitness/web-avatar build:   [90m5 |[0m ...uth,
+@moonwitness/web-avatar build:   [90m6 |[0m ...[33mleAuthProvider[0m,
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./packages/avatar-db/src/adapters/firebase/client.ts:4:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'firebase/auth'
+@moonwitness/web-avatar build:   [90m 2 |[0m
+@moonwitness/web-avatar build:   [90m 3 |[0m [36mimport[0m { initializeApp, getApps, getApp, [36mtype[0m [33mFirebaseApp[0m, [36mtype[0m [33mFirebaseOptions[0m } [36mfrom[0m [32m'fi...[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 4 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 5 |[0m   getAuth,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 6 |[0m   [33mGoogleAuthProvider[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 7 |[0m   signInWithPopup,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 8 |[0m   signOut,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 9 |[0m   onAuthStateChanged,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m10 |[0m   [36mtype[0m [33mAuth[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m11 |[0m   [36mtype[0m [33mUser[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m12 |[0m } [36mfrom[0m [32m'firebase/auth'[0m
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m13 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m14 |[0m   getFirestore,
+@moonwitness/web-avatar build:   [90m15 |[0m   doc,
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./packages/avatar-db/src/adapters/firebase/client.ts:13:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'firebase/firestore'
+@moonwitness/web-avatar build:   [90m11 |[0m   [36mtype[0m [33mUser[0m,
+@moonwitness/web-avatar build:   [90m12 |[0m } [36mfrom[0m [32m'firebase/auth'[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m13 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m14 |[0m   getFirestore,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m15 |[0m   doc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m16 |[0m   getDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m17 |[0m   getDocFromServer,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m18 |[0m   [36mtype[0m [33mFirestore[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m19 |[0m } [36mfrom[0m [32m'firebase/firestore'[0m
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m20 |[0m [36mimport[0m { [33mFIRESTORE_COLLECTIONS[0m } [36mfrom[0m [32m'./mappers'[0m
+@moonwitness/web-avatar build:   [90m21 |[0m
+@moonwitness/web-avatar build:   [90m22 |[0m [36mexport[0m [36minterface[0m [33mFirebaseAdapterConfig[0m [36mextends[0m [33mFirebaseOptions[0m {
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./packages/avatar-db/src/adapters/firebase/index.ts:3:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'firebase/firestore'
+@moonwitness/web-avatar build:   [90m 1 |[0m [32m'use client'[0m
+@moonwitness/web-avatar build:   [90m 2 |[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 3 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 4 |[0m   collection,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 5 |[0m   deleteDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 6 |[0m   doc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 7 |[0m   getDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 8 |[0m   getDocs,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 9 |[0m   orderBy,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m10 |[0m   query,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m11 |[0m   serverTimestamp,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m12 |[0m   setDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m13 |[0m   updateDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m14 |[0m   writeBatch,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m15 |[0m   [36mtype[0m [33mFieldValue[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m16 |[0m   [36mtype[0m [33mFirestore[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m17 |[0m } [36mfrom[0m [32m'firebase/firestore'[0m
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m18 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m19 |[0m   canDeactivateAdmin,
+@moonwitness/web-avatar build:   [90m20 |[0m   cleanText,
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./packages/avatar-db/src/adapters/firebase/project-repository.ts:3:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'firebase/firestore'
+@moonwitness/web-avatar build:   [90m 1 |[0m [32m'use client'[0m
+@moonwitness/web-avatar build:   [90m 2 |[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 3 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 4 |[0m   collection,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 5 |[0m   deleteDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 6 |[0m   doc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 7 |[0m   getDocs,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 8 |[0m   orderBy,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m 9 |[0m   query,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m10 |[0m   serverTimestamp,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m11 |[0m   setDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m12 |[0m   updateDoc,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m13 |[0m   [36mtype[0m [33mFieldValue[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m14 |[0m   [36mtype[0m [33mFirestore[0m,
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m15 |[0m } [36mfrom[0m [32m'firebase/firestore'[0m
+@moonwitness/web-avatar build:   [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m16 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m17 |[0m   cleanText,
+@moonwitness/web-avatar build:   [90m18 |[0m   generateEntityId,
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./apps/web-avatar/components/brand/avatar-motion.tsx:3:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'motion/react'
+@moonwitness/web-avatar build:   [90m1 |[0m [32m'use client'[0m
+@moonwitness/web-avatar build:   [90m2 |[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m3 |[0m [36mimport[0m { [33mAnimatePresence[0m, motion, useReducedMotion } [36mfrom[0m [32m'motion/react'[0m
+@moonwitness/web-avatar build:   [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m4 |[0m [36mimport[0m { usePathname } [36mfrom[0m [32m'next/navigation'[0m
+@moonwitness/web-avatar build:   [90m5 |[0m [36mimport[0m { useEffect, useRef, useState } [36mfrom[0m [32m'react'[0m
+@moonwitness/web-avatar build:   [90m6 |[0m [36mimport[0m { [33mAvatarMark[0m } [36mfrom[0m [32m'@/components/brand/avatar-logo'[0m
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./apps/web-avatar/components/brand/identity-specimen.tsx:4:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'motion/react'
+@moonwitness/web-avatar build:   [90m2 |[0m
+@moonwitness/web-avatar build:   [90m3 |[0m [36mimport[0m { useState } [36mfrom[0m [32m'react'[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m4 |[0m [36mimport[0m { motion } [36mfrom[0m [32m'motion/react'[0m
+@moonwitness/web-avatar build:   [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m5 |[0m [36mimport[0m { [33mCheck[0m, [33mCopy[0m, [33mPlay[0m } [36mfrom[0m [32m'lucide-react'[0m
+@moonwitness/web-avatar build:   [90m6 |[0m [36mimport[0m {
+@moonwitness/web-avatar build:   [90m7 |[0m   [33mAVATAR_TOKENS[0m,
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: ./apps/web-avatar/components/brand/split-a-graphics.tsx:4:1
+@moonwitness/web-avatar build: Error: Module not found: Can't resolve 'motion/react'
+@moonwitness/web-avatar build:   [90m2 |[0m
+@moonwitness/web-avatar build:   [90m3 |[0m [36mimport[0m { useState } [36mfrom[0m [32m'react'[0m
+@moonwitness/web-avatar build: [31m[1m>[0m [90m4 |[0m [36mimport[0m { motion } [36mfrom[0m [32m'motion/react'[0m
+@moonwitness/web-avatar build:   [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+@moonwitness/web-avatar build:   [90m5 |[0m [36mimport[0m [36mtype[0m { [33mLocale[0m } [36mfrom[0m [32m'@/lib/i18n'[0m
+@moonwitness/web-avatar build:   [90m6 |[0m
+@moonwitness/web-avatar build:   [90m7 |[0m [36mconst[0m [33mMONOLITH_STAMPS[0m = {
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: https://nextjs.org/docs/messages/module-not-found
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build: 
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+@moonwitness/web-avatar build:     at build (null)
+@moonwitness/web-avatar build: Exited with code 1
+@moonwitness/board build: ✓ Compiled successfully in 32.2s
+@moonwitness/board build:   Running TypeScript ...
+@moonwitness/api build: Exited with code 0
+@moonwitness/board build: src/app/layout.tsx(42,75): error TS2353: Object literal may only specify known properties, and 'defaultMode' does not exist in type 'SkinInitScriptOptions'.
+@moonwitness/board build: Failed to type check.
+@moonwitness/board build: 
+@moonwitness/board build: Exited with code 1
+::error title=Workspace build failed::Recursive build exited 1; see the runner log.

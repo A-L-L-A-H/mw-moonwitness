@@ -1,0 +1,75 @@
+{
+  "milestone": "K9",
+  "tasks": [
+    {
+      "id": "K9-001",
+      "title": "Exact-SHA full knowledge and app CI gate",
+      "milestone": "K9",
+      "dependsOn": ["K8-006", "K7-006"],
+      "output": "Required deterministic/unit/PostgreSQL/browser/security/offline checks",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K9-002",
+      "title": "Source license, PII, secrets and dependency scan",
+      "milestone": "K9",
+      "dependsOn": ["K9-001"],
+      "output": "Candidate scope audit of corpus artifacts, prompts and releases",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K9-003",
+      "title": "Migration, interrupted-write and backup/restore drill",
+      "milestone": "K9",
+      "dependsOn": ["K9-001"],
+      "output": "Validated upgrade, point-in-time restore practice and knowledge snapshot recovery",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K9-004",
+      "title": "Offline egress-denial certification",
+      "milestone": "K9",
+      "dependsOn": ["K9-001", "K9-003"],
+      "output": "Actual no-network boot/reimport/search/API/Board/model-off evidence",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K9-005",
+      "title": "Measured performance and capacity decision",
+      "milestone": "K9",
+      "dependsOn": ["K9-001"],
+      "output": "Same-machine corpus size/latency/memory/IO and index build metrics",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K9-006",
+      "title": "Protected promotion and rollback-ready release",
+      "milestone": "K9",
+      "dependsOn": ["K9-002", "K9-003", "K9-004", "K9-005"],
+      "output": "Reviewed release report, manifest, SBOM/provenance where pipeline supports",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K9-007",
+      "title": "Publication-production go/no-go assessment",
+      "milestone": "K9",
+      "dependsOn": ["K9-006", "K0-005"],
+      "output": "Written decision on deployment authorization, privacy, rights, operations owner, incident policy",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    }
+  ]
+}

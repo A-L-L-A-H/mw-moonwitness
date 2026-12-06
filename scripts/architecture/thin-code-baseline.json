@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "description": "Thin-code LOC ratchet baseline. A tracked route/page/component must not exceed its recorded line count; new files must stay under the soft cap.",
+  "softCap": 1500,
+  "baseline": {
+    "apps/board/src/board-pages/whatsapp-page.tsx": 4606,
+    "apps/api/src/routes/whatsapp/group.ts": 1580,
+    "apps/api/src/routes/generic.routes.ts": 1526,
+    "apps/board/src/components/views/list-view.tsx": 1486,
+    "apps/api/src/routes/whatsapp/message.ts": 1347,
+    "apps/api/src/routes/whatsapp/account.ts": 1224,
+    "apps/api/src/routes/whatsapp/conversation.ts": 1147,
+    "apps/board/src/board-pages/dashboard-page.tsx": 960,
+    "apps/board/src/components/views/chatter.tsx": 808,
+    "apps/api/src/routes/research-explanation.routes.ts": 783
+  }
+}

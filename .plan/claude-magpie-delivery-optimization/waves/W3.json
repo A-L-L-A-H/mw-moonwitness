@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "claude-magpie-delivery-optimization",
+  "wave_id": "W3",
+  "title": "Wave 3: Cut hook latency",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W3/T07",
+      "code": "T07",
+      "kind": "task",
+      "title": "Reduce orca-agent-hook registrations from 16 to 2",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:/Users/bjo16/.claude/settings.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W3.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "grep -c 'orca-agent-hook.exe' C:/Users/bjo16/.claude/settings.json",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Only 2 hook entries reference orca-agent-hook.exe (PreToolUse and SessionStart)",
+          "rtk hook claude preserved",
+          "other 14 removed"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T07"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W3/T08",
+      "code": "T08",
+      "kind": "task",
+      "title": "Restart Claude to apply hook latency reduction",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["CLAUDE_RESTART_APPLY"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No file edits"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W3.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "plan-taskos mesh who --repo Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness; exit code 0",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["Hook latency per tool call drops from ~100ms to ~10ms (measured)"]
+      },
+      "projections": {
+        "taskos_code": "T08"
+      }
+    }
+  ]
+}

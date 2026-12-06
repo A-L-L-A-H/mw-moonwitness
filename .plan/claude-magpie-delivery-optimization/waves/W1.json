@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "claude-magpie-delivery-optimization",
+  "wave_id": "W1",
+  "title": "Wave 1: Fix plan-taskos MCP wiring",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W1/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Repoint plan-taskos MCP --repo to real workspace root",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["~/.claude.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W1.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "node -e \"const j=require(process.env.USERPROFILE+'/.claude.json');console.log(j.mcpServers['plan-taskos'].args.join(' '))\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "mcpServers.plan-taskos.args contains --repo followed by Z:/RZ/repository/ecosystem/A-L-L-A-H",
+          "temp path taskos-obs-routes no longer referenced",
+          "no other mcpServers entries modified"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W1/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Restart Claude Code so MCP tools reload",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["CLAUDE_PROCESS_RESTART"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No file edits; process restart only"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W1.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "ToolSearch('+swarm') returns plan-taskos or swarm tool names",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "ToolSearch finds plan/swarm/mesh tool names",
+          "plan-taskos status --repo root shows docs-sync-cloudflare plan"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T02"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W1/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Verify swarm tools exposed in Claude session",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["SESSION_STATE"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No file edits"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W1.md"],
+        "adr_files": [
+          ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "plan-taskos mesh who --repo Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness; exit code 0 expected",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "mesh who returns idle agents, not error",
+          "swarm status shows ci-hardening @ mw-agyhost"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T03"
+      }
+    }
+  ]
+}

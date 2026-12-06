@@ -1,0 +1,108 @@
+{
+  "milestone": "M8",
+  "tasks": [
+    {
+      "id": "M8.01",
+      "title": "Default workflow read-only; scoped writes untuk bot/promosi/release/Pages dan gunakan GitHub App bila dibutuhkan.",
+      "milestone": "M8",
+      "dependsOn": ["M0.04"],
+      "output": "Workflow permission matrix",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.01.md"
+    },
+    {
+      "id": "M8.02",
+      "title": "Pin external Actions ke SHA tervalidasi, perbarui berkala; pisahkan eksekusi kode tak tepercaya dari job berkredensial.",
+      "milestone": "M8",
+      "dependsOn": ["M8.01"],
+      "output": "Pinned workflows dan trust tests",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.02.md"
+    },
+    {
+      "id": "M8.03",
+      "title": "Aktifkan code/dependency/secret scanning yang tersedia; scan container dan tetapkan severity policy serta exception beralasan dengan expiry.",
+      "milestone": "M8",
+      "dependsOn": ["M0.04", "M2.04"],
+      "output": "Security workflow dan policy",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M8.03.md"
+    },
+    {
+      "id": "M8.04",
+      "title": "Simpan dokumentasi satu kali konfigurasi App/settings; jangan menyimpan credential bot dalam repo.",
+      "milestone": "M8",
+      "dependsOn": ["M0.04", "M8.01"],
+      "output": "docs/operations/github-bootstrap.md",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.04.md"
+    },
+    {
+      "id": "M8.05",
+      "title": "Updater mingguan menyiapkan dependency runtime/dev/actions dalam kelompok; tidak membuat branch ketiga.",
+      "milestone": "M8",
+      "dependsOn": ["M0.01", "M1.12"],
+      "output": "Dependency update planner",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.05.md"
+    },
+    {
+      "id": "M8.06",
+      "title": "Uji kandidat update sebelum menulis ke dev; periksa SHA asal, serialisasi bot writes, dan jangan mencampur beberapa major upgrade.",
+      "milestone": "M8",
+      "dependsOn": ["M8.05", "M7.08", "M2.05"],
+      "output": "Dependency candidate executor",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.06.md"
+    },
+    {
+      "id": "M8.07",
+      "title": "Patch/minor tetap melewati suite penuh dan promosi; major update menghasilkan laporan kompatibilitas sebelum diterapkan.",
+      "milestone": "M8",
+      "dependsOn": ["M8.06", "M1.08"],
+      "output": "Dependency promotion policy",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.07.md"
+    },
+    {
+      "id": "M8.08",
+      "status": "complete",
+      "title": "Scheduled regression: browser tambahan, schema upgrade, jobs recovery, application restore drill, dan security rescan.",
+      "milestone": "M8",
+      "dependsOn": ["M3.11", "M4.10", "M4.14"],
+      "output": "Scheduled regression workflow",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.08.md"
+    },
+    {
+      "id": "M8.09",
+      "title": "Jadwalkan issue pemeliharaan tanpa spam; deduplikasi failure issue, perbarui recovery, dan jangan auto-close laporan keamanan hanya karena sudah lama.",
+      "milestone": "M8",
+      "status": "in_progress",
+      "dependsOn": ["M2.10", "M8.01"],
+      "output": "Maintenance issue reconciler",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.09.md"
+    },
+    {
+      "id": "M8.10",
+      "title": "Audit retensi artifacts/logs, registry growth, biaya Actions, permission drift, dan toolchain end-of-support.",
+      "milestone": "M8",
+      "dependsOn": ["M0.06", "M8.01"],
+      "output": "Monthly platform audit",
+      "detailFile": "docs/roadmap/08-security-maintenance.md",
+      "evidence": "docs/roadmap/evidence/M8.10.md"
+    },
+    {
+      "id": "M8.11",
+      "title": "Definisikan security reporting, incident response, credential rotation, dan release correction procedure.",
+      "status": "in_progress",
+      "milestone": "M8",
+      "dependsOn": ["M4.05", "M8.04"],
+      "output": "SECURITY.md dan incident runbooks",
+      "evidence": "docs/roadmap/evidence/M8.11.md",
+      "detailFile": "docs/roadmap/08-security-maintenance.md"
+    }
+  ]
+}

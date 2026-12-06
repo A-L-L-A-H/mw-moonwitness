@@ -1,0 +1,255 @@
+FIRST_PARTY HITS: 250
+BY REPO: {"A-L-L-A-H.COM":6,"mw-corpus":1,"mw-cp":2,"mw-design":4,"mw-dock":6,"mw-ledger":1,"mw-m13-runtime":1,"mw-moonwitness.m12-dev":1,"mw-moonwitness":34,"mw-radio":1,"mw-taskos":1,"mw-templates":5,"mw-xv":10,"vendors":177}
+A-L-L-A-H.COM/.plans/20261105-0000-ci-cd-integration-gap/design.md:110 [docker-from] FROM node:22-alpine AS deps
+A-L-L-A-H.COM/.plans/20261105-0000-ci-cd-integration-gap/design.md:119 [docker-from] FROM node:22-alpine AS builder
+A-L-L-A-H.COM/.plans/20261105-0000-ci-cd-integration-gap/design.md:127 [docker-from] FROM node:22-alpine AS runner
+A-L-L-A-H.COM/.plans/20261105-0000-ci-cd-integration-gap/design.md:57 [workflow-node-version] with: { node-version: 22, cache: pnpm }
+A-L-L-A-H.COM/.plans/20261105-0000-ci-cd-integration-gap/rule.md:24 [node-image-ref] - Use `node:22-alpine` base images
+A-L-L-A-H.COM/.plans/20261105-0000-ci-cd-integration-gap/rules.md:24 [node-image-ref] - Use `node:22-alpine` base images
+mw-corpus/.github/workflows/ci.yml:19 [node-env-var] NODE_VERSION: '24'
+mw-cp/docker_driver_test.go:110 [node-image-ref] if _, err := BuildQuotaContainerSpec("acme", "starter", "acme-api", "node:22-alpine", paasPlanQuota{
+mw-cp/docker_driver_test.go:99 [node-image-ref] qSpec, err := BuildQuotaContainerSpec("acme", "pro", "acme-api", "node:22-alpine", paasPlanQuota{
+mw-design/.audit/20261205-082723/05_SECURITY_RELIABILITY.md:41 [workflow-node-version] - **Fix:** Ganti ke `node-version: 22` (LTS) atau `node-version: 24` saat tersedia.
+mw-design/.audit/20261205-082723/07_FINDINGS_PRIORITIZED.md:7 [workflow-node-version] | **SEC-03** | HIGH | Supply Chain | `.github/workflows/publish.yml:48` | Node 26 belum dirilis (LTS=22) | HIGH | Ganti 
+mw-design/.audit/20261205-082723/findings.json:35 [workflow-node-version] "minimal_fix": "Change to node-version: 22 (LTS) or node-version: 24 when available",
+mw-design/packages/tokens/package.json [engines.node] "node": ">=22.0.0"
+mw-dock/packages/ai-evaluation/src/adversarial-suite.ts:127 [node-image-ref] imageRef: 'node:24-alpine',
+mw-dock/packages/ai-evaluation/src/agi-benchmark.ts:305 [node-image-ref] imageRef: 'node:24-alpine',
+mw-dock/packages/ai-runtime/tests/sandbox-runner.test.ts:12 [node-image-ref] imageRef: 'node:22-alpine',
+mw-dock/packages/orm-cloud/src/templates.ts:89 [node-image-ref] image: 'node:22-alpine',
+mw-dock/packages/orm-cloud/tests/moonwitness-mesh.test.ts:246 [node-image-ref] image: 'node:24-alpine',
+mw-dock/packages/orm-cloud/tests/moonwitness-mesh.test.ts:519 [node-image-ref] image: 'node:24-alpine',
+mw-ledger/.wrangler/tmp/dev-jfmAqW/index.js:368 [node-env-var] var NODE_VERSION = "22.14.0";
+mw-m13-runtime/docs/roadmap/evidence/M0.06.md:4 [node-image-ref] - Runtime configuration: Node 22 in Docker and CI; pnpm 11 in Corepack and CI; PostgreSQL 16 in Compose, CI integration 
+mw-moonwitness.m12-dev/docs/roadmap/evidence/M0.06.md:4 [node-image-ref] - Runtime configuration: Node 22 in Docker and CI; pnpm 11 in Corepack and CI; PostgreSQL 16 in Compose, CI integration 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:106 [node-image-ref] { rel: 'mw-xv/packages/ai-evaluation/src/adversarial-suite.ts', replacements: [{ what: "imageRef: 'node:24-alpine'", to:
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:107 [node-image-ref] { rel: 'mw-xv/packages/ai-evaluation/src/agi-benchmark.ts', replacements: [{ what: "imageRef: 'node:24-alpine'", to: "im
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:108 [node-image-ref] { rel: 'mw-xv/packages/ai-runtime/tests/sandbox-runner.test.ts', replacements: [{ what: "imageRef: 'node:22-alpine'", to
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:109 [node-image-ref] { rel: 'mw-xv/packages/orm-cloud/src/templates.ts', replacements: [{ what: "image: 'node:22-alpine'", to: "image: 'node:
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:110 [node-image-ref] { rel: 'mw-xv/packages/orm-cloud/tests/moonwitness-mesh.test.ts', replacements: [{ what: "image: 'node:24-alpine'", to: 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:111 [node-image-ref] { rel: 'mw-xv/apps/board/src/components/cloud/paas-template-data.ts', replacements: [{ what: "image: 'node:24-alpine'", 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:117 [node-image-ref] // A-L-L-A-H.COM Dockerfiles node:22-alpine -> node:26-alpine
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:118 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/arsy/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }] 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:119 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/dock/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }] 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:120 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/e-isp/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }]
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:121 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/gate/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }] 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:122 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/harbor/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:123 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/headquarter/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpi
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:124 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/id/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }] },
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:125 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/jizz/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }] 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:126 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/moonsky/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:127 [node-image-ref] { rel: 'A-L-L-A-H.COM/apps/sentinel/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine'
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:20 [workflow-node-version] // mw-corpus workflows node-version: 24 -> 26 (single occurrences)
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:21 [workflow-node-version] { rel: 'mw-corpus/.github/workflows/branch-policy.yml', replacements: [{ what: 'node-version: 24', to: 'node-version: 26
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:24 [workflow-node-version] { rel: 'mw-corpus/.github/workflows/generate-web-catalog.yml', replacements: [{ what: 'node-version: 24', to: 'node-vers
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:32 [node-env-var] { rel: 'mw-corpus/.github/workflows/release.yml', replacements: [{ what: 'NODE_VERSION: 24', to: 'NODE_VERSION: 26' }] }
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:33 [workflow-node-version] { rel: 'mw-corpus/.github/workflows/rocksoul-contract.yml', replacements: [{ what: 'node-version: 24', to: 'node-version
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:47 [workflow-node-version] { rel: 'mw-design/.github/workflows/a11y.yml', replacements: [{ what: 'node-version: 22', to: 'node-version: 26' }] },
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:48 [workflow-node-version] { rel: 'mw-design/.github/workflows/publish.yml', replacements: [{ what: 'node-version: 22', to: 'node-version: 26' }] }
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:49 [workflow-node-version] { rel: 'mw-design/.github/workflows/token-purity.yml', replacements: [{ what: 'node-version: 22', to: 'node-version: 26'
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:50 [workflow-node-version] { rel: 'mw-design/.github/workflows/skin-review.yml', replacements: [{ what: 'node-version: 24', to: 'node-version: 26' 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:57 [workflow-node-version] { rel: 'mw-mylove/packages/pixelfx/.github/workflows/gallery.yml', replacements: [{ what: 'node-version: 22', to: 'node-
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:73 [workflow-node-version] { rel: 'mw-radio/.github/workflows/ci.yml', replacements: [{ what: 'node-version: 22', to: 'node-version: 26' }] },
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:74 [node-image-ref] { rel: 'mw-radio/apps/api/Dockerfile', replacements: [{ what: 'FROM node:22-bookworm-slim', to: 'FROM node:26-bookworm-s
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:75 [node-image-ref] { rel: 'mw-radio/apps/web/Dockerfile', replacements: [{ what: 'FROM node:22-alpine', to: 'FROM node:26-alpine' }], all: 
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:79 [workflow-node-version] { rel: 'mw-taskos/.github/workflows/ci.yml', replacements: [{ what: 'node-version: 24', to: 'node-version: 26' }] },
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:80 [workflow-node-version] { rel: 'mw-taskos/.github/workflows/release.yml', replacements: [{ what: 'node-version: 24', to: 'node-version: 26' }, {
+mw-moonwitness/.plan/claude-magpie-delivery-optimization/fix-node-pins.cjs:81 [node-image-ref] { rel: 'mw-taskos/Dockerfile', replacements: [{ what: 'FROM node:24-alpine', to: 'FROM node:26-alpine' }], all: true },
+mw-moonwitness/docs/roadmap/evidence/M0.06.md:4 [node-image-ref] - Runtime configuration: Node 22 in Docker and CI; pnpm 11 in Corepack and CI; PostgreSQL 16 in Compose, CI integration 
+mw-radio/DEPLOY.md:95 [node-image-ref] - API image memakai `node:22-bookworm-slim` (glibc) karena `better-sqlite3` dan `@whiskeysockets/baileys` membutuhkan na
+mw-taskos/docs/deployment/DOCKER.md:40 [node-image-ref] The container follows a multi-stage, security-hardened design based on `node:24-alpine`:
+mw-templates/packs/paas-template-pack-coolify/compose/forgejo-with-runner-with-mariadb.yaml:102 [node-image-ref] sed -i -e "s|  labels: \[\]|  labels: [\"docker:docker://node:22-bookworm\", \"ubuntu-latest:docker://catthehacker/ubunt
+mw-templates/packs/paas-template-pack-coolify/compose/forgejo-with-runner-with-mysql.yaml:102 [node-image-ref] sed -i -e "s|  labels: \[\]|  labels: [\"docker:docker://node:22-bookworm\", \"ubuntu-latest:docker://catthehacker/ubunt
+mw-templates/packs/paas-template-pack-coolify/compose/forgejo-with-runner-with-postgresql.yaml:101 [node-image-ref] sed -i -e "s|  labels: \[\]|  labels: [\"docker:docker://node:22-bookworm\", \"ubuntu-latest:docker://catthehacker/ubunt
+mw-templates/packs/paas-template-pack-coolify/compose/forgejo-with-runner.yaml:79 [node-image-ref] sed -i -e "s|  labels: \[\]|  labels: [\"docker:docker://node:22-bookworm\", \"ubuntu-latest:docker://catthehacker/ubunt
+mw-templates/packs/paas-template-pack-dokploy/blueprints/openhands/template.toml:119 [nodejs-image-ref] # base_container_image = "nikolaik/python-nodejs:python3.12-nodejs22"
+mw-xv/apps/desktop/dist-board/assets/index-DE6MHC6O.js:62 [node-image-ref] `?(a.push(i.trim()),i="",a.some(b=>b.length>0)&&n.push(a),a=[]):i+=x}if((i.length>0||a.length>0)&&(a.push(i.trim()),a.so
+mw-xv/packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-dokploy/blueprints/openhands/template.toml:119 [nodejs-image-ref] # base_container_image = "nikolaik/python-nodejs:python3.12-nodejs22"
+mw-xv/scripts/check-action-pins.test.mjs:249 [workflow-node-version] { path: '.github/workflows/ci.yml', content: "          node-version: '20'" },
+mw-xv/scripts/check-interactive-session-boundary.test.mjs:49 [node-image-ref] 'apps/board/src/components/cloud/paas-template-data.ts': `// import fs from 'node:fs' is documentation only.\nexport con
+mw-xv/vendor/freellmapi/cli/package.json [engines.node] "node": ">=20.18.0"
+mw-xv/vendor/freellmapi/client/package.json [engines.node] "node": ">=20.18.0 <27.0.0"
+mw-xv/vendor/freellmapi/docker-entrypoint.sh:46 [node-image-ref] # setpriv ships in util-linux on node:24-bookworm-slim, so it is always
+mw-xv/vendor/freellmapi/Dockerfile:3 [node-image-ref] ARG NODE_IMAGE=node:24.22.1-bookworm-slim
+mw-xv/vendor/freellmapi/package.json [engines.node] "node": ">=20.18.0 <27.0.0"
+mw-xv/vendor/freellmapi/server/package.json [engines.node] "node": ">=20.18.0 <27.0.0"
+vendors/paperclip/.github/workflows/backup-checkpoint-qualification.yml:48 [workflow-node-version] node-version: '24'
+vendors/paperclip/.github/workflows/canary-finalize.yml:121 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/canary-finalize.yml:68 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/chat-catalog-testops-case.yml:71 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/chat-catalog-testops.yml:51 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/chat-feature-testops-retained-verification.yml:27 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/ci-incremental-qualification.yml:36 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/ci-incremental-qualification.yml:82 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/ci-test-durations.yml:32 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/ci-work-benchmark.yml:189 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/ci-work-benchmark.yml:234 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/ci-work-benchmark.yml:63 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/cloud-migrator-artifacts.yml:32 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/cloud-migrator-artifacts.yml:55 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/cloud-migrator-artifacts.yml:93 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/cloud-readiness.yml:34 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/cloud-readiness.yml:87 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/commitperclip-review.yml:37 [workflow-node-version] node-version: '24'
+vendors/paperclip/.github/workflows/crash-points.yml:145 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker-app-check.yml:41 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker-merge-group.yml:167 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker-merge-group.yml:62 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker-runner-check.yml:132 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker.yml:149 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker.yml:173 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker.yml:294 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker.yml:620 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker.yml:667 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/docker.yml:73 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/e2e.yml:70 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/macos-runner-runtime.yml:128 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/macos-runner-runtime.yml:43 [workflow-node-version] node-version: 24.21.0
+vendors/paperclip/.github/workflows/pr-trusted.yml:1011 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:1264 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:1510 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:1619 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:1854 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:210 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:370 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:55 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:637 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:71 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:815 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/pr-trusted.yml:900 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/refresh-lockfile.yml:47 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-smoke.yml:137 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-smoke.yml:239 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-smoke.yml:316 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-smoke.yml:71 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:293 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:382 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:413 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:472 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:63 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:686 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:757 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release-verify.yml:828 [workflow-node-version] node-version: 24.21.0
+vendors/paperclip/.github/workflows/release.yml:111 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:1372 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:1440 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:145 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:186 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:217 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:275 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:306 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:340 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:459 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:692 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/release.yml:981 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-chaos-evals.yml:42 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-e2e-testops-registration.yml:88 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:1119 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:1615 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:2171 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:2231 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:226 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:277 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:337 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:421 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:433 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:786 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:798 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:935 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-full-stack-e2e.yml:949 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-image.yml:103 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-image.yml:258 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-image.yml:527 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-live-evals.yml:146 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:1134 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:1413 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:1484 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:233 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:286 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:452 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:484 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:567 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:662 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/runner-protocol-live-evals.yml:814 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/sentry-contract.yml:41 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/storybook-deploy.yml:89 [workflow-node-version] node-version: 24
+vendors/paperclip/.github/workflows/storybook-visual.yml:58 [workflow-node-version] node-version: 24
+vendors/paperclip/.nvmrc:1 [.nvmrc] 24
+vendors/paperclip/cli/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/doc/architecture/runner-rich-acp-capabilities.md:1353 [node-image-ref] `node:24.21.0-bookworm@sha256:5a750d3be5e5c80275f8c9a5367c3aed99c2875656590c8d0701c7ee687f5f0a`
+vendors/paperclip/docker/agent-runtime/Dockerfile.base:2 [node-env-var] ARG NODE_VERSION=24
+vendors/paperclip/docker/daytona-runner/Dockerfile:23 [docker-from] FROM node:24.21.0-bookworm@sha256:5a750d3be5e5c80275f8c9a5367c3aed99c2875656590c8d0701c7ee687f5f0a AS provider-pack-buil
+vendors/paperclip/docker/hermes-gateway-smoke/Dockerfile:3 [docker-from] FROM node:24-bookworm-slim
+vendors/paperclip/docker/openclaw-smoke/Dockerfile:1 [docker-from] FROM node:24-alpine
+vendors/paperclip/docker/runner-image/Dockerfile.smoke:33 [docker-from] FROM node:24-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0 AS smoke-node-24-trixie
+vendors/paperclip/docker/untrusted-review/Dockerfile:1 [docker-from] FROM node:24-trixie-slim
+vendors/paperclip/Dockerfile:138 [docker-from] FROM node:24.22.3-bookworm@sha256:9d266751ca3d7fdbe651c878ffd5ad0a42fed49a18c283509267c97f025b7496 AS runner-artifacts-n
+vendors/paperclip/Dockerfile:2 [docker-from] FROM node:24-trixie-slim AS base
+vendors/paperclip/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapter-utils/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/claude-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/claude-local/src/server/acp.ts:72 [node-env-var] const MIN_ACP_NODE_VERSION = "24.11.0";
+vendors/paperclip/packages/adapters/codex-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/codex-local/src/server/acp.ts:57 [node-env-var] const MIN_ACP_NODE_VERSION = "24.11.0";
+vendors/paperclip/packages/adapters/cursor-cloud/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/cursor-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/gemini-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/gemini-local/src/server/acp.ts:40 [node-env-var] const MIN_ACP_NODE_VERSION = "24.11.0";
+vendors/paperclip/packages/adapters/grok-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/hermes-gateway/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/hermes/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/kimi-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/kimi-local/src/server/acp.ts:33 [node-env-var] const MIN_ACP_NODE_VERSION = "20.0.0";
+vendors/paperclip/packages/adapters/openclaw-gateway/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/opencode-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/adapters/pi-local/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/db/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/google-sheets-mcp-server/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/kv-demo-mcp-server/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/mcp-server/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/paperclip-eval-kernel/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/paperclip-runner/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/paperclip-runner/scripts/kimi-distribution/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/paperclip-runner/scripts/pi-distribution/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/paperclip-runner/src/drivers/acpx/kimi-closure-pins.ts:2 [node-env-var] export const KIMI_NODE_VERSION = "24.21.0" as const;
+vendors/paperclip/packages/paperclip-runner/src/drivers/acpx/pi-node-pins.ts:3 [node-env-var] export const PI_NODE_VERSION = "24.21.0" as const;
+vendors/paperclip/packages/plugins/create-paperclip-plugin/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/examples/plugin-authoring-smoke-example/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/examples/plugin-file-browser-example/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/examples/plugin-hello-world-example/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/examples/plugin-kitchen-sink-example/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/examples/plugin-orchestration-smoke-example/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/paperclip-plugin-fake-sandbox/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/plugin-llm-wiki/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/plugin-workspace-diff/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/boxd/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/cloudflare/bridge-template/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/cloudflare/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/createos/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/daytona/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/e2b/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/exe-dev/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/kubernetes/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/modal/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sandbox-providers/novita/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/plugins/sdk/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/shared/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/shared/src/node-version.ts:1 [node-env-var] export const MINIMUM_NODE_VERSION = "24.11.0";
+vendors/paperclip/packages/skills-catalog/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/tailscale-https-broker/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/packages/teams-catalog/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/scripts/check-node-version-policy.mjs:68 [node-env-var] ["packages/shared/src/node-version.ts", 'MINIMUM_NODE_VERSION = "24.11.0"'],
+vendors/paperclip/scripts/check-node-version-policy.mjs:73 [node-env-var] ["docker/agent-runtime/Dockerfile.base", "ARG NODE_VERSION=24"],
+vendors/paperclip/scripts/test-install-sh-docker.sh:143 [node-image-ref] node:24-bookworm-slim \
+vendors/paperclip/scripts/test-install-sh-docker.sh:39 [node-image-ref] node:24-bookworm-slim \
+vendors/paperclip/scripts/test-install-sh-docker.sh:87 [node-image-ref] node:24-bookworm-slim \
+vendors/paperclip/scripts/typecheck-sandbox-providers/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/server/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/server/src/services/native-runtime/remote-deliverable-file.test.ts:11 [node-image-ref] const image = "node:24-bookworm-slim";
+vendors/paperclip/tests/runner-e2e/daytona-image.test.ts:211 [node-image-ref] "node:24.21.0-bookworm@sha256:5a750d3be5e5c80275f8c9a5367c3aed99c2875656590c8d0701c7ee687f5f0a",
+vendors/paperclip/tests/runner-e2e/daytona-image.test.ts:655 [node-image-ref] expect(() => extractDaytonaBaseImages("FROM node:24-bookworm\n")).toThrow(
+vendors/paperclip/tests/speko-voice-proof/package.json [engines.node] "node": ">=24.11.0"
+vendors/paperclip/ui/package.json [engines.node] "node": ">=24.11.0"
+
+VENDORED_PAPERCLIP HITS: 126
+BY REPO: {"vendors/paperclip":126}
