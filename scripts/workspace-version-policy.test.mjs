@@ -12,7 +12,10 @@ test('requires every MoonWitness workspace to match the monorepo version, includ
       path: 'apps/board/package.json',
       manifest: { name: '@moonwitness/board', version: '1.0.0-rc.2', private: true },
     },
-    { path: 'apps/ui-catalog/package.json', manifest: { name: '@moonwitness/ui-catalog', version: '1.0.0-rc.1' } },
+    {
+      path: 'apps/ui-catalog/package.json',
+      manifest: { name: '@moonwitness/ui-catalog', version: '1.0.0-rc.1' },
+    },
     { path: 'tools/lint/package.json', manifest: { name: '@outside/lint', version: '9.0.0' } },
   ]);
 
