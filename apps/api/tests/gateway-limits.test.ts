@@ -123,6 +123,28 @@ describe('per-key concurrency limit', () => {
     expect(mock.mock.calls.length).toBe(1);
   }
 
+  /** Waits until the in-flight concurrency slot is gone, bounding the wait. */
+  async function waitForSlotRelease(keyId: number): Promise<void> {
+    for (let attempt = 0; attempt < 200; attempt += 1) {
+      const remaining = await db('ai_concurrency_slots')
+        .where({ key_id: keyId })
+        .count<{ count: number }[]>('id as count');
+      if (Number(remaining[0]?.count ?? 0) === 0) return;
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    throw new Error('concurrency slot was not released');
+  }
+
+  /** Resolves the stored id for a raw gateway key, for slot-row assertions. */
+  async function keyIdOf(raw: string): Promise<number> {
+    const { hashGatewayKey } = await import('../src/ai/gateway-keys.js');
+    const row = await db('ai_api_keys')
+      .where({ hash: hashGatewayKey(raw) })
+      .first('id');
+    if (!row) throw new Error('gateway key row not found');
+    return Number(row.id);
+  }
+
   it('rejects a second in-flight request over the ceiling and releases after JSON completion', async () => {
     let resolveFetch: ((value: unknown) => void) | null = null;
     let calls = 0;
@@ -211,6 +233,7 @@ describe('per-key concurrency limit', () => {
       json: async () => ({}),
     });
     await first;
+    await waitForSlotRelease(await keyIdOf(raw));
 
     // A stuck slot would answer 429 here. A 502 means the request was admitted and reached the
     // provider, which is what this assertion checks.
