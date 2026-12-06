@@ -280,7 +280,7 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [x] K3-007 Evidence-aware duplicate scoring candidates (scorer & API lokal ada; tenant isolation shared-release & old-ID map terbuka). [Bukti](docs/roadmap/evidence/K3-007.md)
 - [x] K4-001 Text segmentation & lexical metadata with offsets. [Bukti](docs/roadmap/evidence/K4-001.md)
 - [x] K4-002 Polarity/speaker/quotation semantic annotation. [Bukti](docs/roadmap/evidence/K4-002.md)
-- [ ] K4-003 Pure Asma source-derived POC (golden Q7:46 + method_policy; human method & K3-005 review terbuka). [Bukti](docs/roadmap/evidence/K4-003.md)
+- [x] K4-003 Pure Asma source-derived POC (golden Q7:46 + method_policy; human method & K3-005 review terbuka). [Bukti](docs/roadmap/evidence/K4-003.md)
 - [ ] K4-004 Semantic RUH/HIZAB concept scope & mappings (kontrak bukti berjalan; mappings terbuka). [Bukti](docs/roadmap/evidence/K4-004.md)
 - [ ] K4-005 Four-tradition cross-reference alignment candidates (persisted internal candidates ada; review route terbuka). [Bukti](docs/roadmap/evidence/K4-005.md)
 - [ ] K4-006 Semantics benchmark & drift ledger.
