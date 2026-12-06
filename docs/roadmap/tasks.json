@@ -1726,7 +1726,7 @@
       "dependsOn": ["K3-003", "K3-006"],
       "output": "Non-destructive duplicate suggestions with rationale and review state",
       "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
-      "status": "in_progress",
+      "status": "complete",
       "evidence": "docs/roadmap/evidence/K3-007.md",
       "labels": ["local-ai-rebuild"],
       "priority": "p0"
