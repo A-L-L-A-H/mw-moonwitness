@@ -120,7 +120,7 @@ function decodeBase64(value: unknown, what: string): Buffer {
 function parseEnvelope(raw: string): MagpieEnvelope {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(raw.replace(/^﻿/u, ''));
+    parsed = JSON.parse(raw.replace(/^\uFEFF/u, ''));
   } catch {
     throw new MagpieBackupError(
       'not_backup',
