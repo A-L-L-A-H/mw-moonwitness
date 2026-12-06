@@ -1,6 +1,6 @@
 # Addon `ai-routing`
 
-Source fingerprint: `611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 
@@ -8,23 +8,24 @@ Version: `0.1.0`; dependencies: `base`.
 
 Models: 1; declared views: 1; menu entries: 1; seed rows: 2.
 
-| Model         | Table          | Field              | Kind      | Required | Optional | Default    | Relation       |
-| ------------- | -------------- | ------------------ | --------- | -------- | -------- | ---------- | -------------- |
-| `ai.provider` | `ai_providers` | `code`             | string    | Yes      | No       | No         | —              |
-| `ai.provider` | `ai_providers` | `company`          | belongsTo | No       | Yes      | No         | `base.company` |
-| `ai.provider` | `ai_providers` | `cost_per_request` | integer   | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `dialect`          | enum      | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `enabled`          | boolean   | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `endpoint_host`    | string    | Yes      | No       | No         | —              |
-| `ai.provider` | `ai_providers` | `endpoint_path`    | string    | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `endpoint_port`    | integer   | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `label`            | string    | Yes      | No       | No         | —              |
-| `ai.provider` | `ai_providers` | `model`            | string    | No       | Yes      | No         | —              |
-| `ai.provider` | `ai_providers` | `priority`         | integer   | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `response_limit`   | integer   | No       | Yes      | No         | —              |
-| `ai.provider` | `ai_providers` | `retention`        | enum      | No       | Yes      | [redacted] | —              |
-| `ai.provider` | `ai_providers` | `review_notes`     | text      | No       | Yes      | No         | —              |
-| `ai.provider` | `ai_providers` | `secret_ref`       | string    | No       | Yes      | No         | —              |
+| Model         | Table          | Field               | Kind      | Required | Optional | Default    | Relation       |
+| ------------- | -------------- | ------------------- | --------- | -------- | -------- | ---------- | -------------- |
+| `ai.provider` | `ai_providers` | `code`              | string    | Yes      | No       | No         | —              |
+| `ai.provider` | `ai_providers` | `company`           | belongsTo | No       | Yes      | No         | `base.company` |
+| `ai.provider` | `ai_providers` | `cost_per_request`  | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `dialect`           | enum      | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `enabled`           | boolean   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `endpoint_host`     | string    | Yes      | No       | No         | —              |
+| `ai.provider` | `ai_providers` | `endpoint_path`     | string    | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `endpoint_port`     | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `label`             | string    | Yes      | No       | No         | —              |
+| `ai.provider` | `ai_providers` | `model`             | string    | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `priority`          | integer   | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `response_limit`    | integer   | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `retention`         | enum      | No       | Yes      | [redacted] | —              |
+| `ai.provider` | `ai_providers` | `review_notes`      | text      | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `secret_ref`        | string    | No       | Yes      | No         | —              |
+| `ai.provider` | `ai_providers` | `secret_vault_path` | string    | No       | Yes      | No         | —              |
 
 ## Menus and seed coverage
 

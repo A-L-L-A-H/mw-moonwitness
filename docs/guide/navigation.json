@@ -151,6 +151,11 @@
           "path": "docs/guide/reference/generated/models/organization.md"
         },
         {
+          "title": "Model: paas",
+          "kind": "reference",
+          "path": "docs/guide/reference/generated/models/paas.md"
+        },
+        {
           "title": "Model: orm-integration",
           "kind": "reference",
           "path": "docs/guide/reference/generated/models/orm-integration.md"

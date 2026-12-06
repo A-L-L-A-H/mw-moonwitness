@@ -1,0 +1,89 @@
+{
+  "milestone": "M17",
+  "tasks": [
+    {
+      "id": "M17.01",
+      "title": "WhatsApp: P0 pairing, status koneksi, dan pengiriman aman",
+      "milestone": "M17",
+      "dependsOn": [],
+      "output": "docs/roadmap/18-whatsapp.md P0-01..P0-25 acceptance criteria",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.01.md",
+      "labels": ["whatsapp", "gowa", "p0", "pairing", "security"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M17.02",
+      "title": "WhatsApp: P1 inbox dan sinkronisasi",
+      "milestone": "M17",
+      "dependsOn": ["M17.01"],
+      "output": "docs/roadmap/18-whatsapp.md P1-01..P1-41 acceptance criteria",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.02.md",
+      "labels": ["whatsapp", "inbox", "unread", "receipt"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M17.03",
+      "title": "WhatsApp: P2 media, kontak, dan grup",
+      "milestone": "M17",
+      "dependsOn": ["M17.01"],
+      "output": "docs/roadmap/18-whatsapp.md P2-01..P2-29 acceptance criteria",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.03.md",
+      "labels": ["whatsapp", "media", "group", "storage", "scan"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M17.04",
+      "title": "WhatsApp: P3 Status/Story",
+      "milestone": "M17",
+      "dependsOn": ["M17.01"],
+      "output": "docs/roadmap/18-whatsapp.md P3-01..P3-17 acceptance criteria",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.04.md",
+      "labels": ["whatsapp", "status", "story"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M17.05",
+      "title": "WhatsApp: P4 bisnis, UX, dan operasi",
+      "milestone": "M17",
+      "dependsOn": ["M17.01", "M17.02", "M17.03"],
+      "output": "docs/roadmap/18-whatsapp.md P4-01..P4-40 acceptance criteria",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.05.md",
+      "labels": ["whatsapp", "ops", "monitoring", "backup", "release"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M17.06",
+      "title": "WhatsApp: Gate penyelesaian G1-G6",
+      "milestone": "M17",
+      "dependsOn": ["M17.01", "M17.02", "M17.03", "M17.04", "M17.05"],
+      "output": "docs/roadmap/18-whatsapp.md Gate penyelesaian acceptance criteria",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.06.md",
+      "labels": ["whatsapp", "gate", "completion"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M17.07",
+      "title": "WhatsApp: Cross-reference UI WUI-01..WUI-19 selaras dengan backlog feature",
+      "milestone": "M17",
+      "dependsOn": ["M17.01", "M17.02", "M17.03"],
+      "output": "docs/roadmap/16-ui-visual-transformation.md section P (Board WhatsApp) reconciled against docs/roadmap/18-whatsapp.md",
+      "detailFile": "docs/roadmap/18-whatsapp.md",
+      "evidence": "docs/roadmap/evidence/M17.07.md",
+      "labels": ["whatsapp", "ui", "cross-ref"],
+      "priority": "p0",
+      "status": "todo"
+    }
+  ]
+}

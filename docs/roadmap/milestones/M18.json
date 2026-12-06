@@ -1,0 +1,209 @@
+{
+  "milestone": "M18",
+  "tasks": [
+    {
+      "id": "M18.01",
+      "title": "ADR 0008 & @moonwitness/orm-paas ORM catalog",
+      "milestone": "M18",
+      "dependsOn": [],
+      "output": "docs/decisions/0008-paas-connector-architecture.md, packages/orm-paas/",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "evidence": "docs/roadmap/evidence/M18.01.md",
+      "labels": ["paas", "orm", "adr", "catalog", "security"],
+      "priority": "p0",
+      "status": "complete"
+    },
+    {
+      "id": "M18.02",
+      "title": "Pluggable PaasDriverRegistry, egress guard, AES-256-GCM vault & cloud_agent stub",
+      "milestone": "M18",
+      "dependsOn": ["M18.01"],
+      "output": "apps/api/src/paas/driver.ts, apps/api/src/paas/config.ts, apps/api/src/paas/service.ts, apps/api/src/paas/cloud-agent-driver.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "evidence": "docs/roadmap/evidence/M18.02.md",
+      "labels": ["paas", "driver", "egress", "vault", "security"],
+      "priority": "p0",
+      "status": "complete"
+    },
+    {
+      "id": "M18.03",
+      "title": "Coolify v4 REST adapter with circuit breaker, log redaction & masked envs",
+      "milestone": "M18",
+      "dependsOn": ["M18.02"],
+      "output": "apps/api/src/paas/coolify-driver.ts, apps/api/src/paas/index.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "evidence": "docs/roadmap/evidence/M18.03.md",
+      "labels": ["paas", "coolify", "adapter", "circuit-breaker", "security"],
+      "priority": "p0",
+      "status": "complete"
+    },
+    {
+      "id": "M18.04",
+      "title": "Fastify /api/paas/* control-plane routes, protected_self guard & offline tests",
+      "milestone": "M18",
+      "dependsOn": ["M18.03"],
+      "output": "apps/api/src/routes/paas.routes.ts, apps/api/tests/paas.routes.test.ts, apps/api/src/addon-registry.ts, apps/api/src/app.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "evidence": "docs/roadmap/evidence/M18.04.md",
+      "labels": ["paas", "api", "routes", "security", "testing"],
+      "priority": "p0",
+      "status": "complete"
+    },
+    {
+      "id": "M18.05",
+      "title": "Board /board/paas UI (Connectors, Services, Audit Log) & navigation wiring",
+      "milestone": "M18",
+      "dependsOn": ["M18.04"],
+      "output": "apps/board/src/app/board/paas/page.tsx, apps/board/src/board-pages/paas-page.tsx, apps/board/src/components/layout/app-shell.tsx, apps/board/src/lib/models.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "evidence": "docs/roadmap/evidence/M18.05.md",
+      "labels": ["paas", "board", "ui", "navigation"],
+      "priority": "p0",
+      "status": "complete"
+    },
+    {
+      "id": "M18.06",
+      "title": "Workspace CI, Dockerfile manifests, docs/diagrams & architecture boundary wiring",
+      "milestone": "M18",
+      "dependsOn": ["M18.05"],
+      "output": "Dockerfile, package.json, scripts/docs/generate-reference.mjs, scripts/architecture/generate-diagrams.mjs, scripts/check-architecture-boundaries.mjs",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "evidence": "docs/roadmap/evidence/M18.06.md",
+      "labels": ["paas", "ci", "docker", "docs", "architecture"],
+      "priority": "p0",
+      "status": "complete"
+    },
+    {
+      "id": "M18.07",
+      "title": "ORM paas.blueprint & paas.provision_job models in @moonwitness/orm-paas",
+      "milestone": "M18",
+      "dependsOn": ["M18.06"],
+      "output": "packages/orm-paas/src/models.ts, packages/orm-paas/src/manifest.ts, packages/orm-paas/src/views.ts, packages/orm-paas/tests/blueprint.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "orm", "blueprints", "provisioning", "schema"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M18.08",
+      "title": "Coolify v4 provisioning driver & 1-click service catalog recipes",
+      "milestone": "M18",
+      "dependsOn": ["M18.07"],
+      "output": "apps/api/src/paas/driver.ts, apps/api/src/paas/coolify-driver.ts, apps/api/src/paas/blueprints.ts, apps/api/tests/paas-blueprints.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "coolify", "blueprints", "provisioning"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M18.09",
+      "title": "Provisioning API route & Board 1-click Service Catalog deploy wizard",
+      "milestone": "M18",
+      "dependsOn": ["M18.08"],
+      "output": "apps/api/src/routes/paas.routes.ts, apps/board/src/board-pages/paas-page.tsx, apps/board/tests/paas-catalog.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "api", "board", "ui", "provisioning"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M18.10",
+      "title": "Coolify HMAC webhook receiver & real-time workload status sync",
+      "milestone": "M18",
+      "dependsOn": ["M18.04"],
+      "output": "apps/api/src/routes/paas-webhooks.routes.ts, apps/api/src/paas/webhook-verify.ts, apps/api/tests/paas-webhooks.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "coolify", "webhooks", "hmac", "sync"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M18.11",
+      "title": "Scheduled PaaS sync job & WhatsApp/notification deploy-failure alerting",
+      "milestone": "M18",
+      "dependsOn": ["M18.10"],
+      "output": "apps/api/src/jobs/paas-sync.job.ts, apps/api/src/paas/alerts.ts, apps/api/tests/paas-alerts.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "jobs", "alerts", "whatsapp", "notifications"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M18.12",
+      "title": "Production Approval Gate integrating orm-workflow/orm-request",
+      "milestone": "M18",
+      "dependsOn": ["M18.04"],
+      "output": "apps/api/src/paas/approval-gate.ts, apps/api/src/routes/paas.routes.ts, apps/api/tests/paas-approvals.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "approvals", "workflow", "security"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M18.13",
+      "title": "Dokploy REST connector driver registered in PaasDriverRegistry",
+      "milestone": "M18",
+      "dependsOn": ["M18.02"],
+      "output": "apps/api/src/paas/dokploy-driver.ts, apps/api/src/paas/index.ts, apps/api/tests/dokploy-driver.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "dokploy", "driver", "connectors"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M18.14",
+      "title": "Portainer API connector driver for Docker/Swarm stacks",
+      "milestone": "M18",
+      "dependsOn": ["M18.02"],
+      "output": "apps/api/src/paas/portainer-driver.ts, apps/api/src/paas/index.ts, apps/api/tests/portainer-driver.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "portainer", "driver", "docker", "connectors"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M18.15",
+      "title": "Agentless docker_ssh connector driver for bare Linux VPS hosts",
+      "milestone": "M18",
+      "dependsOn": ["M18.02"],
+      "output": "apps/api/src/paas/docker-ssh-driver.ts, apps/api/src/paas/index.ts, apps/api/tests/docker-ssh-driver.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "ssh", "docker", "driver", "connectors"],
+      "priority": "p2",
+      "status": "todo"
+    },
+    {
+      "id": "M18.16",
+      "title": "Cloudflare DNS & Tunnel companion hook for automated service ingress",
+      "milestone": "M18",
+      "dependsOn": ["M18.08"],
+      "output": "apps/api/src/paas/cloudflare-ingress.ts, apps/api/tests/cloudflare-ingress.test.ts",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "cloudflare", "dns", "tunnel", "ingress"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M18.17",
+      "title": "Live Coolify v4 operator onboarding runbook, smoke check & protected_self lock",
+      "milestone": "M18",
+      "dependsOn": ["M18.06"],
+      "output": "docs/operations/coolify-onboarding.md, scripts/paas-smoke.mjs",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "coolify", "operations", "runbook", "smoke"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M18.18",
+      "title": "Unified PaaS database backup to Garage/S3 & automated restore-drill",
+      "milestone": "M18",
+      "dependsOn": ["M18.11"],
+      "output": "apps/api/src/paas/backup-s3.ts, scripts/verify-paas-restore.mjs, docs/operations/paas-backup-restore.md",
+      "detailFile": "docs/roadmap/19-paas-control-plane.md",
+      "labels": ["paas", "backup", "s3", "garage", "operations"],
+      "priority": "p1",
+      "status": "todo"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: Repo hygiene and architecture audit
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-hygiene-audit
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: audit pins, trust, roadmap, and architecture boundaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.4.5'
+      - name: Install frozen workspace dependencies
+        run: bun install --frozen-lockfile
+      - name: Verify action pins, workflow trust, and gitleaks policy
+        run: |
+          bun run automation:check:action-pins
+          bun run automation:check:workflow-trust
+          bun run automation:check:secrets
+          bun run automation:check:roadmap
+      - name: Audit architecture boundaries and workspace DAG
+        run: |
+          mkdir -p dist/hygiene
+          bun run arch:check -- --json > dist/hygiene/architecture-audit.json
+      - name: Write hygiene audit summary
+        if: always()
+        run: |
+          {
+            echo "## Daily Repo Hygiene & Architecture Audit"
+            echo ""
+            echo "- Source: \`dev\` (\`$(git rev-parse --short HEAD)\`)"
+            if [[ -f dist/hygiene/architecture-audit.json ]]; then
+              bun -e 'import { readFileSync } from "node:fs"; const r = JSON.parse(readFileSync("dist/hygiene/architecture-audit.json", "utf8")); console.log(`- Packages audited: ${r.packageCount}\n- Cycles: ${r.cycles.length}\n- Layer violations: ${r.boundaryViolations.length}\n- Thin-code violations: ${r.thinCodeViolations.length}\n- Registry warnings: ${r.registryWarnings.length}`);'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload read-only repo hygiene audit report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: repo-hygiene-audit-${{ github.run_id }}
+          path: dist/hygiene/architecture-audit.json
+          if-no-files-found: ignore
+          retention-days: 7

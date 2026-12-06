@@ -1,0 +1,89 @@
+{
+  "milestone": "K1",
+  "tasks": [
+    {
+      "id": "K1-001",
+      "title": "Knowledge record types and JSON schemas",
+      "milestone": "K1",
+      "dependsOn": ["K0-001", "K0-003"],
+      "output": "Typed core record contracts and JSON Schema 2020-12",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-001.md"
+    },
+    {
+      "id": "K1-002",
+      "title": "Canonical ID/alias grammar and resolver",
+      "milestone": "K1",
+      "dependsOn": ["K1-001"],
+      "output": "Stable `mw:*` ID grammar, alias registry, conflict state",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-002.md"
+    },
+    {
+      "id": "K1-003",
+      "title": "Source artifact and rights schemas",
+      "milestone": "K1",
+      "dependsOn": ["K1-001", "K0-004"],
+      "output": "Artifact, edition, rights/attribution/locale/ref manifest type",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-003.md"
+    },
+    {
+      "id": "K1-004",
+      "title": "PROV-based activity and evidence contracts",
+      "milestone": "K1",
+      "dependsOn": ["K1-001"],
+      "output": "Actor/source/activity/time/derivation provenance envelope",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-004.md"
+    },
+    {
+      "id": "K1-005",
+      "title": "Standalone offline knowledge validator CLI",
+      "milestone": "K1",
+      "dependsOn": ["K1-001", "K1-002", "K1-003", "K1-004"],
+      "output": "CLI for local source records, IDs, rights, referential integrity",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-005.md"
+    },
+    {
+      "id": "K1-006",
+      "title": "Deterministic canonical JSON and snapshot hashing",
+      "milestone": "K1",
+      "dependsOn": ["K1-005"],
+      "output": "JCS-compatible hashing and stable manifest order; dataset digest",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-006.md"
+    },
+    {
+      "id": "K1-007",
+      "title": "Independent ontology/corpus schema versioning",
+      "milestone": "K1",
+      "dependsOn": ["K1-005", "K0-006"],
+      "output": "Version contract, semantic diff and compatibility matrix",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K1-007.md"
+    }
+  ]
+}

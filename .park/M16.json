@@ -1,0 +1,149 @@
+{
+  "milestone": "M16",
+  "tasks": [
+    {
+      "id": "M16.01",
+      "title": "Storage: 1. Ringkasan hasil pemeriksaan proyek",
+      "milestone": "M16",
+      "dependsOn": [],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 1 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.01.md",
+      "labels": ["storage", "s3", "audit"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.02",
+      "title": "Storage: 2. Sasaran dan batas integrasi",
+      "milestone": "M16",
+      "dependsOn": ["M16.01"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 2 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.02.md",
+      "labels": ["storage", "s3", "scope"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.03",
+      "title": "Storage: 3. Keputusan desain yang perlu ditetapkan",
+      "milestone": "M16",
+      "dependsOn": ["M16.02"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 3 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.03.md",
+      "labels": ["storage", "s3", "design-decision"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.04",
+      "title": "Storage: 4. Rencana implementasi rinci",
+      "milestone": "M16",
+      "dependsOn": ["M16.03"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 4 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.04.md",
+      "labels": ["storage", "s3", "implementation"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.05",
+      "title": "Storage: 5. Urutan pengerjaan yang disarankan",
+      "milestone": "M16",
+      "dependsOn": ["M16.04"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 5 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.05.md",
+      "labels": ["storage", "s3", "process"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.06",
+      "title": "Storage: 6. Berkas dan area kode yang kemungkinan berubah",
+      "milestone": "M16",
+      "dependsOn": ["M16.04"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 6 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.06.md",
+      "labels": ["storage", "s3", "code-ownership"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.07",
+      "title": "Storage: 7. Risiko dan mitigasi",
+      "milestone": "M16",
+      "dependsOn": ["M16.03"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 7 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.07.md",
+      "labels": ["storage", "s3", "risk"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.08",
+      "title": "Storage: 8. Keputusan operasional dan konfigurasi",
+      "milestone": "M16",
+      "dependsOn": ["M16.03"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 8 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.08.md",
+      "labels": ["storage", "s3", "operations"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.09",
+      "title": "Storage: 9. Temuan arsitektur mendalam yang wajib memengaruhi desain",
+      "milestone": "M16",
+      "dependsOn": ["M16.02"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 9 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.09.md",
+      "labels": ["storage", "s3", "architecture"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.10",
+      "title": "Storage: 10. Prosedur cutover yang aman",
+      "milestone": "M16",
+      "dependsOn": ["M16.04", "M16.08"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 10 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.10.md",
+      "labels": ["storage", "s3", "cutover", "production"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M16.11",
+      "title": "Storage: 11. Matriks kegagalan dan tindakan",
+      "milestone": "M16",
+      "dependsOn": ["M16.07"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 11 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.11.md",
+      "labels": ["storage", "s3", "failure-matrix"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M16.12",
+      "title": "Storage: 12. Definisi selesai yang dapat diaudit",
+      "milestone": "M16",
+      "dependsOn": ["M16.10", "M16.11"],
+      "output": "docs/roadmap/17-s3-compatible-storage.md section 12 acceptance criteria",
+      "detailFile": "docs/roadmap/17-s3-compatible-storage.md",
+      "evidence": "docs/roadmap/evidence/M16.12.md",
+      "labels": ["storage", "s3", "definition-of-done"],
+      "priority": "p0",
+      "status": "todo"
+    }
+  ]
+}

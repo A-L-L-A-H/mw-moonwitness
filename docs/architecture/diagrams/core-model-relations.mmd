@@ -54,11 +54,14 @@ flowchart LR
   model52["organization.membership"]
   model53["organization.position"]
   model54["organization.team"]
-  model55["request.purchase"]
-  model56["workflow.approval"]
-  model57["workflow.definition"]
-  model58["workflow.event"]
-  model59["workflow.instance"]
+  model55["paas.action_log"]
+  model56["paas.connector"]
+  model57["paas.workload"]
+  model58["request.purchase"]
+  model59["workflow.approval"]
+  model60["workflow.definition"]
+  model61["workflow.event"]
+  model62["workflow.instance"]
   model0 -->|user N:1| model26
   model2 -->|assigned_to N:1| model26
   model5 -->|country N:1| model8
@@ -147,12 +150,18 @@ flowchart LR
   model54 -->|department N:1| model51
   model54 -->|parent N:1| model54
   model55 -->|company N:1| model6
-  model55 -->|currency N:1| model11
-  model55 -->|vendor N:1| model18
-  model56 -->|actor N:1| model26
-  model56 -->|instance N:1| model59
-  model58 -->|actor N:1| model26
-  model58 -->|instance N:1| model59
-  model59 -->|company N:1| model6
-  model59 -->|definition N:1| model57
-  model59 -->|started_by N:1| model26
+  model55 -->|connector N:1| model56
+  model55 -->|workload N:1| model57
+  model56 -->|company N:1| model6
+  model57 -->|company N:1| model6
+  model57 -->|connector N:1| model56
+  model58 -->|company N:1| model6
+  model58 -->|currency N:1| model11
+  model58 -->|vendor N:1| model18
+  model59 -->|actor N:1| model26
+  model59 -->|instance N:1| model62
+  model61 -->|actor N:1| model26
+  model61 -->|instance N:1| model62
+  model62 -->|company N:1| model6
+  model62 -->|definition N:1| model60
+  model62 -->|started_by N:1| model26

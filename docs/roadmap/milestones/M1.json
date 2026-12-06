@@ -1,0 +1,114 @@
+{
+  "milestone": "M1",
+  "tasks": [
+    {
+      "id": "M1.01",
+      "title": "Buat `dev` dari commit `main` yang tervalidasi, setelah memeriksa branch remote aktual.",
+      "milestone": "M1",
+      "dependsOn": ["M0.04"],
+      "output": "dev terinisialisasi dan catatan bootstrap",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.01.md"
+    },
+    {
+      "id": "M1.02",
+      "title": "Batasi pembuatan branch selain `main`/`dev` melalui ruleset yang didukung repository.",
+      "milestone": "M1",
+      "dependsOn": ["M1.01"],
+      "output": "docs/engineering/repository-policy.json dan applied ruleset evidence",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.02-06.md"
+    },
+    {
+      "id": "M1.03",
+      "title": "Lindungi kedua branch dari deletion dan force-push; dokumentasikan akses darurat yang sempit dan dapat diaudit.",
+      "milestone": "M1",
+      "dependsOn": ["M1.01", "M0.04"],
+      "output": "Branch protection configuration dan emergency runbook",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.02-06.md"
+    },
+    {
+      "id": "M1.04",
+      "title": "Batasi promosi `main` melalui PR `dev → main`; validasi sumber PR dengan check wajib.",
+      "milestone": "M1",
+      "dependsOn": ["M1.01", "M2.05"],
+      "output": "Promotion source check dan fixture tests",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.02-06.md"
+    },
+    {
+      "id": "M1.05",
+      "title": "Buat satu PR promosi otomatis; gunakan merge commit dan jangan auto-delete `dev`.",
+      "milestone": "M1",
+      "dependsOn": ["M1.04", "M8.04"],
+      "output": "Workflow promotion.yml idempotent",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.02-06.md"
+    },
+    {
+      "id": "M1.06",
+      "title": "Tetapkan required checks yang stabil dan tidak deadlock akibat filter path atau job skipped.",
+      "milestone": "M1",
+      "dependsOn": ["M2.05", "M1.04"],
+      "output": "Required checks policy",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.02-06.md"
+    },
+    {
+      "id": "M1.07",
+      "title": "Atur CODEOWNERS untuk workflow, auth, akses, schema, dan release; tetapkan reviewer realistis sesuai jumlah maintainer.",
+      "milestone": "M1",
+      "dependsOn": ["M0.04"],
+      "output": " .github/CODEOWNERS dan review policy",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.07.md"
+    },
+    {
+      "id": "M1.08",
+      "title": "Tentukan kebijakan promosi: patch/minor kompatibel bisa otomatis; breaking change, perubahan destruktif, dan perubahan kebijakan keamanan memerlukan persetujuan eksplisit.",
+      "milestone": "M1",
+      "dependsOn": ["M7.01", "M1.07"],
+      "output": "Promotion risk classifier dan tests",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.08.md"
+    },
+    {
+      "id": "M1.09",
+      "title": "Sinkronkan `main → dev` tanpa force-push; perubahan bersamaan atau konflik menghasilkan laporan, bukan overwrite.",
+      "milestone": "M1",
+      "dependsOn": ["M1.05"],
+      "output": "Sync workflow/function dan conflict report",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.09.md"
+    },
+    {
+      "id": "M1.10",
+      "title": "Lindungi tag release dari pemindahan/penghapusan rutin; periksa drift ruleset dan settings.",
+      "milestone": "M1",
+      "dependsOn": ["M0.04"],
+      "output": "Tag policy dan settings audit",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.10.md"
+    },
+    {
+      "id": "M1.11",
+      "status": "complete",
+      "title": "Hapus alur staging/production deployment yang tidak digunakan; pertahankan smoke test lokal runner.",
+      "milestone": "M1",
+      "dependsOn": ["M0.04"],
+      "output": "Removal diff dan dokumentasi scope",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.11.md"
+    },
+    {
+      "id": "M1.12",
+      "title": "Pastikan updater dependency, generator docs, dan release bot tidak membuat branch ketiga; dokumentasikan keterbatasan strict two-branch untuk kolaborasi.",
+      "milestone": "M1",
+      "dependsOn": ["M0.07"],
+      "output": "Branch creation audit",
+      "detailFile": "docs/roadmap/01-governance.md",
+      "evidence": "docs/roadmap/evidence/M1.12.md"
+    }
+  ]
+}

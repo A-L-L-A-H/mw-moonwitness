@@ -1,0 +1,75 @@
+{
+  "milestone": "K4",
+  "tasks": [
+    {
+      "id": "K4-001",
+      "title": "Text segmentation and lexical metadata with offsets",
+      "milestone": "K4",
+      "dependsOn": ["K2-005", "K3-002"],
+      "output": "Language/script-aware tokens, original byte/text offset mapping",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K4-001.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K4-002",
+      "title": "Polarity/speaker/quotation semantic annotation",
+      "milestone": "K4",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K4-002.md",
+      "dependsOn": ["K4-001", "K3-001"],
+      "output": "Structured direction, negation, quoted speaker/context schema",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K4-003",
+      "title": "Pure Asma source-derived proof of concept",
+      "milestone": "K4",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K4-003.md",
+      "dependsOn": ["K4-002", "K3-002"],
+      "output": "Explicit Quran-primary profile, candidate divine-attribute relation extraction",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K4-004",
+      "title": "Semantic RUH/HIZAB concept scope and mappings",
+      "milestone": "K4",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K4-004.md",
+      "dependsOn": ["K4-002", "K2-004"],
+      "output": "Typed theology/semantic concept profiles with uncertainty and scope",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K4-005",
+      "title": "Four-tradition cross-reference alignment candidates",
+      "milestone": "K4",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/K4-005.md",
+      "dependsOn": ["K4-002", "K3-004", "K2-006"],
+      "output": "Reviewed textual parallel candidates across available witnesses",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K4-006",
+      "title": "Semantics benchmark and drift ledger",
+      "milestone": "K4",
+      "dependsOn": ["K4-003", "K4-004", "K4-005"],
+      "output": "Precision/error reports, historical count reconciliation record",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    }
+  ]
+}

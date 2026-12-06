@@ -1,0 +1,170 @@
+{
+  "milestone": "M5",
+  "tasks": [
+    {
+      "id": "M5.01",
+      "title": "Inventarisasi UI Board; tentukan arah visual MoonWitness dan audit contoh halaman representatif sebelum migrasi massal.",
+      "status": "complete",
+      "milestone": "M5",
+      "dependsOn": ["M0.05"],
+      "output": "docs/design/visual-direction.md",
+      "evidence": "docs/roadmap/evidence/M5.01.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.02",
+      "title": "Buat `@moonwitness/assets`: logo simbol/wordmark/lockup, versi terang/gelap/monokrom, favicon dan social image.",
+      "status": "complete",
+      "milestone": "M5",
+      "dependsOn": ["M5.01"],
+      "output": "packages/assets, deterministic SVG source, export manifest, README banner, and social image",
+      "evidence": "docs/roadmap/evidence/M5.02.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.03",
+      "title": "Buat tokens warna/semantik, tipografi, spacing, radius, shadow, motion, dan reduced-motion; dokumentasikan aturan penggunaan.",
+      "status": "complete",
+      "milestone": "M5",
+      "dependsOn": ["M5.01"],
+      "output": "packages/ui/src/styles/tokens.css dan token guide",
+      "evidence": "docs/roadmap/evidence/M5.03.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.04",
+      "title": "Buat ikon SVG konsisten untuk domain inti dan aksi umum; audit keterbacaan ukuran kecil serta identitas yang berbeda dari brand lain.",
+      "status": "complete",
+      "milestone": "M5",
+      "dependsOn": ["M5.01"],
+      "output": "packages/assets/icons/*.svg dan icon inventory",
+      "evidence": "docs/roadmap/evidence/M5.04.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.05",
+      "title": "Sediakan ikon React typed dengan currentColor, ukuran, title, dan aksesibilitas; gunakan static SVG untuk README.",
+      "milestone": "M5",
+      "status": "complete",
+      "dependsOn": ["M5.04", "M5.08"],
+      "output": "packages/ui/src/icons",
+      "evidence": "docs/roadmap/evidence/M5.05.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.06",
+      "title": "Buat ilustrasi original empty/search/error/access denied/offline/onboarding serta pola latar ringan.",
+      "milestone": "M5",
+      "status": "complete",
+      "dependsOn": ["M5.02", "M5.03"],
+      "output": "packages/assets/illustrations dan usage guide",
+      "evidence": "docs/roadmap/evidence/M5.06.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.07",
+      "title": "Catat sumber/lisensi font dan asset; optimasi SVG, validasi script/external refs, dan cegah ID collision.",
+      "status": "complete",
+      "milestone": "M5",
+      "dependsOn": ["M5.02"],
+      "output": "Asset validation script dan licenses manifest",
+      "evidence": "docs/roadmap/evidence/M5.07.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.08",
+      "title": "Buat `@moonwitness/ui` dengan exports jelas, tanpa dependency API/router/auth aplikasi dan tanpa side effect yang tidak terdokumentasi.",
+      "status": "complete",
+      "milestone": "M5",
+      "dependsOn": ["M0.07"],
+      "output": "packages/ui scaffold dan consumer smoke test",
+      "evidence": "docs/roadmap/evidence/M5.08.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.09",
+      "title": "Komponen dasar: button/input/select/checkbox/badge/avatar; interaksi: dialog/dropdown/tabs/tooltip/toast.",
+      "milestone": "M5",
+      "status": "complete",
+      "dependsOn": ["M5.08", "M5.03"],
+      "output": "UI primitives dan interaction stories",
+      "evidence": "docs/roadmap/evidence/M5.09.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.10",
+      "title": "Komponen komposisi: field/help/error, card/skeleton/empty/error state, page header/toolbar/panel, pagination/table primitives.",
+      "milestone": "M5",
+      "dependsOn": ["M5.09"],
+      "status": "complete",
+      "output": "Typed, directly exported UI composition primitives with accessible contracts and Board adoption",
+      "evidence": "docs/roadmap/evidence/M5.10.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.11",
+      "title": "Tetapkan theming dan compatibility policy komponen; hindari boolean props berlebihan dan barrel export yang membesarkan bundle.",
+      "milestone": "M5",
+      "dependsOn": ["M5.08"],
+      "output": "UI API compatibility policy, package export contract tests, CSS isolation checks, and packed-consumer smoke",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M5.11.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.12",
+      "title": "Grafik data: tema, tooltip/legend, locale/timezone, loading/empty/error, tabel alternatif, dan responsivitas. Bentuk `@moonwitness/charts` hanya ketika reuse membenarkannya.",
+      "milestone": "M5",
+      "dependsOn": ["M5.03", "M5.08"],
+      "status": "complete",
+      "output": "Typed SVG chart primitives with accessible data table, locale formatter, loading/empty/error states, and reuse decision",
+      "evidence": "docs/roadmap/evidence/M5.12.md",
+      "detailFile": "docs/roadmap/05-design-system.md"
+    },
+    {
+      "id": "M5.13",
+      "title": "Diagram arsitektur/relasi/alur: generate dari metadata bila tepat; kurasi diagram penjelasan agar terbaca.",
+      "milestone": "M5",
+      "dependsOn": ["M0.07", "M4.01"],
+      "output": "docs/architecture/diagrams dan static exports",
+      "detailFile": "docs/roadmap/05-design-system.md",
+      "evidence": "docs/roadmap/evidence/M5.13.md"
+    },
+    {
+      "id": "M5.14",
+      "title": "Migrasikan shell/login/profile/settings/list/form Board bertahap; hapus duplikasi dan dependency yang benar-benar tidak terpakai.",
+      "milestone": "M5",
+      "dependsOn": ["M5.09", "M5.10", "M3.01"],
+      "output": "Board UI migration dan removal inventory",
+      "detailFile": "docs/roadmap/05-design-system.md",
+      "evidence": "docs/roadmap/evidence/M5.14.md"
+    },
+    {
+      "id": "M5.15",
+      "title": "Gunakan sumber asset/tokens yang sama pada README dan Pages; ekspor statis sesuai kemampuan platform.",
+      "milestone": "M5",
+      "dependsOn": ["M5.02", "M5.07"],
+      "output": "Branded README dan Pages assets",
+      "detailFile": "docs/roadmap/05-design-system.md",
+      "evidence": "docs/roadmap/evidence/M5.15.md"
+    },
+    {
+      "id": "M5.16",
+      "title": "Buat katalog komponen dengan variasi panjang teks, states, themes, keyboard dan ukuran layar; publikasikan bersama dokumentasi.",
+      "milestone": "M5",
+      "dependsOn": ["M5.09"],
+      "output": "Storybook atau katalog setara yang dipilih dalam ADR",
+      "detailFile": "docs/roadmap/05-design-system.md",
+      "evidence": "docs/roadmap/evidence/M5.16.md"
+    },
+    {
+      "id": "M5.17",
+      "title": "CI UI: typecheck, interaction/a11y, visual regression, SVG validation, export checks, dan bundle budget.",
+      "milestone": "M5",
+      "dependsOn": ["M5.16", "M2.04"],
+      "output": "UI CI job dan report",
+      "detailFile": "docs/roadmap/05-design-system.md",
+      "evidence": "docs/roadmap/evidence/M5.17.md"
+    }
+  ]
+}

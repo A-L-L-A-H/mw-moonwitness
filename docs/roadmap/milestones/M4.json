@@ -1,0 +1,165 @@
+{
+  "milestone": "M4",
+  "tasks": [
+    {
+      "id": "M4.01",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.01.md",
+      "title": "Validasi semua model/field/relasi/view/menu/access dan kebijakan seed melalui matriks metadata.",
+      "milestone": "M4",
+      "dependsOn": ["M0.01"],
+      "output": "Metadata integrity tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.02",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.02.md",
+      "title": "Test instalasi bersih, restart idempotent, upgrade legacy, seed reference, pelestarian edit pengguna, dan startup multi-replica.",
+      "milestone": "M4",
+      "dependsOn": ["M2.07"],
+      "output": "Addon install/upgrade regression suite",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.03",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.03.md",
+      "title": "Verifikasi default system/superadmin, password awal dari konfigurasi, reset CLI/root script, dan tidak menimpa password yang sudah diubah.",
+      "milestone": "M4",
+      "dependsOn": ["M2.07"],
+      "output": "Password initialization/reset tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.04",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.04.md",
+      "title": "Verifikasi company default, reference countries, states, banks, partner bank, serta provenance/update policy data referensi; jangan mengklaim states lengkap bila hanya subset.",
+      "milestone": "M4",
+      "dependsOn": ["M0.08"],
+      "output": "Reference-data policy dan tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.05",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.05.md",
+      "title": "Audit autentikasi: hashing, enumeration, throttling, refresh replay/concurrency, perubahan role/password, dan batas waktu revocation access token.",
+      "milestone": "M4",
+      "dependsOn": ["M0.02"],
+      "output": "Auth threat cases dan regression tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.06",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.06.md",
+      "title": "Test izin negatif CRUD/count/export/direct API dan isolasi company, termasuk relasi lintas-company.",
+      "milestone": "M4",
+      "dependsOn": ["M2.07", "M0.02"],
+      "output": "Authorization matrix tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.07",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.07.md",
+      "title": "Batasi pagination, query cost, kedalaman eager relations, payload, sorting, dan filter; cegah mass assignment.",
+      "milestone": "M4",
+      "dependsOn": ["M0.01"],
+      "output": "Query/input guardrails dan tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.08",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.08.md",
+      "title": "Pastikan field sensitif tidak muncul dalam JSON, export, audit, error, atau log.",
+      "milestone": "M4",
+      "dependsOn": ["M0.01"],
+      "output": "Redaction/serialization regression",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.09",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.09.md",
+      "title": "Audit transaksi, constraint, indexes, concurrency edits, timezone, error mapping, dan rollback kegagalan upgrade programatis.",
+      "milestone": "M4",
+      "dependsOn": ["M4.02"],
+      "output": "Data integrity tests dan policy",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.10",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.10.md",
+      "title": "Scheduler/worker: claim atomik, lease, heartbeat, retry/backoff, recovery setelah crash, cancellation, dead-letter, dan job history.",
+      "milestone": "M4",
+      "dependsOn": ["M0.01", "M2.07"],
+      "output": "Jobs failure-mode suite",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.11",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.11.md",
+      "title": "Outbox: transactional enqueue, delivery retries, deduplication/idempotency, dan pengujian efek eksternal ganda; jangan mengklaim exactly-once tanpa bukti.",
+      "milestone": "M4",
+      "dependsOn": ["M4.10"],
+      "output": "Outbox integration suite",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.12",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M4.12.md",
+      "title": "Attachment: izin upload/download, size/MIME, filename/path traversal, storage ownership, dan retensi.",
+      "milestone": "M4",
+      "dependsOn": ["M4.06"],
+      "output": "Authenticated local-filesystem attachment storage and hardening tests",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.13",
+      "title": "Operasional: graceful shutdown, DB pools/timeouts, request ID, redaksi log, readiness/liveness API dan worker.",
+      "status": "complete",
+      "milestone": "M4",
+      "dependsOn": ["M0.01"],
+      "output": "Bounded PostgreSQL runtime, drained API/worker lifecycle, internal probes, and operational runbook",
+      "evidence": "docs/roadmap/evidence/M4.13.md",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.14",
+      "title": "Restore drill dengan data aplikasi, relasi, akun test dan integrity checks; tetapkan target pemulihan berbasis hasil pengukuran.",
+      "status": "complete",
+      "milestone": "M4",
+      "dependsOn": ["M4.02", "M4.03"],
+      "output": "Isolated PostgreSQL application backup/restore drill, integrity report, and measured recovery scope",
+      "evidence": "docs/roadmap/evidence/M4.14.md",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.15",
+      "title": "Tambahkan baseline load/query tests dan budget regresi realistis; ukur N+1 serta operasi yang memperbesar penggunaan memori.",
+      "status": "complete",
+      "milestone": "M4",
+      "dependsOn": ["M0.03", "M0.06"],
+      "output": "PostgreSQL query/job baseline fixtures, structural budgets, EXPLAIN output, and CI report artifact",
+      "evidence": "docs/roadmap/evidence/M4.15.md",
+      "detailFile": "docs/roadmap/04-backend.md"
+    },
+    {
+      "id": "M4.16",
+      "title": "Dokumentasikan compatibility policy API/addon, deprecation, dan upgrade guidance.",
+      "status": "complete",
+      "milestone": "M4",
+      "dependsOn": ["M0.07"],
+      "output": "docs/engineering/compatibility.md dan client→API/addon→ORM contract tests",
+      "evidence": "docs/roadmap/evidence/M4.16.md",
+      "detailFile": "docs/roadmap/04-backend.md"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "milestone": "M6",
+  "tasks": [
+    {
+      "id": "M6.01",
+      "title": "Buat struktur docs: quickstart, architecture, addon development, API, models, Board, jobs/outbox, security, troubleshooting, recovery, release/upgrade.",
+      "milestone": "M6",
+      "dependsOn": ["M0.07"],
+      "output": "docs content tree dan navigation config",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.01.md"
+    },
+    {
+      "id": "M6.02",
+      "title": "Buat generator deterministik package/scripts/env schema/model/field/relasi/menu/access/seed dan referensi endpoint yang benar-benar valid.",
+      "milestone": "M6",
+      "dependsOn": ["M0.01", "M4.01"],
+      "output": "scripts/docs generation modules dan generated references",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.02.md"
+    },
+    {
+      "id": "M6.03",
+      "title": "Pisahkan blok generated README dari penjelasan manual; jangan overwrite seluruh dokumen.",
+      "milestone": "M6",
+      "dependsOn": ["M6.02"],
+      "output": "README partial generator",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.03.md"
+    },
+    {
+      "id": "M6.04",
+      "title": "Standardisasi docs:generate, docs:check, docs:build, docs:links; gagal saat hasil generator stale.",
+      "milestone": "M6",
+      "dependsOn": ["M6.02", "M6.03"],
+      "output": "Root docs command contract",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.04.md"
+    },
+    {
+      "id": "M6.05",
+      "title": "Uji contoh executable dan tautan internal; link eksternal memakai kebijakan retry agar gangguan pihak lain tidak membuat flakiness berlebihan.",
+      "milestone": "M6",
+      "dependsOn": ["M6.01"],
+      "output": "Docs examples tests dan link checker",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.05.md"
+    },
+    {
+      "id": "M6.06",
+      "title": "Buat portal responsif dengan search, base path repository, 404, branding, dan katalog UI.",
+      "milestone": "M6",
+      "dependsOn": ["M6.01", "M5.02", "M5.03"],
+      "output": "Documentation portal",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.06.md"
+    },
+    {
+      "id": "M6.07",
+      "title": "Gunakan Actions artifact untuk Pages tanpa branch tambahan; dev hanya menghasilkan preview artifact.",
+      "milestone": "M6",
+      "dependsOn": ["M6.06", "M0.04"],
+      "output": "pages.yml, verified GitHub Pages configuration, preview/publish trust separation and source provenance",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.07.md"
+    },
+    {
+      "id": "M6.08",
+      "title": "Publikasikan dokumentasi stable yang sesuai release; tentukan retensi versi dokumentasi dan URL latest.",
+      "milestone": "M6",
+      "dependsOn": ["M7.02", "M6.06"],
+      "output": "Docs version manifest",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/M6.08.md"
+    },
+    {
+      "id": "M6.09",
+      "title": "Scan konten publik agar tidak berisi secret, data pribadi, real environment values, atau internal artifacts.",
+      "milestone": "M6",
+      "dependsOn": ["M6.04", "M6.06"],
+      "output": "Public documentation output scanner and adversarial tests",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/M6.09.md"
+    },
+    {
+      "id": "M6.10",
+      "title": "Docs-only changes dapat dipublikasikan setelah verifikasi tanpa memaksa release aplikasi; source SHA harus terlacak.",
+      "milestone": "M6",
+      "dependsOn": ["M6.07", "M7.01"],
+      "output": "Verified main SHA gate, strict docs-only content classifier, app-version versus source-SHA provenance metadata, and no-release-bump checks",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.10.md"
+    },
+    {
+      "id": "M6.11",
+      "title": "Pisahkan retry Pages dari release aplikasi; kegagalan docs tercatat dan tidak menghasilkan tag/version baru.",
+      "milestone": "M6",
+      "dependsOn": ["M6.07", "M7.13"],
+      "output": "Pages retry runbook dan test fixtures",
+      "detailFile": "docs/roadmap/06-documentation.md",
+      "evidence": "docs/roadmap/evidence/M6.11.md"
+    }
+  ]
+}

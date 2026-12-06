@@ -4,6 +4,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { taskIdPattern, taskIdSource } from './task-ids.mjs';
+import { loadRoadmapIndex, loadRoadmapIndexAtRevision } from './load-roadmap-index.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -100,13 +101,6 @@ function gitDocument(revision, file) {
   }
 }
 
-function parseIndex(value, label) {
-  const parsed = JSON.parse(value);
-  if (!parsed || !Array.isArray(parsed.tasks))
-    throw new Error(`${label} roadmap index is invalid.`);
-  return parsed;
-}
-
 async function main() {
   const baseIndex = process.argv.indexOf('--base');
   const headIndex = process.argv.indexOf('--head');
@@ -121,11 +115,12 @@ async function main() {
     return;
   }
 
-  const beforeIndex = parseIndex(gitText(['show', `${base}:docs/roadmap/tasks.json`]), 'Base');
-  const afterIndex = parseIndex(
-    await readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8'),
-    'Head'
-  );
+  const beforeIndex = loadRoadmapIndexAtRevision((file) => {
+    const content = gitDocument(base, file);
+    if (content === undefined) throw new Error(`Base roadmap file missing: ${file}`);
+    return content;
+  });
+  const afterIndex = await loadRoadmapIndex(repositoryRoot);
   const beforeRoadmap = gitText(['show', `${base}:ROADMAP.md`]);
   const afterRoadmap = await readFile(path.join(repositoryRoot, 'ROADMAP.md'), 'utf8');
   const files = new Set([

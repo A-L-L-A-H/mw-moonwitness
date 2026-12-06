@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "oven.bun-vscode",
+    "github.copilot-chat",
+    "bufbuild.vscode-buf",
+    "golang.go",
+    "ms-playwright.playwright",
+    "redhat.vscode-yaml",
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.vscode-remote",
+    "ms-vscode.makefile-tools",
+    "ms-vscode.test-explorer",
+    "ms-vscode.test-adapter-converter"
+  ]
+}

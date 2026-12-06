@@ -53,6 +53,12 @@
       "scripts": ["build", "build:built", "dev", "preview", "test"]
     },
     {
+      "name": "@moonwitness/web-avatar",
+      "version": "1.0.0-rc.1",
+      "directory": "apps/web-avatar",
+      "scripts": ["build", "dev", "lint", "start", "typecheck"]
+    },
+    {
       "name": "@moonwitness/ai-routing",
       "version": "1.0.0-rc.1",
       "directory": "packages/ai-routing",
@@ -63,6 +69,18 @@
       "version": "1.0.0-rc.1",
       "directory": "packages/auth",
       "scripts": ["build", "test"]
+    },
+    {
+      "name": "@avatar/db",
+      "version": "0.1.0",
+      "directory": "packages/avatar-db",
+      "scripts": []
+    },
+    {
+      "name": "@avatar/ui",
+      "version": "0.1.0",
+      "directory": "packages/avatar-ui",
+      "scripts": ["build", "typecheck"]
     },
     {
       "name": "@moonwitness/client",
@@ -167,6 +185,18 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-paas",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-paas",
+      "scripts": ["build", "test"]
+    },
+    {
+      "name": "@moonwitness/orm-project",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-project",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-request",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-request",
@@ -242,6 +272,13 @@
       "preview": "vite preview",
       "test": "playwright test"
     },
+    "@moonwitness/web-avatar": {
+      "build": "next build",
+      "dev": "next dev -p 3001",
+      "lint": "tsc --noEmit",
+      "start": "next start -p 3001",
+      "typecheck": "tsc --noEmit"
+    },
     "@moonwitness/ai-routing": {
       "build": "tsc -p tsconfig.json",
       "test": "vitest run",
@@ -250,6 +287,10 @@
     "@moonwitness/auth": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@avatar/ui": {
+      "build": "vite build && tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('tokens.css','dist/styles.css')\"",
+      "typecheck": "tsc --noEmit"
     },
     "@moonwitness/client": {
       "build": "tsc",
@@ -322,6 +363,14 @@
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
     },
+    "@moonwitness/orm-paas": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@moonwitness/orm-project": {
+      "build": "tsc",
+      "test": "tsc -p tsconfig.check.json && vitest run"
+    },
     "@moonwitness/orm-request": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
@@ -344,9 +393,9 @@
       "test": "bun run build && bun test tests/*.test.mjs"
     },
     "root": {
-      "architecture:check": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs --check",
+      "architecture:check": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs --check",
       "architecture:check:built": "bun scripts/architecture/generate-diagrams.mjs --check",
-      "architecture:generate": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs",
+      "architecture:generate": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs",
       "assets:check:docs": "bun scripts/export-doc-assets.mjs --check",
       "assets:export:docs": "bun scripts/export-doc-assets.mjs",
       "assets:generate": "bun scripts/export-doc-assets.mjs && bun scripts/copy-board-public-assets.mjs",
@@ -378,14 +427,14 @@
       "docs:build": "bun run docs:check && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build",
       "docs:build:built": "bun run docs:check:built && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build:built",
       "docs:change:classify": "bun scripts/classify-docs-change.mjs",
-      "docs:check": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
+      "docs:check": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
       "docs:check:built": "bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
       "docs:examples:check": "bun --filter @moonwitness/orm build && bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
       "docs:examples:check:built": "bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
       "docs:front-matter": "bun scripts/docs/check-front-matter.mjs",
       "docs:front-matter:strict": "bun scripts/docs/check-front-matter.mjs --strict",
       "docs:gate": "bun scripts/docs/check-doc-orphans.mjs && bun scripts/docs/check-doc-scripts.mjs && bun scripts/docs/check-guide-budget.mjs",
-      "docs:generate": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun scripts/docs/generate-reference.mjs && bun scripts/docs/update-readme.mjs",
+      "docs:generate": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun scripts/docs/generate-reference.mjs && bun scripts/docs/update-readme.mjs",
       "docs:index": "bun scripts/docs/build-index.mjs",
       "docs:index:check": "bun scripts/docs/build-index.mjs --check",
       "docs:links": "bun scripts/check-docs.mjs && bun scripts/check-doc-navigation.mjs && bun test scripts/check-docs.test.mjs scripts/check-doc-navigation.test.mjs scripts/check-external-doc-links.test.mjs",
@@ -418,6 +467,8 @@
       "roadmap:issues:audit": "bun scripts/roadmap/audit-issues.mjs",
       "roadmap:issues:plan": "bun scripts/roadmap/sync-issues.mjs",
       "roadmap:progress": "bun scripts/roadmap/progress-dashboard.mjs",
+      "roadmap:query": "bun scripts/roadmap/query-roadmap.mjs",
+      "roadmap:reindex": "bun scripts/roadmap/reindex-roadmap.mjs",
       "start": "bun scripts/run-local-services.mjs start",
       "start:built": "bun scripts/run-local-services.mjs start:built",
       "test": "bun run test:unit",
@@ -467,7 +518,7 @@
       "test:release-workflow": "bun test scripts/release-workflow.test.mjs scripts/release-loop.test.mjs scripts/github-release-lifecycle.test.mjs scripts/release-artifact-identity.test.mjs",
       "test:render-changelog": "bun test scripts/render-changelog.test.mjs",
       "test:restore-drill": "bun scripts/verify-application-restore.mjs",
-      "test:roadmap": "bun test scripts/roadmap/validate-roadmap.test.mjs scripts/roadmap/sync-issues.test.mjs scripts/roadmap/changed-task-ids.test.mjs scripts/roadmap/select-issue-sync-batch.test.mjs scripts/roadmap/lifecycle.test.mjs scripts/roadmap/lifecycle-snapshot.test.mjs scripts/roadmap/collect-lifecycle-snapshot.test.mjs scripts/roadmap/resume-stale-issue-sync.test.mjs scripts/roadmap/issue-sync-continuation.test.mjs scripts/roadmap/issue-sync-workflow.test.mjs scripts/roadmap/issue-intake.test.mjs scripts/roadmap/progress-dashboard.test.mjs scripts/roadmap/progress-workflow.test.mjs scripts/roadmap/audit-issues.test.mjs",
+      "test:roadmap": "bun test scripts/roadmap/load-roadmap-index.test.mjs scripts/roadmap/validate-roadmap.test.mjs scripts/roadmap/sync-issues.test.mjs scripts/roadmap/changed-task-ids.test.mjs scripts/roadmap/select-issue-sync-batch.test.mjs scripts/roadmap/lifecycle.test.mjs scripts/roadmap/lifecycle-snapshot.test.mjs scripts/roadmap/collect-lifecycle-snapshot.test.mjs scripts/roadmap/resume-stale-issue-sync.test.mjs scripts/roadmap/issue-sync-continuation.test.mjs scripts/roadmap/issue-sync-workflow.test.mjs scripts/roadmap/issue-intake.test.mjs scripts/roadmap/progress-dashboard.test.mjs scripts/roadmap/progress-workflow.test.mjs scripts/roadmap/audit-issues.test.mjs",
       "test:secrets": "bun test scripts/check-gitleaks-config.test.mjs",
       "test:security-policy": "bun test scripts/security-scan-policy.test.mjs scripts/check-trivy-sarif.test.mjs",
       "test:ui": "bun scripts/check-ui-npm-package.mjs",
@@ -475,7 +526,7 @@
       "test:ui-catalog": "bun --filter @moonwitness/ui-catalog build && bun --filter @moonwitness/ui-catalog test",
       "test:unit": "bun run build && bun run test:unit:built",
       "test:unit-runner-policy": "bun test scripts/unit-runner-policy.test.mjs",
-      "test:unit:built": "bun --filter @moonwitness/types test && bun --filter @moonwitness/ai-routing test && bun --filter @moonwitness/orm-ai-routing test && bun --filter @moonwitness/orm-ai-gateway test && bun --filter @moonwitness/orm-ai-usage test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
+      "test:unit:built": "bun --filter @moonwitness/types test && bun --filter @moonwitness/ai-routing test && bun --filter @moonwitness/orm-ai-routing test && bun --filter @moonwitness/orm-ai-gateway test && bun --filter @moonwitness/orm-ai-usage test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-project test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
       "test:unit:ci": "bun scripts/run-unit-tests.mjs",
       "test:versioned-docs": "bun test scripts/docs/versioned-site.test.mjs",
       "test:whatsapp": "bun test scripts/whatsapp-compose-env.test.mjs scripts/whatsapp-monitoring.test.mjs scripts/whatsapp-ci-runner.test.mjs scripts/verify-whatsapp-production-deployment.test.mjs && bun --filter @moonwitness/api test -- tests/whatsapp.config.test.ts tests/whatsapp.media.test.ts tests/whatsapp.routes.test.ts tests/whatsapp-attachment-references.test.ts tests/whatsapp-attachments-job.test.ts tests/whatsapp-attachments-job.postgres.integration.test.ts tests/whatsapp.version-guard.test.ts",
@@ -752,6 +803,18 @@
       "configuredInExample": false,
       "secret": false,
       "valueType": "string"
+    },
+    {
+      "name": "MW_MAGPIE_PASSPHRASE",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "MW_VAULT_KEY",
+      "configuredInExample": false,
+      "secret": true,
+      "valueType": "secret"
     },
     {
       "name": "NODE_ENV",
@@ -1585,6 +1648,16 @@
               "name": "secret_ref",
               "kind": "string",
               "column": "secret_ref",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "secret_vault_path",
+              "kind": "string",
+              "column": "secret_vault_path",
               "declaredRequired": false,
               "required": false,
               "unique": false,
@@ -8622,6 +8695,531 @@
       ]
     },
     {
+      "name": "paas",
+      "version": "1.0.0",
+      "depends": ["base"],
+      "models": [
+        {
+          "name": "paas.action_log",
+          "table": "paas_action_logs",
+          "fields": [
+            {
+              "name": "action",
+              "kind": "enum",
+              "column": "action",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "values": [
+                "deploy",
+                "env_upsert",
+                "read_logs",
+                "restart",
+                "start",
+                "stop",
+                "sync",
+                "test_connection"
+              ]
+            },
+            {
+              "name": "actor_login",
+              "kind": "string",
+              "column": "actor_login",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "command_id",
+              "kind": "string",
+              "column": "command_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": true,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "connector",
+              "kind": "belongsTo",
+              "column": "connector_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "paas.connector"
+            },
+            {
+              "name": "executed_at",
+              "kind": "string",
+              "column": "executed_at",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "external_ref",
+              "kind": "string",
+              "column": "external_ref",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "outcome",
+              "kind": "enum",
+              "column": "outcome",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "values": ["failed", "queued", "rejected", "succeeded"]
+            },
+            {
+              "name": "summary",
+              "kind": "text",
+              "column": "summary",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "workload",
+              "kind": "belongsTo",
+              "column": "workload_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "paas.workload"
+            }
+          ],
+          "uniqueConstraints": []
+        },
+        {
+          "name": "paas.connector",
+          "table": "paas_connectors",
+          "fields": [
+            {
+              "name": "code",
+              "kind": "string",
+              "column": "code",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "connection_status",
+              "kind": "enum",
+              "column": "connection_status",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["connected", "degraded", "error", "untested"]
+            },
+            {
+              "name": "driver",
+              "kind": "enum",
+              "column": "driver",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["cloud_agent", "coolify", "custom", "dokploy", "portainer"]
+            },
+            {
+              "name": "driver_version",
+              "kind": "string",
+              "column": "driver_version",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "enabled",
+              "kind": "boolean",
+              "column": "enabled",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "endpoint_host",
+              "kind": "string",
+              "column": "endpoint_host",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "endpoint_path",
+              "kind": "string",
+              "column": "endpoint_path",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "endpoint_port",
+              "kind": "integer",
+              "column": "endpoint_port",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "label",
+              "kind": "string",
+              "column": "label",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "last_connected_at",
+              "kind": "string",
+              "column": "last_connected_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "last_error",
+              "kind": "text",
+              "column": "last_error",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "last_sync_at",
+              "kind": "string",
+              "column": "last_sync_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "notes",
+              "kind": "text",
+              "column": "notes",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "retention",
+              "kind": "enum",
+              "column": "retention",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["external", "loopback", "private_network"]
+            },
+            {
+              "name": "scheme",
+              "kind": "enum",
+              "column": "scheme",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["http", "https"]
+            },
+            {
+              "name": "secret_ref",
+              "kind": "string",
+              "column": "secret_ref",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "secret_vault_path",
+              "kind": "string",
+              "column": "secret_vault_path",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            }
+          ],
+          "uniqueConstraints": [["code", "company"]]
+        },
+        {
+          "name": "paas.workload",
+          "table": "paas_workloads",
+          "fields": [
+            {
+              "name": "capabilities_json",
+              "kind": "text",
+              "column": "capabilities_json",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "connector",
+              "kind": "belongsTo",
+              "column": "connector_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "paas.connector"
+            },
+            {
+              "name": "environment_name",
+              "kind": "string",
+              "column": "environment_name",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "external_kind",
+              "kind": "enum",
+              "column": "external_kind",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "values": ["application", "database", "project", "server", "service"]
+            },
+            {
+              "name": "external_uuid",
+              "kind": "string",
+              "column": "external_uuid",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "fqdn",
+              "kind": "string",
+              "column": "fqdn",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "last_synced_at",
+              "kind": "string",
+              "column": "last_synced_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "metadata_json",
+              "kind": "text",
+              "column": "metadata_json",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "name",
+              "kind": "string",
+              "column": "name",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "project_name",
+              "kind": "string",
+              "column": "project_name",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "protected_self",
+              "kind": "boolean",
+              "column": "protected_self",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "runtime_status",
+              "kind": "string",
+              "column": "runtime_status",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            }
+          ],
+          "uniqueConstraints": [["connector", "external_kind", "external_uuid"]]
+        }
+      ],
+      "menus": [
+        {
+          "model": "paas.action_log",
+          "label": "PaaS Action Logs",
+          "group": "Infrastructure",
+          "sequence": 630,
+          "developmentOnly": false
+        },
+        {
+          "model": "paas.connector",
+          "label": "PaaS Connectors",
+          "group": "Infrastructure",
+          "sequence": 610,
+          "developmentOnly": false
+        },
+        {
+          "model": "paas.workload",
+          "label": "PaaS Services",
+          "group": "Infrastructure",
+          "sequence": 620,
+          "developmentOnly": false
+        }
+      ],
+      "views": ["paas.action_log", "paas.connector", "paas.workload"],
+      "seeds": {
+        "paas.connector": 1,
+        "base.model_access": 3
+      },
+      "accessRules": [
+        {
+          "group": "base.group_superadmin",
+          "model": "paas.action_log",
+          "read": true,
+          "create": true,
+          "write": true,
+          "unlink": true
+        },
+        {
+          "group": "base.group_superadmin",
+          "model": "paas.connector",
+          "read": true,
+          "create": true,
+          "write": true,
+          "unlink": true
+        },
+        {
+          "group": "base.group_superadmin",
+          "model": "paas.workload",
+          "read": true,
+          "create": true,
+          "write": true,
+          "unlink": true
+        }
+      ]
+    },
+    {
       "name": "request",
       "version": "1.0.0",
       "depends": ["base", "jobs", "notification", "workflow"],
@@ -9333,6 +9931,10 @@
       "path": "/api/ai/gateway/usage/export.csv"
     },
     {
+      "method": "POST",
+      "path": "/api/ai/magpie/import"
+    },
+    {
       "method": "GET",
       "path": "/api/ai/providers"
     },
@@ -9375,6 +9977,74 @@
     {
       "method": "GET",
       "path": "/api/models"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/connectors"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/connectors"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/paas/connectors/:code"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/paas/connectors/:code"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/connectors/:code/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/connectors/:code/test"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/drivers"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/logs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/workloads"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/paas/workloads/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/workloads/:id/actions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/workloads/:id/envs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/workloads/:id/envs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/workloads/:id/logs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:code/plan-sync"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:code/plan-sync"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/tasks/:code/work-contract"
     },
     {
       "method": "POST",
@@ -9725,5 +10395,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db"
+  "generatedFromSha256": "1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab"
 }

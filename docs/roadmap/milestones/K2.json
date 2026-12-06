@@ -1,0 +1,101 @@
+{
+  "milestone": "K2",
+  "tasks": [
+    {
+      "id": "K2-001",
+      "title": "Deterministic offline ingestion adapter",
+      "milestone": "K2",
+      "dependsOn": ["K1-005", "K1-006"],
+      "output": "Pin/parse/import recipe engine with dry-run and import report",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-001.md"
+    },
+    {
+      "id": "K2-002",
+      "title": "Content-addressed raw artifact store",
+      "milestone": "K2",
+      "dependsOn": ["K2-001"],
+      "output": "Raw-byte immutable blob storage contract and SHA integrity",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-002.md"
+    },
+    {
+      "id": "K2-003",
+      "title": "Dataset release manifest and rollback pointers",
+      "milestone": "K2",
+      "dependsOn": ["K2-001", "K1-007"],
+      "output": "Versioned dataset source snapshot and active projection switch",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-003.md"
+    },
+    {
+      "id": "K2-004",
+      "title": "Revelation identity versus canon/edition ontology",
+      "milestone": "K2",
+      "dependsOn": ["K1-002", "K1-003"],
+      "output": "Explicit identity/relation classes for Qur’an/Taurat/Zabur/Injil and available textual witnesses",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-004.md"
+    },
+    {
+      "id": "K2-005",
+      "title": "First rights-cleared Qur’an passage slice",
+      "milestone": "K2",
+      "dependsOn": ["K2-002", "K2-003", "K2-004"],
+      "output": "Pinned, lawful, integrity-checked passage sample including Q7:46",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-005.md"
+    },
+    {
+      "id": "K2-006",
+      "title": "Second-source textual witness sample with edition guard",
+      "milestone": "K2",
+      "dependsOn": ["K2-005", "K0-004"],
+      "output": "Licensed metadata/full-text small source outside Quran, separately identified by expression",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-006.md"
+    },
+    {
+      "id": "K2-007",
+      "title": "Source/citation lookup API and SDK",
+      "milestone": "K2",
+      "dependsOn": ["K2-005", "K1-002"],
+      "output": "Authenticated/public-filtered exact source and passage retrieval endpoints",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-007.md"
+    },
+    {
+      "id": "K2-008",
+      "title": "Corpus offline rebuild and snapshot certification",
+      "milestone": "K2",
+      "dependsOn": ["K2-003", "K2-005", "K2-007"],
+      "output": "Offline CLI proof and source-reconstruction report",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K2-008.md"
+    }
+  ]
+}

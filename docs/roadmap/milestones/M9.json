@@ -1,0 +1,80 @@
+{
+  "milestone": "M9",
+  "tasks": [
+    {
+      "id": "M9.01",
+      "title": "Evaluasi `orm-notification`: preferences, templates, inbox, delivery status; reuse jobs/outbox dan cegah pengiriman contoh ke penerima nyata.",
+      "milestone": "M9",
+      "dependsOn": ["M4.11", "M4.06"],
+      "output": "orm-notification minimal addon atau ADR reuse existing",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "evidence": "docs/roadmap/evidence/M9.01.md"
+    },
+    {
+      "id": "M9.02",
+      "title": "Evaluasi `orm-storage`: storage adapters, attachment ownership/download/retention; migrasikan dengan kompatibilitas data existing.",
+      "milestone": "M9",
+      "dependsOn": ["M4.12", "M4.16"],
+      "output": "orm-storage adapter contract dan migration guide",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "evidence": "docs/roadmap/evidence/M9.02.md"
+    },
+    {
+      "id": "M9.03",
+      "title": "Implementasikan `orm-workflow`: typed state/approval engine, authenticated company-scoped API, jobs expiry, audit history, dan generated docs.",
+      "milestone": "M9",
+      "dependsOn": ["M4.06", "M4.10"],
+      "status": "in_progress",
+      "output": "Typed workflow addon, sample definition, authenticated API, expiry jobs, tests, and generated references",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "evidence": "docs/roadmap/evidence/M9.03.md"
+    },
+    {
+      "id": "M9.04",
+      "title": "Evaluasi `orm-integration`: webhook subscriptions, scoped credential references, signing, idempotency, delivery/retry; validasi tujuan request untuk menghindari SSRF.",
+      "milestone": "M9",
+      "dependsOn": ["M4.11", "M8.11"],
+      "output": "orm-integration minimal webhook addon",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "evidence": "docs/roadmap/evidence/M9.04.md"
+    },
+    {
+      "id": "M9.05",
+      "title": "Evaluasi `orm-organization`: departments, teams, positions, memberships dan manager berdasarkan kebutuhan produk.",
+      "milestone": "M9",
+      "dependsOn": ["M4.06"],
+      "output": "orm-organization minimal addon",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "evidence": "docs/roadmap/evidence/M9.05.md"
+    },
+    {
+      "id": "M9.06",
+      "title": "Bangun satu addon bisnis contoh (request/approval atau CRM sederhana) untuk membuktikan extensibility tanpa perubahan core berulang.",
+      "milestone": "M9",
+      "dependsOn": ["M9.01", "M9.03", "M9.07"],
+      "output": "Sample request addon dengan demo dataset",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/M9.06.md"
+    },
+    {
+      "id": "M9.07",
+      "title": "Untuk tiap addon: manifest/dependencies, minimal public API, access isolation, views/menu, required/demo seeds, docs, upgrade path, tests, dan compatibility policy.",
+      "milestone": "M9",
+      "dependsOn": ["M4.01", "M4.02", "M4.16"],
+      "output": "Reusable addon conformance suite",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "evidence": "docs/roadmap/evidence/M9.07.md"
+    },
+    {
+      "id": "M9.08",
+      "title": "Audit ukuran base/API/Board setelah ekstraksi; package baru harus mengurangi coupling atau menghasilkan reuse yang terbukti.",
+      "milestone": "M9",
+      "dependsOn": ["M0.05", "M9.06"],
+      "output": "Post-extraction architecture review",
+      "detailFile": "docs/roadmap/09-addons.md",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/M9.08.md"
+    }
+  ]
+}

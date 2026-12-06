@@ -94,8 +94,11 @@ docs/
 │       └── rustfs-compose-acceptance-2026-10-24.md
 ├── roadmap/                  # Roadmap & delivery tracking
 │   ├── README.md             # Index & reading order
-│   ├── tasks.json            # Machine-readable index (schemaVersion: 1)
-│   ├── task.schema.json      # JSON schema for tasks.json
+│   ├── tasks.json            # Sharded WorkGraph v2 manifest (schemaVersion: 2)
+│   ├── plan.schema.json      # JSON schema for v2 plan manifest
+│   ├── milestone.schema.json # JSON schema for milestone shards
+│   ├── task.schema.json      # JSON schema for tasks.json (v1/v2 compatible)
+│   ├── milestones/           # Per-milestone JSON shards (M*.json, K*.json)
 │   ├── AUTOMATION-CONTRACTS.md
 │   ├── DESIGN-SPEC.md
 │   ├── ISSUE-SYNC-CONTRACT.md

@@ -281,6 +281,10 @@ jobs:
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-notification
       - name: Build documentation package organization
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-organization
+      - name: Build documentation package PaaS
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-paas
+      - name: Build documentation package project
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-project
       - name: Build documentation package workflow
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-workflow
       - name: Build documentation package requests
@@ -303,6 +307,8 @@ jobs:
         run: bun --filter @moonwitness/client build
       - name: Build documentation API WhatsApp module
         run: bun --filter @moonwitness/api build
+      - name: Build documentation package UI
+        run: bun --filter @avatar/ui build
       - name: Build documentation package UI catalog
         run: bun --filter @moonwitness/ui-catalog build
       - name: Test documentation generators

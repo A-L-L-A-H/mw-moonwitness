@@ -10,6 +10,8 @@ import * as auth from '../../packages/auth/dist/index.js';
 import * as jobs from '../../packages/jobs/dist/index.js';
 import * as notification from '../../packages/orm-notification/dist/index.js';
 import * as organization from '../../packages/orm-organization/dist/index.js';
+import * as paas from '../../packages/orm-paas/dist/index.js';
+import * as project from '../../packages/orm-project/dist/index.js';
 import * as storage from '../../packages/orm-storage/dist/index.js';
 import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
@@ -31,6 +33,8 @@ const addonPackages = [
   { directory: 'jobs', module: jobs, manifest: jobs.jobsManifest },
   { directory: 'orm-notification', module: notification, manifest: notification.manifest },
   { directory: 'orm-organization', module: organization, manifest: organization.manifest },
+  { directory: 'orm-paas', module: paas, manifest: paas.manifest },
+  { directory: 'orm-project', module: project, manifest: project.manifest },
   { directory: 'orm-storage', module: storage, manifest: storage.manifest },
   { directory: 'orm-workflow', module: workflow, manifest: workflow.manifest },
   { directory: 'orm-request', module: request, manifest: request.manifest },
@@ -218,6 +222,7 @@ describe('workspace addon conformance', () => {
         { id: 'jobs.cron_example_disabled', field: 'name' },
         { id: 'notification.template_example_in_app', field: 'body' },
         { id: 'organization.department_operations', field: 'description' },
+        { id: 'project.project_moonwitness', field: 'description' },
         { id: 'workflow.definition_sample_request_v1', field: 'name' },
         { id: 'request.example_laptop', field: 'description' },
         { id: 'orm-integration.endpoint_example_disabled', field: 'name' },
@@ -227,6 +232,7 @@ describe('workspace addon conformance', () => {
         },
         { id: 'ai.provider_local_loopback', field: 'label' },
         { id: 'ai-routing.access_superadmin_ai_provider', field: 'model_name' },
+        { id: 'paas.connector_local_coolify_example', field: 'label' },
       ];
       // Some addon names differ from their seed-ID prefix (`ai-routing` seeds `ai.*`), so the
       // comparison uses the prefixes derived from the actual seed records.

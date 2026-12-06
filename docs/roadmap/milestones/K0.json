@@ -1,0 +1,89 @@
+{
+  "milestone": "K0",
+  "tasks": [
+    {
+      "id": "K0-001",
+      "title": "Centralization ADR and deployment boundary",
+      "milestone": "K0",
+      "dependsOn": [],
+      "output": "Accepted ADR centralizing XIV knowledge ownership and recording the existing deployment boundary and acceptance responsibilities; deployment changes require a separate reviewed ADR 0001 amendment",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-001-002.md"
+    },
+    {
+      "id": "K0-002",
+      "title": "Exact-SHA XIV baseline and local capability survey",
+      "milestone": "K0",
+      "dependsOn": [],
+      "output": "Read-only baseline of build/test state, branches, Postgres, RAM/CPU/GPU/storage/network, and known failures",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-001-002.md"
+    },
+    {
+      "id": "K0-003",
+      "title": "Canonical boundaries and domain ownership matrix",
+      "milestone": "K0",
+      "dependsOn": ["K0-001"],
+      "output": "One owner per domain and module-to-storage dataflow diagram",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-003.md"
+    },
+    {
+      "id": "K0-004",
+      "title": "Legal rights and source ingestion policy",
+      "milestone": "K0",
+      "dependsOn": ["K0-001"],
+      "output": "Source-rights policy and metadata-only fallback",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-004.md"
+    },
+    {
+      "id": "K0-005",
+      "title": "Witness privacy consent and minor-safety policy",
+      "milestone": "K0",
+      "dependsOn": ["K0-001"],
+      "output": "Classification, consent, minimization, deletion/redaction and child-protection policy",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-005.md"
+    },
+    {
+      "id": "K0-006",
+      "title": "Legacy knowledge inventory and migration ledger",
+      "milestone": "K0",
+      "dependsOn": ["K0-003", "K0-004"],
+      "output": "Per-source repo/file/hash/license/old-id/target-decision inventory",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-006.md"
+    },
+    {
+      "id": "K0-007",
+      "title": "Task lifecycle and local-agent trust contract",
+      "milestone": "K0",
+      "dependsOn": ["K0-001", "K0-002"],
+      "output": "Agent protocol, evidence file template, K task index integration",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K0-007.md"
+    }
+  ]
+}

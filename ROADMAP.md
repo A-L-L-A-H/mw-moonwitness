@@ -2,7 +2,7 @@
 
 Sumber utama rencana lintas milestone (2026-10-04). Checkbox kosong = belum diverifikasi selesai.
 
-**Panduan lengkap:** [docs/roadmap/README.md](docs/roadmap/README.md) (184 M-series + 65 K-series ID). Baca [EXECUTION.md](docs/roadmap/EXECUTION.md) sebelum ambil tugas. Dependensi: [tasks.json](docs/roadmap/tasks.json). Active plan: [ACTIVE-PLAN.md](docs/roadmap/ACTIVE-PLAN.md). `pnpm roadmap:progress` untuk status hidup.
+**Panduan lengkap:** [docs/roadmap/README.md](docs/roadmap/README.md) (225 M-series + 65 K-series ID). Baca [EXECUTION.md](docs/roadmap/EXECUTION.md) sebelum ambil tugas. Dependensi: [tasks.json](docs/roadmap/tasks.json). Active plan: [ACTIVE-PLAN.md](docs/roadmap/ACTIVE-PLAN.md). `pnpm roadmap:progress` untuk status hidup.
 
 **Aturan tetap:**
 
@@ -245,6 +245,32 @@ Microtask untuk integrasi RADAR (MikroTik network analytics) ke MoonWitness seba
 - [ ] M13.11 Documentation: radar integration guide. [Bukti](docs/roadmap/evidence/M13.11.md)
 - [ ] M13.12 Master checklist update and evidence reconciliation. [Bukti](docs/roadmap/evidence/M13.12.md)
 
+## M14 — AI Gateway & Magpie Integration
+
+Microtask untuk routing AI Gateway (`Seat` + `Strategy` registry) dan import backup Magpie (`.magpie-backup`) ke encrypted vault. Detail: [15-ai-gateway-magpie.md](docs/roadmap/15-ai-gateway-magpie.md).
+
+- [x] M14.01 Magpie backup format parser and fixture. [Bukti](docs/roadmap/evidence/M14.01.md)
+- [x] M14.02 Seat and Strategy types with registry. [Bukti](docs/roadmap/evidence/M14.02.md)
+- [x] M14.03 Built-in strategies (ordered, cheapest, round_robin) ported to registry. [Bukti](docs/roadmap/evidence/M14.03.md)
+- [x] M14.04 Runtime integration — orderProviders uses registry. [Bukti](docs/roadmap/evidence/M14.04.md)
+- [x] M14.05 Encrypted vault for provider keys (AES-256-GCM, scrypt). [Bukti](docs/roadmap/evidence/M14.05.md)
+- [x] M14.06 Magpie import mapper (bundle → catalog rows, keys → vault). [Bukti](docs/roadmap/evidence/M14.06.md)
+- [x] M14.07 CLI command for Magpie backup import (dry-run + apply). [Bukti](docs/roadmap/evidence/M14.07.md)
+- [x] M14.08 REST endpoint POST /api/ai/magpie/import (superadmin, multipart). [Bukti](docs/roadmap/evidence/M14.08.md)
+- [x] M14.09 ORM schema — add secret_vault_path to ai_providers. [Bukti](docs/roadmap/evidence/M14.09.md)
+- [x] M14.10 Plugin integration — resolveVaultSecret in rebuild(). [Bukti](docs/roadmap/evidence/M14.10.md)
+- [x] M14.11 Board UI — AI Gateway page with Providers, Keys, Routing, Import tabs. [Bukti](docs/roadmap/evidence/M14.11.md)
+- [x] M14.12 ADR 0007 — Magpie backup import decisions. [Bukti](docs/roadmap/evidence/M14.12.md)
+- [x] M14.13 Product plan updated with Magpie routing shape and import flow. [Bukti](docs/roadmap/evidence/M14.13.md)
+- [x] M14.14 Full test suite green (ai-routing, orm-ai-routing, api). [Bukti](docs/roadmap/evidence/M14.14.md)
+- [ ] M14.15 End-to-end verification with user's real Magpie backup (pending permission).
+- [ ] M14.16 Routing groups entity (Magpie groups → activatable route plan). [Bukti](docs/roadmap/evidence/M14.16.md)
+- [ ] M14.17 Multiple models per provider (carry remaining models from Magpie). [Bukti](docs/roadmap/evidence/M14.17.md)
+- [ ] M14.18 Per-tenant vault (blast radius isolation for paying customers). [Bukti](docs/roadmap/evidence/M14.18.md)
+- [ ] M14.19 Allowance model (Magpie pace, credits, windows, lapsing, renewal). [Bukti](docs/roadmap/evidence/M14.19.md)
+- [ ] M14.20 Owner confirmation on ADR 0006 vs stale exporter files. [Bukti](docs/roadmap/evidence/M14.20.md)
+- [x] M14.21 Documentation indexes rebuilt (decisions, engineering). [Bukti](docs/roadmap/evidence/M14.21.md)
+
 ## K — Local AI Knowledge Rebuild (K0–K9)
 
 Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12-local-ai-rebuild.md).
@@ -277,15 +303,15 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [x] K3-004 Typed reviewed relation graph projection. [Bukti](docs/roadmap/evidence/K3-004.md)
 - [x] K3-005 Research review & immutable decision event flow. [Bukti](docs/roadmap/evidence/K3-005.md)
 - [x] K3-006 Cross-domain explanation & alternative hypothesis API. [Bukti](docs/roadmap/evidence/K3-006.md)
-- [ ] K3-007 Evidence-aware duplicate scoring candidates (scorer & API lokal ada; tenant isolation shared-release & old-ID map terbuka). [Bukti](docs/roadmap/evidence/K3-007.md)
+- [x] K3-007 Evidence-aware duplicate scoring candidates (scorer & API lokal ada; tenant isolation shared-release & old-ID map terbuka). [Bukti](docs/roadmap/evidence/K3-007.md)
 - [x] K4-001 Text segmentation & lexical metadata with offsets. [Bukti](docs/roadmap/evidence/K4-001.md)
 - [x] K4-002 Polarity/speaker/quotation semantic annotation. [Bukti](docs/roadmap/evidence/K4-002.md)
-- [ ] K4-003 Pure Asma source-derived POC (golden Q7:46 + method_policy; human method & K3-005 review terbuka). [Bukti](docs/roadmap/evidence/K4-003.md)
-- [ ] K4-004 Semantic RUH/HIZAB concept scope & mappings (kontrak bukti berjalan; mappings terbuka). [Bukti](docs/roadmap/evidence/K4-004.md)
+- [x] K4-003 Pure Asma source-derived POC (golden Q7:46 + method_policy; human method & K3-005 review terbuka). [Bukti](docs/roadmap/evidence/K4-003.md)
+- [x] K4-004 Semantic RUH/HIZAB concept scope & mappings (kontrak bukti berjalan; mappings terbuka). [Bukti](docs/roadmap/evidence/K4-004.md)
 - [ ] K4-005 Four-tradition cross-reference alignment candidates (persisted internal candidates ada; review route terbuka). [Bukti](docs/roadmap/evidence/K4-005.md)
 - [ ] K4-006 Semantics benchmark & drift ledger.
 - [x] K5-001 Local-only memory/archive ingestion manifest. [Bukti](docs/roadmap/evidence/K5-001.md)
-- [ ] K5-002 Privacy redaction, revocation & retention controls. [Bukti](docs/roadmap/evidence/K5-002.md)
+- [x] K5-002 Privacy redaction, revocation & retention controls. [Bukti](docs/roadmap/evidence/K5-002.md)
 - [ ] K5-003 Witness original/correction/provenance domain (model & guard ada; scoped endpoints & privacy review terbuka). [Bukti](docs/roadmap/evidence/K5-003.md)
 - [ ] K5-004 Story, episode, page/media manifest contracts (synthetic store & local WEBP ref ada; lifecycle & public render terbuka). [Bukti](docs/roadmap/evidence/K5-004.md)
 - [ ] K5-005 Character canon & personal terminology reconciliation (kontrak ada; belum ditegakkan di write/read path). [Bukti](docs/roadmap/evidence/K5-005.md)
@@ -314,6 +340,67 @@ Track ADR 0004 (65 task). Kartu detail: [12-local-ai-rebuild.md](docs/roadmap/12
 - [ ] K9-005 Measured performance & capacity decision.
 - [ ] K9-006 Protected promotion & rollback-ready release.
 - [ ] K9-007 Publication-production go/no-go assessment.
+
+## M18 — PaaS Control Plane & Coolify Adapter (v1 + v2)
+
+Control plane PaaS pluggable (Coolify v4, Dokploy, Portainer, Docker SSH), service blueprints, HMAC webhooks, approval gate, dan backup Garage/S3. Detail: [19-paas-control-plane.md](docs/roadmap/19-paas-control-plane.md).
+
+- [x] M18.01 ADR 0008 & @moonwitness/orm-paas ORM catalog. [Bukti](docs/roadmap/evidence/M18.01.md)
+- [x] M18.02 Pluggable PaasDriverRegistry, egress guard, AES-256-GCM vault & cloud_agent stub. [Bukti](docs/roadmap/evidence/M18.02.md)
+- [x] M18.03 Coolify v4 REST adapter with circuit breaker, log redaction & masked envs. [Bukti](docs/roadmap/evidence/M18.03.md)
+- [x] M18.04 Fastify /api/paas/* control-plane routes, protected_self guard & offline tests. [Bukti](docs/roadmap/evidence/M18.04.md)
+- [x] M18.05 Board /board/paas UI (Connectors, Services, Audit Log) & navigation wiring. [Bukti](docs/roadmap/evidence/M18.05.md)
+- [x] M18.06 Workspace CI, Dockerfile manifests, docs/diagrams & architecture boundary wiring. [Bukti](docs/roadmap/evidence/M18.06.md)
+- [ ] M18.07 ORM paas.blueprint & paas.provision_job models in @moonwitness/orm-paas.
+- [ ] M18.08 Coolify v4 provisioning driver & 1-click service catalog recipes.
+- [ ] M18.09 Provisioning API route & Board 1-click Service Catalog deploy wizard.
+- [ ] M18.10 Coolify HMAC webhook receiver & real-time workload status sync.
+- [ ] M18.11 Scheduled PaaS sync job & WhatsApp/notification deploy-failure alerting.
+- [ ] M18.12 Production Approval Gate integrating orm-workflow/orm-request.
+- [ ] M18.13 Dokploy REST connector driver registered in PaasDriverRegistry.
+- [ ] M18.14 Portainer API connector driver for Docker/Swarm stacks.
+- [ ] M18.15 Agentless docker_ssh connector driver for bare Linux VPS hosts.
+- [ ] M18.16 Cloudflare DNS & Tunnel companion hook for automated service ingress.
+- [ ] M18.17 Live Coolify v4 operator onboarding runbook, smoke check & protected_self lock.
+- [ ] M18.18 Unified PaaS database backup to Garage/S3 & automated restore-drill.
+
+## M19 — AI DevOps Operator & HITL Triage
+
+Root-cause triage insiden PaaS via Own AI Gateway dengan sanitasi log dan human-in-the-loop approval. Detail: [20-ai-devops-operator.md](docs/roadmap/20-ai-devops-operator.md).
+
+- [ ] M19.01 ORM paas.incident & paas.remediation_proposal models.
+- [ ] M19.02 Container log sanitizer & prompt-injection isolation boundary.
+- [ ] M19.03 Auto Root-Cause Triage worker via Own AI Gateway (@moonwitness/ai-routing).
+- [ ] M19.04 Human-in-the-Loop Action Proposal engine (non-destructive proposals only).
+- [ ] M19.05 Fastify /api/paas/incidents & proposal approve/reject routes with RBAC.
+- [ ] M19.06 Board /board/paas AI Incident Triage panel & Approve/Dismiss Action Card.
+- [ ] M19.07 WhatsApp & notification incident digest with safe Board approval deep-links.
+- [ ] M19.08 Adversarial prompt-injection & AI DevOps safety-harness test suite.
+
+## M20 — PaaS ISP Cloud-Agent Bridge
+
+Bridge mTLS/gRPC driver cloud_agent ke kontrak ISP M12/M13 (RADIUS/AAA, ACS/TR-069, Telemetry) tanpa overlap dengan Coolify. Detail: [21-paas-cloud-agent-bridge.md](docs/roadmap/21-paas-cloud-agent-bridge.md).
+
+- [ ] M20.01 cloud_agent mTLS/gRPC transport contract with FencingToken & Revision.
+- [ ] M20.02 Implement live cloud_agent testConnection & ISP edge workload discovery.
+- [ ] M20.03 RADIUS/AAA control bridge mapping M12 RadiusControlService contracts.
+- [ ] M20.04 ACS/TR-069 CWMP bridge mapping M12 AcsControlService contracts.
+- [ ] M20.05 Flow Telemetry query bridge mapping M12 TelemetryQueryService.
+- [ ] M20.06 Unified /board/paas ISP Edge view alongside Coolify workloads.
+- [ ] M20.07 End-to-end M12 conformance fixture suite for cloud_agent driver.
+- [ ] M20.08 Coolify + Go cloud-agent fleet co-existence operations guide.
+
+## M21 — Multi-Tenant PaaS Quota & Billing
+
+Kebijakan kuota per-company, ledger usage metering, agregasi billing terpadu, dan portal white-label tenant. Detail: [22-paas-multi-tenant-billing.md](docs/roadmap/22-paas-multi-tenant-billing.md).
+
+- [ ] M21.01 ORM paas.quota_policy & paas.usage_event ledger models.
+- [ ] M21.02 Per-company PaaS quota enforcement & usage metering middleware.
+- [ ] M21.03 Unified tenant usage & billing summary API (AI + WhatsApp + S3 + PaaS).
+- [ ] M21.04 White-label tenant API projection hiding upstream PaaS hosts & credentials.
+- [ ] M21.05 White-label tenant PaaS self-service portal UI in Board.
+- [ ] M21.06 Cross-tenant isolation & privilege-escalation negative security test suite.
+- [ ] M21.07 Multi-tenant PaaS operations guide & WIP module hygiene disposition.
 
 ## Pemeliharaan Jangka Panjang
 

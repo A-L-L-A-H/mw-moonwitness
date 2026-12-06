@@ -1,0 +1,140 @@
+{
+  "milestone": "M11",
+  "tasks": [
+    {
+      "id": "M11.01",
+      "title": "Tetapkan kontrak sinkronisasi roadmap ↔ GitHub Issues dan otoritas setiap field.",
+      "milestone": "M11",
+      "dependsOn": ["M0.02", "M0.04"],
+      "output": "docs/engineering/issue-sync-policy.md",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.01.md"
+    },
+    {
+      "id": "M11.02",
+      "title": "Buat schema task tracking, identitas issue stabil, dan validator silang dokumen.",
+      "milestone": "M11",
+      "dependsOn": ["M11.01"],
+      "output": "Task schema, validator dan fixture tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.02.md"
+    },
+    {
+      "id": "M11.03",
+      "title": "Buat planner dry-run dan apply mode untuk create/update issue tanpa duplikasi.",
+      "milestone": "M11",
+      "dependsOn": ["M11.02", "M8.01"],
+      "output": "scripts/roadmap sync planner/executor dan tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.03.md"
+    },
+    {
+      "id": "M11.04",
+      "title": "Sinkronkan isi issue lengkap, milestone, labels dan dependencies yang dapat ditelusuri.",
+      "milestone": "M11",
+      "dependsOn": ["M11.03"],
+      "output": "Issue templates dan metadata renderer",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.04.md"
+    },
+    {
+      "id": "M11.05",
+      "title": "Pelihara catatan manusia saat bot memperbarui issue.",
+      "milestone": "M11",
+      "dependsOn": ["M11.03", "M11.04"],
+      "output": "Safe body reconciliation tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.05.md"
+    },
+    {
+      "id": "M11.06",
+      "title": "Buat workflow sync terjadwal, push-triggered dan manual dengan batching/rate-limit handling.",
+      "milestone": "M11",
+      "dependsOn": ["M11.03", "M11.05", "M8.04"],
+      "output": "roadmap-sync workflow dan recovery report",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.06.md"
+    },
+    {
+      "id": "M11.07",
+      "title": "Implementasikan lifecycle issue berdasarkan evidence, commit, CI, promosi dan release.",
+      "milestone": "M11",
+      "dependsOn": ["M11.01", "M11.06", "M2.10"],
+      "output": "Issue lifecycle reconciler dan transition tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.07.md"
+    },
+    {
+      "id": "M11.08",
+      "title": "Terima perubahan status dari maintainer tanpa memberikan eksekusi kode melalui issue.",
+      "milestone": "M11",
+      "dependsOn": ["M11.01", "M11.05", "M8.04"],
+      "output": "Trusted issue intake dan anti-loop tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.08.md"
+    },
+    {
+      "id": "M11.09",
+      "title": "Buat dashboard kemajuan dan GitHub Projects projection bila tersedia.",
+      "milestone": "M11",
+      "dependsOn": ["M11.04", "M11.07", "M0.04"],
+      "output": "Progress summary dan optional Projects sync",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.09.md"
+    },
+    {
+      "id": "M11.10",
+      "title": "Buat/perbarui PR dev → main otomatis dengan daftar task, hasil test, release plan dan risiko.",
+      "milestone": "M11",
+      "dependsOn": ["M1.05", "M11.04", "M7.06"],
+      "output": "Promotion PR report renderer",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.10.md"
+    },
+    {
+      "id": "M11.11",
+      "title": "Aktifkan auto-merge profesional dengan expected SHA, required checks dan review policy.",
+      "milestone": "M11",
+      "dependsOn": ["M1.06", "M1.08", "M11.10", "M7.07"],
+      "output": "Auto-merge coordinator dan negative tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.11.md"
+    },
+    {
+      "id": "M11.12",
+      "title": "Terapkan aturan commit dan push per unit pekerjaan yang selesai.",
+      "milestone": "M11",
+      "dependsOn": ["M1.01", "M2.02"],
+      "output": "Delivery protocol dan handoff fields",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.12.md"
+    },
+    {
+      "id": "M11.13",
+      "title": "Gabungkan commit/push, version bump, docs dan issue sync tanpa release loop.",
+      "milestone": "M11",
+      "dependsOn": ["M11.06", "M11.12", "M7.04", "M7.15"],
+      "output": "Unified event graph dan loop regression tests",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.13.md"
+    },
+    {
+      "id": "M11.14",
+      "title": "Uji seluruh siklus roadmap → issue → commit → CI → PR → merge → release → status.",
+      "milestone": "M11",
+      "dependsOn": ["M11.07", "M11.08", "M11.11", "M11.13", "M7.14"],
+      "output": "Issue/PR lifecycle fault-injection report",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.14.md"
+    },
+    {
+      "id": "M11.15",
+      "title": "Sediakan runbook audit/recovery dan pemeriksaan drift issue/roadmap.",
+      "milestone": "M11",
+      "dependsOn": ["M11.14", "M8.09"],
+      "output": "docs/operations/roadmap-sync.md dan recurring audit",
+      "detailFile": "docs/roadmap/11-issues-delivery.md",
+      "evidence": "docs/roadmap/evidence/M11.15.md"
+    }
+  ]
+}

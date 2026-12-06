@@ -5,6 +5,7 @@ import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { projectLifecycleSnapshot } from './lifecycle-snapshot.mjs';
 import { parseRoadmapTaskStates } from './collect-lifecycle-snapshot.mjs';
+import { loadRoadmapIndex } from './load-roadmap-index.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const workKeys = ['todo', 'running', 'blocked', 'complete'];
@@ -15,9 +16,9 @@ function emptyCounts(keys) {
 }
 
 function canonicalWorkStatus(status) {
-  if (status === 'in_progress') return 'running';
+  if (status === 'in_progress' || status === 'review') return 'running';
   if (status === 'blocked') return 'blocked';
-  if (status === 'complete') return 'complete';
+  if (status === 'complete' || status === 'done' || status === 'skipped') return 'complete';
   return 'todo';
 }
 
@@ -192,7 +193,7 @@ async function main() {
   const sourceDirty = git(['status', '--porcelain']).length > 0;
   const generatedAt = new Date().toISOString();
   const [index, roadmap] = await Promise.all([
-    readFile(path.join(repositoryRoot, 'docs/roadmap/tasks.json'), 'utf8').then(JSON.parse),
+    loadRoadmapIndex(repositoryRoot),
     readFile(path.join(repositoryRoot, 'ROADMAP.md'), 'utf8'),
   ]);
   let lifecycleByTask;

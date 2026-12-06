@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "docs-sync-cloudflare",
+  "wave_id": "W5",
+  "title": "Wave 5: Documentation updates",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W5/T13",
+      "code": "T13",
+      "kind": "task",
+      "title": "Update docs for new surfaces",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "docs/guide/how-to/developer-portal.md",
+          "docs/engineering/docs-system-plan.md",
+          "docs/guide-budget.baseline.json"
+        ],
+        "owner_globs": [
+          "docs/doc-orphans.allow.json",
+          "docs/design/tokens.md",
+          "docs/design/ui-catalog.md",
+          "docs/planning/README.md",
+          "docs/roadmap/evidence/M5.03.md",
+          "docs/roadmap/evidence/M8.03.md"
+        ],
+        "invariants": [
+          {
+            "id": "INV-13",
+            "rule": "Documentation stays linked, indexed, and within budget"
+          }
+        ],
+        "do_not": ["Never add orphan Markdown", "Never change ROADMAP task state"]
+      },
+      "graph": {
+        "depends_on": ["T02", "T03", "T10", "T11", "T12"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W5.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run docs:links",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun run docs:gate",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun run docs:index:check",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "developer-portal.md mentions Scalar Cloudflare Pages and /mw-moonwitness/",
+          "docs-system-plan Fase 3 status is accurate",
+          "docs links gate and index check exit 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T13"
+      }
+    }
+  ]
+}

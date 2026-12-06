@@ -16,6 +16,7 @@ import { jobsRoutes } from './routes/jobs.routes.js';
 import { notificationRoutes } from './routes/notification.routes.js';
 import { whatsappRoutes } from './routes/whatsapp.routes.js';
 import { workflowRoutes } from './routes/workflow.routes.js';
+import { projectPlanSyncRoutes } from './routes/project-plan-sync.routes.js';
 import { corpusRoutes } from './routes/corpus.routes.js';
 import { evidenceRoutes } from './routes/evidence.routes.js';
 import { researchExplanationRoutes } from './routes/research-explanation.routes.js';
@@ -40,6 +41,8 @@ import { aiGatewayQuotaRoutes } from './routes/ai-gateway-quota.routes.js';
 import { aiGatewaySettingsRoutes } from './routes/ai-gateway-settings.routes.js';
 import { aiGatewayDashboardRoutes } from './routes/ai-gateway-dashboard.routes.js';
 import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
+import { paasRoutes } from './routes/paas.routes.js';
+import type { PaasDriverRegistry, PaasEnvConfig } from './paas/index.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
 import { readAiRoutingConfig } from './config/ai-routing.js';
@@ -113,6 +116,16 @@ export interface BuildAppOptions {
   aiRoutingEnvironment?: Readonly<Record<string, string | undefined>>;
   /** @deprecated Use attachmentStorage; retained for existing test/app callers. */
   attachmentStorageDirectory?: string;
+  /** Overrides PaaS outbound fetch for isolated tests. */
+  paasFetch?: typeof fetch;
+  /** Overrides PaaS runtime egress/timeout configuration for isolated tests. */
+  paasConfig?: PaasEnvConfig;
+  /** Overrides PaaS encrypted vault path for isolated tests. */
+  paasVaultPath?: string;
+  /** Overrides PaaS driver registry for isolated tests. */
+  paasDrivers?: PaasDriverRegistry;
+  /** Overrides environment variables resolved by PaaS connectors for isolated tests. */
+  paasEnvironment?: Readonly<Record<string, string | undefined>>;
 }
 
 function requestIdFromHeader(value: string | string[] | undefined): string | null {
@@ -359,6 +372,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(jobsRoutes);
   await app.register(notificationRoutes);
   await app.register(workflowRoutes);
+  await app.register(projectPlanSyncRoutes);
   await app.register(corpusRoutes);
   await app.register(evidenceRoutes);
   await app.register(researchExplanationRoutes);
@@ -394,6 +408,13 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   // Operator/superadmin routes
   await app.register(aiProviderHealthRoutes);
+  await app.register(paasRoutes, {
+    config: options.paasConfig,
+    vaultPath: options.paasVaultPath,
+    drivers: options.paasDrivers,
+    fetchImpl: options.paasFetch,
+    environment: options.paasEnvironment,
+  });
 
   return app;
 }

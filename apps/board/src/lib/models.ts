@@ -29,6 +29,9 @@ const ICONS = {
   'base.language': LanguageIcon,
   'organization.team': TeamIcon,
   'auth.refresh_token': KeyIcon,
+  'paas.connector': GlobeIcon,
+  'paas.workload': GlobeIcon,
+  'paas.action_log': HashIcon,
 };
 
 export const DashboardIcon = HomeIcon;

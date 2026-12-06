@@ -1,0 +1,78 @@
+{
+  "milestone": "M0",
+  "tasks": [
+    {
+      "id": "M0.01",
+      "title": "Inventarisasi package, model, endpoint, view, menu, akses, seed, scheduler, worker, outbox, import/export, dan attachment yang benar-benar tersedia.",
+      "milestone": "M0",
+      "status": "complete",
+      "dependsOn": [],
+      "output": "docs/engineering/inventory.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.01.md"
+    },
+    {
+      "id": "M0.02",
+      "title": "Buat matriks fitur → role/company → skenario sukses/gagal → unit/integration/E2E → bukti → gap.",
+      "milestone": "M0",
+      "dependsOn": ["M0.01"],
+      "output": "docs/engineering/feature-matrix.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.02.md"
+    },
+    {
+      "id": "M0.03",
+      "title": "Rekam baseline typecheck, lint, format, build, test, coverage, bundle, performa, dan warning. Pisahkan kegagalan dari test yang skipped.",
+      "milestone": "M0",
+      "dependsOn": [],
+      "output": "docs/engineering/baseline.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.03.md"
+    },
+    {
+      "id": "M0.04",
+      "title": "Audit GitHub settings, workflows, permissions, Pages, registry, rulesets, status checks, dan ketersediaan fitur akun tanpa menampilkan secret.",
+      "milestone": "M0",
+      "dependsOn": [],
+      "output": "docs/engineering/github-capabilities.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.04.md"
+    },
+    {
+      "id": "M0.05",
+      "title": "Inventarisasi duplikasi, komponen besar, dependency tidak terpakai, siklus import, dan tanggung jawab yang masih membebani apps/api atau Board.",
+      "milestone": "M0",
+      "dependsOn": ["M0.01"],
+      "output": "docs/engineering/refactor-map.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.05.md"
+    },
+    {
+      "id": "M0.06",
+      "title": "Tetapkan versi runtime/database/browser yang didukung, anggaran durasi CI, retensi artefak, serta baseline performa yang terukur.",
+      "milestone": "M0",
+      "dependsOn": ["M0.03"],
+      "output": "docs/engineering/support-policy.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.06.md"
+    },
+    {
+      "id": "M0.07",
+      "title": "Dokumentasikan keputusan arsitektur: versi monorepo bersama, dua branch, model promosi, sumber metadata, dan batas package.",
+      "milestone": "M0",
+      "dependsOn": ["M0.01", "M0.04"],
+      "output": "docs/decisions/0001-platform-contracts.md",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.07.md"
+    },
+    {
+      "id": "M0.08",
+      "title": "Fresh install seed tepat 2 user + 10 partner (12 record utama); pertahankan partner existing pada upgrade, dan buktikan reinstall tidak menggandakan/menimpa edit.",
+      "milestone": "M0",
+      "dependsOn": ["M0.01"],
+      "output": "Seed contract dan test regresi pada packages/orm-base/tests",
+      "detailFile": "docs/roadmap/00-baseline.md",
+      "evidence": "docs/roadmap/evidence/M0.08.md"
+    }
+  ]
+}

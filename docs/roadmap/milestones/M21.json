@@ -1,0 +1,82 @@
+{
+  "milestone": "M21",
+  "tasks": [
+    {
+      "id": "M21.01",
+      "title": "ORM paas.quota_policy & paas.usage_event ledger models",
+      "milestone": "M21",
+      "dependsOn": ["M18.06"],
+      "output": "packages/orm-paas/src/models.ts, packages/orm-paas/src/manifest.ts, packages/orm-paas/tests/quota-usage.test.ts",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "orm", "quota", "billing"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M21.02",
+      "title": "Per-company PaaS quota enforcement & usage metering middleware",
+      "milestone": "M21",
+      "dependsOn": ["M21.01"],
+      "output": "apps/api/src/paas/quota-guard.ts, apps/api/src/paas/usage-meter.ts, apps/api/tests/paas-quota.test.ts",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "quota", "metering", "middleware"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M21.03",
+      "title": "Unified tenant usage & billing summary API (AI + WhatsApp + S3 + PaaS)",
+      "milestone": "M21",
+      "dependsOn": ["M21.02"],
+      "output": "apps/api/src/routes/paas-billing.routes.ts, apps/api/src/paas/billing-aggregator.ts, apps/api/tests/paas-billing.test.ts",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "billing", "api", "usage"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M21.04",
+      "title": "White-label tenant API projection hiding upstream PaaS hosts & credentials",
+      "milestone": "M21",
+      "dependsOn": ["M21.02"],
+      "output": "apps/api/src/paas/tenant-projection.ts, apps/api/src/routes/paas.routes.ts, apps/api/tests/paas-tenant-projection.test.ts",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "security", "projection", "api"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M21.05",
+      "title": "White-label tenant PaaS self-service portal UI in Board",
+      "milestone": "M21",
+      "dependsOn": ["M21.04"],
+      "output": "apps/board/src/board-pages/paas-tenant-portal.tsx, apps/board/src/board-pages/paas-page.tsx",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "board", "ui", "portal"],
+      "priority": "p1",
+      "status": "todo"
+    },
+    {
+      "id": "M21.06",
+      "title": "Cross-tenant isolation & privilege-escalation negative security test suite",
+      "milestone": "M21",
+      "dependsOn": ["M21.04", "M21.05"],
+      "output": "apps/api/tests/paas-tenant-isolation.test.ts",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "security", "isolation", "testing"],
+      "priority": "p0",
+      "status": "todo"
+    },
+    {
+      "id": "M21.07",
+      "title": "Multi-tenant PaaS operations guide & WIP module hygiene disposition",
+      "milestone": "M21",
+      "dependsOn": ["M21.03", "M21.06"],
+      "output": "docs/operations/paas-multi-tenant.md",
+      "detailFile": "docs/roadmap/22-paas-multi-tenant-billing.md",
+      "labels": ["paas", "multi-tenant", "operations", "docs", "hygiene"],
+      "priority": "p1",
+      "status": "todo"
+    }
+  ]
+}

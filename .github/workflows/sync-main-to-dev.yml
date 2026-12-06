@@ -1,0 +1,33 @@
+name: Sync main into dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-branch-updates
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: merge-main-into-dev
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
+      - name: Synchronize without overwriting concurrent dev work
+        env:
+          EXPECTED_MAIN_SHA: ${{ github.sha }}
+          EVENT_REF: ${{ github.ref }}
+        run: bun scripts/sync-main-to-dev.mjs

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { listMarkdownFiles, stripFencedCode } from '../check-docs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -26,7 +26,13 @@ export const implicitRootPatterns = [
 // Roadmap evidence is reached from docs/roadmap/tasks.json, never from prose,
 // so it can never satisfy an inbound-markdown-link rule. Agent memory is not
 // documentation.
-export const ignoredPrefixes = ['docs/roadmap/evidence/', '.workbuddy-ai/'];
+export const ignoredPrefixes = [
+  'docs/roadmap/evidence/',
+  '.workbuddy-ai/',
+  '.github/',
+  '.plan/',
+  'memory/',
+];
 
 export function isImplicitRoot(file) {
   return (

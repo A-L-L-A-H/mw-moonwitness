@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "docs-sync-cloudflare",
+  "wave_id": "W2",
+  "title": "Wave 2: Portal surfaces",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W2/T10",
+      "code": "T10",
+      "kind": "task",
+      "title": "Implement portal programmatic surfaces",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "apps/docs/src/portal.tsx",
+          "apps/docs/src/document-content.tsx",
+          "apps/docs/src/styles.css"
+        ],
+        "owner_globs": [
+          "apps/docs/src/**",
+          "apps/docs/tests/**",
+          "apps/docs/scripts/copy-ui-catalog.mjs",
+          "apps/docs/tests/portal.spec.ts"
+        ],
+        "invariants": [
+          {
+            "id": "INV-10",
+            "rule": "Portal surfaces are build-time static and publication safe"
+          }
+        ],
+        "do_not": ["Never add guide Markdown", "Never hardcode old base path"]
+      },
+      "graph": {
+        "depends_on": ["T04", "T05", "T06", "T08", "T09"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W2.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun --filter @moonwitness/docs portal:build:built",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun run test:docs-portal",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "api-explorer renders local Scalar spec without live fetch",
+          "changelog renders generated JSON entries",
+          "search results navigate to heading anchors",
+          "existing guide and roadmap routes pass tests"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T10"
+      }
+    }
+  ]
+}

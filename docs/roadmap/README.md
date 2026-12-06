@@ -1,6 +1,6 @@
 ---
 title: 'Panduan Roadmap MoonWitness'
-description: 'Roadmap ini terdiri dari 184 kartu M-series dan 65 kartu K-series (249 task). Checklist ROADMAP.md tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di kartu AI lokal. Mulai dari jalur rilis aktif untuk melihat gate yang benar-benar menahan rilis dan backlog tertunda untuk item '
+description: 'Roadmap ini terdiri dari 225 kartu M-series dan 65 kartu K-series (290 task). Checklist ROADMAP.md tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di kartu AI lokal. Mulai dari jalur rilis aktif untuk melihat gate yang benar-benar menahan rilis dan backlog tertunda untuk item '
 audience: 'developer'
 status: 'active'
 owner: 'roadmap'
@@ -11,39 +11,50 @@ generated: false
 
 # Panduan Roadmap MoonWitness
 
-Roadmap ini terdiri dari 184 kartu M-series dan 65 kartu K-series (249 task). Checklist `ROADMAP.md` tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di [kartu AI lokal](12-local-ai-rebuild.md). Mulai dari [jalur rilis aktif](ACTIVE-PLAN.md) untuk melihat gate yang benar-benar menahan rilis dan [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang tetap dilacak tetapi tidak perlu menghambat rilis pertama. Riwayat batch lama ada di [arsip eksekusi](../archive/2026-10-15-execution-history.md) dan [arsip metode delivery](../archive/2026-10-15-delivery-plan.md).
+Roadmap ini terdiri dari 225 kartu M-series dan 65 kartu K-series (290 task). Checklist `ROADMAP.md` tetap sumber status. K-series melacak rebuild knowledge XIV dan berada di [kartu AI lokal](12-local-ai-rebuild.md). Mulai dari [jalur rilis aktif](ACTIVE-PLAN.md) untuk melihat gate yang benar-benar menahan rilis dan [backlog tertunda](EXECUTION-BACKLOG.md) untuk item yang tetap dilacak tetapi tidak perlu menghambat rilis pertama. Riwayat batch lama ada di [arsip eksekusi](../archive/2026-10-15-execution-history.md) dan [arsip metode delivery](../archive/2026-10-15-delivery-plan.md).
 
 ## Urutan membaca untuk agen baru
 
 1. Baca [master checklist](../../ROADMAP.md) untuk scope, keputusan pengguna dan status terbaru.
 2. Baca [jalur rilis aktif](ACTIVE-PLAN.md), lalu cek [backlog tertunda](EXECUTION-BACKLOG.md) untuk syarat membuka pekerjaan opsional kembali.
 3. Baca [EXECUTION.md](EXECUTION.md) untuk prosedur kerja paralel, validasi, commit/push, dan handoff.
-4. Pilih ID melalui [tasks.json](tasks.json). Index ini berisi judul, dependensi, file detail dan deliverable. Status checklist berada di `ROADMAP.md`.
+4. Pilih ID secara hemat token melalui `bun run roadmap:query -- --ready` atau [tasks.json](tasks.json) (manifest v2 per milestone) lalu buka hanya shard `docs/roadmap/milestones/<M>.json` yang relevan. Status checklist berada di `ROADMAP.md`. Repository ini juga otomatis terdeteksi oleh `plan-taskos` (`plan_list`, `plan_next`, `sync --target orm`).
 5. Buka kartu pada dokumen milestone di bawah dan baca sumber kode yang disebutkan.
 6. Untuk pekerjaan automation, baca [AUTOMATION-CONTRACTS.md](AUTOMATION-CONTRACTS.md).
 7. Untuk desain dan UI, baca [DESIGN-SPEC.md](DESIGN-SPEC.md).
 8. Untuk test, baca [TEST-SCENARIOS.md](TEST-SCENARIOS.md).
 9. Untuk Issues/auto-PR/commit-push, baca [ISSUE-SYNC-CONTRACT.md](ISSUE-SYNC-CONTRACT.md).
 10. Untuk otoritas field dan lifecycle Issues, baca [kebijakan issue sync](../engineering/issue-sync-policy.md).
-11. Schema dan validator silang roadmap/issue index ada di [task schema](task.schema.json) dan `pnpm automation:check:roadmap`.
+11. Schema dan validator silang roadmap/issue index ada di [plan schema](plan.schema.json), [milestone schema](milestone.schema.json), [task schema](task.schema.json), `bun run roadmap:reindex -- --check`, dan `bun run automation:check:roadmap`.
 12. Salin [template evidence](evidence/TEMPLATE.md) untuk hasil pekerjaan.
+13. Untuk kelanjutan task PaaS M18–M21 lintas agen AI, ikuti [PAAS-AI-HANDOFF.md](PAAS-AI-HANDOFF.md).
 
 ## Kartu kerja
 
-| File                                                 | ID            | Fokus                                                                 |
-| ---------------------------------------------------- | ------------- | --------------------------------------------------------------------- |
-| [Baseline](00-baseline.md)                           | M0.01–M0.08   | Inventarisasi, baseline, kontrak dan jumlah seed                      |
-| [Governance](01-governance.md)                       | M1.01–M1.12   | Dua branch, promosi, rulesets dan sinkronisasi                        |
-| [CI](02-ci.md)                                       | M2.01–M2.13   | Reusable verification, script root, gate dan artifacts                |
-| [Board](03-board.md)                                 | M3.01–M3.11   | Browser E2E, visual, aksesibilitas dan data flows                     |
-| [Backend](04-backend.md)                             | M4.01–M4.16   | ORM, auth, akses, jobs/outbox, restore dan performa                   |
-| [Design system](05-design-system.md)                 | M5.01–M5.17   | Asset original, UI, grafik, katalog dan migrasi Board                 |
-| [Dokumentasi](06-documentation.md)                   | M6.01–M6.11   | Generated docs, README, portal dan Pages                              |
-| [Release](07-release.md)                             | M7.01–M7.16   | Version/changelog, SHA, publication, recovery                         |
-| [Security/maintenance](08-security-maintenance.md)   | M8.01–M8.11   | Least privilege, updater, scheduled jobs dan incident                 |
-| [Addon](09-addons.md)                                | M9.01–M9.08   | Notification, storage, workflow, integration, organization            |
-| [Acceptance](10-acceptance.md)                       | M10.01–M10.10 | Bukti satu siklus nyata dan handoff                                   |
-| [Local AI knowledge rebuild](12-local-ai-rebuild.md) | K0-001–K9-007 | Domain ownership, rights, privacy, local AI, migration and acceptance |
+| File                                                         | ID            | Fokus                                                                  |
+| ------------------------------------------------------------ | ------------- | ---------------------------------------------------------------------- |
+| [Baseline](00-baseline.md)                                   | M0.01–M0.08   | Inventarisasi, baseline, kontrak dan jumlah seed                       |
+| [Governance](01-governance.md)                               | M1.01–M1.12   | Dua branch, promosi, rulesets dan sinkronisasi                         |
+| [CI](02-ci.md)                                               | M2.01–M2.13   | Reusable verification, script root, gate dan artifacts                 |
+| [Board](03-board.md)                                         | M3.01–M3.11   | Browser E2E, visual, aksesibilitas dan data flows                      |
+| [Backend](04-backend.md)                                     | M4.01–M4.16   | ORM, auth, akses, jobs/outbox, restore dan performa                    |
+| [Design system](05-design-system.md)                         | M5.01–M5.17   | Asset original, UI, grafik, katalog dan migrasi Board                  |
+| [Dokumentasi](06-documentation.md)                           | M6.01–M6.11   | Generated docs, README, portal dan Pages                               |
+| [Release](07-release.md)                                     | M7.01–M7.16   | Version/changelog, SHA, publication, recovery                          |
+| [Security/maintenance](08-security-maintenance.md)           | M8.01–M8.11   | Least privilege, updater, scheduled jobs dan incident                  |
+| [Addon](09-addons.md)                                        | M9.01–M9.08   | Notification, storage, workflow, integration, organization             |
+| [Acceptance](10-acceptance.md)                               | M10.01–M10.10 | Bukti satu siklus nyata dan handoff                                    |
+| [Local AI knowledge rebuild](12-local-ai-rebuild.md)         | K0-001–K9-007 | Domain ownership, rights, privacy, local AI, migration and acceptance  |
+| [ISP Infrastructure Contracts](13-isp-infrastructure.md)     | M12.01–M12.24 | Protobuf contracts & conformance (RADIUS, ACS, Telemetry)              |
+| [Cloud-Agent Runtime](14-cloud-agent-runtime.md)             | M13.01–M13.25 | Cloud-agent runtime, API control plane, Board UI                       |
+| [AI Gateway Magpie](15-ai-gateway-magpie.md)                 | M14.01–M14.21 | Magpie routing strategy registry & encrypted vault import              |
+| [UI Visual Transformation](16-ui-visual-transformation.md)   | M15.01–M15.20 | Homepage, Board, Workbench, Auth & WhatsApp visual polish              |
+| [S3-Compatible Storage](17-s3-compatible-storage.md)         | M16.01–M16.12 | Garage & RustFS S3 storage adapters & attachment reconciliation        |
+| [WhatsApp Integration](18-whatsapp.md)                       | M17.01–M17.07 | GoWA gateway connectivity, media pipeline & outbox delivery            |
+| [PaaS Control Plane](19-paas-control-plane.md)               | M18.01–M18.18 | PaaS drivers (Coolify/Dokploy/Portainer/SSH), blueprints, webhooks     |
+| [AI DevOps Operator](20-ai-devops-operator.md)               | M19.01–M19.08 | Auto root-cause triage via AI Gateway, log sanitizer & HITL approvals  |
+| [PaaS Cloud-Agent Bridge](21-paas-cloud-agent-bridge.md)     | M20.01–M20.08 | Bridge mTLS/gRPC cloud_agent ke kontrak ISP M12 (RADIUS/ACS/Telemetry) |
+| [Multi-Tenant PaaS Billing](22-paas-multi-tenant-billing.md) | M21.01–M21.07 | Per-company quota, usage metering, unified billing & white-label UI    |
 
 Lihat juga [Issues dan delivery — M11.01–M11.15](11-issues-delivery.md): issue sync, lifecycle, commit/push, auto-PR/merge dan recovery.
 

@@ -1,0 +1,55 @@
+{
+  "milestone": "K6",
+  "tasks": [
+    {
+      "id": "K6-001",
+      "title": "Mizan blueprint evaluation and policy boundary ADR",
+      "milestone": "K6",
+      "dependsOn": ["K3-005", "K0-001"],
+      "output": "Proof/rejection of legacy TH/ARI factor semantics and legal/divine boundary",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K6-002",
+      "title": "Scoped analytic responsibility engine (optional)",
+      "milestone": "K6",
+      "dependsOn": ["K6-001", "K3-002"],
+      "output": "Deterministic policy-versioned nonnormative analytic factor calculation",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K6-003",
+      "title": "BUG case workflow reuse and action/outcome models",
+      "milestone": "K6",
+      "dependsOn": ["K5-006", "K3-005"],
+      "output": "Case intake, triage, plan, action, verification, reopen linked to events",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K6-004",
+      "title": "Child protection and publication risk gates",
+      "milestone": "K6",
+      "dependsOn": ["K6-003", "K5-002"],
+      "output": "Sensitive-case disclosure protection and human-reviewed escalation procedure",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    },
+    {
+      "id": "K6-005",
+      "title": "Evidence-backed outcome verification",
+      "milestone": "K6",
+      "dependsOn": ["K6-003", "K3-002"],
+      "output": "Verified fix outcome proof, independent reviewer, reopen behavior",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0"
+    }
+  ]
+}

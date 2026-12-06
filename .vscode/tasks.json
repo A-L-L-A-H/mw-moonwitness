@@ -1,0 +1,111 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Default Build",
+      "type": "shell",
+      "command": "bun run build",
+      "problemMatcher": ["$bun"],
+      "group": "build"
+    },
+    {
+      "label": "Verify Fast",
+      "type": "shell",
+      "command": "bun run verify:fast",
+      "problemMatcher": ["$bun"],
+      "group": "test"
+    },
+    {
+      "label": "Preflight Hygiene Check",
+      "type": "shell",
+      "command": "bun run verify:preflight",
+      "problemMatcher": ["$bun"],
+      "group": "test",
+      "runOn": "folderOpen"
+    },
+    {
+      "label": "Automate: Next Task",
+      "type": "shell",
+      "command": "bun run automate:next",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Roadmap Validate",
+      "type": "shell",
+      "command": "bun run automation:check:roadmap",
+      "problemMatcher": ["$bun"],
+      "group": "test"
+    },
+    {
+      "label": "Roadmap Progress",
+      "type": "shell",
+      "command": "bun run roadmap:progress",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Addon Conformance",
+      "type": "shell",
+      "command": "bun run test:addon-conformance",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Architecture Check",
+      "type": "shell",
+      "command": "bun run arch:check",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Workspace Audit",
+      "type": "shell",
+      "command": "bun run audit:workspace",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Workflow Pin Checks",
+      "type": "shell",
+      "command": "bun run automation:check:action-pins && bun run automation:check:action-tags && bun run automation:check:workflow-trust",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Release Plan Dry-Run",
+      "type": "shell",
+      "command": "bun run release:dry-run",
+      "problemMatcher": "$bun",
+      "group": "test"
+    },
+    {
+      "label": "Addon: New Scaffold",
+      "type": "shell",
+      "command": "bun run addon:new",
+      "problemMatcher": "$bun",
+      "group": "none"
+    },
+    {
+      "label": "Local API Server",
+      "type": "shell",
+      "command": "bun run dev:api",
+      "problemMatcher": "$bun",
+      "group": "run"
+    },
+    {
+      "label": "Local Board Server",
+      "type": "shell",
+      "command": "bun run dev:board",
+      "problemMatcher": "$bun",
+      "group": "run"
+    },
+    {
+      "label": "Git Hooks Install",
+      "type": "shell",
+      "command": "bun run hooks:install",
+      "problemMatcher": "$bun",
+      "group": "none"
+    }
+  ]
+}

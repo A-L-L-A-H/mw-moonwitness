@@ -1,0 +1,77 @@
+{
+  "milestone": "K7",
+  "tasks": [
+    {
+      "id": "K7-001",
+      "title": "Local AI runtime adapter contract with disabled default",
+      "milestone": "K7",
+      "dependsOn": ["K1-001", "K0-005"],
+      "output": "Typed AI_MODE disabled|local provider with explicit loopback allowlist",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K7-001.md"
+    },
+    {
+      "id": "K7-002",
+      "title": "Hardware survey and model artifact registry",
+      "milestone": "K7",
+      "dependsOn": ["K7-001"],
+      "output": "CPU/GPU/RAM/VRAM/disk and licensed model SHA/profile report",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/K7-002.md"
+    },
+    {
+      "id": "K7-003",
+      "title": "Permission-scoped local retrieval and chunks",
+      "milestone": "K7",
+      "dependsOn": ["K7-001", "K3-002"],
+      "output": "Retriever with canonical source spans, citation identity and visibility constraints",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "complete",
+      "evidence": "docs/roadmap/evidence/K7-003.md"
+    },
+    {
+      "id": "K7-004",
+      "title": "Staging-only structured suggestion workflow",
+      "milestone": "K7",
+      "dependsOn": ["K7-003", "K3-005"],
+      "output": "Summaries/term/duplicate suggestions stored as unreviewed candidate",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/K7-004.md"
+    },
+    {
+      "id": "K7-005",
+      "title": "Prompt injection and high-risk action isolation",
+      "milestone": "K7",
+      "dependsOn": ["K7-004"],
+      "output": "Untrusted content handling and human-approved action boundary",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "in_progress",
+      "evidence": "docs/roadmap/evidence/K7-005.md"
+    },
+    {
+      "id": "K7-006",
+      "title": "Local AI evaluation and model-outage certification",
+      "milestone": "K7",
+      "dependsOn": ["K7-002", "K7-005"],
+      "output": "Measured latency/memory/source coverage; local model-off resilience report",
+      "detailFile": "docs/roadmap/12-local-ai-rebuild.md",
+      "evidence": "docs/roadmap/evidence/K7-006.md",
+      "labels": ["local-ai-rebuild"],
+      "priority": "p0",
+      "status": "in_progress"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "addons": ["auth", "base", "jobs", "notification"],
   "generatedFrom": "core addon manifests and model field metadata; no seed values included",
-  "sourceSha256": "334884babe64fdf2009e96332734cb3a5a17e795ff428df124ead5d0ff15e777",
+  "sourceSha256": "9e6d785ba356c63ebee28a92486597100092af11cc5377a80596ea6c14cdc382",
   "models": [
     {
       "name": "auth.refresh_token",
@@ -223,6 +223,18 @@
     {
       "name": "organization.team",
       "table": "organization_teams"
+    },
+    {
+      "name": "paas.action_log",
+      "table": "paas_action_logs"
+    },
+    {
+      "name": "paas.connector",
+      "table": "paas_connectors"
+    },
+    {
+      "name": "paas.workload",
+      "table": "paas_workloads"
     },
     {
       "name": "request.purchase",
@@ -852,6 +864,48 @@
       "from": "organization.team",
       "field": "parent",
       "to": "organization.team",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.action_log",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.action_log",
+      "field": "connector",
+      "to": "paas.connector",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.action_log",
+      "field": "workload",
+      "to": "paas.workload",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.connector",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.workload",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.workload",
+      "field": "connector",
+      "to": "paas.connector",
       "cardinality": "N:1",
       "kind": "belongsTo"
     },

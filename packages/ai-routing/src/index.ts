@@ -1,3 +1,7 @@
+import { registerBuiltinStrategies } from './strategies/builtin.js';
+
+registerBuiltinStrategies();
+
 export {
   DEFAULT_COOLDOWN_MS,
   DEFAULT_FAILURE_THRESHOLD,
@@ -29,6 +33,12 @@ export {
   type WireDialect,
 } from './types.js';
 export {
+  MagpieBundle,
+  MagpieProvider,
+  MagpieBackupError,
+  openMagpieBackup,
+} from './magpie-backup.js';
+export {
   assertAllowedEndpoint,
   hasNoCredentials,
   isAllowedEndpoint,
@@ -47,6 +57,21 @@ export {
   type ExtractedText,
   type RequestPayload,
 } from './wire.js';
+export {
+  applyStrategy,
+  findStrategy,
+  isStrategyServed,
+  registerStrategy,
+  type Seat,
+  type Strategy,
+} from './strategies/registry.js';
+export {
+  BUILTIN_STRATEGIES,
+  cheapestStrategy,
+  orderedStrategy,
+  registerBuiltinStrategies,
+  roundStrategy,
+} from './strategies/builtin.js';
 export { createBreaker, createLedger, type Breaker, type Ledger } from './ledger.js';
 export { promptDigest } from './digest.js';
 export {

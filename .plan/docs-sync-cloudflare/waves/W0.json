@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "docs-sync-cloudflare",
+  "wave_id": "W0",
+  "title": "Wave 0: Foundation repairs",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Fix versioned docs base path",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          ".github/workflows/pages.yml",
+          "scripts/docs/versioned-site.mjs",
+          "scripts/docs/versioned-site.test.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-01",
+            "rule": "Versioned links always use a safe absolute base path"
+          }
+        ],
+        "do_not": ["Never change release retention rules", "Never edit files outside owner_files"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test scripts/docs/versioned-site.test.mjs",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun run automation:check:action-pins",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun run test:ci-workflow",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "versioned-site.test.mjs asserts /mw-moonwitness/v1.2.0/ and /mw-moonwitness/next/",
+          "root base path yields / and never /undefined/",
+          "no moonwitness-xiv remains in the three owned files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Repair docs asset token source",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/export-doc-assets.mjs",
+          "scripts/export-doc-assets.test.mjs",
+          "docs/assets/moonwitness/asset-map.json"
+        ],
+        "owner_globs": ["docs/design/brand-assets.md"],
+        "invariants": [
+          {
+            "id": "INV-02",
+            "rule": "Generated docs assets remain byte reproducible and secret free"
+          }
+        ],
+        "do_not": ["Never restore packages/ui", "Never edit files outside owner_files"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run assets:check:docs",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun test scripts/export-doc-assets.test.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "token stylesheet resolves from installed @moonwitness/ui 7.3.1",
+          "asset-map.json records @moonwitness/ui 7.3.1",
+          "no packages/ui/src/styles/tokens.css reference remains in owned files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T02"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Rebrand active engineering docs",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "docs/engineering/github-capabilities.md",
+          "docs/engineering/feature-coverage.md",
+          "docs/engineering/baseline.md"
+        ],
+        "owner_globs": [
+          "docs/design/visual-direction.md",
+          "docs/planning/todo-ui.md",
+          "docs/roadmap/05-design-system.md",
+          "docs/roadmap/06-documentation.md",
+          "docs/roadmap/ACTIVE-PLAN.md"
+        ],
+        "invariants": [
+          {
+            "id": "INV-03",
+            "rule": "Historical evidence SHAs and dates are preserved"
+          }
+        ],
+        "do_not": ["Never edit docs/roadmap/evidence or docs/archive", "Never change task IDs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run docs:links",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "no bjo163/moonwitness-xiv remains in owned active docs",
+          "active docs use A-L-L-A-H/mw-moonwitness",
+          "docs:links exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T03"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T04",
+      "code": "T04",
+      "kind": "task",
+      "title": "Add OpenAPI 3.1 generator",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/docs/generate-openapi.mjs",
+          "scripts/docs/generate-openapi.test.mjs",
+          "scripts/docs/generate-reference.mjs"
+        ],
+        "owner_globs": ["scripts/docs/generate-reference.test.mjs"],
+        "invariants": [
+          {
+            "id": "INV-04",
+            "rule": "OpenAPI generation is offline, deterministic, and redacted"
+          }
+        ],
+        "do_not": ["Never start Fastify", "Never connect to Postgres", "Never require JWT_SECRET"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test scripts/docs/generate-openapi.test.mjs scripts/docs/generate-reference.test.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "generated spec has openapi 3.1.0 and at least 40 sorted paths",
+          "spec contains /auth/login /health and /api/:model",
+          "two runs produce byte identical output"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T04"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T06",
+      "code": "T06",
+      "kind": "task",
+      "title": "Add changelog JSON generator",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/docs/build-changelog.mjs",
+          "scripts/docs/build-changelog.test.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-05",
+            "rule": "Changelog projection never invents release data"
+          }
+        ],
+        "do_not": ["Never rewrite CHANGELOG.md", "Never fetch GitHub data"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test scripts/docs/build-changelog.test.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "generated JSON contains at least two releases",
+          "unparseable release heading fails closed",
+          "two runs produce byte identical output"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T06"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T07",
+      "code": "T07",
+      "kind": "task",
+      "title": "Add Cloudflare SPA fallback",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["apps/docs/public/_redirects", "apps/docs/scripts/verify-build.mjs"],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-06",
+            "rule": "Cloudflare fallback only rewrites SPA routes"
+          }
+        ],
+        "do_not": ["Never add Vercel config", "Never rewrite assets"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun --filter @moonwitness/docs portal:build:built",
+            "expected_exit_code": 0
+          },
+          {
+            "cmd": "bun run docs:publication:check",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "apps/docs/dist/_redirects contains /* /index.html 200",
+          "verify-build.mjs asserts _redirects",
+          "publication check exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T07"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T08",
+      "code": "T08",
+      "kind": "task",
+      "title": "Pin portal and search dependencies",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["package.json", "apps/docs/package.json", "bun.lock"],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-07",
+            "rule": "New dependencies are pinned and lockfile reproducible"
+          }
+        ],
+        "do_not": ["Never use a caret range for Scalar", "Never edit root scripts"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun install --frozen-lockfile",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "apps/docs/package.json pins @scalar/api-reference-react 0.9.102",
+          "root devDependencies include github-slugger",
+          "frozen lockfile install exits 0"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T08"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/mw-moonwitness:docs-sync-cloudflare:W0/T09",
+      "code": "T09",
+      "kind": "task",
+      "title": "Wire lifecycle snapshot into docs build",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["scripts/docs/build-guide.mjs", "scripts/docs/build-guide.test.mjs"],
+        "owner_globs": [],
+        "invariants": [
+          {
+            "id": "INV-08",
+            "rule": "Lifecycle evidence is source SHA bound"
+          }
+        ],
+        "do_not": ["Never require GitHub credentials", "Never mutate tasks.json"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/docs-sync-cloudflare/specs/W0.md"],
+        "adr_files": [".plan/docs-sync-cloudflare/ADR-001-docs-sync-cloudflare.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test scripts/docs/build-guide.test.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "matching snapshot yields validated-lifecycle-snapshot",
+          "missing snapshot yields not-provided",
+          "different sourceSha is ignored with a warning"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T09"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -41,6 +41,7 @@ Extracted from literal Fastify route declarations. Source fingerprint: `611dfa34
 | GET    | `/api/ai/gateway/settings`                               |
 | PATCH  | `/api/ai/gateway/settings`                               |
 | GET    | `/api/ai/gateway/usage/export.csv`                       |
+| POST   | `/api/ai/magpie/import`                                  |
 | GET    | `/api/ai/providers`                                      |
 | POST   | `/api/ai/providers`                                      |
 | DELETE | `/api/ai/providers/:code`                                |
@@ -52,6 +53,23 @@ Extracted from literal Fastify route declarations. Source fingerprint: `611dfa34
 | GET    | `/api/corpus/passages/:editionId/:locator`               |
 | GET    | `/api/corpus/sources/:sourceId`                          |
 | GET    | `/api/models`                                            |
+| GET    | `/api/paas/connectors`                                   |
+| POST   | `/api/paas/connectors`                                   |
+| DELETE | `/api/paas/connectors/:code`                             |
+| PATCH  | `/api/paas/connectors/:code`                             |
+| POST   | `/api/paas/connectors/:code/sync`                        |
+| POST   | `/api/paas/connectors/:code/test`                        |
+| GET    | `/api/paas/drivers`                                      |
+| GET    | `/api/paas/logs`                                         |
+| GET    | `/api/paas/workloads`                                    |
+| PATCH  | `/api/paas/workloads/:id`                                |
+| POST   | `/api/paas/workloads/:id/actions`                        |
+| GET    | `/api/paas/workloads/:id/envs`                           |
+| POST   | `/api/paas/workloads/:id/envs`                           |
+| GET    | `/api/paas/workloads/:id/logs`                           |
+| GET    | `/api/projects/:code/plan-sync`                          |
+| POST   | `/api/projects/:code/plan-sync`                          |
+| POST   | `/api/projects/tasks/:code/work-contract`                |
 | POST   | `/api/research/actor-identities`                         |
 | GET    | `/api/research/concept-profiles/:profileId`              |
 | GET    | `/api/research/duplicate-candidates`                     |

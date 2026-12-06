@@ -6,6 +6,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
+import { loadRoadmapIndex } from './load-roadmap-index.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -87,9 +88,7 @@ test('workflow CLI commands write valid source-bound Markdown and JSON reports',
     assert.match(markdown, /Source SHA: `[a-f0-9]{40}`/u);
     assert.equal(json.schemaVersion, 1);
     assert.match(json.sourceSha, /^[a-f0-9]{40}$/u);
-    const roadmap = JSON.parse(
-      await readFile(new URL('../../docs/roadmap/tasks.json', import.meta.url), 'utf8')
-    );
+    const roadmap = await loadRoadmapIndex(repositoryRoot);
     assert.equal(json.totals.taskCount, roadmap.tasks.length);
     assert.equal(typeof json.sourceDirty, 'boolean');
     assert.ok(

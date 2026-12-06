@@ -1,0 +1,21 @@
+{
+  "goal": {
+    "title": "Docs sync Cloudflare",
+    "line": "Coordinating plan docs-sync-cloudflare across 12 runtime(s)."
+  },
+  "tasks": {
+    "docs-t01": "T01 (copilot-sdk · working)",
+    "docs-t02": "T02 (copilot-sdk · working)",
+    "docs-t03": "T03 (copilot-sdk · working)",
+    "docs-t04": "T04 (copilot-sdk · working)",
+    "docs-t06": "T06 (copilot-sdk · working)",
+    "docs-t07": "T07 (copilot-sdk · working)",
+    "docs-t08": "T08 (copilot-sdk · working)",
+    "docs-t09": "T09 (copilot-sdk · working)",
+    "docs-t10-portal": "T10 (copilot-sdk · working)",
+    "docs-t11-build": "T11 (copilot-sdk · working)",
+    "docs-t12-workflows": "T12 (copilot-sdk · working)",
+    "docs-t13-docs": "T13 (copilot-sdk · working)"
+  },
+  "threads": []
+}
