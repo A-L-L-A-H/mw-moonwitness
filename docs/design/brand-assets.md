@@ -13,7 +13,7 @@ generated: false
 
 `@moonwitness/assets` is the canonical source for the logo, wordmark, banner,
 icons, and illustrations. The shared UI token source is
-[`@moonwitness/ui/src/styles/tokens.css`](https://unpkg.com/@moonwitness/ui@12.0.0/src/styles/tokens.css).
+[`@moonwitness/ui` tokens](https://unpkg.com/@moonwitness/ui@12.0.0/src/styles/tokens.css).
 The root README embeds the banner directly from the asset package so it does not
 maintain a second hand-edited copy.
 

@@ -29,3 +29,6 @@ contracts/proto/** text eol=lf
 # `buf` writes buf.lock as LF. A CRLF checkout still parses, but it diverges from the committed
 # blob and the lockfile guard in scripts/contracts/check-contract-generation.mjs rejects it.
 contracts/buf.lock text eol=lf
+# `bun run assets:export:docs` emits LF for text assets (JSON/CSS/SVG). A CRLF checkout
+# would report every generated file as stale even though content matches, so pin to LF.
+docs/assets/moonwitness/** text eol=lf

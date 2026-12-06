@@ -2,10 +2,8 @@
   "schemaVersion": 1,
   "description": "Documentation references to package scripts that do not exist in package.json. The list is empty on purpose: every reference was corrected. Add an entry only for a command that is intentionally documented before it ships, and remove it as soon as the script lands.",
   "allowed": [
-    "docs/port-contract.md#dev:avatar",
-    "docs/port-contract.md#dev:docs",
-    "docs/port-contract.md#dev:ui-catalog",
-    "docs/port-contract.md#ports:check",
+    "docs/roadmap/14-radar-integration.md#board:addon:install",
+    "docs/roadmap/14-radar-integration.md#build:radar-desktop",
     "docs/roadmap/evidence/M12.04.md#buf:lint",
     "docs/roadmap/evidence/M12.05.md#buf:lint",
     "docs/roadmap/evidence/M12.06.md#buf:lint",
