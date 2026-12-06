@@ -78,8 +78,11 @@ export async function publishReleaseImage(input, docker) {
   const existing = await docker.inspect(target);
   const existingLabels = releaseLabels(existing);
   const existingDigest = digestForImage(existing, validated.image);
+  // Image IDs and config digests are not reproducible across independent builds, so a
+  // retried publication legitimately sees a different local ID for the same verified
+  // source. The provenance labels are the identity that must match: they bind the
+  // remote bytes to the exact source SHA and release version this run verified.
   if (
-    existing?.Id !== candidate.Id ||
     existingLabels['org.opencontainers.image.revision'] !== validated.sourceSha ||
     existingLabels['org.opencontainers.image.version'] !== validated.version ||
     !existingDigest

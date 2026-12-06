@@ -11,7 +11,7 @@ generated: false
 
 # Cross-AI Continuation & Handoff Protocol (M18–M21 + Wave 6)
 
-Any AI agent (Claude, Codex, Copilot, Gemini, Cursor, or Magpie) picking up PaaS work across `M18`–`M21` or follow-up WorkGraph/Observatory work after Wave 6 MUST follow these four steps in order so work stays atomic, schema-safe, and verifiable across quota rotations. See [AGENTS.md](../../AGENTS.md) for the stable six-wave, three-domain architecture contract.
+Any AI agent (Claude, Codex, Copilot, Gemini, Cursor, or Magpie) picking up PaaS work across `M18`–`M21` or follow-up WorkGraph/Observatory work after Wave 6 MUST follow these four steps in order so work stays atomic, schema-safe, and verifiable across quota rotations. See [AGENTS.md](../../AGENTS.md) for the stable agent contract (branching, staging, ownership, security defaults, definition of done).
 
 ## Step 1: Query the Next Unblocked `todo` Task
 
@@ -50,7 +50,7 @@ Read only what is needed for the claimed task, in this exact order:
 
 ## Step 3: Non-Negotiable Engineering Guardrails
 
-- **Branch discipline:** Work on `dev` (or a worktree off `dev`); never commit directly to `main`.
+- **Branch discipline:** Work on `dev` (or a worktree off `dev`); never commit directly to `main`. See [AGENTS.md](../../AGENTS.md) for branch, staging, commit, and done rules.
 - **WorkGraph v2 guardrails:** `docs/roadmap/tasks.json` is the token-sliced Tier-0 manifest; milestone shards own task records, `ROADMAP.md` owns accepted checkboxes, and evidence owns proof. Preserve sync invariants I1–I6: disjoint git/brain/board field ownership, `base_rev` CAS with `409 SYNC_CONFLICT`, echo suppression, ORM pull must not rewrite roadmap JSON, soft tombstones, and an empty `apply → pull → apply` fixed-point diff.
 - **ORM-first & zero plaintext credentials:** All new tables/fields live in `@moonwitness/orm-project`, `@moonwitness/orm-paas` (or sibling ORM addons) with additive schema upgrades. Per ADR 0005 and ADR 0008, NEVER store plaintext tokens, passwords, or keys in Postgres—use `secret_ref` (`MW_PAAS_SECRET_*` / `MW_AI_SECRET_*`) or AES-256-GCM vault sealing (`secret_vault_path`).
 - **Typed WorkGraph SDK:** Use public exports from `@moonwitness/client`; never deep-import package internals. Board `/board/projects` is a projection of `ProjectBoardSnapshot`, not the source of truth for task ownership.

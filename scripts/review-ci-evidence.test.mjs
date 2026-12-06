@@ -13,7 +13,7 @@ const run = (overrides = {}) => ({
   pull_requests: [{ number: 24 }],
   ...overrides,
 });
-const jobs = [{ name: 'ci-technical-gate', status: 'completed', conclusion: 'success' }];
+const jobs = [{ name: 'ci-gate', status: 'completed', conclusion: 'success' }];
 
 test('selects completed CI evidence for the exact PR and head SHA, even if approval alone failed', () => {
   const selected = selectReviewCiRun(
@@ -55,7 +55,7 @@ test('requires the latest matching completed run and a successful technical gate
     () =>
       verifyReviewCiEvidence(
         [run()],
-        [{ name: 'ci-technical-gate', status: 'completed', conclusion: 'failure' }],
+        [{ name: 'ci-gate', status: 'completed', conclusion: 'failure' }],
         'a'.repeat(40),
         24,
         42
