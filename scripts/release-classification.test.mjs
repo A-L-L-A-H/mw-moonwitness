@@ -68,3 +68,23 @@ test('breaking changes take precedence over compatible features and fixes', () =
 
   assert.equal(result.changeKind, 'major');
 });
+
+test('ignores legacy M12.XX and chores subjects instead of failing closed', () => {
+  const result = classifyCommits([
+    { sha: 'i9', parents: ['p1'], subject: 'feat: x' },
+    { sha: 'j10', parents: ['p1'], subject: 'M12.01: legacy' },
+    { sha: 'k11', parents: ['p1'], subject: 'chores(docs): legacy' },
+  ]);
+
+  assert.notEqual(result.changeKind, 'invalid');
+  assert.equal(result.changeKind, 'minor');
+  assert.deepEqual(result.invalidCommits, []);
+  assert.deepEqual(
+    result.commits.map((commit) => commit.sha),
+    ['i9']
+  );
+  assert.equal(
+    result.invalidCommits.some((commit) => /^(?:M12\.\d+|chores\()/.test(commit.subject)),
+    false
+  );
+});
