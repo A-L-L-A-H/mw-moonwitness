@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/local-ai",
-  "version": "1.0.0-rc.1",
+  "version": "2.0.0-rc.1",
   "description": "Opt-in loopback-only local AI runtime contract",
   "type": "module",
   "main": "./dist/index.js",

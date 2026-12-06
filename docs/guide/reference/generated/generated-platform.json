@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootVersion": "1.0.0-rc.1",
+  "rootVersion": "2.0.0-rc.1",
   "safety": {
     "applicationStarted": false,
     "databaseConnected": false,
@@ -11,7 +11,7 @@
   "packages": [
     {
       "name": "@moonwitness/api",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "apps/api",
       "scripts": [
         "ai:import-providers",
@@ -36,37 +36,37 @@
     },
     {
       "name": "@moonwitness/board",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "apps/board",
       "scripts": ["build", "dev", "lint", "preview", "start", "start:built", "typecheck"]
     },
     {
       "name": "@moonwitness/docs",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "apps/docs",
       "scripts": ["dev", "portal:build", "portal:build:built", "preview", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/ui-catalog",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "apps/ui-catalog",
       "scripts": ["build", "build:built", "dev", "preview", "test"]
     },
     {
       "name": "@moonwitness/web-avatar",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "apps/web-avatar",
       "scripts": ["build", "dev", "lint", "start", "typecheck"]
     },
     {
       "name": "@moonwitness/ai-routing",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/ai-routing",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/auth",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/auth",
       "scripts": ["build", "test"]
     },
@@ -84,145 +84,145 @@
     },
     {
       "name": "@moonwitness/client",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/client",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/cloud-contract",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/cloud-contract",
       "scripts": ["build", "conformance", "test", "test:watch", "typecheck"]
     },
     {
       "name": "@moonwitness/corpus",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/corpus",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/eslint-config",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/eslint-config",
       "scripts": []
     },
     {
       "name": "@moonwitness/jobs",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/jobs",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/knowledge",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/knowledge",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/local-ai",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/local-ai",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/logger",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/logger",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-gateway",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-ai-gateway",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-routing",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-ai-routing",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-ai-usage",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-ai-usage",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-base",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-base",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-integration",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-integration",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-knowledge",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-knowledge",
       "scripts": ["build", "test", "test:postgres"]
     },
     {
       "name": "@moonwitness/orm-notification",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-notification",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-organization",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-organization",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-paas",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-paas",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-project",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-project",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-request",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-request",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-storage",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-storage",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/orm-workflow",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/orm-workflow",
       "scripts": ["build", "test"]
     },
     {
       "name": "@moonwitness/research",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/research",
       "scripts": ["build", "test", "typecheck"]
     },
     {
       "name": "@moonwitness/types",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "directory": "packages/types",
       "scripts": ["build", "test"]
     }
@@ -393,9 +393,9 @@
       "test": "bun run build && bun test tests/*.test.mjs"
     },
     "root": {
-      "architecture:check": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs --check",
+      "architecture:check": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs --check",
       "architecture:check:built": "bun scripts/architecture/generate-diagrams.mjs --check",
-      "architecture:generate": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs",
+      "architecture:generate": "bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun scripts/architecture/generate-diagrams.mjs",
       "assets:check:docs": "bun scripts/export-doc-assets.mjs --check",
       "assets:export:docs": "bun scripts/export-doc-assets.mjs",
       "assets:generate": "bun scripts/export-doc-assets.mjs && bun scripts/copy-board-public-assets.mjs",
@@ -427,14 +427,14 @@
       "docs:build": "bun run docs:check && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build",
       "docs:build:built": "bun run docs:check:built && bun scripts/docs/build-guide.mjs && bun --filter @moonwitness/docs portal:build:built",
       "docs:change:classify": "bun scripts/classify-docs-change.mjs",
-      "docs:check": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
+      "docs:check": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-usage build && bun --filter @moonwitness/local-ai build && bun --filter @moonwitness/logger build && bun --filter @moonwitness/client build && bun --filter @moonwitness/api build && bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
       "docs:check:built": "bun test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && bun scripts/docs/generate-reference.mjs --check && bun scripts/docs/update-readme.mjs --check && bun run docs:links && bun run docs:examples:check:built",
       "docs:examples:check": "bun --filter @moonwitness/orm build && bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
       "docs:examples:check:built": "bunx tsc --noEmit -p packages/orm/examples/tsconfig.json && bun --filter @moonwitness/orm test -- tests/addon.test.ts",
       "docs:front-matter": "bun scripts/docs/check-front-matter.mjs",
       "docs:front-matter:strict": "bun scripts/docs/check-front-matter.mjs --strict",
       "docs:gate": "bun scripts/docs/check-doc-orphans.mjs && bun scripts/docs/check-doc-scripts.mjs && bun scripts/docs/check-guide-budget.mjs",
-      "docs:generate": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/orm-ai-usage build && bun scripts/docs/generate-reference.mjs && bun scripts/docs/update-readme.mjs",
+      "docs:generate": "bun --filter @moonwitness/types build && bun --filter @moonwitness/knowledge build && bun --filter @moonwitness/corpus build && bun --filter @moonwitness/research build && bun --filter @moonwitness/ai-routing build && bun --filter @moonwitness/orm build && bun --filter @moonwitness/orm-base build && bun --filter @moonwitness/auth build && bun --filter @moonwitness/orm-ai-gateway build && bun --filter @moonwitness/jobs build && bun --filter @moonwitness/orm-integration build && bun --filter @moonwitness/orm-notification build && bun --filter @moonwitness/orm-organization build && bun --filter @moonwitness/orm-paas build && bun --filter @moonwitness/orm-project build && bun --filter @moonwitness/orm-workflow build && bun --filter @moonwitness/orm-request build && bun --filter @moonwitness/orm-storage build && bun --filter @moonwitness/orm-knowledge build && bun --filter @moonwitness/orm-ai-routing build && bun --filter @moonwitness/orm-ai-usage build && bun --filter @moonwitness/local-ai build && bun --filter @moonwitness/logger build && bun --filter @moonwitness/client build && bun --filter @moonwitness/api build && bun scripts/docs/generate-reference.mjs && bun scripts/docs/update-readme.mjs",
       "docs:index": "bun scripts/docs/build-index.mjs",
       "docs:index:check": "bun scripts/docs/build-index.mjs --check",
       "docs:links": "bun scripts/check-docs.mjs && bun scripts/check-doc-navigation.mjs && bun test scripts/check-docs.test.mjs scripts/check-doc-navigation.test.mjs scripts/check-external-doc-links.test.mjs",
@@ -10395,5 +10395,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab"
+  "generatedFromSha256": "54e39c872b575b8a21f12740ceb5161670194ed92f124448c30f2f0ff2ee2add"
 }

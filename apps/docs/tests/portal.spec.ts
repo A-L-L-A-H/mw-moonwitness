@@ -26,6 +26,11 @@ const publicTaskFields = [
 const repositoryBase = process.env.MW_DOCS_BASE_PATH ?? '/moonwitness-xiv/';
 const portalPath = (route: string) => `${repositoryBase}${route.replace(/^\//u, '')}`;
 const uiCatalogPath = `${repositoryBase}components/`;
+const workspaceVersion = (
+  JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')) as {
+    version: string;
+  }
+).version;
 
 test('lands in the guide and renders responsive navigation and document content', async ({
   page,
@@ -34,7 +39,7 @@ test('lands in the guide and renders responsive navigation and document content'
   await expect(page).toHaveURL(new RegExp(`${portalPath('guide/index')}$`, 'u'));
   await expect(page.getByRole('heading', { name: 'Panduan MoonWitness' })).toBeVisible();
   await expect(page.getByLabel('Versi dokumentasi')).toContainText(/(?:Preview|Stable|Next)/u);
-  await expect(page.getByLabel('Versi dokumentasi')).toContainText('1.0.0-rc.1');
+  await expect(page.getByLabel('Versi dokumentasi')).toContainText(workspaceVersion);
   await expect(page.getByRole('navigation', { name: 'Mulai' })).toContainText('Arsitektur');
 
   await page.setViewportSize({ width: 390, height: 844 });

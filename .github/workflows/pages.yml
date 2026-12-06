@@ -554,6 +554,11 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.4.5'
+      - name: Install frozen workspace dependencies
+        run: bun install --frozen-lockfile
       - name: Upsert the documentation publication incident
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -582,6 +587,11 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.4.5'
+      - name: Install frozen workspace dependencies
+        run: bun install --frozen-lockfile
       - name: Resolve the documentation publication incident after successful deploy
         env:
           GITHUB_TOKEN: ${{ github.token }}

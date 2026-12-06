@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "9095db571da1cfa3243561a2fe14a7fb0b4f7a690772ace5e451870a3357e0ea",
+  "sourceSha256": "2a854c6c385e8e4cdc6aaec2ef7861e99d037d146022e173f132471672b26578",
   "packages": [
     {
       "name": "@avatar/db",
@@ -18,187 +18,187 @@
     {
       "name": "@moonwitness/ai-routing",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/ai-routing"
     },
     {
       "name": "@moonwitness/api",
       "kind": "app",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "apps/api"
     },
     {
       "name": "@moonwitness/auth",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/auth"
     },
     {
       "name": "@moonwitness/board",
       "kind": "app",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "apps/board"
     },
     {
       "name": "@moonwitness/client",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/client"
     },
     {
       "name": "@moonwitness/cloud-contract",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/cloud-contract"
     },
     {
       "name": "@moonwitness/corpus",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/corpus"
     },
     {
       "name": "@moonwitness/docs",
       "kind": "app",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "apps/docs"
     },
     {
       "name": "@moonwitness/eslint-config",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/eslint-config"
     },
     {
       "name": "@moonwitness/jobs",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/jobs"
     },
     {
       "name": "@moonwitness/knowledge",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/knowledge"
     },
     {
       "name": "@moonwitness/local-ai",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/local-ai"
     },
     {
       "name": "@moonwitness/logger",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/logger"
     },
     {
       "name": "@moonwitness/orm",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm"
     },
     {
       "name": "@moonwitness/orm-ai-gateway",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-ai-gateway"
     },
     {
       "name": "@moonwitness/orm-ai-routing",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-ai-routing"
     },
     {
       "name": "@moonwitness/orm-ai-usage",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-ai-usage"
     },
     {
       "name": "@moonwitness/orm-base",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-base"
     },
     {
       "name": "@moonwitness/orm-integration",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-integration"
     },
     {
       "name": "@moonwitness/orm-knowledge",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-knowledge"
     },
     {
       "name": "@moonwitness/orm-notification",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-notification"
     },
     {
       "name": "@moonwitness/orm-organization",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-organization"
     },
     {
       "name": "@moonwitness/orm-paas",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-paas"
     },
     {
       "name": "@moonwitness/orm-project",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-project"
     },
     {
       "name": "@moonwitness/orm-request",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-request"
     },
     {
       "name": "@moonwitness/orm-storage",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-storage"
     },
     {
       "name": "@moonwitness/orm-workflow",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/orm-workflow"
     },
     {
       "name": "@moonwitness/research",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/research"
     },
     {
       "name": "@moonwitness/types",
       "kind": "package",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "packages/types"
     },
     {
       "name": "@moonwitness/ui-catalog",
       "kind": "app",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "apps/ui-catalog"
     },
     {
       "name": "@moonwitness/web-avatar",
       "kind": "app",
-      "version": "1.0.0-rc.1",
+      "version": "2.0.0-rc.1",
       "manifest": "apps/web-avatar"
     }
   ],

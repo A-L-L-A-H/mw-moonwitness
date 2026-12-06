@@ -1,6 +1,6 @@
 {
   "name": "@moonwitness/orm-project",
-  "version": "1.0.0-rc.1",
+  "version": "2.0.0-rc.1",
   "description": "GitHub Issues, Pull Requests, Discussions, and Projects v2 addon for MoonWitness",
   "type": "module",
   "main": "./dist/index.js",
