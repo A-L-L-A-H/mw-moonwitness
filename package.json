@@ -4,7 +4,7 @@
   "version": "1.0.0-rc.1",
   "type": "module",
   "scripts": {
-    "dev": "bun --filter @moonwitness/ui build && bun scripts/run-local-services.mjs dev",
+    "dev": "bun scripts/run-local-services.mjs dev",
     "dev:api": "bun --filter @moonwitness/api dev",
     "dev:board": "bun --filter @moonwitness/board dev",
     "dev:avatar": "bun --filter @moonwitness/web-avatar dev",
