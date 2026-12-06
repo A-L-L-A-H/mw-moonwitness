@@ -12,7 +12,7 @@ generated: false
 # MoonWitness UI component catalog
 
 The catalog is an interactive consumer of the public
-[`@moonwitness/ui`](../../packages/ui/README.md) API. It demonstrates all 21
+[`@moonwitness/ui`](https://unpkg.com/@moonwitness/ui@12.0.0/README.md) API. It demonstrates all 21
 public component modules, representative typed icons, theme tokens, long labels,
 form errors, empty/loading/error states, and the real Radix keyboard flows.
 Examples use fabricated data and do not contact the API or require credentials.

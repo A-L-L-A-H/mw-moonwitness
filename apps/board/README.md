@@ -30,7 +30,7 @@ Old Board URLs such as `/profile`, `/settings`, and `/m/:model/:id` redirect to 
 
 ## Shared UI and assets
 
-Use `@moonwitness/ui` for shared controls, composition patterns, semantic tokens, visual effects, and sound controls. The package's [UI Bible](../../packages/ui/README.md) defines component boundaries, accessibility, motion, audio, and the visual direction. Token names and contrast guidance live in [TOKENS.md](../../packages/ui/TOKENS.md).
+Use `@moonwitness/ui` for shared controls, composition patterns, semantic tokens, visual effects, and sound controls. The package's [UI Bible](https://unpkg.com/@moonwitness/ui@12.0.0/README.md) defines component boundaries, accessibility, motion, audio, and the visual direction. Token names and contrast guidance live in [TOKENS.md](https://unpkg.com/@moonwitness/ui@12.0.0/TOKENS.md).
 
 Use `@moonwitness/assets` for canonical brand marks, SVG icons, illustrations, fonts, and sound files. Add or change assets through its manifest and provenance workflow; do not copy a second editable icon source into this app.
 

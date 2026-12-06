@@ -402,8 +402,8 @@ origin yang sama. Di development, Next.js meneruskan `/api`, `/auth`, `/jsonrpc`
 | `/board/whatsapp`                              | pairing dan inbox WhatsApp       |
 
 URL lama (`/profile`, `/settings`, `/m/...`) diarahkan ke route `/board/...`. Board memakai
-`@moonwitness/ui` untuk kontrol, token, dan pola komposisi; lihat [UI Bible](packages/ui/README.md)
-dan [TOKENS.md](packages/ui/TOKENS.md).
+`@moonwitness/ui` untuk kontrol, token, dan pola komposisi; lihat [UI Bible](https://unpkg.com/@moonwitness/ui@12.0.0/README.md)
+dan [TOKENS.md](https://unpkg.com/@moonwitness/ui@12.0.0/TOKENS.md).
 
 Build production memakai `output: 'standalone'`. Set `NEXT_PUBLIC_SITE_URL` ke origin kanonik
 sebelum build agar metadata, sitemap, dan robots benar. Halaman login dan area utama dipisah agar
