@@ -36,6 +36,26 @@ const publishStart = workflow.indexOf('  publish:', jobsStart);
 const verify = workflow.slice(verifyStart, publishStart);
 const publish = workflow.slice(publishStart);
 
+test('every job that invokes bun installs the pinned Bun toolchain and frozen dependencies', () => {
+  for (const [name, job] of [
+    ['verify', verify],
+    ['attest-artifact', workflow.slice(workflow.indexOf('  attest-artifact:'), publishStart)],
+    ['publish', publish],
+  ]) {
+    if (!job.includes('bun ')) continue;
+    assert.match(
+      job,
+      /uses: \.\/\.github\/actions\/setup-bun/u,
+      `${name} invokes bun and must install it first`
+    );
+    assert.match(
+      job,
+      /uses: \.\/\.github\/actions\/setup-bun[\s\S]*?- name: Install frozen workspace dependencies\r?\n\s+run: bun install --frozen-lockfile/u,
+      `${name} must install frozen dependencies after setup-bun`
+    );
+  }
+});
+
 test('application deployment remains outside repository automation', async () => {
   const workflowNames = await readdir(workflowDirectory);
   assert.ok(!workflowNames.includes('deploy.yml'), 'legacy deploy workflow must stay removed');
