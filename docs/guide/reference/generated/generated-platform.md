@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `1c09cbdc1cf0cbd3f7ec8a4bf2099f608b9a1916857b3b4294cdc8e40876f7ab`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `84b7fc4798f30cd07afcb2ed9a447d1c70ba784de4c50005c89f499194c3dca5`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
