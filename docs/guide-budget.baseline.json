@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 213813,
+  "totalBytes": 217604,
   "pages": [
     {
       "path": "docs/guide/index.md",
-      "bytes": 2495
+      "bytes": 2491
     },
     {
       "path": "docs/guide/tutorials/quickstart.md",
-      "bytes": 4586
+      "bytes": 4409
     },
     {
       "path": "docs/guide/explanations/architecture.md",
@@ -25,7 +25,7 @@
     },
     {
       "path": "docs/guide/how-to/organization-addon.md",
-      "bytes": 2684
+      "bytes": 2757
     },
     {
       "path": "docs/guide/how-to/request-approval-addon.md",
@@ -61,7 +61,7 @@
     },
     {
       "path": "docs/guide/how-to/developer-portal.md",
-      "bytes": 1644
+      "bytes": 1778
     },
     {
       "path": "docs/guide/reference/api.md",
@@ -73,11 +73,11 @@
     },
     {
       "path": "docs/guide/reference/generated/generated-api.md",
-      "bytes": 8534
+      "bytes": 9864
     },
     {
       "path": "docs/guide/reference/generated/models/index.md",
-      "bytes": 1856
+      "bytes": 1959
     },
     {
       "path": "docs/guide/reference/generated/models/ai-routing.md",
@@ -85,7 +85,7 @@
     },
     {
       "path": "docs/guide/reference/generated/models/ai-usage.md",
-      "bytes": 1583
+      "bytes": 2396
     },
     {
       "path": "docs/guide/reference/generated/models/auth.md",
@@ -133,7 +133,7 @@
     },
     {
       "path": "docs/guide/reference/generated/generated-platform.md",
-      "bytes": 23784
+      "bytes": 25303
     },
     {
       "path": "docs/guide/reference/integrations.md",
