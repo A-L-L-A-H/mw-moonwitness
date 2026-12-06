@@ -1495,13 +1495,13 @@ export const FactoryResetResponseExtendedSchema: GenMessage<FactoryResetResponse
 
 /**
  * EventCode enumerates the CWMP/TR-069 Inform event codes.
- * 
+ *
  * The numeric values are proto-internal identifiers offset by one from the
  * TR-069 token ordinal (value 0 is reserved for EVENT_CODE_UNSPECIFIED), so
  * they are not a CPE wire contract: the token actually exchanged with a CPE is
  * the string carried by EventStruct.event_code. The token shown in each
  * member comment is the authoritative Inform event token for that member.
- * 
+ *
  * Numeric Inform tokens (0-10) and method-prefixed tokens (M ...) are
  * distinct events and therefore have distinct members.
  *

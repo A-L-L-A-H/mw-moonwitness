@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "506cde38e8f9aea0ee289aa2071fe1b32268339730c86a4f788c270bf9327297",
+  "sourceSha256": "a8f5def763b82e092b6881ade76b6bc4f5db332ecad4285e24157188870f4533",
   "packages": [
     {
       "name": "@moonwitness/ai-routing",
@@ -116,12 +116,6 @@
       "kind": "package",
       "version": "1.0.0-rc.1",
       "manifest": "packages/orm-base"
-    },
-    {
-      "name": "@moonwitness/orm-cloud-agent",
-      "kind": "package",
-      "version": "1.0.0-rc.1",
-      "manifest": "packages/orm-cloud-agent"
     },
     {
       "name": "@moonwitness/orm-integration",
@@ -466,18 +460,6 @@
       "to": "@moonwitness/orm",
       "kind": "runtime",
       "manifest": "packages/orm-base"
-    },
-    {
-      "from": "@moonwitness/orm-cloud-agent",
-      "to": "@moonwitness/orm",
-      "kind": "runtime",
-      "manifest": "packages/orm-cloud-agent"
-    },
-    {
-      "from": "@moonwitness/orm-cloud-agent",
-      "to": "@moonwitness/orm-base",
-      "kind": "runtime",
-      "manifest": "packages/orm-cloud-agent"
     },
     {
       "from": "@moonwitness/orm-integration",

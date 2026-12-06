@@ -33,6 +33,7 @@ COPY packages/orm-request/package.json ./packages/orm-request/package.json
 COPY packages/orm-storage/package.json ./packages/orm-storage/package.json
 COPY packages/research/package.json ./packages/research/package.json
 COPY packages/types/package.json ./packages/types/package.json
+COPY contracts/package.json ./contracts/package.json
 COPY packages/orm-workflow/package.json ./packages/orm-workflow/package.json
 RUN --mount=type=cache,id=moonwitness-bun-install-cache,target=/root/.bun/install/cache \
     bun install --frozen-lockfile
