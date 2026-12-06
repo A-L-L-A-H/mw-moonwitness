@@ -9,7 +9,12 @@
     "docs/design/illustrations.md",
     "docs/design/tokens.md",
     "docs/engineering/bun-runtime-migration.md",
+    "docs/engineering/cascade-evaluation.md",
+    "docs/engineering/provider-sse-conformance.md",
+    "docs/engineering/routing-evaluation.md",
     "docs/knowledge/narratives/INDEX.md",
+    "docs/port-contract.md",
+    "docs/roadmap/M12_WORKER_PROMPT.md",
     "docs/testing/whatsapp-verification.md"
   ]
 }
