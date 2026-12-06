@@ -23,6 +23,7 @@ async function runGh(args) {
 
 async function readRelease(releaseTag) {
   try {
+    // First try the tags endpoint (returns published releases only)
     const { stdout } = await execFile(
       'gh',
       ['api', `repos/${repository}/releases/tags/${releaseTag}`],
@@ -37,7 +38,29 @@ async function readRelease(releaseTag) {
       isPrerelease: release.prerelease,
     };
   } catch (error) {
-    if (error?.code === 1 && /HTTP 404\b/u.test(error.stderr ?? '')) return null;
+    if (error?.code === 1 && /HTTP 404\b/u.test(error.stderr ?? '')) {
+      // Tags endpoint 404s on draft releases; fall back to listing all releases
+      try {
+        const { stdout } = await execFile(
+          'gh',
+          ['api', '--paginate', `repos/${repository}/releases?per_page=100`],
+          { maxBuffer: 10 * 1024 * 1024 }
+        );
+        const releases = JSON.parse(stdout);
+        const draft = releases.find((r) => r.tag_name === releaseTag && r.draft === true);
+        if (draft && Number.isSafeInteger(draft.id)) {
+          return {
+            tagName: draft.tag_name,
+            id: draft.id,
+            isDraft: draft.draft,
+            isPrerelease: draft.prerelease,
+          };
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    }
     throw new Error(`Unable to inspect GitHub release ${releaseTag}`, { cause: error });
   }
 }
