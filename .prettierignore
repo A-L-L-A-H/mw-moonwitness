@@ -37,3 +37,4 @@ docs/assets/moonwitness/**
 contracts/generated
 apps/web-avatar/.next*
 task.json
+test-triggers.mjs
