@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="DoodleBook logo mark with a neon crayon drawing a bold letter D">
+  <title>DoodleBook logo mark</title>
+  <desc>A chunky open notebook and neon crayon form a graffiti D in a grunge zine style.</desc>
+  <rect x="12" y="12" width="232" height="232" rx="30" fill="#0d0d0d"/>
+  <rect x="24" y="24" width="208" height="208" rx="24" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M46 64 L46 192 Q46 210 64 210 L208 210 L208 190 L68 190 L68 64 Z" fill="#ffffff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M80 76 Q126 62 168 86 Q206 108 202 142 Q198 178 152 186 Q116 192 82 176 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M82 78 Q104 128 84 176" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M118 122 L134 138 L118 154" fill="none" stroke="#0d0d0d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 158 L176 122" fill="none" stroke="#0d0d0d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M170 32 L206 68 L184 100 L150 64 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M150 64 L162 76 L140 98 L128 86 Z" fill="#9b5cff" stroke="#0d0d0d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M192 44 L212 24" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M204 100 L218 112" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 110 L42 116" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="36" cy="46" r="7" fill="#ff2e88" stroke="#0d0d0d" stroke-width="5"/>
+  <circle cx="220" cy="184" r="9" fill="#39ff88" stroke="#0d0d0d" stroke-width="5"/>
+  <path d="M194 194 L206 182 L212 198 L226 190 L220 212 L196 214 Z" fill="#00e5ff" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+</svg>

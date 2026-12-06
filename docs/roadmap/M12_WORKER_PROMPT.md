@@ -11,7 +11,7 @@ generated: false
 
 # MoonWitness — Global Autonomous Worker & Production Release Prompt
 
-Copy this entire prompt into a **new Copilot session** (or any coding agent). It is valid for **all roadmap tracks** (`M0`–`M12`, `K0`–`K9`), feature work, bug fixes, maintenance, and release work. M12 remains one milestone inside the same loop, not a separate process.
+Copy this entire prompt into a **new Copilot session** (or any coding agent). It is valid for **all roadmap tracks** (`M0`–`M13`, `K0`–`K9`), feature work, bug fixes, maintenance, and release work. M12 and M13 remain milestones inside the same loop, not separate processes.
 
 ---
 
@@ -44,7 +44,7 @@ Run the repository unattended while preserving MoonWitness's current safety cont
 | `docs/roadmap/evidence/<TASK-ID>.md`                 | Evidence to update when a task finishes                                                    |
 | [package.json](../../package.json)                   | Authoritative script names; verify before using any command below                          |
 
-**Current data from this checkout:** 237 tasks across `M0`–`M12` and `K0`–`K9`; 73 complete, 25 in progress, 139 todo. Current `packageManager` is `bun@1.4.5`, root version is `1.0.0-rc.1`, and the only tag is `v1.0.0-rc.1`. Do not hardcode an old version or assume `pnpm` scripts.
+**Current data from this checkout:** 249 tasks across `M0`–`M13` and `K0`–`K9`; 63 todo, 23 running, 163 complete. Current `packageManager` is `bun@1.4.5`, root version is `1.0.0-rc.1`, and the only tag is `v1.0.0-rc.1`. Do not hardcode an old version or assume `pnpm` scripts.
 
 ---
 
@@ -264,9 +264,9 @@ Return to the global loop. The next milestone or bugfix starts a new batch; the 
 
 ## 📦 Task Quick Reference
 
-The machine-readable source is [tasks.json](tasks.json) plus `docs/roadmap/milestones/*.json`. Current snapshot: 237 tasks — 73 complete, 25 in progress, 139 todo. Do not use this snapshot as a completion oracle; rerun `bun run roadmap:progress -- --format json`.
+The machine-readable source is [tasks.json](tasks.json) plus `docs/roadmap/milestones/*.json`. Current snapshot: 249 tasks — 163 complete, 23 running, 63 todo. Do not use this snapshot as a completion oracle; rerun `bun run roadmap:progress -- --format json`.
 
-M12's 24 tasks are shown in [ISP_SWARM_PACKETS.md](ISP_SWARM_PACKETS.md). Use that packet view only for `M12.XX`; the same global loop applies to every `M*` and `K*` task, feature request, and bug fix.
+M12's 24 tasks are shown in [ISP_SWARM_PACKETS.md](ISP_SWARM_PACKETS.md). M13's 12 tasks are in [14-radar-integration.md](14-radar-integration.md). Use those packet views only for their respective milestones; the same global loop applies to every `M*` and `K*` task, feature request, and bug fix.
 
 ---
 
@@ -274,7 +274,7 @@ M12's 24 tasks are shown in [ISP_SWARM_PACKETS.md](ISP_SWARM_PACKETS.md). Use th
 
 Paste this into the new session's first message:
 
-> **You are the global autonomous worker for MoonWitness.** Your scope is the entire repository: roadmap `M0`–`M12` and `K0`–`K9`, feature work, bug fixes, maintenance, and milestone-boundary production release.
+> **You are the global autonomous worker for MoonWitness.** Your scope is the entire repository: roadmap `M0`–`M13` and `K0`–`K9`, feature work, bug fixes, maintenance, and milestone-boundary production release.
 >
 > **Repository**: `Z:\RZ\repository\ecosystem\A-L-L-A-H\mw-moonwitness` (branch `dev`, Bun `1.4.5`)
 >

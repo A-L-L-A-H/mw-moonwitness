@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Magenta crayon mascot winking with a heart">
+  <title>Magenta crayon mascot</title>
+  <desc>A dramatic magenta crayon kid winking, blowing a kiss, and holding a tiny heart.</desc>
+  <path d="M96 212 L84 246 M164 212 L176 246" fill="none" stroke="#0d0d0d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M96 108 L56 84 L72 56 L116 90" fill="#ff2e88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M160 108 L200 82 L218 106 L176 132" fill="#ff2e88" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="64" cy="70" r="14" fill="#00e5ff" stroke="#0d0d0d" stroke-width="8"/>
+  <circle cx="216" cy="104" r="14" fill="#ffe031" stroke="#0d0d0d" stroke-width="8"/>
+  <path d="M128 26 L168 78 L168 198 Q168 222 148 228 L108 228 Q88 222 88 198 L88 78 Z" fill="#ff2e88" stroke="#0d0d0d" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M128 26 L168 78 L146 88 L110 88 L88 78 Z" fill="#9b5cff" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M102 130 Q112 118 124 130" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="146" cy="132" r="8" fill="#0d0d0d"/>
+  <path d="M112 164 Q128 176 144 158" fill="none" stroke="#0d0d0d" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="100" cy="154" r="7" fill="#ffe031" stroke="#0d0d0d" stroke-width="4"/>
+  <path d="M164 152 Q170 144 176 152 Q182 144 188 152 Q188 164 176 174 Q164 164 164 152 Z" fill="#ffe031" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M196 60 L206 44 M214 72 L232 66" fill="none" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 162 L42 150 L54 162 L42 174 Z" fill="#39ff88" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+</svg>

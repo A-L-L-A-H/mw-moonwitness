@@ -1,6 +1,6 @@
 ---
 title: 'Jalur rilis aktif'
-description: 'Diperbarui 2026-10-23. Goal penuh: 213 task (148 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan pnpm roadmap:progress -- --format json untuk jumlah terkini, bukan snapshot angka dalam dokumen.'
+description: 'Diperbarui 2026-12-06. Goal penuh: 249 task (184 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan pnpm roadmap:progress -- --format json untuk jumlah terkini, bukan snapshot angka dalam dokumen.'
 audience: 'developer'
 status: 'active'
 owner: 'roadmap'
@@ -11,7 +11,7 @@ generated: false
 
 # Jalur rilis aktif
 
-Diperbarui 2026-10-23. Goal penuh: 213 task (148 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan `pnpm roadmap:progress -- --format json` untuk jumlah terkini, bukan snapshot angka dalam dokumen.
+Diperbarui 2026-12-06. Goal penuh: 249 task (184 M-series + 65 K-series); tidak ada task atau acceptance yang dihapus. Gunakan `pnpm roadmap:progress -- --format json` untuk jumlah terkini, bukan snapshot angka dalam dokumen.
 
 ## Checkpoint kerja saat ini — 2026-10-23
 

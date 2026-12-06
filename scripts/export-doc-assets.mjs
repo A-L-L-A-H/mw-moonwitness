@@ -1,17 +1,56 @@
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
+import { readFileSync } from 'node:fs';
 import { readdir, readFile, mkdir, writeFile, rm } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import process from 'node:process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packageRoot = path.join(rootDirectory, 'packages/assets');
+// The canonical asset tree and manifest live in the published @moonwitness/assets package,
+// so every read resolves through the installed package instead of the removed workspace copy.
+const assetsPackageName = '@moonwitness/assets';
+const assetsManifestSpecifier = `${assetsPackageName}/manifest.json`;
+const requireFromBoard = createRequire(path.join(rootDirectory, 'apps/board/package.json'));
+const assetsManifestPath = requireFromBoard.resolve(assetsManifestSpecifier);
+// Bun resolves exports through .bun/<pkg>/node_modules/@moonwitness/...; walk up to the
+// directory that actually owns package.json instead of assuming a fixed parent depth.
+const packageRoot = (() => {
+  let directory = path.dirname(assetsManifestPath);
+  while (true) {
+    try {
+      const manifest = JSON.parse(readFileSync(path.join(directory, 'package.json'), 'utf8'));
+      if (manifest?.name === assetsPackageName) return directory;
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+    const parent = path.dirname(directory);
+    if (parent === directory) throw new Error(`Could not locate ${assetsPackageName} package root`);
+    directory = parent;
+  }
+})();
 const outputDirectory = path.join(rootDirectory, 'docs/assets/moonwitness');
 const outputDirectoryRelative = 'docs/assets/moonwitness';
 const assetManifestRelative = 'manifest.json';
-const tokenSourceRelative = 'packages/ui/src/styles/tokens.css';
+const docsPackageManifestPath = path.join(rootDirectory, 'apps/docs/package.json');
+const tokenPackageName = '@moonwitness/ui';
+const tokenExportSpecifier = `${tokenPackageName}/styles/tokens.css`;
+const tokenExportRelative = 'src/styles/tokens.css';
 const generatedManifestName = 'asset-map.json';
+const defaultTokenSourceLabel = (() => {
+  try {
+    const manifest = JSON.parse(readFileSync(docsPackageManifestPath, 'utf8'));
+    const version = manifest.dependencies?.[tokenPackageName];
+    if (typeof version === 'string' && version.length > 0 && !/^[~^<>=\s*]/u.test(version)) {
+      return `npm:${tokenPackageName}@${version}/${tokenExportRelative}`;
+    }
+  } catch {
+    // Fall back to unversioned package label when invoked outside the workspace tree.
+  }
+  return `npm:${tokenPackageName}/${tokenExportRelative}`;
+})();
+const defaultAssetSourceLabel = `npm:${assetsPackageName}/${assetManifestRelative}`;
 // A Windows checkout with core.autocrlf turns these text assets into CRLF while
 // every other runner reads the LF blobs, so hashing raw bytes recorded a
 // fingerprint that was only reproducible on the machine that generated it.
@@ -64,9 +103,17 @@ export function createDocAssetArtifacts({
   assetManifestContents,
   assetSources,
   tokenContents,
+  assetSourceLabel = defaultAssetSourceLabel,
+  tokenSource = defaultTokenSourceLabel,
 }) {
   if (assetManifest.schemaVersion !== 1 || !Array.isArray(assetManifest.assets)) {
     throw new Error('Unsupported @moonwitness/assets manifest');
+  }
+  if (typeof tokenSource !== 'string' || tokenSource.length === 0) {
+    throw new Error('Token source label must be a non-empty string');
+  }
+  if (typeof assetSourceLabel !== 'string' || assetSourceLabel.length === 0) {
+    throw new Error('Asset source label must be a non-empty string');
   }
   const artifactContents = new Map();
   const assetRecords = [];
@@ -87,7 +134,7 @@ export function createDocAssetArtifacts({
     const portable = isPortableText(outputPath) ? toPortableText(contents) : asBuffer(contents);
     artifactContents.set(outputPath, portable);
     assetRecords.push({
-      source: `packages/assets/${sourcePath}`,
+      source: `${assetSourceLabel}/${sourcePath}`,
       output: `${outputDirectoryRelative}/${outputPath}`,
       kind: asset.kind,
       format: asset.format,
@@ -106,17 +153,17 @@ export function createDocAssetArtifacts({
   const staticManifest = {
     schemaVersion: 1,
     basePath: 'assets/moonwitness',
-    generatedFrom: 'packages/assets/manifest.json and packages/ui/src/styles/tokens.css',
+    generatedFrom: `${assetSourceLabel} and ${tokenSource}`,
     sources: {
       assetManifest: assetManifestRelative,
       assetManifestSha256: sha256(toPortableText(assetManifestContents)),
-      tokens: tokenSourceRelative,
+      tokens: tokenSource,
       tokensSha256: sha256(tokenBuffer),
     },
     assets: assetRecords,
     stylesheets: [
       {
-        source: tokenSourceRelative,
+        source: tokenSource,
         output: `${outputDirectoryRelative}/${tokenPath}`,
         sha256: sha256(tokenBuffer),
       },
@@ -177,6 +224,83 @@ async function readOwnedOutputs() {
   }
 }
 
+async function readUiPackageMetadata(resolvedTokenPath) {
+  let currentDirectory = path.dirname(resolvedTokenPath);
+  while (true) {
+    const manifestPath = path.join(currentDirectory, 'package.json');
+    try {
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      if (manifest?.name === tokenPackageName && typeof manifest.version === 'string') {
+        const relativePath = path
+          .relative(currentDirectory, resolvedTokenPath)
+          .replaceAll('\\', '/');
+        return {
+          version: manifest.version,
+          relativePath,
+        };
+      }
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+    const parentDirectory = path.dirname(currentDirectory);
+    if (parentDirectory === currentDirectory) break;
+    currentDirectory = parentDirectory;
+  }
+  const docsManifest = JSON.parse(await readFile(docsPackageManifestPath, 'utf8'));
+  const declaredVersion = docsManifest.dependencies?.[tokenPackageName];
+  if (typeof declaredVersion !== 'string' || declaredVersion.length === 0) {
+    throw new Error(`Could not determine installed ${tokenPackageName} version`);
+  }
+  return {
+    version: declaredVersion,
+    relativePath: tokenExportRelative,
+  };
+}
+
+export async function resolveTokenSource() {
+  const requireFromDocs = createRequire(docsPackageManifestPath);
+  const tokenFilePath = requireFromDocs.resolve(tokenExportSpecifier);
+  const { version, relativePath } = await readUiPackageMetadata(tokenFilePath);
+  return {
+    filePath: tokenFilePath,
+    sourceLabel: `npm:${tokenPackageName}@${version}/${relativePath}`,
+  };
+}
+
+async function readAssetsPackageMetadata(resolvedManifestPath) {
+  let currentDirectory = path.dirname(resolvedManifestPath);
+  while (true) {
+    const manifestPath = path.join(currentDirectory, 'package.json');
+    try {
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      if (manifest?.name === assetsPackageName && typeof manifest.version === 'string') {
+        return manifest.version;
+      }
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+    const parentDirectory = path.dirname(currentDirectory);
+    if (parentDirectory === currentDirectory) break;
+    currentDirectory = parentDirectory;
+  }
+  const boardManifest = JSON.parse(
+    await readFile(path.join(rootDirectory, 'apps/board/package.json'), 'utf8')
+  );
+  const declaredVersion = boardManifest.dependencies?.[assetsPackageName];
+  if (typeof declaredVersion !== 'string' || declaredVersion.length === 0) {
+    throw new Error(`Could not determine installed ${assetsPackageName} version`);
+  }
+  return declaredVersion;
+}
+
+export async function resolveAssetSource() {
+  const version = await readAssetsPackageMetadata(assetsManifestPath);
+  return {
+    filePath: assetsManifestPath,
+    sourceLabel: `npm:${assetsPackageName}@${version}/${assetManifestRelative}`,
+  };
+}
+
 async function loadArtifactContents() {
   const manifestPath = path.join(packageRoot, assetManifestRelative);
   const assetManifestContents = await readFile(manifestPath);
@@ -184,14 +308,21 @@ async function loadArtifactContents() {
   const assetSources = new Map();
   for (const asset of assetManifest.assets) {
     const sourcePath = safeRelativePath(asset.path);
+    // Source masters stay in the upstream package for regeneration; the published
+    // package omits them, so docs export only what the manifest marks as published.
+    if (asset.kind === 'source') continue;
     assetSources.set(sourcePath, await readFile(path.join(packageRoot, sourcePath)));
   }
-  const tokenContents = await readFile(path.join(rootDirectory, tokenSourceRelative));
+  const { filePath: tokenFilePath, sourceLabel: tokenSource } = await resolveTokenSource();
+  const { sourceLabel: assetSourceLabel } = await resolveAssetSource();
+  const tokenContents = await readFile(tokenFilePath);
   return createDocAssetArtifacts({
     assetManifest,
     assetManifestContents,
     assetSources,
     tokenContents,
+    assetSourceLabel,
+    tokenSource,
   });
 }
 

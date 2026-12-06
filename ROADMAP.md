@@ -2,7 +2,7 @@
 
 Sumber utama rencana lintas milestone (2026-10-04). Checkbox kosong = belum diverifikasi selesai.
 
-**Panduan lengkap:** [docs/roadmap/README.md](docs/roadmap/README.md) (148 M-series + 65 K-series ID). Baca [EXECUTION.md](docs/roadmap/EXECUTION.md) sebelum ambil tugas. Dependensi: [tasks.json](docs/roadmap/tasks.json). Active plan: [ACTIVE-PLAN.md](docs/roadmap/ACTIVE-PLAN.md). `pnpm roadmap:progress` untuk status hidup.
+**Panduan lengkap:** [docs/roadmap/README.md](docs/roadmap/README.md) (184 M-series + 65 K-series ID). Baca [EXECUTION.md](docs/roadmap/EXECUTION.md) sebelum ambil tugas. Dependensi: [tasks.json](docs/roadmap/tasks.json). Active plan: [ACTIVE-PLAN.md](docs/roadmap/ACTIVE-PLAN.md). `pnpm roadmap:progress` untuk status hidup.
 
 **Aturan tetap:**
 
@@ -224,9 +224,26 @@ Microtask polyglot untuk cloud-agent, RADIUS/AAA, ACS/TR-069 dan telemetry. Deta
 - [x] M12.19 Create ACS conformance fixture schema and bootstrap inform. [Bukti](docs/roadmap/evidence/M12.19.md)
 - [x] M12.20 Create telemetry conformance fixture schema and enrichment. [Bukti](docs/roadmap/evidence/M12.20.md)
 - [x] M12.21 Add contract generation CI validation. [Bukti](docs/roadmap/evidence/M12.21.md)
-- [x] M12.22 Add TS conformance runner.
+- [x] M12.22 Add TS conformance runner. [Bukti](docs/roadmap/evidence/M12.22.md)
 - [x] M12.23 Add Go conformance runner skeleton. [Bukti](docs/roadmap/evidence/M12.23.md)
 - [x] M12.24 Create universal swarm execution packet. [Bukti](docs/roadmap/evidence/M12.24.md)
+
+## M13 — RADAR Network Analytics Integration
+
+Microtask untuk integrasi RADAR (MikroTik network analytics) ke MoonWitness sebagai telemetry collector dan network visibility layer. Detail: [14-radar-integration.md](docs/roadmap/14-radar-integration.md).
+
+- [ ] M13.01 RADAR integration manifest and milestone skeleton. [Bukti](docs/roadmap/evidence/M13.01.md)
+- [ ] M13.02 Add Go toolchain and CI for radar adapter. [Bukti](docs/roadmap/evidence/M13.02.md)
+- [ ] M13.03 Define radar telemetry source type extension. [Bukti](docs/roadmap/evidence/M13.03.md)
+- [ ] M13.04 Implement radar → TelemetryEnvelope adapter (discovery). [Bukti](docs/roadmap/evidence/M13.04.md)
+- [ ] M13.05 Implement radar → TelemetryEnvelope adapter (classification). [Bukti](docs/roadmap/evidence/M13.05.md)
+- [ ] M13.06 Implement radar → TelemetryEnvelope adapter (accounting). [Bukti](docs/roadmap/evidence/M13.06.md)
+- [ ] M13.07 Create radar adapter conformance fixtures. [Bukti](docs/roadmap/evidence/M13.07.md)
+- [ ] M13.08 Radar adapter as telemetry collector service. [Bukti](docs/roadmap/evidence/M13.08.md)
+- [ ] M13.09 Radar desktop as MoonWitness client app (optional). [Bukti](docs/roadmap/evidence/M13.09.md)
+- [ ] M13.10 Radar UI as MoonWitness Board addon (optional). [Bukti](docs/roadmap/evidence/M13.10.md)
+- [ ] M13.11 Documentation: radar integration guide. [Bukti](docs/roadmap/evidence/M13.11.md)
+- [ ] M13.12 Master checklist update and evidence reconciliation. [Bukti](docs/roadmap/evidence/M13.12.md)
 
 ## K — Local AI Knowledge Rebuild (K0–K9)
 

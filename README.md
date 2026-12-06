@@ -11,7 +11,7 @@ generated: false
 
 # MoonWitness
 
-![MoonWitness — every model, one board](packages/assets/brand/readme-banner.svg)
+![MoonWitness — every model, one board](https://unpkg.com/@moonwitness/assets@11.0.0/brand/readme-banner.svg)
 
 <p align="center">
   <a href="https://bun.sh"><img alt="Bun 1.4.5" src="https://img.shields.io/badge/Bun-1.4.5-f9f1e1?logo=bun&logoColor=000" /></a>

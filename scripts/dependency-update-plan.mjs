@@ -29,8 +29,6 @@ const GATE_BY_WORKSPACE = [
   { prefix: 'apps/board', gates: ['bun run test:e2e:built'] },
   { prefix: 'apps/docs', gates: ['bun run docs:check:built', 'bun run test:docs-portal'] },
   { prefix: 'apps/ui-catalog', gates: ['bun run test:ui-catalog'] },
-  { prefix: 'packages/ui', gates: ['bun run test:ui-catalog', 'bun run test:ui-budget'] },
-  { prefix: 'packages/assets', gates: ['bun run test:assets'] },
   {
     prefix: '.github',
     gates: [

@@ -11,7 +11,6 @@ COPY apps/docs/package.json ./apps/docs/package.json
 COPY apps/board/package.json ./apps/board/package.json
 COPY apps/ui-catalog/package.json ./apps/ui-catalog/package.json
 COPY packages/ai-routing/package.json ./packages/ai-routing/package.json
-COPY packages/assets/package.json ./packages/assets/package.json
 COPY packages/auth/package.json ./packages/auth/package.json
 COPY packages/client/package.json ./packages/client/package.json
 COPY packages/cloud-contract/package.json ./packages/cloud-contract/package.json
@@ -34,7 +33,6 @@ COPY packages/orm-request/package.json ./packages/orm-request/package.json
 COPY packages/orm-storage/package.json ./packages/orm-storage/package.json
 COPY packages/research/package.json ./packages/research/package.json
 COPY packages/types/package.json ./packages/types/package.json
-COPY packages/ui/package.json ./packages/ui/package.json
 COPY packages/orm-workflow/package.json ./packages/orm-workflow/package.json
 RUN --mount=type=cache,id=moonwitness-bun-install-cache,target=/root/.bun/install/cache \
     bun install --frozen-lockfile

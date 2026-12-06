@@ -13,6 +13,10 @@ generated: false
 
 Operational runbooks and evidence for MoonWitness.
 
+## Contracts
+
+- [Port contract](../port-contract.md) — every port used by MoonWitness apps, services, and infrastructure.
+
 ## Runbooks
 
 - [Attachment storage](attachment-storage.md)

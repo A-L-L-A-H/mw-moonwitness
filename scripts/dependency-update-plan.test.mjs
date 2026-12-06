@@ -296,7 +296,7 @@ test('maps API, Board, UI and workflow dependents onto the lanes that must re-ve
         dependencyType: 'dependencies',
         dependentPackages: [
           { name: '@moonwitness/board', location: resolve(workspaceRoot, 'apps/board') },
-          { name: '@moonwitness/ui', location: resolve(workspaceRoot, 'packages/ui') },
+          { name: '@moonwitness/ui-catalog', location: resolve(workspaceRoot, 'apps/ui-catalog') },
           { name: '@moonwitness/api', location: resolve(workspaceRoot, 'apps/api') },
           { name: '.github', location: workspaceRoot },
         ],
@@ -310,7 +310,7 @@ test('maps API, Board, UI and workflow dependents onto the lanes that must re-ve
     '.github',
     'apps/api',
     'apps/board',
-    'packages/ui',
+    'apps/ui-catalog',
   ]);
   assert.deepEqual(plan.groups.runtime[0].majorImpact.testImpacts, [
     'bun run typecheck',

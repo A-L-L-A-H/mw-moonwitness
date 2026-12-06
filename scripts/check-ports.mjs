@@ -22,7 +22,6 @@ const WEB_PORTS = [3000, 3001, 5173, 5174, 5175];
 // Apps intentionally absent from this repo remain in the documented contract,
 // but their binders are optional so a removed package does not fail the guard.
 const OPTIONAL_APP_BINDERS = new Set(['web-avatar']);
-
 const CONTRACT = [
   { name: 'api', port: 3000, kind: 'app' },
   { name: 'web-avatar', port: 3001, kind: 'app' },

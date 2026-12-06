@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Verified star stamp with neon grunge style thick outline and checkmark">
+  <title>Star Stamp Verified</title>
+  <desc>A bold verified star stamp in neon grunge zine style with thick black outline and checkmark.</desc>
+  <rect x="12" y="12" width="232" height="232" rx="24" fill="#0d0d0d" stroke="#ffe031" stroke-width="8"/>
+  <polygon points="128,28 144,84 204,92 156,132 168,192 128,160 88,192 100,132 52,92 112,84" fill="#ffe031" stroke="#0d0d0d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M90 130 L118 160 L166 90" fill="none" stroke="#0d0d0d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 230 L50 220" fill="none" stroke="#ffe031" stroke-width="6" stroke-linecap="round"/>
+  <path d="M206 230 L226 220" fill="none" stroke="#ffe031" stroke-width="6" stroke-linecap="round"/>
+</svg>
