@@ -17,7 +17,7 @@ const REPO_ROOT = resolve(fileURLToPath(import.meta.url), '../..');
 
 // --- contract -------------------------------------------------------------
 
-const WEB_PORTS = [3000, 3001, 5173, 5174, 5175];
+const WEB_PORTS = [3000, 3001, 4174, 4178, 5173, 5174, 5175];
 
 // Apps intentionally absent from this repo remain in the documented contract,
 // but their binders are optional so a removed package does not fail the guard.
@@ -86,6 +86,18 @@ const BINDERS = [
     why: 'ui-catalog preview port',
   },
   {
+    app: 'ui-catalog',
+    file: 'apps/ui-catalog/playwright.config.ts',
+    pattern: /baseURL\s*=\s*['"]http:\/\/127\.0\.0\.1:5174\//,
+    why: 'ui-catalog playwright baseURL',
+  },
+  {
+    app: 'ui-catalog',
+    file: 'apps/ui-catalog/playwright.config.ts',
+    pattern: /--port\s+5174\b/,
+    why: 'ui-catalog playwright preview port',
+  },
+  {
     app: 'docs',
     file: 'apps/docs/vite.config.ts',
     pattern: /server:\s*\{\s*port:\s*5175\b[^}]*strictPort:\s*true/,
@@ -96,6 +108,18 @@ const BINDERS = [
     file: 'apps/docs/vite.config.ts',
     pattern: /preview:\s*\{\s*port:\s*5175\b/,
     why: 'docs preview port',
+  },
+  {
+    app: 'docs',
+    file: 'apps/docs/playwright.config.ts',
+    pattern: /baseUrl\s*=\s*[`']http:\/\/127\.0\.0\.1:5175/,
+    why: 'docs playwright baseUrl',
+  },
+  {
+    app: 'docs',
+    file: 'apps/docs/playwright.config.ts',
+    pattern: /--port\s+5175\b/,
+    why: 'docs playwright preview port',
   },
   {
     app: 'api',
@@ -186,6 +210,7 @@ const EXPECTED_BY_FILE = new Map([
   ['apps/ui-catalog/vite.config.ts', [5174]],
   ['apps/ui-catalog/playwright.config.ts', [5174]],
   ['apps/docs/vite.config.ts', [5175]],
+  ['apps/docs/playwright.config.ts', [5175]],
   ['scripts/start-board.mjs', [5173]],
   ['.env.example', [3000, 3001, 5173, 5174, 5175]],
   ['.env.production.example', [3000, 5173]],
