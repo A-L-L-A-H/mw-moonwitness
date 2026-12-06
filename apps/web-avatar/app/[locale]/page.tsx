@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { AvatarSectionKicker } from '@avatar/ui';
+import { AvatarSectionKicker } from '@moonwitness/ui/components/avatar-primitives';
 import { KineticPrincipleRibbon, LivingHeroHeadline } from '@/components/brand/avatar-motion';
 import { RadarSchematic, SplitAMonolith, WorkshopPlate } from '@/components/brand/split-a-graphics';
 import { locales, localizedPath, messages, type Locale } from '@/lib/i18n';

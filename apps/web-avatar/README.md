@@ -4,7 +4,7 @@
 
 ## Relationship to MoonWitness
 
-The app keeps its own brand (`@avatar/ui`, AVATAR identity) but follows MoonWitness workspace conventions: Bun workspaces, shared lint/format/typecheck rules, and the root port contract. The RADAR Go daemons remain in the archived `mw-avatar` repository; this app runs against the in-memory analytics fallback unless a `RADAR_API_URL` daemon is provided.
+The app keeps its own brand (AVATAR identity, now published as `@moonwitness/ui` + `@moonwitness/assets`) but follows MoonWitness workspace conventions: Bun workspaces, shared lint/format/typecheck rules, and the root port contract. The RADAR Go daemons remain in the archived `mw-avatar` repository; this app runs against the in-memory analytics fallback unless a `RADAR_API_URL` daemon is provided.
 
 ## Run locally
 
@@ -52,4 +52,4 @@ The AVATAR brand identity, voice, blueprint, and website specification are prese
 - [AVATAR Master Brand & Business Blueprint Reference](../../docs/design/avatar-blueprint.md)
 - [AVATAR Public Website Specification Reference](../../docs/design/avatar-website-spec.md)
 
-Brand assets live in [`public/brand`](public/brand). Shared design tokens live in `packages/avatar-ui` (`@avatar/ui`).
+Brand assets live in [`public/brand`](public/brand). Shared design tokens and AVATAR primitives live in the published `@moonwitness/ui` package (`@moonwitness/ui/styles/tokens.css`).

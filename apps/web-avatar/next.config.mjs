@@ -25,10 +25,7 @@ const contentSecurityPolicy = [
 const nextConfig = {
   output: 'standalone',
   outputFileTracingRoot: monorepoRoot,
-  transpilePackages: ['@avatar/ui', '@moonwitness/assets'],
-  turbopack: {
-    root: monorepoRoot,
-  },
+  transpilePackages: ['@moonwitness/ui', '@moonwitness/assets'],
   async headers() {
     return [
       {

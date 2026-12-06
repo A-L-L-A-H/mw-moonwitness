@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, LogIn, LogOut, RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
-import { AvatarMetricCell, AvatarSectionKicker } from '@avatar/ui';
+import { AvatarMetricCell, AvatarSectionKicker } from '@moonwitness/ui';
 import {
   signInWithGoogleAdmin,
   signOutAdmin,
