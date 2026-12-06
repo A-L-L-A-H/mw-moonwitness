@@ -1,0 +1,315 @@
+{
+  "schema_version": "2.0.0",
+  "invariants": {
+    "I1_field_owners": {
+      "git": ["title", "depends_on", "scope_json", "delivery_stage", "commit_sha", "evidence_ref"],
+      "brain": ["work_status", "attempts", "model_tier", "proof_sha256"],
+      "board": ["priority", "assignee", "labels"]
+    },
+    "I2_cas_concurrency": {
+      "header": "base_rev",
+      "conflict_status": 409,
+      "conflict_code": "SYNC_CONFLICT",
+      "matching_request": {
+        "task_urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+        "base_rev": "rev-task-w201-0001",
+        "expected_status": 200
+      },
+      "stale_request": {
+        "task_urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+        "base_rev": "rev-stale-0000",
+        "current_rev": "rev-task-w201-0001",
+        "expected_status": 409,
+        "expected_error": "SYNC_CONFLICT"
+      }
+    },
+    "I3_echo_suppression": {
+      "origin": "brain",
+      "rev": "rev-task-w201-0002",
+      "expected_ignored_echo": true,
+      "expected_write_date_bumped": false
+    },
+    "I4_pull_safety": {
+      "command": "sync --target orm --pull",
+      "allowed_targets": ["brain_sqlite", "plan_metadata"],
+      "forbidden_targets": ["docs/roadmap/*.json", "docs/roadmap/milestones/*.json"]
+    },
+    "I5_tombstones": {
+      "sync_mode": "full",
+      "prune_missing": true,
+      "removed_code": "w2-golden.W2_02",
+      "removed_external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_02",
+      "deleted_at": "2026-12-06T21:00:00.000Z",
+      "preserve_on_export": true,
+      "resurrect_on_incremental": false
+    },
+    "I6_fixed_point": {
+      "sequence": ["apply", "pull", "apply"],
+      "expected_diff": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    }
+  },
+  "initial_git_push": {
+    "schema_version": "2.0.0",
+    "sync_mode": "full",
+    "prune_missing": false,
+    "origin": "git",
+    "rev": "rev-plan-v2-0001",
+    "project": {
+      "code": "w2-golden",
+      "name": "WorkGraph v2 Golden Contract Plan",
+      "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden",
+      "source_kind": "plan_taskos",
+      "schema_version": "2.0.0",
+      "target_branch": "dev"
+    },
+    "milestones": [
+      {
+        "code": "w2-golden:W2",
+        "name": "Wave 2 — WorkGraph v2 Contract Parity",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2",
+        "depends_on": [],
+        "sort_order": 1,
+        "rev": "rev-ms-w2-0001",
+        "origin": "git",
+        "deleted_at": null
+      }
+    ],
+    "tasks": [
+      {
+        "code": "w2-golden.W2_01",
+        "display_code": "W2.01",
+        "title": "Publish shared golden WorkGraph v2 fixtures",
+        "parent_code": null,
+        "milestone_code": "w2-golden:W2",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+        "status": "todo",
+        "work_status": "todo",
+        "delivery_stage": "local",
+        "priority": "p1",
+        "model_tier": "fast",
+        "attempts": 0,
+        "evidence_ref": null,
+        "commit_sha": null,
+        "proof_sha256": null,
+        "labels": ["contracts"],
+        "assignee": null,
+        "scope_json": {
+          "owner_files": ["packages/types/src/workgraph.ts"],
+          "owner_globs": [],
+          "verify_commands": ["bun --filter @moonwitness/types test"],
+          "spec_ref": ".plan/w2-golden/specs/W2.md#W2_01"
+        },
+        "acceptance_criteria": [
+          {
+            "text": "Golden fixtures validate",
+            "done": false
+          }
+        ],
+        "depends_on": [],
+        "rev": "rev-task-w201-0001",
+        "origin": "git",
+        "deleted_at": null
+      },
+      {
+        "code": "w2-golden.W2_02",
+        "display_code": "W2.02",
+        "title": "Enforce split-authority CAS sync roundtrip",
+        "parent_code": null,
+        "milestone_code": "w2-golden:W2",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_02",
+        "status": "todo",
+        "work_status": "todo",
+        "delivery_stage": "na",
+        "priority": "p2",
+        "model_tier": "fast",
+        "attempts": 0,
+        "evidence_ref": null,
+        "commit_sha": null,
+        "proof_sha256": null,
+        "labels": ["sync-engine"],
+        "assignee": null,
+        "scope_json": {
+          "owner_files": ["packages/orm-project/src/services/plan-sync.ts"],
+          "owner_globs": [],
+          "verify_commands": ["bun --filter @moonwitness/orm-project test"],
+          "spec_ref": ".plan/w2-golden/specs/W2.md#W2_02"
+        },
+        "acceptance_criteria": [
+          {
+            "text": "Roundtrip fixed point holds",
+            "done": false
+          }
+        ],
+        "depends_on": ["w2-golden.W2_01"],
+        "rev": "rev-task-w202-0001",
+        "origin": "git",
+        "deleted_at": null
+      }
+    ],
+    "tombstones": []
+  },
+  "brain_work_contract": {
+    "task_urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+    "status": "done",
+    "work_status": "done",
+    "delivery_stage": "verified_dev",
+    "model_tier": "standard",
+    "attempts": 1,
+    "evidence_ref": "docs/roadmap/evidence/M14.01.md",
+    "proof_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+    "rev": "rev-task-w201-0002",
+    "base_rev": "rev-task-w201-0001",
+    "origin": "brain",
+    "deleted_at": null
+  },
+  "board_metadata_update": {
+    "task_urn": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+    "priority": "p0",
+    "assignee": "w2-contracts",
+    "labels": ["contracts", "workgraph-v2"],
+    "origin": "board",
+    "base_rev": "rev-task-w201-0002",
+    "rev": "rev-task-w201-0003"
+  },
+  "tombstone_prune_push": {
+    "schema_version": "2.0.0",
+    "sync_mode": "full",
+    "prune_missing": true,
+    "origin": "git",
+    "base_rev": "rev-plan-v2-0001",
+    "rev": "rev-plan-v2-0002",
+    "project": {
+      "code": "w2-golden",
+      "name": "WorkGraph v2 Golden Contract Plan",
+      "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden",
+      "source_kind": "plan_taskos",
+      "schema_version": "2.0.0",
+      "target_branch": "dev"
+    },
+    "milestones": [
+      {
+        "code": "w2-golden:W2",
+        "name": "Wave 2 — WorkGraph v2 Contract Parity",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2",
+        "depends_on": [],
+        "sort_order": 1,
+        "rev": "rev-ms-w2-0001",
+        "origin": "git",
+        "deleted_at": null
+      }
+    ],
+    "tasks": [
+      {
+        "code": "w2-golden.W2_01",
+        "display_code": "W2.01",
+        "title": "Publish shared golden WorkGraph v2 fixtures",
+        "parent_code": null,
+        "milestone_code": "w2-golden:W2",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+        "status": "done",
+        "work_status": "done",
+        "delivery_stage": "verified_dev",
+        "priority": "p0",
+        "model_tier": "standard",
+        "attempts": 1,
+        "evidence_ref": "docs/roadmap/evidence/M14.01.md",
+        "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+        "proof_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "labels": ["contracts", "workgraph-v2"],
+        "assignee": "w2-contracts",
+        "scope_json": {
+          "owner_files": ["packages/types/src/workgraph.ts"],
+          "owner_globs": [],
+          "verify_commands": ["bun --filter @moonwitness/types test"],
+          "spec_ref": ".plan/w2-golden/specs/W2.md#W2_01"
+        },
+        "acceptance_criteria": [
+          {
+            "text": "Golden fixtures validate",
+            "done": true
+          }
+        ],
+        "depends_on": [],
+        "rev": "rev-task-w201-0003",
+        "origin": "git",
+        "deleted_at": null
+      }
+    ]
+  },
+  "expected_exported_snapshot": {
+    "schema_version": "2.0.0",
+    "origin": "git",
+    "rev": "rev-plan-v2-0002",
+    "project": {
+      "code": "w2-golden",
+      "name": "WorkGraph v2 Golden Contract Plan",
+      "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden",
+      "source_kind": "plan_taskos",
+      "schema_version": "2.0.0",
+      "target_branch": "dev"
+    },
+    "milestones": [
+      {
+        "code": "w2-golden:W2",
+        "name": "Wave 2 — WorkGraph v2 Contract Parity",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2",
+        "depends_on": [],
+        "sort_order": 1,
+        "rev": "rev-ms-w2-0001",
+        "origin": "git",
+        "deleted_at": null
+      }
+    ],
+    "tasks": [
+      {
+        "code": "w2-golden.W2_01",
+        "display_code": "W2.01",
+        "title": "Publish shared golden WorkGraph v2 fixtures",
+        "parent_code": null,
+        "milestone_code": "w2-golden:W2",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_01",
+        "status": "done",
+        "work_status": "done",
+        "delivery_stage": "verified_dev",
+        "priority": "p0",
+        "model_tier": "standard",
+        "attempts": 1,
+        "evidence_ref": "docs/roadmap/evidence/M14.01.md",
+        "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+        "proof_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "labels": ["contracts", "workgraph-v2"],
+        "assignee": "w2-contracts",
+        "scope_json": {
+          "owner_files": ["packages/types/src/workgraph.ts"],
+          "owner_globs": [],
+          "verify_commands": ["bun --filter @moonwitness/types test"],
+          "spec_ref": ".plan/w2-golden/specs/W2.md#W2_01"
+        },
+        "acceptance_criteria": [
+          {
+            "text": "Golden fixtures validate",
+            "done": true
+          }
+        ],
+        "depends_on": [],
+        "rev": "rev-task-w201-0003",
+        "origin": "board",
+        "deleted_at": null
+      }
+    ],
+    "tombstones": [
+      {
+        "kind": "task",
+        "code": "w2-golden.W2_02",
+        "external_ref": "urn:mw:work:moonwitness/mw-moonwitness:w2-golden:W2/W2_02",
+        "deleted_at": "2026-12-06T21:00:00.000Z",
+        "origin": "git"
+      }
+    ]
+  }
+}

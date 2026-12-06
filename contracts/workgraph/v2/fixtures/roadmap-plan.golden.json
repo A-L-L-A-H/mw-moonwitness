@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../docs/roadmap/plan.schema.json",
+  "schemaVersion": 2,
+  "schema_version": "2.0.0",
+  "plan_id": "roadmap",
+  "title": "MoonWitness Golden Roadmap Plan",
+  "description": "Golden sharded WorkGraph v2 roadmap manifest fixture for schema conformance testing.",
+  "repo": {
+    "org": "moonwitness",
+    "name": "mw-moonwitness",
+    "target_branch": "dev"
+  },
+  "adr_file": "docs/decisions/0001-platform-contracts.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "standard",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "task",
+    "taskos_project": "mw-moonwitness-roadmap",
+    "orm_project_code": "roadmap",
+    "roadmap_checklist": "ROADMAP.md"
+  },
+  "summary": {
+    "total": 2,
+    "done": 1,
+    "in_progress": 0,
+    "review": 0,
+    "blocked": 0,
+    "todo": 1,
+    "open": 1
+  },
+  "milestones": [
+    {
+      "id": "M14",
+      "title": "M14 — AI Gateway & WorkGraph Parity",
+      "file": "docs/roadmap/milestones/M14.json",
+      "spec_file": "docs/roadmap/15-ai-gateway-magpie.md",
+      "depends_on": [],
+      "summary": {
+        "total": 2,
+        "done": 1,
+        "in_progress": 0,
+        "review": 0,
+        "blocked": 0,
+        "todo": 1,
+        "open": 1
+      },
+      "open_ids": ["M14.02"],
+      "ready_ids": ["M14.02"]
+    }
+  ]
+}

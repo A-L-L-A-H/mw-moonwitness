@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "w2-golden",
+  "title": "WorkGraph v2 Golden Contract Plan",
+  "repo": {
+    "org": "moonwitness",
+    "name": "mw-moonwitness",
+    "target_branch": "dev"
+  },
+  "adr_file": "docs/decisions/0001-platform-contracts.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "standard",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false,
+    "model_routing": {
+      "fast": "magpie-fast",
+      "standard": "magpie-standard",
+      "deep": "magpie-deep"
+    }
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "w2-golden",
+    "orm_project_code": "w2-golden"
+  },
+  "waves": [
+    {
+      "id": "W2",
+      "title": "Wave 2 — WorkGraph v2 Contract Parity",
+      "wave_file": ".plan/w2-golden/waves/wave-w2.json",
+      "spec_file": ".plan/w2-golden/specs/W2.md",
+      "depends_on": []
+    }
+  ],
+  "documents": [
+    {
+      "urn": "urn:mw:doc:moonwitness/mw-moonwitness:w2-contract",
+      "slug": "w2-contract",
+      "layer": "specs",
+      "title": "WorkGraph v2 Contract Specification",
+      "path": ".plan/w2-golden/specs/W2.md",
+      "source_type": "workspace",
+      "url": "https://moonwitness.dev/specs/workgraph-v2",
+      "accessed_at": "2026-12-06",
+      "claims": [
+        "Canonical WorkGraph v2 contracts remain symmetric across mw-moonwitness and mw-taskos"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

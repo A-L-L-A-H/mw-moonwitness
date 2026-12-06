@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0.0",
+  "valid": [
+    {
+      "label": "plan-only URN",
+      "org": "moonwitness",
+      "repo": "mw-moonwitness",
+      "plan_id": "roadmap",
+      "urn": "urn:mw:work:moonwitness/mw-moonwitness:roadmap"
+    },
+    {
+      "label": "milestone/wave URN",
+      "org": "moonwitness",
+      "repo": "mw-moonwitness",
+      "plan_id": "roadmap",
+      "wave_id": "M14",
+      "urn": "urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14"
+    },
+    {
+      "label": "dotted roadmap task M14.01 -> M14_01",
+      "org": "moonwitness",
+      "repo": "mw-moonwitness",
+      "plan_id": "roadmap",
+      "wave_id": "M14",
+      "display_code": "M14.01",
+      "code": "M14_01",
+      "orm_task_code": "roadmap.M14_01",
+      "urn": "urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14/M14_01"
+    },
+    {
+      "label": "K-series roadmap task K0-001",
+      "org": "moonwitness",
+      "repo": "mw-moonwitness",
+      "plan_id": "roadmap",
+      "wave_id": "K0",
+      "display_code": "K0-001",
+      "code": "K0-001",
+      "orm_task_code": "roadmap.K0-001",
+      "urn": "urn:mw:work:moonwitness/mw-moonwitness:roadmap:K0/K0-001"
+    },
+    {
+      "label": "plan-taskos wave task with AC anchor",
+      "org": "moonwitness",
+      "repo": "mw-taskos",
+      "plan_id": "workgraph-v2",
+      "wave_id": "W2",
+      "display_code": "W2.01",
+      "code": "W2_01",
+      "ac_id": "AC1",
+      "orm_task_code": "workgraph-v2.W2_01",
+      "urn": "urn:mw:work:moonwitness/mw-taskos:workgraph-v2:W2/W2_01#AC1"
+    }
+  ],
+  "invalid_urns": [
+    "",
+    "not-a-urn",
+    "urn:mw:doc:moonwitness/mw-moonwitness:readme",
+    "urn:mw:work:MoonWitness/mw-moonwitness:roadmap",
+    "urn:mw:work:moonwitness/mw-moonwitness:r",
+    "urn:mw:work:moonwitness/mw-moonwitness:roadmap:14M/M14_01",
+    "urn:mw:work:moonwitness/mw-moonwitness:roadmap:M14/M14.01"
+  ],
+  "invalid_codes": ["", "01", "14M", "..."]
+}
