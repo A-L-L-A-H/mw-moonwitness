@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "a8f5def763b82e092b6881ade76b6bc4f5db332ecad4285e24157188870f4533",
+  "sourceSha256": "03862e320d42af8c669a997420e34c4e3c6ccf320ca7f3d0ae58552a9e2241ec",
   "packages": [
     {
       "name": "@moonwitness/ai-routing",
@@ -14,12 +14,6 @@
       "kind": "app",
       "version": "1.0.0-rc.1",
       "manifest": "apps/api"
-    },
-    {
-      "name": "@moonwitness/assets",
-      "kind": "package",
-      "version": "1.0.0-rc.1",
-      "manifest": "packages/assets"
     },
     {
       "name": "@moonwitness/auth",
@@ -170,12 +164,6 @@
       "kind": "package",
       "version": "1.0.0-rc.1",
       "manifest": "packages/types"
-    },
-    {
-      "name": "@moonwitness/ui",
-      "kind": "package",
-      "version": "1.0.0-rc.1",
-      "manifest": "packages/ui"
     },
     {
       "name": "@moonwitness/ui-catalog",
@@ -331,12 +319,6 @@
     },
     {
       "from": "@moonwitness/board",
-      "to": "@moonwitness/assets",
-      "kind": "runtime",
-      "manifest": "apps/board"
-    },
-    {
-      "from": "@moonwitness/board",
       "to": "@moonwitness/client",
       "kind": "runtime",
       "manifest": "apps/board"
@@ -348,28 +330,10 @@
       "manifest": "apps/board"
     },
     {
-      "from": "@moonwitness/board",
-      "to": "@moonwitness/ui",
-      "kind": "runtime",
-      "manifest": "apps/board"
-    },
-    {
       "from": "@moonwitness/corpus",
       "to": "@moonwitness/knowledge",
       "kind": "runtime",
       "manifest": "packages/corpus"
-    },
-    {
-      "from": "@moonwitness/docs",
-      "to": "@moonwitness/assets",
-      "kind": "runtime",
-      "manifest": "apps/docs"
-    },
-    {
-      "from": "@moonwitness/docs",
-      "to": "@moonwitness/ui",
-      "kind": "runtime",
-      "manifest": "apps/docs"
     },
     {
       "from": "@moonwitness/jobs",
@@ -646,18 +610,6 @@
       "to": "@moonwitness/knowledge",
       "kind": "runtime",
       "manifest": "packages/research"
-    },
-    {
-      "from": "@moonwitness/ui-catalog",
-      "to": "@moonwitness/assets",
-      "kind": "runtime",
-      "manifest": "apps/ui-catalog"
-    },
-    {
-      "from": "@moonwitness/ui-catalog",
-      "to": "@moonwitness/ui",
-      "kind": "runtime",
-      "manifest": "apps/ui-catalog"
     }
   ]
 }
