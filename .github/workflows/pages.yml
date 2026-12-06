@@ -303,6 +303,11 @@ jobs:
         run: bun --filter @moonwitness/client build
       - name: Build documentation API WhatsApp module
         run: bun --filter @moonwitness/api build
+<<<<<<< HEAD
+=======
+      - name: Build documentation package UI
+        run: bun --filter @avatar/ui build
+>>>>>>> 36a382da (fix(docs): build actual @avatar/ui package in Pages workflow)
       - name: Build documentation package UI catalog
         run: bun --filter @moonwitness/ui-catalog build
       - name: Test documentation generators
