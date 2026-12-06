@@ -28,11 +28,13 @@ type ServiceSpec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ISP service extensions (oneof)
 	// Reserved for future RADIUS, ACS, and Telemetry service specs
-	// oneof isp_service {
-	//   moonwitness.isp.radius.v1.RADIUSServerSpec radius_server = 100;
-	//   moonwitness.isp.acs.v1.ACSServerSpec acs_server = 101;
-	//   moonwitness.isp.telemetry.v1.CollectorSpec telemetry_collector = 102;
-	// }
+	//
+	//	oneof isp_service {
+	//	  moonwitness.isp.radius.v1.RADIUSServerSpec radius_server = 100;
+	//	  moonwitness.isp.acs.v1.ACSServerSpec acs_server = 101;
+	//	  moonwitness.isp.telemetry.v1.CollectorSpec telemetry_collector = 102;
+	//	}
+	//
 	// Placeholder to reserve field numbers without requiring imports
 	// Reserved for RADIUS server spec
 	IspServiceReserved_100 string `protobuf:"bytes,100,opt,name=isp_service_reserved_100,json=ispServiceReserved100,proto3" json:"isp_service_reserved_100,omitempty"`
@@ -101,11 +103,13 @@ type ObservedState struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ISP service status extensions (oneof)
 	// Reserved for future RADIUS, ACS, and Telemetry service statuses
-	// oneof isp_status {
-	//   moonwitness.isp.radius.v1.RADIUSServerStatus radius_status = 100;
-	//   moonwitness.isp.acs.v1.ACSServerStatus acs_status = 101;
-	//   moonwitness.isp.telemetry.v1.CollectorStatus telemetry_status = 102;
-	// }
+	//
+	//	oneof isp_status {
+	//	  moonwitness.isp.radius.v1.RADIUSServerStatus radius_status = 100;
+	//	  moonwitness.isp.acs.v1.ACSServerStatus acs_status = 101;
+	//	  moonwitness.isp.telemetry.v1.CollectorStatus telemetry_status = 102;
+	//	}
+	//
 	// Placeholder to reserve field numbers without requiring imports
 	// Reserved for RADIUS server status
 	IspStatusReserved_100 string `protobuf:"bytes,100,opt,name=isp_status_reserved_100,json=ispStatusReserved100,proto3" json:"isp_status_reserved_100,omitempty"`

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
@@ -27,8 +27,13 @@ function validateBufLock() {
 
   // Reject UTF-16/BOM files (PowerShell redirection artifact)
   const raw = readFileSync(bufLockPath);
-  if (raw.length >= 2 && (raw[0] === 0xFF && raw[1] === 0xFE || raw[0] === 0xFE && raw[1] === 0xFF)) {
-    throw new Error('contracts/buf.lock is UTF-16 (BOM detected); must be UTF-8 LF. Restore from a clean commit (e.g., git show 0a492f08:contracts/buf.lock > contracts/buf.lock)');
+  if (
+    raw.length >= 2 &&
+    ((raw[0] === 0xff && raw[1] === 0xfe) || (raw[0] === 0xfe && raw[1] === 0xff))
+  ) {
+    throw new Error(
+      'contracts/buf.lock is UTF-16 (BOM detected); must be UTF-8 LF. Restore from a clean commit (e.g., git show 0a492f08:contracts/buf.lock > contracts/buf.lock)'
+    );
   }
 
   // Reject CRLF line endings. YAML tolerates CRLF, but buf's lockfile writer emits LF and a
@@ -37,7 +42,7 @@ function validateBufLock() {
   if (raw.includes('\r\n')) {
     throw new Error(
       'contracts/buf.lock contains CRLF line endings; it must be LF. ' +
-        'Add "contracts/buf.lock text eol=lf" to .gitattributes, then run: git add --renormalize contracts/buf.lock',
+        'Add "contracts/buf.lock text eol=lf" to .gitattributes, then run: git add --renormalize contracts/buf.lock'
     );
   }
 
@@ -49,15 +54,75 @@ function validateBufLock() {
     throw new Error('contracts/buf.lock is not valid YAML: ' + cause.message, { cause });
   }
 
-  if (!parsed || parsed.version !== 'v2' || !Array.isArray(parsed.deps) || parsed.deps.length === 0) {
-    throw new Error('contracts/buf.lock is empty or malformed (missing version:v2 or deps array); must pin BSR deps');
+  if (
+    !parsed ||
+    parsed.version !== 'v2' ||
+    !Array.isArray(parsed.deps) ||
+    parsed.deps.length === 0
+  ) {
+    throw new Error(
+      'contracts/buf.lock is empty or malformed (missing version:v2 or deps array); must pin BSR deps'
+    );
   }
 
   // Verify each dep has commit + digest (pinned)
   for (const dep of parsed.deps) {
     if (!dep.name || !dep.commit || !dep.digest) {
-      throw new Error('contracts/buf.lock dep missing commit/digest: ' + JSON.stringify(dep) + '; run `buf dep update` to regenerate');
+      throw new Error(
+        'contracts/buf.lock dep missing commit/digest: ' +
+          JSON.stringify(dep) +
+          '; run `buf dep update` to regenerate'
+      );
     }
+  }
+}
+
+/**
+ * Guard: ensure every protobuf source under contracts/proto is checked out with LF line endings.
+ *
+ * protoc-gen-go and protoc-gen-es embed the source comment bytes (including line endings)
+ * into the generated output. A CRLF checkout of the proto sources therefore produces a
+ * different contracts/generated tree than the LF checkout used by CI, which makes
+ * `buf generate` report drift even though nothing semantic changed.
+ *
+ * contracts/proto/** is pinned to LF in .gitattributes; this check catches a missing entry
+ * or a source that was committed with CRLF.
+ */
+function validateProtoLineEndings() {
+  const protoRoot = path.join(contractsRoot, 'proto');
+  const offenders = [];
+
+  const walk = (directory) => {
+    let entries;
+    try {
+      entries = readdirSync(directory, { withFileTypes: true });
+    } catch (cause) {
+      if (cause && cause.code === 'ENOENT') return;
+      throw cause;
+    }
+    for (const entry of entries) {
+      const absolutePath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        walk(absolutePath);
+        continue;
+      }
+      if (!entry.isFile() || !entry.name.endsWith('.proto')) continue;
+      const raw = readFileSync(absolutePath);
+      if (raw.includes('\r\n')) {
+        offenders.push(path.relative(repoRoot, absolutePath).split(path.sep).join('/'));
+      }
+    }
+  };
+
+  walk(protoRoot);
+
+  if (offenders.length > 0) {
+    throw new Error(
+      'contracts/proto contains CRLF line endings; protobuf sources must be LF. ' +
+        'Add "contracts/proto/** text eol=lf" to .gitattributes, then run: ' +
+        'git add --renormalize contracts/proto && regenerate contracts/generated. Offending files: ' +
+        offenders.sort().join(', ')
+    );
   }
 }
 
@@ -82,6 +147,7 @@ const yamlParse = (src) => {
 
 // Run validation immediately
 validateBufLock();
+validateProtoLineEndings();
 
 function gitRefExists(ref) {
   const result = spawnSync('git', ['show-ref', '--verify', '--quiet', ref], {
@@ -94,10 +160,16 @@ function gitRefExists(ref) {
 }
 
 function run(command, args, { cwd = repoRoot, allowFailure = false } = {}) {
-  const result = spawnSync(command, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  const result = spawnSync(command, args, {
+    cwd,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  });
   if (result.error) throw result.error;
   if (result.status !== 0 && !allowFailure) {
-    throw new Error(`${command} ${args.join(' ')} failed with exit code ${result.status ?? 'unknown'}`);
+    throw new Error(
+      `${command} ${args.join(' ')} failed with exit code ${result.status ?? 'unknown'}`
+    );
   }
   return result.status ?? 1;
 }
@@ -149,7 +221,9 @@ async function jsonFiles(directory) {
 
 async function validateConformanceFixtures() {
   const allJson = await jsonFiles(conformanceRoot);
-  const fixtures = allJson.filter((file) => !file.endsWith('.schema.json') && !file.includes(`${path.sep}schemas${path.sep}`));
+  const fixtures = allJson.filter(
+    (file) => !file.endsWith('.schema.json') && !file.includes(`${path.sep}schemas${path.sep}`)
+  );
   if (fixtures.length === 0) {
     console.log('No conformance fixtures found; schema validation skipped.');
     return;
@@ -164,7 +238,11 @@ async function validateConformanceFixtures() {
       `${fixture}.schema.json`,
       path.join(conformanceRoot, 'schemas', `${parsed.name}.schema.json`),
       path.join(conformanceRoot, 'schemas', parsed.dir, `${parsed.name}.schema.json`),
-      path.join(conformanceRoot, 'schemas', `${path.basename(parsed.dir) || parsed.name}.schema.json`),
+      path.join(
+        conformanceRoot,
+        'schemas',
+        `${path.basename(parsed.dir) || parsed.name}.schema.json`
+      ),
       path.join(conformanceRoot, 'schemas', `${path.basename(parsed.dir)}-fixture.schema.json`),
     ];
     const schema = candidates.find((candidate) => allJson.includes(candidate));
@@ -176,15 +254,33 @@ async function validateConformanceFixtures() {
 
     const spec = await readFile(schema, 'utf8');
     const schemaVersion = JSON.parse(spec).$schema ?? '';
-    const ajvSpec = schemaVersion.includes('2020-12') ? 'draft2020' : schemaVersion.includes('2019-09') ? 'draft2019' : 'draft7';
-    console.log(`Validating ${relative} against ${path.relative(conformanceRoot, schema)} (${ajvSpec}).`);
+    const ajvSpec = schemaVersion.includes('2020-12')
+      ? 'draft2020'
+      : schemaVersion.includes('2019-09')
+        ? 'draft2019'
+        : 'draft7';
+    console.log(
+      `Validating ${relative} against ${path.relative(conformanceRoot, schema)} (${ajvSpec}).`
+    );
     run('npm', [
-      'exec', '--yes', '--package=ajv-cli@5', '--', 'ajv', 'validate',
-      `--spec=${ajvSpec}`, '--validate-formats=false', '-s', schema, '-d', fixture,
+      'exec',
+      '--yes',
+      '--package=ajv-cli@5',
+      '--',
+      'ajv',
+      'validate',
+      `--spec=${ajvSpec}`,
+      '--validate-formats=false',
+      '-s',
+      schema,
+      '-d',
+      fixture,
     ]);
     validated += 1;
   }
-  console.log(`JSON schema validation complete: ${validated} fixture(s) validated, ${skipped} skipped.`);
+  console.log(
+    `JSON schema validation complete: ${validated} fixture(s) validated, ${skipped} skipped.`
+  );
 }
 
 async function main() {
@@ -195,9 +291,14 @@ async function main() {
   if (!gitRefExists('refs/heads/dev')) {
     console.warn('Skipping buf breaking: local refs/heads/dev baseline is unavailable.');
   } else {
-    const breakingStatus = run('bun', ['run', 'buf:breaking'], { cwd: contractsRoot, allowFailure: true });
+    const breakingStatus = run('bun', ['run', 'buf:breaking'], {
+      cwd: contractsRoot,
+      allowFailure: true,
+    });
     if (breakingStatus !== 0) {
-      throw new Error(`buf breaking failed with exit code ${breakingStatus}; dev baseline exists, so this is a contract check failure.`);
+      throw new Error(
+        `buf breaking failed with exit code ${breakingStatus}; dev baseline exists, so this is a contract check failure.`
+      );
     }
   }
 
@@ -210,7 +311,9 @@ async function main() {
   const changed = new Set([...before.keys(), ...after.keys()]);
   const unexpected = [...changed].filter((file) => before.get(file) !== after.get(file)).sort();
   if (unexpected.length > 0) {
-    console.error('buf generate changed contracts/generated; commit the generated output or fix the source/config drift:');
+    console.error(
+      'buf generate changed contracts/generated; commit the generated output or fix the source/config drift:'
+    );
     for (const file of unexpected) console.error(`  ${file}`);
     process.exitCode = 1;
     return;
