@@ -96,7 +96,10 @@ test('buildCaloSnippets outputs valid OpenAI-compatible cURL, TS, and Python sni
     'calo-guest-1234567890',
     'dukun-kode'
   );
-  assert.ok(snippets.curl.includes('https://avatar.net.id/api/calo/v1/chat/completions'));
+  assert.equal(
+    snippets.curl.split('\n')[0],
+    'curl -X POST https://avatar.net.id/api/calo/v1/chat/completions \\'
+  );
   assert.match(snippets.curl, /Authorization: Bearer calo-guest-1234567890/);
   assert.match(snippets.curl, /"model": "dukun-kode"/);
   assert.match(snippets.typescript, /baseURL: "https:\/\/avatar\.net\.id\/api\/calo\/v1"/);
