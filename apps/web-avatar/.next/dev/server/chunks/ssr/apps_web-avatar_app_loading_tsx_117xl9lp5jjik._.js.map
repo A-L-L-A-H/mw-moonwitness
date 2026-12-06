@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Z:/RZ/repository/ecosystem/A-L-L-A-H/mw-moonwitness/apps/web-avatar/app/loading.tsx"],"sourcesContent":["import { AvatarSplitSpinner } from '@/components/brand/avatar-motion';\r\n\r\nexport default function GlobalLoadingState() {\r\n  return (\r\n    <main id=\"main-content\" className=\"route-loading-stage\" aria-busy=\"true\">\r\n      <div className=\"route-loading-inner\">\r\n        <AvatarSplitSpinner size={28} label=\"Loading AVATAR workshop view\" />\r\n        <span className=\"mono-label\">AVATAR · 06°S · LOADING WORKSPACE</span>\r\n      </div>\r\n    </main>\r\n  );\r\n}\r\n"],"names":["GlobalLoadingState","id","className","size","label"],"mappings":";;;;;AAAA;;;AAEe,SAASA;IACtB,qBACE,mTAAC;QAAKC,IAAG;QAAeC,WAAU;QAAsB,aAAU;kBAChE,cAAA,mTAAC;YAAIA,WAAU;;8BACb,mTAAC,uLAAkB;oBAACC,MAAM;oBAAIC,OAAM;;;;;;8BACpC,mTAAC;oBAAKF,WAAU;8BAAa;;;;;;;;;;;;;;;;;AAIrC"}}]
-}

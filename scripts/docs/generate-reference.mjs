@@ -259,6 +259,7 @@ export async function collectReferenceMetadata() {
   const workflowPath = path.join(root, 'packages/orm-workflow/dist/manifest.js');
   const requestPath = path.join(root, 'packages/orm-request/dist/manifest.js');
   const organizationPath = path.join(root, 'packages/orm-organization/dist/manifest.js');
+  const paasPath = path.join(root, 'packages/orm-paas/dist/manifest.js');
   const integrationPath = path.join(root, 'packages/orm-integration/dist/manifest.js');
   const aiRoutingPath = path.join(root, 'packages/orm-ai-routing/dist/manifest.js');
   const aiGatewayPath = path.join(root, 'packages/orm-ai-gateway/dist/manifest.js');
@@ -274,6 +275,7 @@ export async function collectReferenceMetadata() {
     { manifest: workflow },
     { manifest: request },
     { manifest: organization },
+    { manifest: paas },
     { manifest: integration },
     { manifest: aiRouting },
     { manifest: aiGateway },
@@ -289,6 +291,7 @@ export async function collectReferenceMetadata() {
     import(pathToFileURL(workflowPath).href),
     import(pathToFileURL(requestPath).href),
     import(pathToFileURL(organizationPath).href),
+    import(pathToFileURL(paasPath).href),
     import(pathToFileURL(integrationPath).href),
     import(pathToFileURL(aiRoutingPath).href),
     import(pathToFileURL(aiGatewayPath).href),
@@ -305,6 +308,7 @@ export async function collectReferenceMetadata() {
     workflow,
     request,
     organization,
+    paas,
     integration,
     aiRouting,
     aiGateway,

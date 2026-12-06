@@ -93,9 +93,13 @@ export function planMagpieImport(bundle: MagpieBundle): MagpieImportPlan {
 
     const position = order.indexOf(provider.id);
     const priority = position >= 0 ? position * 10 + 10 : (index + 1) * 100;
-    const key = provider.key ?? provider.keys?.find(
-  (entry): entry is { key: string } => 'key' in (entry as Record<string, unknown>) && typeof (entry as Record<string, unknown>).key === 'string'
-)?.key;
+    const key =
+      provider.key ??
+      provider.keys?.find(
+        (entry): entry is { key: string } =>
+          'key' in (entry as Record<string, unknown>) &&
+          typeof (entry as Record<string, unknown>).key === 'string'
+      )?.key;
     if (key) keys[code] = key;
     if (provider.chat === undefined && provider.responses !== undefined) {
       warnings.push(
@@ -129,12 +133,10 @@ export function planMagpieImport(bundle: MagpieBundle): MagpieImportPlan {
     });
   }
 
-  const groups = (bundle.groups ?? []).map(
-  (group): { id: string; members: readonly string[] } => {
+  const groups = (bundle.groups ?? []).map((group): { id: string; members: readonly string[] } => {
     if (typeof group !== 'object' || group === null) return { id: '', members: [] };
     return { id: group.id, members: [...(group.members ?? [])] as readonly string[] };
-  },
-);
+  });
   if (groups.length > 0) {
     warnings.push(
       `${groups.length} Magpie routing group(s) were staged as plan data; MoonWitness has no group entity yet`

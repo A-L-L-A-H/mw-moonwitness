@@ -15,7 +15,7 @@ Milestone ini memindahkan isi `docs/planning/todo-ui.md` ke kartu roadmap yang d
 
 **Supersedes:** `docs/planning/todo-ui.md` (checklist 758 baris, 20 grup: A–P + Urutan kerja + Definisi selesai).
 **Linked from:** `docs/roadmap/tasks.json` (M15) → `docs/roadmap/milestones/M15.json`, `ROADMAP.md` §M15.
-**Rujukan:** [`packages/ui/README.md`](../../packages/ui/README.md) (UI Bible), [`packages/ui/TOKENS.md`](../../packages/ui/TOKENS.md), [`docs/design/visual-direction.md`](../design/visual-direction.md).
+**Rujukan:** [UI Catalog](../design/ui-catalog.md), [Design Tokens](../design/tokens.md), [`docs/design/visual-direction.md`](../design/visual-direction.md).
 **User instruction:** "salah harusnya buat juga task.json .. todo todo di root itu mau di hapus semua .. dan di rekonsibliasi ke task jeson sekalian saja di masukan".
 
 Status per item mengikuti centang asli di `todo-ui.md`: `[x]` = sudah terbukti dengan bukti, `[ ]` = masih terbuka. Item terbuka **tidak** Elevated hanya karena dipindahkan — status `todo` di `M15.json` dan checkbox kosong di `ROADMAP.md`.

@@ -43,9 +43,9 @@ Selamat datang di dokumentasi MoonWitness. Halaman ini adalah **akar wiki** — 
 
 - **Mulai belajar:** [Panduan MoonWitness](guide/index.md) → [Quickstart](guide/tutorials/quickstart.md)
 - **Referensi API:** [API Reference](guide/reference/api.md) • [Models](guide/reference/models.md) • [Integrations](guide/reference/integrations.md)
-- **Arsitektur:** [Knowledge Domain Ownership](architecture/knowledge-domain-ownership.md) • [Diagrams](architecture/diagrams/)
+- **Arsitektur:** [Knowledge Domain Ownership](architecture/knowledge-domain-ownership.md) • [Architecture Brainstorm](../ARCHITECTURE_BRAINSTORM.md) • [ISP Integration Brainstorm](architecture/ISP_INTEGRATION_BRAINSTORM.md) • [Change Assurance Lab](../tools/change-assurance-lab/README.md) • [Diagrams](architecture/diagrams/)
 - **Rilis & Operasi:** [Release Activation Checklist](operations/release-activation-checklist.md) • [Security Incident Response](operations/security-incident-response.md)
-- **Keputusan Arsitektur:** [ADR Index](decisions/INDEX.md)
+- **Keputusan Arsitektur:** [ADR Index](decisions/INDEX.md) • [ADR 0008 PaaS Connectors](decisions/0008-paas-connector-architecture.md)
 - **Roadmap & Delivery:** [Roadmap Overview](roadmap/README.md) • [M6 Dokumentasi](roadmap/06-documentation.md)
 - **Planner aktif:** [Planner index](planning/INDEX.md) • [Cara baca planner](planning/README.md) • [UI](planning/todo-ui.md) • [WhatsApp](planning/todo-wa.md) • [Storage](planning/todo-minio-orm.md)
 

@@ -1,7 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /api/
-Disallow: /id/admin
-Disallow: /en/admin
-
-Sitemap: https://avatar.net.id/sitemap.xml

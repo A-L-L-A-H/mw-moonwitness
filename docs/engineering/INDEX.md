@@ -4,7 +4,7 @@ description: "Generated index of every document in docs/engineering, built from 
 audience: "developer"
 status: "active"
 owner: "engineering"
-lastVerified: "2026-12-03"
+lastVerified: "2026-12-04"
 tags: ["index", "engineering"]
 generated: true
 ---
@@ -23,6 +23,7 @@ generated: true
 | `engineering/authentication-security.md` | Authentication security and invalidation contract | ✅ active | developer | engineering, authentication, security, api, model, storage, test |
 | `engineering/baseline.md` | Baseline kualitas MoonWitness | ✅ active | developer | engineering, baseline, workflow, release, security, addon, api, model |
 | `engineering/bun-runtime-migration.md` | Bun Runtime and Package Manager Migration | ✅ active | developer | engineering, bun, runtime, migration, workflow, release, security, addon |
+| `engineering/cascade-evaluation.md` | Cascade evaluation | ✅ active | developer | engineering, gateway, cascade, frugalgpt, evaluation |
 | `engineering/feature-coverage.md` | Feature coverage inventory (reconciled against `dev` source `db51dba`; evidence remains source-bound; 2026-10-15) | ✅ active | developer | engineering, feature, coverage, workflow, release, security, addon, api |
 | `engineering/feature-matrix.md` | Feature-to-test matrix | ✅ active | developer | engineering, feature, matrix, release, roadmap, test |
 | `engineering/github-capabilities.md` | GitHub capability baseline | ✅ active | developer | engineering, github, capabilities, workflow, release, security, api, roadmap |
@@ -30,7 +31,9 @@ generated: true
 | `engineering/jobs-runtime.md` | Job and scheduler runtime contract | ✅ active | developer | engineering, jobs, runtime, addon, api, test |
 | `engineering/issue-sync-policy.md` | Kebijakan sinkronisasi roadmap dan GitHub Issues | ✅ active | developer | engineering, issue, sync, policy, workflow, release, addon, api |
 | `engineering/maintenance-runbook.md` | Maintenance runbook | ✅ active | developer | engineering, maintenance, runbook, workflow, release, security, api, roadmap |
+| `engineering/routing-evaluation.md` | Offline routing evaluation | ✅ active | developer | engineering, gateway, routing, evaluation, cost-aware |
 | `engineering/performance-baseline.md` | PostgreSQL performance baseline | ✅ active | developer | engineering, performance, baseline, api, roadmap, test |
+| `engineering/provider-sse-conformance.md` | Provider SSE conformance | ✅ active | developer | engineering, gateway, sse, providers, testing |
 | `engineering/refactor-map.md` | Refactor candidates from initial source scan | ✅ active | developer | engineering, refactor, map, release, addon, api, model, storage |
 | `engineering/docs-system-plan.md` | Rencana Pembenahan Sistem Dokumentasi | ✅ active | developer | engineering, docs, system, plan, workflow, security, addon, api |
 | `engineering/ai-gateway-product-plan.md` | Rencana produk: MoonWitness AI Gateway | ✅ active | developer | engineering, gateway, product, plan, addon, api, model |

@@ -24,6 +24,7 @@ const LAYER_ORDER = new Map([
   ['orm-notification', 3],
   ['orm-integration', 3],
   ['orm-organization', 3],
+  ['orm-paas', 3],
   ['orm-request', 3],
   ['orm-storage', 3],
   ['orm-knowledge', 3],

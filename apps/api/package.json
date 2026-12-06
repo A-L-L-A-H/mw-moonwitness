@@ -57,6 +57,7 @@
     "@moonwitness/orm-knowledge": "workspace:*",
     "@moonwitness/orm-notification": "workspace:*",
     "@moonwitness/orm-organization": "workspace:*",
+    "@moonwitness/orm-paas": "workspace:*",
     "@moonwitness/orm-request": "workspace:*",
     "@moonwitness/orm-storage": "workspace:*",
     "@moonwitness/orm-workflow": "workspace:*",

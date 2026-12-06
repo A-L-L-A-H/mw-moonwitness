@@ -1,6 +1,6 @@
 # Addon `ai-gateway`
 
-Source fingerprint: `611dfa343f658119c95c22ee1c7f0c073adea11573271943a018b7c010dfc2db`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `6a7ce35d82bcea70c74f62fe28334df3d36ece196108c75fa8f2d7385d7a66e9`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 

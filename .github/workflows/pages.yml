@@ -281,6 +281,8 @@ jobs:
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-notification
       - name: Build documentation package organization
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-organization
+      - name: Build documentation package PaaS
+        run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-paas
       - name: Build documentation package workflow
         run: bun scripts/ci/build-workspace-package.mjs @moonwitness/orm-workflow
       - name: Build documentation package requests

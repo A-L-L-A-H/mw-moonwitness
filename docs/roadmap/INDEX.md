@@ -4,7 +4,7 @@ description: "Generated index of every document in docs/roadmap, built from each
 audience: "developer"
 status: "active"
 owner: "roadmap"
-lastVerified: "2026-12-03"
+lastVerified: "2026-12-06"
 tags: ["index", "roadmap"]
 generated: true
 ---
@@ -17,6 +17,8 @@ generated: true
 | Path | Title | Status | Audience | Tags |
 |------|-------|--------|----------|------|
 | `roadmap/EXECUTION-BACKLOG.md` | Backlog eksekusi yang ditunda | ✅ active | developer | roadmap, execution, backlog, workflow, release, security, addon, api |
+| `roadmap/SELF-EVOLUTION-CONTRACT.md` | Contract evolusi mandiri yang terkendali | ✅ active | developer | roadmap, automation, self-evolution, scope, delivery |
+| `roadmap/M12_WORKER_PROMPT.md` | Global autonomous worker dan release prompt | ✅ active | developer | roadmap, worker, automation, release, ci, bugfix, feature |
 | `roadmap/ACTIVE-PLAN.md` | Jalur rilis aktif | ✅ active | developer | roadmap, active, plan, workflow, release, security, addon, api |
 | `roadmap/AUTOMATION-CONTRACTS.md` | Kontrak automation yang harus diimplementasikan | ✅ active | developer | roadmap, automation, contracts, workflow, release, security, api, model |
 | `roadmap/ISSUE-SYNC-CONTRACT.md` | Kontrak roadmap, Issues, PR dan delivery | ✅ active | developer | roadmap, issue, sync, contract, workflow, release, api, test |
@@ -25,6 +27,14 @@ generated: true
 | `roadmap/01-governance.md` | M1 — Kartu kerja terperinci | ✅ active | developer | roadmap, governance, workflow, release, security, api, test, docs |
 | `roadmap/10-acceptance.md` | M10 — Kartu kerja terperinci | ✅ active | developer | roadmap, acceptance, workflow, release, addon, api, model, storage |
 | `roadmap/11-issues-delivery.md` | M11 — GitHub Issues, delivery dan promotion automation | ✅ active | developer | roadmap, issues, delivery, workflow, release, api, test, docs |
+| `roadmap/13-isp-infrastructure.md` | M12 — ISP infrastructure card | ✅ active | developer | roadmap, isp, contract, radius, acs, telemetry |
+| `roadmap/ISP_SWARM_PACKETS.md` | M12 — Universal Swarm Execution Packets | ✅ active | developer | roadmap, isp, swarm, contract |
+| `roadmap/14-cloud-agent-runtime.md` | M13 — Cloud-Agent Runtime, API Control-Plane & Board UI | 📝 draft | developer | roadmap, isp, cloud-agent, runtime, api, board, orm |
+| `roadmap/14-radar-integration.md` | M13 — RADAR Network Analytics Integration | ✅ active | developer | roadmap, radar, network-analytics, telemetry, isp, integration |
+| `roadmap/15-ai-gateway-magpie.md` | M14 — AI Gateway Magpie routing & import | ✅ active | developer | roadmap, ai-gateway, magpie, routing, backup, import, board, vault |
+| `roadmap/16-ui-visual-transformation.md` | M15 — UI Visual Transformation | ✅ active | developer | roadmap, ui, visual, board, homepage, workbench, design-system |
+| `roadmap/17-s3-compatible-storage.md` | M16 — S3-Compatible Storage | ✅ active | developer | roadmap, storage, s3, garage, rustfs, orm, attachments |
+| `roadmap/18-whatsapp.md` | M17 — WhatsApp (GoWA) | ✅ active | developer | roadmap, whatsapp, gowa, integration, backlog, operations |
 | `roadmap/02-ci.md` | M2 — Kartu kerja terperinci | ✅ active | developer | roadmap, workflow, release, security, addon, api, test, docs |
 | `roadmap/03-board.md` | M3 — Kartu kerja terperinci | ✅ active | developer | roadmap, board, workflow, api, model, test, docs |
 | `roadmap/04-backend.md` | M4 — Kartu kerja terperinci | ✅ active | developer | roadmap, backend, release, security, addon, api, model, storage |

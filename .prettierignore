@@ -1,6 +1,8 @@
 node_modules
 dist
 apps/board/.next*
+**/.next*
+**/next-env.d.ts
 *.tsbuildinfo
 services
 bun.lock

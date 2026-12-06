@@ -116,7 +116,13 @@ export default async function RootLayout({
   const htmlClass = theme === 'dark' ? `${fontClasses} dark` : fontClasses;
 
   return (
-    <html lang={locale} data-theme={theme} data-skin="avatar-tactile" data-scroll-behavior="smooth" className={htmlClass}>
+    <html
+      lang={locale}
+      data-theme={theme}
+      data-skin="avatar-tactile"
+      data-scroll-behavior="smooth"
+      className={htmlClass}
+    >
       <body className="antialiased">
         <script
           type="application/ld+json"

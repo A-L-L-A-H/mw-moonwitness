@@ -23,6 +23,7 @@ export interface AiProviderRow {
    * itself as a second argument keeps the row free of anything worth leaking.
    */
   readonly secret_ref?: string | null;
+  readonly secret_vault_path?: string | null;
   readonly enabled: boolean;
 }
 

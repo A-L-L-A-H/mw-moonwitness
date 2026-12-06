@@ -1,3 +1,0 @@
-module.exports=[72744,a=>{"use strict";var b=a.i(75040),c=a.i(81651);a.s(["default",0,function(){return(0,b.jsx)("main",{id:"main-content",className:"route-loading-stage","aria-busy":"true",children:(0,b.jsxs)("div",{className:"route-loading-inner",children:[(0,b.jsx)(c.AvatarSplitSpinner,{size:28,label:"Loading AVATAR workshop view"}),(0,b.jsx)("span",{className:"mono-label",children:"AVATAR · 06°S · LOADING WORKSPACE"})]})})}])},30475,function(a){a.n(a.i(72744))}];
-
-//# sourceMappingURL=apps_web-avatar_app_loading_tsx_117xl9lp5jjik._.js.map

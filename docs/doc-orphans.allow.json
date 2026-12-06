@@ -7,7 +7,6 @@
     "docs/design/components.md",
     "docs/design/icons.md",
     "docs/design/illustrations.md",
-    "docs/design/tokens.md",
     "docs/engineering/bun-runtime-migration.md",
     "docs/engineering/cascade-evaluation.md",
     "docs/engineering/provider-sse-conformance.md",

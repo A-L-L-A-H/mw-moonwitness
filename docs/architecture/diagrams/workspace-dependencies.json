@@ -1,8 +1,20 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "apps/*/package.json and packages/*/package.json",
-  "sourceSha256": "03862e320d42af8c669a997420e34c4e3c6ccf320ca7f3d0ae58552a9e2241ec",
+  "sourceSha256": "302b5bcdb33cfde11ccb2cf1f9ae2d9d61c21920ebb7d85f49b4acfc816d0c83",
   "packages": [
+    {
+      "name": "@avatar/db",
+      "kind": "package",
+      "version": "0.1.0",
+      "manifest": "packages/avatar-db"
+    },
+    {
+      "name": "@avatar/ui",
+      "kind": "package",
+      "version": "0.1.0",
+      "manifest": "packages/avatar-ui"
+    },
     {
       "name": "@moonwitness/ai-routing",
       "kind": "package",
@@ -136,6 +148,18 @@
       "manifest": "packages/orm-organization"
     },
     {
+      "name": "@moonwitness/orm-paas",
+      "kind": "package",
+      "version": "1.0.0-rc.1",
+      "manifest": "packages/orm-paas"
+    },
+    {
+      "name": "@moonwitness/orm-project",
+      "kind": "package",
+      "version": "1.0.0-rc.1",
+      "manifest": "packages/orm-project"
+    },
+    {
       "name": "@moonwitness/orm-request",
       "kind": "package",
       "version": "1.0.0-rc.1",
@@ -170,6 +194,12 @@
       "kind": "app",
       "version": "1.0.0-rc.1",
       "manifest": "apps/ui-catalog"
+    },
+    {
+      "name": "@moonwitness/web-avatar",
+      "kind": "app",
+      "version": "1.0.0-rc.1",
+      "manifest": "apps/web-avatar"
     }
   ],
   "dependencies": [
@@ -272,6 +302,12 @@
     {
       "from": "@moonwitness/api",
       "to": "@moonwitness/orm-organization",
+      "kind": "runtime",
+      "manifest": "apps/api"
+    },
+    {
+      "from": "@moonwitness/api",
+      "to": "@moonwitness/orm-paas",
       "kind": "runtime",
       "manifest": "apps/api"
     },
@@ -534,6 +570,36 @@
       "manifest": "packages/orm-organization"
     },
     {
+      "from": "@moonwitness/orm-paas",
+      "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-paas"
+    },
+    {
+      "from": "@moonwitness/orm-paas",
+      "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-paas"
+    },
+    {
+      "from": "@moonwitness/orm-paas",
+      "to": "@moonwitness/types",
+      "kind": "runtime",
+      "manifest": "packages/orm-paas"
+    },
+    {
+      "from": "@moonwitness/orm-project",
+      "to": "@moonwitness/orm",
+      "kind": "runtime",
+      "manifest": "packages/orm-project"
+    },
+    {
+      "from": "@moonwitness/orm-project",
+      "to": "@moonwitness/orm-base",
+      "kind": "runtime",
+      "manifest": "packages/orm-project"
+    },
+    {
       "from": "@moonwitness/orm-request",
       "to": "@moonwitness/jobs",
       "kind": "runtime",
@@ -610,6 +676,18 @@
       "to": "@moonwitness/knowledge",
       "kind": "runtime",
       "manifest": "packages/research"
+    },
+    {
+      "from": "@moonwitness/web-avatar",
+      "to": "@avatar/db",
+      "kind": "runtime",
+      "manifest": "apps/web-avatar"
+    },
+    {
+      "from": "@moonwitness/web-avatar",
+      "to": "@avatar/ui",
+      "kind": "runtime",
+      "manifest": "apps/web-avatar"
     }
   ]
 }

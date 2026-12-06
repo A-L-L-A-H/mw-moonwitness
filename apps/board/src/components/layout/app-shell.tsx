@@ -126,6 +126,7 @@ function ModelNavigation({
         />
       )}
       <NavItem to="/board/whatsapp" label="WhatsApp" icon={MessageIcon} onNavigate={onNavigate} />
+      <NavItem to="/board/paas" label="PaaS" icon={GlobeIcon} onNavigate={onNavigate} />
       {isLoading &&
         Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-8 bg-ink/10" />)}
       {groups.map(([group, items]) => (

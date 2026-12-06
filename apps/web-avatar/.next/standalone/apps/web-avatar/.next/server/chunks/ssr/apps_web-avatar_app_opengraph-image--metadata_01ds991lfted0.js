@@ -1,3 +1,0 @@
-module.exports=[25778,a=>{"use strict";var b=a.i(66672),c=a.i(95589);let d={alt:b.f,contentType:b.d,size:b.o};async function e(a){let{__metadata_id__:b,...e}=await a.params,f=(0,c.fillMetadataSegment)("/",e,"opengraph-image",!1);return[function(a){let b={alt:a.alt,type:a.contentType||"image/png",url:f+"?eeceee9922407f19"},{size:c}=a;return c&&(b.width=c.width,b.height=c.height),b}(d)]}a.s(["default",0,e])},88163,function(a){a.n(a.i(25778))}];
-
-//# sourceMappingURL=apps_web-avatar_app_opengraph-image--metadata_01ds991lfted0.js.map

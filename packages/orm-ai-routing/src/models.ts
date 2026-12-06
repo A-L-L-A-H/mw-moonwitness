@@ -69,6 +69,10 @@ export const AiProvider = defineModel('ai.provider', {
       label: 'Secret reference',
       help: 'Environment variable name only; the key itself is never stored in the database.',
     }),
+    secret_vault_path: fields.string({
+      label: 'Encrypted vault path',
+      help: 'Path to the AES-256-GCM vault file when the provider key was imported from a Magpie backup (ADR 0007).',
+    }),
     enabled: fields.boolean({ required: true, default: false, label: 'Enabled' }),
     review_notes: fields.text({ label: 'Review notes' }),
   },

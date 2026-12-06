@@ -26,7 +26,7 @@ MoonWitness already has a router: `packages/ai-routing` orders providers, breaks
 holds a budget ledger. It does not yet have the two things a user with an existing Magpie setup
 actually asks for:
 
-1. **The same routing shape.** Magpie models a routing pool as *seats* weighed by *strategies*, with
+1. **The same routing shape.** Magpie models a routing pool as _seats_ weighed by _strategies_, with
    a registry so a new routing name is a registration rather than another branch. MoonWitness's
    router had three hardcoded branches.
 2. **A way to bring their own providers across.** Magpie keeps provider slots in its own config and
@@ -55,15 +55,15 @@ database, a log, a response, or the process environment.
 
 The alternatives were rejected for stated reasons:
 
-- *Keep the key in an environment variable, as ADR 0005 does today.* This keeps the database clean
+- _Keep the key in an environment variable, as ADR 0005 does today._ This keeps the database clean
   and needs no new machinery, but it moves the key into the process environment of a service that
   runs many tenants, and it asks the operator to paste a key into a `.env` by hand for every import.
   The import would still be a manual step for every provider, which is the thing the owner asked to
   remove.
-- *Add a credential table with the key encrypted at rest.* A key in the database is what ADR 0005
+- _Add a credential table with the key encrypted at rest._ A key in the database is what ADR 0005
   forbids; encrypting it inside the same database only moves the blast radius from a table read to a
   database dump plus a key. It also makes the catalog's export path a secret-export path.
-- *Drop the key and require the operator to re-enter it.* Honest and simple, but then the import
+- _Drop the key and require the operator to re-enter it._ Honest and simple, but then the import
   only carries endpoints and model names, and the owner still has to type every key.
 
 The vault file is a plain file the operator owns. Losing the file loses the keys; losing

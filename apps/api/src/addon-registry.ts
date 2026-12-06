@@ -8,6 +8,7 @@ import { manifest as aiRoutingAddon } from '@moonwitness/orm-ai-routing';
 import { manifest as aiUsageAddon } from '@moonwitness/orm-ai-usage';
 import { manifest as notificationAddon } from '@moonwitness/orm-notification';
 import { manifest as organizationAddon } from '@moonwitness/orm-organization';
+import { manifest as paasAddon } from '@moonwitness/orm-paas';
 import { manifest as requestAddon } from '@moonwitness/orm-request';
 import { manifest as workflowAddon } from '@moonwitness/orm-workflow';
 import { manifest as knowledgeAddon } from '@moonwitness/orm-knowledge';
@@ -39,6 +40,7 @@ export const addonRegistry: readonly RegisteredAddon[] = [
   { source: 'orm-request', addon: requestAddon },
   { source: 'orm-notification', addon: notificationAddon },
   { source: 'orm-organization', addon: organizationAddon },
+  { source: 'orm-paas', addon: paasAddon },
   { source: 'orm-workflow', addon: workflowAddon },
   { source: 'orm-knowledge', addon: knowledgeAddon },
 ];

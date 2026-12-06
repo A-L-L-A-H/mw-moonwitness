@@ -26,7 +26,13 @@ export const implicitRootPatterns = [
 // Roadmap evidence is reached from docs/roadmap/tasks.json, never from prose,
 // so it can never satisfy an inbound-markdown-link rule. Agent memory is not
 // documentation.
-export const ignoredPrefixes = ['docs/roadmap/evidence/', '.workbuddy-ai/'];
+export const ignoredPrefixes = [
+  'docs/roadmap/evidence/',
+  '.workbuddy-ai/',
+  '.github/',
+  '.plan/',
+  'memory/',
+];
 
 export function isImplicitRoot(file) {
   return (
