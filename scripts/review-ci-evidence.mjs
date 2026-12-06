@@ -47,13 +47,13 @@ export function verifyReviewCiEvidence(runs, jobs, headSha, pullRequestNumber, r
       `The supplied CI run ${runId} is not the latest run for this exact PR and SHA.`
     );
   }
-  const technicalGate = flattenPages(jobs, 'jobs').find((job) => job.name === 'ci-technical-gate');
+  const technicalGate = flattenPages(jobs, 'jobs').find((job) => job.name === 'ci-gate');
   if (technicalGate?.status !== 'completed' || technicalGate.conclusion !== 'success') {
     throw new Error(
       `The exact-head technical gate for CI run ${runId} did not succeed (status: ${technicalGate?.status ?? 'missing'}, conclusion: ${technicalGate?.conclusion ?? 'missing'}).`
     );
   }
-  return `Verified successful ci-technical-gate for PR #${pullRequestNumber} at ${headSha} (run ${runId}).`;
+  return `Verified successful ci-gate for PR #${pullRequestNumber} at ${headSha} (run ${runId}).`;
 }
 
 async function readJson(path) {

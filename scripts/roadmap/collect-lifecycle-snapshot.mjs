@@ -1,4 +1,9 @@
-const requiredCheckNames = ['ci-technical-gate'];
+// The consolidated CI workflow exposes a single job whose check context is
+// literally `ci-gate` (ruleset 24436095 on refs/heads/main requires that exact
+// context name). The earlier multi-lane `ci-technical-gate` job was removed when
+// the lanes were merged, so every stale literal here made the collector fail
+// closed on every promotion-blocking snapshot.
+const requiredCheckNames = ['ci-gate'];
 const fullShaPattern = /^[a-f0-9]{40}$/u;
 const sourceLinePattern =
   /^\s*[-*]\s*(?:Source(?: code)? SHA|Source and final test SHA|Source commit pushed|Implementation commit|Local source SHA for test changes|Current source head(?: at evidence capture)?)\s*:\s*[^\r\n]*?\b([a-f0-9]{40})\b[^\r\n]*$/gimu;
@@ -89,7 +94,7 @@ export function exactDevPullRequestTechnicalGate(run, pages) {
   const gates = jobs.filter(
     (job) =>
       job &&
-      job.name === 'ci-technical-gate' &&
+      job.name === requiredCheckNames[0] &&
       Number.isSafeInteger(job.id) &&
       ['queued', 'in_progress', 'completed'].includes(job.status)
   );
@@ -113,7 +118,7 @@ export function completedExactDevPullRequestTechnicalGate(run, pages) {
   const gate = exactDevPullRequestTechnicalGate(run, pages);
   if (!gate || gate.status !== 'completed') {
     throw new Error(
-      `Completed PR CI run ${run.id} for ${run.head_sha} did not report a completed ci-technical-gate.`
+      `Completed PR CI run ${run.id} for ${run.head_sha} did not report a completed ${requiredCheckNames[0]}.`
     );
   }
   return [gate];
