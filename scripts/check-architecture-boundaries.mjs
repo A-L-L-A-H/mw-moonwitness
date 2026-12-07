@@ -37,13 +37,23 @@ const LAYER_ORDER = new Map([
   ['client', 4],
   ['docs', 4],
   ['ui-catalog', 4],
+  ['web-avatar', 4],
 ]);
+
+// Workspace packages that are shared tooling rather than a layer participant.
+// They neither declare a tier nor participate in layer-direction checks.
+const NON_LAYERED_PACKAGES = new Set(['eslint-config']);
 
 export function layerOf(name) {
   const normalized = name.replace(/^@moonwitness\//, '');
   if (LAYER_ORDER.has(normalized)) return LAYER_ORDER.get(normalized);
   if (normalized.startsWith('orm-')) return 3;
-  return undefined;
+  if (NON_LAYERED_PACKAGES.has(normalized)) return undefined;
+  // Conservative default: an unmapped workspace package is treated as a
+  // layer-3 (service/domain) participant so its dependency edges are checked
+  // instead of being silently exempted in both directions. Promote it into
+  // LAYER_ORDER once its tier is intentionally decided.
+  return 3;
 }
 
 export function isTracked(relativePath) {
