@@ -171,6 +171,16 @@ describe('identity-auth plugin', () => {
     }
   });
 
+  it('rejects a token without an expiry', async () => {
+    const { token, jwks } = signToken({ sub: 'u', tid: 't', exp: undefined });
+    const restore = withJwks(jwks);
+    try {
+      expect(await verifyIdentityToken(token, config())).toBeNull();
+    } finally {
+      restore();
+    }
+  });
+
   it('rejects a tampered signature', async () => {
     const { token, jwks } = signToken({ sub: 'u', tid: 't' });
     const tampered = `${token.slice(0, -4)}AAAA`;

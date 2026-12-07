@@ -126,7 +126,8 @@ export async function verifyIdentityToken(
   const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
   if (!audiences.includes(config.audience)) return null;
   const now = Math.floor(Date.now() / 1000);
-  if (typeof payload.exp === 'number' && payload.exp <= now) return null;
+  // exp is mandatory: a token without an expiry would otherwise stay valid forever.
+  if (typeof payload.exp !== 'number' || payload.exp <= now) return null;
   if (typeof payload.sub !== 'string' || payload.sub.length === 0) return null;
 
   const tenantId = payload[config.tenantClaim];
