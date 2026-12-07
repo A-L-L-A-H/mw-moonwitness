@@ -1,5 +1,5 @@
 import type { Knex } from 'knex';
-import { PaasDriverError, type PaasControlAction, type PaasWorkloadKind } from './driver.js';
+import { PaasDriverError, type PaasControlAction, type PaasDriverRegistry, type PaasWorkloadKind } from './driver.js';
 import {
   getPaasApprovalStatus,
   type PaasApprovalDecision,
