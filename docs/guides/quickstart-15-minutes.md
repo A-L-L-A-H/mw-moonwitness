@@ -74,4 +74,4 @@ docker compose down
 Tambahkan `-v` hanya bila memang ingin menghapus volume database development dan seluruh
 seed/perubahan lokal.
 
-Lihat juga [panduan quickstart lengkap](docs/guide/tutorials/quickstart.md).
+Lihat juga [panduan quickstart lengkap](../guide/tutorials/quickstart.md).

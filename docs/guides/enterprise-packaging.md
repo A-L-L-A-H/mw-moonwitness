@@ -72,5 +72,4 @@ terenkripsi/terpisah, dan `BACKUP_RETENTION_DAYS` (default 14).
 Pulihkan dengan `bash scripts/restore-postgres.sh` setelah mengatur `BACKUP_FILE`,
 `DATABASE_URL`, dan `ALLOW_DATABASE_RESTORE=true`.
 
-Lihat juga [deploy dan operasi](README.md#deploy-dan-operasi) dan
-[runtime operations](docs/engineering/runtime-operations.md).
+Lihat juga [runtime operations](../engineering/runtime-operations.md).

@@ -102,7 +102,9 @@ Login lokal memakai username `superadmin` dan password yang Anda isi di `.env`. 
 partner, negara, dan contoh data lain untuk eksplorasi; jangan dipakai di production.
 
 Panduan langkah demi langkah, termasuk tes PostgreSQL terisolasi, ada di
-[quickstart](docs/guide/tutorials/quickstart.md).
+[quickstart](docs/guide/tutorials/quickstart.md). Untuk jalur cepat 15 menit dan packaging
+production, lihat [quickstart 15 menit](docs/guides/quickstart-15-minutes.md) dan
+[enterprise packaging](docs/guides/enterprise-packaging.md).
 
 ## Arsitektur
 
