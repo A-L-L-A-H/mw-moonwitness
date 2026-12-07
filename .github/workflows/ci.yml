@@ -21,7 +21,7 @@ jobs:
   # leave every dev-to-main pull request permanently unmergeable.
   ci-gate:
     name: ci-gate
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 30
     services:
       postgres:
@@ -82,7 +82,7 @@ jobs:
   # Runs on every PR/push to dev/main, uploads full SARIF, and gates on CRITICAL only
   containers:
     name: containers
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 30
     permissions:
       contents: read
