@@ -9,7 +9,7 @@ import {
   normalizeWorkCode,
   normalizeWorkStatus,
 } from './load-roadmap-index.mjs';
-import { atomicWriteFile } from './set-task-status.mjs';
+import { atomicWriteFile, withRoadmapWriteLock } from './set-task-status.mjs';
 import { parseTaskId, taskIdPattern } from './task-ids.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -251,13 +251,28 @@ function formatCommandTable(scopedTasks, proofData) {
  * }} options
  */
 export async function promotePlanEvidence(root, options) {
-  const planSlug = options?.plan;
   const taskId = typeof options?.taskId === 'string' ? options.taskId.trim() : '';
   if (!taskIdPattern.test(taskId)) {
     throw new Error(
       `Invalid roadmap task ID ${JSON.stringify(options?.taskId)}. Expected M<n>.<two-digit> or K<n>-<three-digit>.`
     );
   }
+
+  // W2.02: promotion writes `docs/roadmap/evidence/<task>.md`, which
+  // `set-task-status.mjs` gates completion on. Serialise through the same lock
+  // so two writers can never produce a torn evidence/shards pair. A dry run
+  // renders the markdown in memory only and must not contend for the lock.
+  if (options?.dryRun) {
+    return promotePlanEvidenceUnlocked(root, options);
+  }
+  return withRoadmapWriteLock(root, `promote-evidence:${taskId}`, options?.lockPath, () =>
+    promotePlanEvidenceUnlocked(root, options)
+  );
+}
+
+async function promotePlanEvidenceUnlocked(root, options) {
+  const planSlug = options?.plan;
+  const taskId = typeof options?.taskId === 'string' ? options.taskId.trim() : '';
   const parsedId = parseTaskId(taskId);
   if (!parsedId) {
     throw new Error(`Unable to parse task ID: ${taskId}`);

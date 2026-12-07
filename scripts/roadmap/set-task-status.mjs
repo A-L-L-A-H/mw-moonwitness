@@ -106,6 +106,11 @@ function isSafeEvidencePath(value) {
 /**
  * Acquire an exclusive roadmap write lock and guarantee cleanup in `finally`.
  *
+ * Exported so that every roadmap mutator (status transitions, shard enrichment,
+ * evidence promotion) serialises through the same lock. That is what makes
+ * `set-task-status.mjs` the single Git writer: no script may mutate
+ * `docs/roadmap/**` or `ROADMAP.md` while another holds the lock.
+ *
  * @template T
  * @param {string} root
  * @param {string} taskId
@@ -113,7 +118,7 @@ function isSafeEvidencePath(value) {
  * @param {() => Promise<T>} fn
  * @returns {Promise<T>}
  */
-async function withRoadmapWriteLock(root, taskId, customLockPath, fn) {
+export async function withRoadmapWriteLock(root, taskId, customLockPath, fn) {
   const lockPath = customLockPath ?? (await resolveRoadmapLockPath(root));
   const alternateLocks = [
     path.join(root, '.git/roadmap-write.lock'),
