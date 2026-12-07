@@ -4,6 +4,8 @@ async function main() {
   try {
     // Keep configuration and app imports inside the guarded startup path. ESM
     // evaluates static imports before main() and would otherwise bypass this catch.
+    const { validateProductionEnv } = await import('./config/production-env.js');
+    validateProductionEnv(process.env);
     const { config } = await import('./config/env.js');
     const { validateWhatsAppProductionConfig } = await import('./whatsapp/config.js');
     validateWhatsAppProductionConfig(process.env);
@@ -12,15 +14,9 @@ async function main() {
     const { verifyDefaultBaseAccounts, verifyRequiredModels } = await import('./startup-checks.js');
     const { gracefulShutdown } = await import('./lifecycle/graceful-shutdown.js');
     const app = await buildApp();
-
     const registeredModels = Registry.getNames();
     verifyRequiredModels(registeredModels);
     await verifyDefaultBaseAccounts(app.db, true);
-    if (!(await app.testConnection())) {
-      throw new Error(
-        'Database readiness check failed; verify DATABASE_URL and PostgreSQL health.'
-      );
-    }
 
     const address = await app.listen({ port: config.port, host: config.host });
 

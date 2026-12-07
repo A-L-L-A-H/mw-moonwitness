@@ -5,7 +5,7 @@ x-app-environment: &app_environment
   DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL to the managed PostgreSQL connection URL}
   JWT_SECRET: ${JWT_SECRET:?Set a persistent random JWT_SECRET of at least 32 characters}
   SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:-}
-  METRICS_TOKEN: ${METRICS_TOKEN:-}
+  METRICS_TOKEN: ${METRICS_TOKEN:?Set a persistent random METRICS_TOKEN of at least 32 characters}
   WHATSAPP_GATEWAY_URL: ${WHATSAPP_GATEWAY_URL:?Set the GoWA REST API URL}
   WHATSAPP_GATEWAY_EXPECTED_VERSION: ${WHATSAPP_GATEWAY_EXPECTED_VERSION:-v9.6.0}
   WHATSAPP_CLAMAV_URL: tcp://clamav:3310
@@ -32,7 +32,7 @@ x-whatsapp-gateway-credentials: &whatsapp_gateway_credentials
 
 x-whatsapp-webhook-environment: &whatsapp_webhook_environment
   WHATSAPP_WEBHOOK_URL: ${WHATSAPP_WEBHOOK_URL:-}
-  WHATSAPP_WEBHOOK_SECRET: ${WHATSAPP_WEBHOOK_SECRET:-}
+  WHATSAPP_WEBHOOK_SECRET: ${WHATSAPP_WEBHOOK_SECRET:-REPLACE_WITH_RANDOM_WEBHOOK_SECRET_32_CHARS_MIN}
 
 services:
   clamav:
@@ -48,7 +48,7 @@ services:
       context: .
       target: board-runtime
       args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:5173}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set the public HTTPS site URL}
     image: moonwitness-board:production
     restart: unless-stopped
     init: true
