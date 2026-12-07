@@ -11,6 +11,12 @@ import {
   ModelAccess,
 } from '@moonwitness/orm-base';
 import type { GroupModelGrant } from '../auth/policy.js';
+import {
+  bearerToken,
+  resolveIdentityUser,
+  verifyIdentityToken,
+  type IdentityAuthConfig,
+} from './identity-auth.plugin.js';
 
 export interface AuthContext {
   userId: number;
@@ -30,6 +36,8 @@ declare module 'fastify' {
 export interface AuthPluginOptions {
   jwtSecret?: string;
   accessTtlSeconds: number;
+  /** Optional mw-identity RS256 integration. When jwksUrl is empty, only HS256 is accepted. */
+  identity?: IdentityAuthConfig;
 }
 
 const ISSUER = 'moonwitness';
@@ -92,18 +100,42 @@ const authPlugin: FastifyPluginAsync<AuthPluginOptions> = async (fastify, option
     const url = request.routeOptions.url;
     // Unmatched URLs fall through so they get a normal 404; CORS preflights carry no token.
     if (request.method === 'OPTIONS' || url === undefined || isPublic(url)) return;
-    let userId: number;
-    try {
-      const payload = await request.jwtVerify<{ sub: string; role: unknown }>();
-      userId = Number(payload.sub);
-      if (!Number.isInteger(userId) || userId < 1 || !isRole(payload.role)) {
-        throw new Error('Malformed token claims');
+    let userId: number | undefined;
+    let externalRole: Role | undefined;
+
+    const externalToken = bearerToken(request);
+    if (externalToken && options.identity?.jwksUrl) {
+      const claims = await verifyIdentityToken(externalToken, options.identity).catch(() => null);
+      if (claims) {
+        try {
+          const resolved = await resolveIdentityUser(claims);
+          userId = resolved.userId;
+          const mappedRole: Role =
+            claims.role === 'superadmin' || claims.role === 'owner' ? 'superadmin' : 'user';
+          externalRole = mappedRole;
+        } catch (error) {
+          request.log.warn({ err: error }, 'identity user provisioning failed');
+          return reply
+            .code(401)
+            .header('WWW-Authenticate', 'Bearer')
+            .send({ success: false, error: 'Authentication required' });
+        }
       }
-    } catch {
-      return reply
-        .code(401)
-        .header('WWW-Authenticate', 'Bearer')
-        .send({ success: false, error: 'Authentication required' });
+    }
+
+    if (userId === undefined) {
+      try {
+        const payload = await request.jwtVerify<{ sub: string; role: unknown }>();
+        userId = Number(payload.sub);
+        if (!Number.isInteger(userId) || userId < 1 || !isRole(payload.role)) {
+          throw new Error('Malformed token claims');
+        }
+      } catch {
+        return reply
+          .code(401)
+          .header('WWW-Authenticate', 'Bearer')
+          .send({ success: false, error: 'Authentication required' });
+      }
     }
     const UserModel = request.env.get('base.user');
     const user = (await UserModel.query()
@@ -122,7 +154,7 @@ const authPlugin: FastifyPluginAsync<AuthPluginOptions> = async (fastify, option
         .header('WWW-Authenticate', 'Bearer')
         .send({ success: false, error: 'Authentication required' });
     }
-    const role = String(user.role);
+    const role: Role = externalRole ?? (String(user.role) as Role);
     if (!isRole(role)) {
       return reply
         .code(401)

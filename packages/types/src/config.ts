@@ -36,5 +36,12 @@ export interface EnvConfig {
     refreshTtlSeconds: number;
     /** Max login attempts per IP per minute. */
     loginRateMax: number;
+    /** Optional mw-identity RS256 verification. Empty jwksUrl disables it. */
+    identity?: {
+      jwksUrl: string;
+      issuer: string;
+      audience: string;
+      tenantClaim: string;
+    };
   };
 }

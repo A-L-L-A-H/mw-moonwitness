@@ -143,5 +143,11 @@ export const config: EnvConfig = {
     accessTtlSeconds: readPositiveInt('ACCESS_TOKEN_TTL_SECONDS', 15 * 60),
     refreshTtlSeconds: readPositiveInt('REFRESH_TOKEN_TTL_SECONDS', 14 * 24 * 60 * 60),
     loginRateMax: readPositiveInt('AUTH_LOGIN_RATE_MAX', 10),
+    identity: {
+      jwksUrl: process.env.IDENTITY_JWKS_URL || '',
+      issuer: process.env.IDENTITY_ISSUER || '',
+      audience: process.env.IDENTITY_AUDIENCE || 'mw-identity',
+      tenantClaim: process.env.IDENTITY_TENANT_CLAIM || 'tid',
+    },
   },
 };

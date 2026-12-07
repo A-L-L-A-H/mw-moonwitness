@@ -248,6 +248,12 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   await app.register(authPlugin, {
     jwtSecret,
     accessTtlSeconds: authConfig.accessTtlSeconds,
+    identity: {
+      jwksUrl: authConfig.identity?.jwksUrl ?? '',
+      issuer: authConfig.identity?.issuer ?? '',
+      audience: authConfig.identity?.audience ?? 'mw-identity',
+      tenantClaim: authConfig.identity?.tenantClaim ?? 'tid',
+    },
   });
 
   // Routed AI: after the ORM plugin because the provider catalog lives in the database.

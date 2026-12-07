@@ -87,6 +87,25 @@ Isi `.env` minimal:
 - `SUPERADMIN_PASSWORD` — password awal `superadmin`; hanya diterapkan selama akun belum punya hash
   di database.
 
+### Centralized identity (mw-identity)
+
+API menerima access token RS256 dari [mw-identity](https://identity.apps.e-isp.id) bila
+`IDENTITY_JWKS_URL` diisi. Setiap token diverifikasi terhadap JWKS endpoint tersebut dengan
+issuer/audience/tenant claim yang dikonfigurasi. Subject mw-identity dipetakan ke user lokal
+berbasis partner/company yang sudah ada (login `identity:<sub>`), jadi session HS256 bawaan
+tetap berfungsi sebagai fallback saat `IDENTITY_JWKS_URL` kosong.
+
+| Variable                | Default     | Fungsi                                           |
+| ----------------------- | ----------- | ------------------------------------------------ |
+| `IDENTITY_JWKS_URL`     | _kosong_    | JWKS endpoint; kosong = verifikasi identity mati |
+| `IDENTITY_ISSUER`       | _kosong_    | `iss` yang diharapkan dari access token         |
+| `IDENTITY_AUDIENCE`     | `mw-identity` | `aud` yang diharapkan                          |
+| `IDENTITY_TENANT_CLAIM` | `tid`       | claim UUID tenant (sesuai token mw-identity)    |
+
+Nilai production: `IDENTITY_JWKS_URL=https://identity.apps.e-isp.id/oauth2/jwks`,
+`IDENTITY_ISSUER=https://identity.apps.e-isp.id`, `IDENTITY_AUDIENCE=mw-identity`,
+`IDENTITY_TENANT_CLAIM=tid`.
+
 `bun run dev` menjalankan API, Board, jobs worker, scheduler, dan outbox worker. `docker compose up -d`
 menyalakan PostgreSQL, ClamAV, dan Omniroute (gateway LLM lokal); gunakan `docker compose up -d postgres`
 bila hanya membutuhkan database.
