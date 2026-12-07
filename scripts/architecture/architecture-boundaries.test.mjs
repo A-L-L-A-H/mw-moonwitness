@@ -34,7 +34,9 @@ describe('architecture boundary contract', () => {
     ];
     const issues = layerIssues(manifests);
     expect(
-      issues.some((issue) => issue.startsWith('@moonwitness/logger') && issue.includes('higher-layer'))
+      issues.some(
+        (issue) => issue.startsWith('@moonwitness/logger') && issue.includes('higher-layer')
+      )
     ).toBe(true);
   });
 
