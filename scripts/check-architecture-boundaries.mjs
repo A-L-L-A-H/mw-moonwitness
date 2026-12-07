@@ -37,7 +37,6 @@ const LAYER_ORDER = new Map([
   ['client', 4],
   ['docs', 4],
   ['ui-catalog', 4],
-  ['web-avatar', 4],
 ]);
 
 // Workspace packages that are shared tooling rather than a layer participant.

@@ -24,7 +24,6 @@ coverage/
 apps/board/next-env.d.ts
 **/next-env.d.ts
 **/.next/
-apps/web-avatar/.next/
 playwright-report/
 .qoder-tmp/
 .DS_Store

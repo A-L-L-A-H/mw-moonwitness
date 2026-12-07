@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6a2a2e`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -10,11 +10,8 @@ Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb155
 | `@moonwitness/board`            | App     | 2.1.0-rc.2 | `build`, `dev`, `lint`, `preview`, `start`, `start:built`, `typecheck`                                                                                                                                                                                                                                                                         |
 | `@moonwitness/docs`             | App     | 2.1.0-rc.2 | `dev`, `portal:build`, `portal:build:built`, `preview`, `test`, `typecheck`                                                                                                                                                                                                                                                                    |
 | `@moonwitness/ui-catalog`       | App     | 2.1.0-rc.2 | `build`, `build:built`, `dev`, `preview`, `test`                                                                                                                                                                                                                                                                                               |
-| `@moonwitness/web-avatar`       | App     | 2.1.0-rc.2 | `build`, `dev`, `lint`, `start`, `typecheck`                                                                                                                                                                                                                                                                                                   |
 | `@moonwitness/ai-routing`       | Package | 2.1.0-rc.2 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
 | `@moonwitness/auth`             | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
-| `@avatar/db`                    | Package | 0.1.0      | —                                                                                                                                                                                                                                                                                                                                              |
-| `@avatar/ui`                    | Package | 0.1.0      | `build`, `typecheck`                                                                                                                                                                                                                                                                                                                           |
 | `@moonwitness/client`           | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/cloud-contract`   | Package | 2.1.0-rc.2 | `build`, `conformance`, `test`, `test:watch`, `typecheck`                                                                                                                                                                                                                                                                                      |
 | `@moonwitness/corpus`           | Package | 2.1.0-rc.2 | `build`, `test`, `typecheck`                                                                                                                                                                                                                                                                                                                   |
@@ -74,6 +71,10 @@ Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb155
 | `DB_STATEMENT_TIMEOUT_MS`           | integer        | Yes                       | No                       |
 | `DOCS_PORT`                         | integer        | Yes                       | No                       |
 | `HOST`                              | string         | No                        | No                       |
+| `IDENTITY_AUDIENCE`                 | string         | No                        | No                       |
+| `IDENTITY_ISSUER`                   | string         | No                        | No                       |
+| `IDENTITY_JWKS_URL`                 | string         | No                        | No                       |
+| `IDENTITY_TENANT_CLAIM`             | string         | No                        | No                       |
 | `JOB_HANDLERS_MODULE`               | string         | Yes                       | No                       |
 | `JOBS_SCHEDULER_HEALTH_PORT`        | integer        | Yes                       | No                       |
 | `JOBS_WORKER_HEALTH_PORT`           | integer        | Yes                       | No                       |
@@ -103,7 +104,6 @@ Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb155
 | `RESTORE_DRILL_SCHEMA`              | string         | No                        | No                       |
 | `SUPERADMIN_PASSWORD`               | secret         | Yes                       | Yes                      |
 | `UI_CATALOG_PORT`                   | integer        | Yes                       | No                       |
-| `WEB_AVATAR_PORT`                   | integer        | Yes                       | No                       |
 | `WHATSAPP_CLAMAV_URL`               | string         | Yes                       | No                       |
 | `WHATSAPP_FFMPEG_PATH`              | string         | Yes                       | No                       |
 | `WHATSAPP_GATEWAY_EXPECTED_VERSION` | string         | Yes                       | No                       |
@@ -151,7 +151,6 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run dependency:plan`
 - `bun run dev`
 - `bun run dev:api`
-- `bun run dev:avatar`
 - `bun run dev:board`
 - `bun run dev:docs`
 - `bun run dev:ui-catalog`

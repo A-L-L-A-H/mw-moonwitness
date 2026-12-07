@@ -8,7 +8,6 @@
     "setup:local": "bun scripts/setup-local.mjs",
     "dev:api": "bun --filter @moonwitness/api dev",
     "dev:board": "bun --filter @moonwitness/board dev",
-    "dev:avatar": "bun --filter @moonwitness/web-avatar dev",
     "dev:ui-catalog": "bun --filter @moonwitness/ui-catalog dev",
     "dev:docs": "bun --filter @moonwitness/docs dev",
     "ports:check": "bun scripts/check-ports.mjs",

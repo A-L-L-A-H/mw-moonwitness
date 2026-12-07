@@ -16,10 +16,10 @@ generated: true
 
 | Path | Title | Status | Audience | Tags |
 |------|-------|--------|----------|------|
-| `design/avatar-brand-identity.md` | AVATAR Brand Identity Reference | ✅ active | developer | design, brand, avatar, identity, reference |
-| `design/avatar-blueprint.md` | AVATAR Master Brand & Business Blueprint Reference | ✅ active | developer | design, brand, avatar, blueprint, business, reference |
-| `design/avatar-website-spec.md` | AVATAR Public Website Specification Reference | ✅ active | developer | design, brand, avatar, website, specification, reference |
-| `design/avatar-voice-website-copy.md` | AVATAR Voice & Website Copy Reference | ✅ active | developer | design, brand, avatar, voice, copy, reference |
+brand-identity.md` | AVATAR Brand Identity Reference | ✅ active | developer | design, brand, avatar, identity, reference |
+blueprint.md` | AVATAR Master Brand & Business Blueprint Reference | ✅ active | developer | design, brand, avatar, blueprint, business, reference |
+website-spec.md` | AVATAR Public Website Specification Reference | ✅ active | developer | design, brand, avatar, website, specification, reference |
+voice-website-copy.md` | AVATAR Voice & Website Copy Reference | ✅ active | developer | design, brand, avatar, voice, copy, reference |
 | `design/reference-mockups/README.md` | Board reference mockups | ✅ active | developer | design, readme, workflow, test, docs |
 | `design/brand-assets.md` | Brand assets for documentation and GitHub Pages | ✅ active | developer | design, brand, assets, workflow, api, docs |
 | `design/visual-direction.md` | MoonWitness Board visual direction | ✅ active | developer | design, visual, direction, test |

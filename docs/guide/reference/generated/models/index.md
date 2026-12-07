@@ -1,6 +1,6 @@
 # Generated model and addon reference
 
-Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6a2a2e`. Seed values and field defaults are intentionally omitted.
 
 Each addon has a dedicated page. The table below is generated from the same manifest catalog and stays in addon-name order.
 

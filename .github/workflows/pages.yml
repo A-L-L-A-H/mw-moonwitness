@@ -308,7 +308,6 @@ jobs:
       - name: Build documentation API WhatsApp module
         run: bun --filter @moonwitness/api build
       - name: Build documentation package UI
-        run: bun --filter @avatar/ui build
       - name: Build documentation package UI catalog
         run: bun --filter @moonwitness/ui-catalog build
       - name: Test documentation generators

@@ -53,12 +53,6 @@
       "scripts": ["build", "build:built", "dev", "preview", "test"]
     },
     {
-      "name": "@moonwitness/web-avatar",
-      "version": "2.1.0-rc.2",
-      "directory": "apps/web-avatar",
-      "scripts": ["build", "dev", "lint", "start", "typecheck"]
-    },
-    {
       "name": "@moonwitness/ai-routing",
       "version": "2.1.0-rc.2",
       "directory": "packages/ai-routing",
@@ -69,18 +63,6 @@
       "version": "2.1.0-rc.2",
       "directory": "packages/auth",
       "scripts": ["build", "test"]
-    },
-    {
-      "name": "@avatar/db",
-      "version": "0.1.0",
-      "directory": "packages/avatar-db",
-      "scripts": []
-    },
-    {
-      "name": "@avatar/ui",
-      "version": "0.1.0",
-      "directory": "packages/avatar-ui",
-      "scripts": ["build", "typecheck"]
     },
     {
       "name": "@moonwitness/client",
@@ -272,13 +254,6 @@
       "preview": "vite preview",
       "test": "playwright test"
     },
-    "@moonwitness/web-avatar": {
-      "build": "next build",
-      "dev": "next dev -p 3001",
-      "lint": "tsc --noEmit",
-      "start": "next start -p 3001",
-      "typecheck": "tsc --noEmit"
-    },
     "@moonwitness/ai-routing": {
       "build": "tsc -p tsconfig.json",
       "test": "vitest run",
@@ -287,10 +262,6 @@
     "@moonwitness/auth": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
-    },
-    "@avatar/ui": {
-      "build": "vite build && tsc -p tsconfig.build.json && node -e \"require('fs').copyFileSync('tokens.css','dist/styles.css')\"",
-      "typecheck": "tsc --noEmit"
     },
     "@moonwitness/client": {
       "build": "tsc",
@@ -423,7 +394,6 @@
       "dependency:plan": "bun scripts/dependency-update-plan.mjs",
       "dev": "bun scripts/run-local-services.mjs dev",
       "dev:api": "bun --filter @moonwitness/api dev",
-      "dev:avatar": "bun --filter @moonwitness/web-avatar dev",
       "dev:board": "bun --filter @moonwitness/board dev",
       "dev:docs": "bun --filter @moonwitness/docs dev",
       "dev:ui-catalog": "bun --filter @moonwitness/ui-catalog dev",
@@ -734,6 +704,30 @@
       "valueType": "string"
     },
     {
+      "name": "IDENTITY_AUDIENCE",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "IDENTITY_ISSUER",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "IDENTITY_JWKS_URL",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
+      "name": "IDENTITY_TENANT_CLAIM",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
+    },
+    {
       "name": "JOB_HANDLERS_MODULE",
       "configuredInExample": true,
       "secret": false,
@@ -903,12 +897,6 @@
     },
     {
       "name": "UI_CATALOG_PORT",
-      "configuredInExample": true,
-      "secret": false,
-      "valueType": "integer"
-    },
-    {
-      "name": "WEB_AVATAR_PORT",
       "configuredInExample": true,
       "secret": false,
       "valueType": "integer"
@@ -15933,5 +15921,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391"
+  "generatedFromSha256": "c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6a2a2e"
 }

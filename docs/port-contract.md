@@ -20,7 +20,6 @@ Single source of truth for every port used by MoonWitness apps, services, and in
 | App                  | Dev Port | Preview Port | URL                   | Notes                                                                       |
 | -------------------- | -------- | ------------ | --------------------- | --------------------------------------------------------------------------- |
 | api (Fastify)        | 3000     | —            | http://localhost:3000 | Controlled by `API_PORT` env (default 3000 in `apps/api/src/config/env.ts`) |
-| web-avatar (Next.js) | 3001     | —            | http://localhost:3001 | `package.json` scripts use `-p 3001`                                        |
 | board (Next.js)      | 5173     | —            | http://localhost:5173 | `package.json` dev uses `-p 5173`; `BOARD_PORT=5173` in `.env.example`      |
 | ui-catalog (Vite)    | 5174     | 5174         | http://localhost:5174 | `vite.config.ts` `server.port = 5174`, `preview.port = 5174`                |
 | docs (Vite)          | 5175     | 5175         | http://localhost:5175 | `vite.config.ts` `server.port = 5175`, `preview.port = 5175`                |
@@ -86,7 +85,6 @@ bun run dev
 # Or individually:
 bun run dev:api        # API on 3000
 bun run dev:board      # Board on 5173
-bun run dev:avatar     # Web Avatar on 3001
 bun run dev:ui-catalog # UI Catalog on 5174
 bun run dev:docs       # Docs Portal on 5175
 ```
@@ -107,7 +105,6 @@ bun --filter @moonwitness/docs dev         # 5175
 ### Web Avatar (standalone)
 
 ```bash
-bun --filter @moonwitness/web-avatar dev   # 3001
 ```
 
 ### Production stack
@@ -146,7 +143,6 @@ Verified on Windows (PowerShell) with all three frontends running simultaneously
 ```powershell
 Get-NetTCPConnection -LocalPort 3000,3001,5173,5174,5175 -State Listen
 # 3000 free   (API not started)
-# 3001 LISTEN (web-avatar, Next.js)
 # 5173 free   (Board not started)
 # 5174 LISTEN (ui-catalog, Vite)
 # 5175 LISTEN (docs, Vite)

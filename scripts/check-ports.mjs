@@ -17,14 +17,13 @@ const REPO_ROOT = resolve(fileURLToPath(import.meta.url), '../..');
 
 // --- contract -------------------------------------------------------------
 
-const WEB_PORTS = [3000, 3001, 4174, 4178, 5173, 5174, 5175];
+const WEB_PORTS = [3000, 4174, 4178, 5173, 5174, 5175];
 
 // Apps intentionally absent from this repo remain in the documented contract,
 // but their binders are optional so a removed package does not fail the guard.
-const OPTIONAL_APP_BINDERS = new Set(['web-avatar']);
+const OPTIONAL_APP_BINDERS = new Set();
 const CONTRACT = [
   { name: 'api', port: 3000, kind: 'app' },
-  { name: 'web-avatar', port: 3001, kind: 'app' },
   { name: 'board', port: 5173, kind: 'app' },
   { name: 'ui-catalog', port: 5174, kind: 'app' },
   { name: 'docs', port: 5175, kind: 'app' },
@@ -42,18 +41,6 @@ const BINDERS = [
     file: 'apps/api/src/config/env.ts',
     pattern: /Number\(value \?\? 3000\)/,
     why: 'API_PORT default',
-  },
-  {
-    app: 'web-avatar',
-    file: 'apps/web-avatar/package.json',
-    pattern: /"dev": "next dev -p 3001"/,
-    why: 'web-avatar dev script',
-  },
-  {
-    app: 'web-avatar',
-    file: 'apps/web-avatar/package.json',
-    pattern: /"start": "next start -p 3001"/,
-    why: 'web-avatar start script',
   },
   {
     app: 'board',
@@ -177,7 +164,6 @@ const SCAN_SKIP_PREFIXES = [
   'tools/',
   'services/',
   'apps/api/tests/',
-  'apps/web-avatar/lib/',
   'scripts/check-ports.mjs',
   'docs/port-contract.md',
 ];
@@ -212,7 +198,7 @@ const EXPECTED_BY_FILE = new Map([
   ['apps/docs/vite.config.ts', [5175]],
   ['apps/docs/playwright.config.ts', [5175]],
   ['scripts/start-board.mjs', [5173]],
-  ['.env.example', [3000, 3001, 5173, 5174, 5175]],
+  ['.env.example', [3000, 5173, 5174, 5175]],
   ['.env.production.example', [3000, 5173]],
   ['docker-compose.yml', [5432, 3310, 20128]],
   ['docker-compose.development.yml', [3000, 5173, 5432, 3310]],
