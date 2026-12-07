@@ -56,7 +56,11 @@ function isPublic(url: string): boolean {
     url === '/auth/logout' ||
     url === '/v1/models' ||
     url === '/v1/chat/completions' ||
-    url === '/v1/usage'
+    url === '/v1/usage' ||
+    // PaaS provider webhooks authenticate with an HMAC signature over the raw body,
+    // verified inside the route; a bearer token is not available to the provider.
+    url.startsWith('/api/paas/webhooks/') ||
+    url === '/api/paas/webhooks/health'
   );
 }
 
