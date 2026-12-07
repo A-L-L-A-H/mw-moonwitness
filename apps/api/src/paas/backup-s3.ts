@@ -3,6 +3,7 @@ import type { Knex } from 'knex';
 import type { AttachmentStorage } from '@moonwitness/orm-storage';
 import { PaasDriverError, type PaasDriverContext } from './driver.js';
 import { recordPaasActionLog, resolveConnectorCredential } from './service.js';
+import { redactSensitiveText } from './coolify-driver.js';
 
 const ALGORITHM = 'aes-256-gcm';
 const IV_BYTES = 12;
@@ -79,29 +80,49 @@ export async function backupPaaSDatabaseToS3(
     throw new PaasDriverError('PAAS_BACKUP_KEY is required', 503, 'BACKUP_KEY_MISSING');
   }
   const key = parseKey(keyValue);
-  const plaintext = await options.dump(options.context);
-  const maxBytes = options.maxBackupBytes ?? MAX_BACKUP_BYTES;
-  if (plaintext.byteLength === 0 || plaintext.byteLength > maxBytes) {
-    throw new PaasDriverError(
-      'Backup dump size is outside the allowed range',
-      400,
-      'BACKUP_SIZE_INVALID'
-    );
+  const actorLogin = options.environment.PAAS_BACKUP_ACTOR ?? 'system';
+  try {
+    const plaintext = await options.dump(options.context);
+    const maxBytes = options.maxBackupBytes ?? MAX_BACKUP_BYTES;
+    if (plaintext.byteLength === 0 || plaintext.byteLength > maxBytes) {
+      throw new PaasDriverError(
+        'Backup dump size is outside the allowed range',
+        400,
+        'BACKUP_SIZE_INVALID'
+      );
+    }
+    const encrypted = encryptPaasBackup(plaintext, key);
+    const objectKey = randomUUID();
+    const stored = await options.storage.put(objectKey, encrypted);
+    const checksum = stored.checksum ?? sha256(encrypted);
+    const createdAt = new Date().toISOString();
+    await recordPaasActionLog(options.db, {
+      connectorId: options.connectorId,
+      actorLogin,
+      action: 'backup',
+      outcome: 'succeeded',
+      externalRef: objectKey,
+      summary: `Encrypted backup stored (${stored.sizeBytes} bytes, sha256 ${checksum})`,
+    });
+    return { objectKey, checksum, sizeBytes: stored.sizeBytes, createdAt };
+  } catch (error) {
+    const safeError = redactSensitiveText(
+      error instanceof Error ? error.message : 'PaaS backup failed'
+    ).slice(0, 1_000);
+    try {
+      await recordPaasActionLog(options.db, {
+        connectorId: options.connectorId,
+        actorLogin,
+        action: 'backup',
+        outcome: 'failed',
+        externalRef: null,
+        summary: safeError,
+      });
+    } catch {
+      // audit failure must not mask original error
+    }
+    throw error;
   }
-  const encrypted = encryptPaasBackup(plaintext, key);
-  const objectKey = randomUUID();
-  const stored = await options.storage.put(objectKey, encrypted);
-  const checksum = stored.checksum ?? sha256(encrypted);
-  const createdAt = new Date().toISOString();
-  await recordPaasActionLog(options.db, {
-    connectorId: options.connectorId,
-    actorLogin: options.environment.PAAS_BACKUP_ACTOR ?? 'system',
-    action: 'backup',
-    outcome: 'succeeded',
-    externalRef: objectKey,
-    summary: `Encrypted backup stored (${stored.sizeBytes} bytes, sha256 ${checksum})`,
-  });
-  return { objectKey, checksum, sizeBytes: stored.sizeBytes, createdAt };
 }
 
 /** Resolves the connector credential only for dump transports that need it. */
