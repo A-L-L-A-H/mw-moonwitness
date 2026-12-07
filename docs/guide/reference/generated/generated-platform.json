@@ -476,6 +476,7 @@
       "roadmap:query": "bun scripts/roadmap/query-roadmap.mjs",
       "roadmap:reindex": "bun scripts/roadmap/reindex-roadmap.mjs",
       "roadmap:set": "bun scripts/roadmap/set-task-status.mjs",
+      "setup:local": "bun scripts/setup-local.mjs",
       "start": "bun scripts/run-local-services.mjs start",
       "start:built": "bun scripts/run-local-services.mjs start:built",
       "test": "bun run test:unit",
@@ -494,6 +495,7 @@
       "test:ci-gate": "bun test scripts/ci-gate.test.mjs scripts/review-ci-evidence.test.mjs",
       "test:ci-workflow": "bun test scripts/ci-workflow-contract.test.mjs",
       "test:coverage-policy": "bun test scripts/check-coverage.test.mjs",
+      "test:cross-repo-e2e": "node --test scripts/contracts/cross-repo-e2e.test.mjs",
       "test:dependency-candidate": "bun test scripts/dependency-candidate.test.mjs scripts/smoke-containers.test.mjs",
       "test:dependency-plan": "bun test scripts/dependency-update-plan.test.mjs",
       "test:docs-navigation": "bun test scripts/check-doc-navigation.test.mjs",
@@ -850,6 +852,12 @@
       "configuredInExample": true,
       "secret": false,
       "valueType": "integer"
+    },
+    {
+      "name": "PAAS_DOCKER_SSH_COMPOSE_ROOT",
+      "configuredInExample": false,
+      "secret": false,
+      "valueType": "string"
     },
     {
       "name": "PORT",
@@ -8724,10 +8732,13 @@
               "optional": false,
               "hasDefault": false,
               "values": [
+                "backup",
                 "deploy",
                 "env_upsert",
+                "provision",
                 "read_logs",
                 "restart",
+                "rollback",
                 "start",
                 "stop",
                 "sync",
@@ -8780,10 +8791,10 @@
               "name": "executed_at",
               "kind": "string",
               "column": "executed_at",
-              "declaredRequired": true,
-              "required": true,
+              "declaredRequired": false,
+              "required": false,
               "unique": false,
-              "optional": false,
+              "optional": true,
               "hasDefault": false
             },
             {
@@ -8830,6 +8841,142 @@
             }
           ],
           "uniqueConstraints": []
+        },
+        {
+          "name": "paas.blueprint",
+          "table": "paas_blueprints",
+          "fields": [
+            {
+              "name": "capabilities",
+              "kind": "text",
+              "column": "capabilities",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "category",
+              "kind": "enum",
+              "column": "category",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "values": ["app", "compose", "database", "messaging", "storage"]
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "default_port",
+              "kind": "integer",
+              "column": "default_port",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "driver_compatibility",
+              "kind": "enum",
+              "column": "driver_compatibility",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["cloud_agent", "coolify", "custom", "dokploy", "portainer"]
+            },
+            {
+              "name": "enabled",
+              "kind": "boolean",
+              "column": "enabled",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "healthcheck",
+              "kind": "text",
+              "column": "healthcheck",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "label",
+              "kind": "string",
+              "column": "label",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "notes",
+              "kind": "text",
+              "column": "notes",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "parameter_schema",
+              "kind": "text",
+              "column": "parameter_schema",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            },
+            {
+              "name": "slug",
+              "kind": "string",
+              "column": "slug",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "template_spec",
+              "kind": "text",
+              "column": "template_spec",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]"
+            }
+          ],
+          "uniqueConstraints": [["company", "slug"]]
         },
         {
           "name": "paas.connector",
@@ -9031,6 +9178,149 @@
           "uniqueConstraints": [["code", "company"]]
         },
         {
+          "name": "paas.provision_job",
+          "table": "paas_provision_jobs",
+          "fields": [
+            {
+              "name": "blueprint",
+              "kind": "belongsTo",
+              "column": "blueprint_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "paas.blueprint"
+            },
+            {
+              "name": "command_id",
+              "kind": "string",
+              "column": "command_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": true,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "company",
+              "kind": "belongsTo",
+              "column": "company_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "base.company"
+            },
+            {
+              "name": "completed_at",
+              "kind": "string",
+              "column": "completed_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "connector",
+              "kind": "belongsTo",
+              "column": "connector_id",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false,
+              "relation": "paas.connector"
+            },
+            {
+              "name": "error_summary",
+              "kind": "text",
+              "column": "error_summary",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "notes",
+              "kind": "text",
+              "column": "notes",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "requested_by",
+              "kind": "string",
+              "column": "requested_by",
+              "declaredRequired": true,
+              "required": true,
+              "unique": false,
+              "optional": false,
+              "hasDefault": false
+            },
+            {
+              "name": "started_at",
+              "kind": "string",
+              "column": "started_at",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "status",
+              "kind": "enum",
+              "column": "status",
+              "declaredRequired": true,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": true,
+              "default": "[redacted]",
+              "values": ["cancelled", "failed", "queued", "rolled_back", "running", "succeeded"]
+            },
+            {
+              "name": "target_environment",
+              "kind": "string",
+              "column": "target_environment",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "target_project",
+              "kind": "string",
+              "column": "target_project",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false
+            },
+            {
+              "name": "workload",
+              "kind": "belongsTo",
+              "column": "workload_id",
+              "declaredRequired": false,
+              "required": false,
+              "unique": false,
+              "optional": true,
+              "hasDefault": false,
+              "relation": "paas.workload"
+            }
+          ],
+          "uniqueConstraints": []
+        },
+        {
           "name": "paas.workload",
           "table": "paas_workloads",
           "fields": [
@@ -9184,10 +9474,24 @@
           "developmentOnly": false
         },
         {
+          "model": "paas.blueprint",
+          "label": "PaaS Blueprints",
+          "group": "Infrastructure",
+          "sequence": 640,
+          "developmentOnly": false
+        },
+        {
           "model": "paas.connector",
           "label": "PaaS Connectors",
           "group": "Infrastructure",
           "sequence": 610,
+          "developmentOnly": false
+        },
+        {
+          "model": "paas.provision_job",
+          "label": "PaaS Provision Jobs",
+          "group": "Infrastructure",
+          "sequence": 650,
           "developmentOnly": false
         },
         {
@@ -9198,10 +9502,17 @@
           "developmentOnly": false
         }
       ],
-      "views": ["paas.action_log", "paas.connector", "paas.workload"],
+      "views": [
+        "paas.action_log",
+        "paas.blueprint",
+        "paas.connector",
+        "paas.provision_job",
+        "paas.workload"
+      ],
       "seeds": {
         "paas.connector": 1,
-        "base.model_access": 3
+        "paas.blueprint": 4,
+        "base.model_access": 5
       },
       "accessRules": [
         {
@@ -9214,7 +9525,23 @@
         },
         {
           "group": "base.group_superadmin",
+          "model": "paas.blueprint",
+          "read": true,
+          "create": true,
+          "write": true,
+          "unlink": true
+        },
+        {
+          "group": "base.group_superadmin",
           "model": "paas.connector",
+          "read": true,
+          "create": true,
+          "write": true,
+          "unlink": true
+        },
+        {
+          "group": "base.group_superadmin",
+          "model": "paas.provision_job",
           "read": true,
           "create": true,
           "write": true,
@@ -15139,6 +15466,26 @@
     },
     {
       "method": "GET",
+      "path": "/api/paas/approvals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/approvals/:reference"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/approvals/:reference/execute"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/blueprints"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/blueprints/:slug"
+    },
+    {
+      "method": "GET",
       "path": "/api/paas/connectors"
     },
     {
@@ -15155,6 +15502,10 @@
     },
     {
       "method": "POST",
+      "path": "/api/paas/connectors/:code/provision"
+    },
+    {
+      "method": "POST",
       "path": "/api/paas/connectors/:code/sync"
     },
     {
@@ -15168,6 +15519,22 @@
     {
       "method": "GET",
       "path": "/api/paas/logs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/provision-jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/provision-jobs/:id"
+    },
+    {
+      "method": "POST",
+      "path": "/api/paas/webhooks/:code"
+    },
+    {
+      "method": "GET",
+      "path": "/api/paas/webhooks/health"
     },
     {
       "method": "GET",
@@ -15566,5 +15933,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39"
+  "generatedFromSha256": "3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391"
 }

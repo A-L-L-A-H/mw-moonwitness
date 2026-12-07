@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -94,6 +94,7 @@ Source fingerprint: `94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64dd
 | `OMNIROUTE_PORT`                    | integer        | Yes                       | No                       |
 | `OUTBOX_HANDLERS_MODULE`            | string         | Yes                       | No                       |
 | `OUTBOX_WORKER_HEALTH_PORT`         | integer        | Yes                       | No                       |
+| `PAAS_DOCKER_SSH_COMPOSE_ROOT`      | string         | No                        | No                       |
 | `PORT`                              | integer        | No                        | No                       |
 | `POSTGRES_PORT`                     | integer        | Yes                       | No                       |
 | `POSTGRES_TEST_URL`                 | url            | Yes                       | No                       |
@@ -203,6 +204,7 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run roadmap:query`
 - `bun run roadmap:reindex`
 - `bun run roadmap:set`
+- `bun run setup:local`
 - `bun run start`
 - `bun run start:built`
 - `bun run test`
@@ -221,6 +223,7 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run test:ci-gate`
 - `bun run test:ci-workflow`
 - `bun run test:coverage-policy`
+- `bun run test:cross-repo-e2e`
 - `bun run test:dependency-candidate`
 - `bun run test:dependency-plan`
 - `bun run test:docs-navigation`

@@ -1,6 +1,6 @@
 # Addon `notification`
 
-Source fingerprint: `94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 
