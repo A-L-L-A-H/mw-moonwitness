@@ -626,4 +626,48 @@ describe('PaaS connector and Coolify adapter routes', () => {
     });
     expect(noJob.statusCode).toBe(404);
   });
+
+  it('fails and audits a provision job when connector credentials cannot be resolved', async () => {
+    await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors',
+      headers: admin,
+      payload: {
+        code: 'provision_no_credential',
+        label: 'Provision target without credential',
+        driver: 'coolify',
+        scheme: 'http',
+        endpoint_host: '10.10.0.5',
+        endpoint_port: 8000,
+        endpoint_path: '/api/v1',
+        retention: 'private_network',
+        enabled: true,
+      },
+    });
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors/provision_no_credential/provision',
+      headers: admin,
+      payload: {
+        blueprint_slug: 'nextjs-app',
+        target_project: 'moonwitness',
+        target_environment: 'staging',
+        parameters: { app_database_url: 'postgres://app:secret@db:5432/app' },
+      },
+    });
+    expect(response.statusCode).toBe(502);
+    expect(response.json().error).toMatch(/no resolved credential/iu);
+
+    const job = await db('paas_provision_jobs').first();
+    expect(job).toMatchObject({ status: 'failed', connector_id: expect.any(Number) });
+    expect(job.error_summary).toMatch(/no resolved credential/iu);
+    expect(job.completed_at).not.toBeNull();
+
+    const audit = await db('paas_action_logs').where({ action: 'deploy' }).first();
+    expect(audit).toMatchObject({ outcome: 'failed' });
+    expect(audit.summary).toMatch(/no resolved credential/iu);
+    expect(JSON.stringify(audit)).not.toContain('secret');
+    expect(capturedRequests).toHaveLength(0);
+  });
 });

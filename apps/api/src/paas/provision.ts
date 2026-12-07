@@ -308,14 +308,14 @@ export async function provisionBlueprint(
     jobId = Number(Array.isArray(inserted) ? inserted[0] : inserted);
   }
 
-  const ctx: PaasDriverContext = {
-    baseUrl,
-    credential: await resolveConnectorCredential(connector, params.environment),
-    timeoutMs: params.config.timeoutMs,
-    fetchImpl: params.fetchImpl ?? fetch,
-  };
-
   try {
+    const ctx: PaasDriverContext = {
+      baseUrl,
+      credential: await resolveConnectorCredential(connector, params.environment),
+      timeoutMs: params.config.timeoutMs,
+      fetchImpl: params.fetchImpl ?? fetch,
+    };
+
     const result: PaasProvisionResult = await driver.provisionBlueprint!(ctx, {
       blueprintSlug: spec.slug,
       template: rendered,
