@@ -1,5 +1,5 @@
 import { defineView } from '@moonwitness/orm';
-import { PaasActionLog, PaasConnector, PaasWorkload } from './models.js';
+import { PaasActionLog, PaasBlueprint, PaasConnector, PaasProvisionJob, PaasWorkload } from './models.js';
 
 export const views = [
   defineView(PaasConnector, {
@@ -78,6 +78,94 @@ export const views = [
       filters: [
         { label: 'Protected', domain: [['protected_self', '=', true]] },
         { label: 'Applications', domain: [['external_kind', '=', 'application']] },
+      ],
+    },
+  }),
+  defineView(PaasBlueprint, {
+    title: 'PaaS Blueprints',
+    list: {
+      columns: [
+        'slug',
+        'label',
+        'category',
+        'driver_compatibility',
+        'default_port',
+        'company',
+        'enabled',
+      ],
+      order: 'slug asc',
+    },
+    form: {
+      sections: [
+        {
+          title: 'Catalog',
+          fields: [
+            'slug',
+            'label',
+            'category',
+            'company',
+            'driver_compatibility',
+            'enabled',
+          ],
+        },
+        {
+          title: 'Specification',
+          fields: ['template_spec', 'capabilities', 'default_port', 'healthcheck', 'parameter_schema'],
+        },
+        { title: 'Notes', fields: ['notes'] },
+      ],
+    },
+    search: {
+      fields: ['slug', 'label'],
+      filters: [
+        { label: 'Apps', domain: [['category', '=', 'app']] },
+        { label: 'Enabled', domain: [['enabled', '=', true]] },
+      ],
+    },
+  }),
+  defineView(PaasProvisionJob, {
+    title: 'PaaS Provision Jobs',
+    list: {
+      columns: [
+        'command_id',
+        'status',
+        'blueprint',
+        'connector',
+        'target_project',
+        'target_environment',
+        'company',
+        'requested_by',
+        'workload',
+      ],
+      order: 'id desc',
+    },
+    form: {
+      sections: [
+        {
+          title: 'Request',
+          fields: ['command_id', 'status', 'requested_by', 'company'],
+        },
+        {
+          title: 'Target',
+          fields: [
+            'connector',
+            'blueprint',
+            'target_project',
+            'target_environment',
+            'workload',
+          ],
+        },
+        {
+          title: 'Execution',
+          fields: ['started_at', 'completed_at', 'error_summary', 'notes'],
+        },
+      ],
+    },
+    search: {
+      fields: ['command_id', 'requested_by', 'target_project', 'target_environment'],
+      filters: [
+        { label: 'Queued', domain: [['status', '=', 'queued']] },
+        { label: 'Failed', domain: [['status', '=', 'failed']] },
       ],
     },
   }),

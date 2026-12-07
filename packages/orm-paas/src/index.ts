@@ -1,4 +1,10 @@
-export { PaasConnector, PaasWorkload, PaasActionLog } from './models.js';
+export {
+  PaasConnector,
+  PaasWorkload,
+  PaasBlueprint,
+  PaasProvisionJob,
+  PaasActionLog,
+} from './models.js';
 export { manifest } from './manifest.js';
 export { views } from './views.js';
 export {

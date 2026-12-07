@@ -124,6 +124,123 @@ export const PaasWorkload = defineModel('paas.workload', {
 });
 
 /**
+ * Blueprint definition in the PaaS catalog (`paas.blueprint`).
+ *
+ * Stores catalog metadata, driver compatibility, a compose/image template spec that uses
+ * placeholder tokens for secrets (e.g. `{db_password}`), required capability flags, default
+ * port and healthcheck metadata, and a parameter schema that lists keys and an `is_secret`
+ * flag only - NEVER secret values.
+ */
+export const PaasBlueprint = defineModel('paas.blueprint', {
+  table: 'paas_blueprints',
+  order: 'slug asc',
+  unique: [['slug', 'company']],
+  fields: {
+    slug: fields.string({
+      required: true,
+      pattern: '^[a-z][a-z0-9_-]{1,59}$',
+      label: 'Slug',
+      help: 'Stable blueprint identifier used in routes and provisioning.',
+    }),
+    label: fields.string({ required: true, label: 'Display name' }),
+    category: fields.enum(['app', 'compose', 'database', 'messaging', 'storage'], {
+      required: true,
+      label: 'Category',
+      help: 'Kind of workload this blueprint provisions.',
+    }),
+    company: fields.belongsTo(Company, {
+      label: 'Company',
+      help: 'Optional tenant owner. Leave empty for a platform-wide blueprint.',
+    }),
+    driver_compatibility: fields.enum(
+      ['coolify', 'cloud_agent', 'dokploy', 'portainer', 'custom'],
+      {
+        required: true,
+        default: 'coolify',
+        label: 'Driver compatibility',
+        help: 'Target PaaS driver able to provision this blueprint.',
+      }
+    ),
+    template_spec: fields.text({
+      required: true,
+      default: '{}',
+      label: 'Compose / template spec (JSON)',
+      help: 'Docker Compose or custom template JSON. Use placeholders like {db_password} for secrets.',
+    }),
+    capabilities: fields.text({
+      required: true,
+      default: '[]',
+      label: 'Required capabilities (JSON array)',
+      help: 'Capability flags the target connector must provide, e.g. ["compose","private_network"].',
+    }),
+    default_port: fields.integer({
+      label: 'Default port',
+      help: 'Container port exposed by default when the stack is provisioned.',
+    }),
+    healthcheck: fields.text({
+      required: true,
+      default: '{}',
+      label: 'Healthcheck metadata (JSON)',
+      help: 'Healthcheck descriptor, e.g. {"type":"http","path":"/health","port":3000}.',
+    }),
+    parameter_schema: fields.text({
+      required: true,
+      default: '[]',
+      label: 'Parameter schema (JSON array)',
+      help: 'Array of {key, is_secret} entries only. Secret values are never stored here.',
+    }),
+    enabled: fields.boolean({ required: true, default: true, label: 'Enabled' }),
+    notes: fields.text({ label: 'Notes' }),
+  },
+});
+
+/**
+ * Provision job tracking (`paas.provision_job`).
+ *
+ * Records an idempotent provisioning request with a status lifecycle, connector and
+ * blueprint references, target project/environment, tenant/actor scoping, and a sanitized
+ * error summary.
+ */
+export const PaasProvisionJob = defineModel('paas.provision_job', {
+  table: 'paas_provision_jobs',
+  order: 'id desc',
+  fields: {
+    connector: fields.belongsTo(PaasConnector, { required: true, label: 'Connector' }),
+    blueprint: fields.belongsTo(PaasBlueprint, { required: true, label: 'Blueprint' }),
+    company: fields.belongsTo(Company, {
+      label: 'Company',
+      help: 'Tenant that requested the provision.',
+    }),
+    target_project: fields.string({
+      label: 'Target project',
+      help: 'Upstream PaaS project receiving the provisioned stack.',
+    }),
+    target_environment: fields.string({
+      label: 'Target environment',
+      help: 'Upstream PaaS environment, e.g. production, staging, development.',
+    }),
+    requested_by: fields.string({ required: true, label: 'Requested by' }),
+    status: fields.enum(['queued', 'running', 'succeeded', 'failed', 'rolled_back', 'cancelled'], {
+      required: true,
+      default: 'queued',
+      label: 'Status',
+      help: 'rolled_back marks a job whose partially created upstream resources were removed.',
+    }),
+    command_id: fields.string({
+      required: true,
+      unique: true,
+      label: 'Command ID',
+      help: 'Unique idempotency key for this provisioning request.',
+    }),
+    workload: fields.belongsTo(PaasWorkload, { label: 'Workload' }),
+    error_summary: fields.text({ label: 'Error summary (sanitized)' }),
+    started_at: fields.string({ label: 'Started at' }),
+    completed_at: fields.string({ label: 'Completed at' }),
+    notes: fields.text({ label: 'Notes' }),
+  },
+});
+
+/**
  * Append-oriented audit record of PaaS connector checks, syncs, lifecycle actions, and env writes.
  */
 export const PaasActionLog = defineModel('paas.action_log', {
@@ -136,7 +253,19 @@ export const PaasActionLog = defineModel('paas.action_log', {
     command_id: fields.string({ required: true, unique: true, label: 'Command ID' }),
     actor_login: fields.string({ required: true, label: 'Actor' }),
     action: fields.enum(
-      ['test_connection', 'sync', 'deploy', 'start', 'stop', 'restart', 'env_upsert', 'read_logs'],
+      [
+        'test_connection',
+        'sync',
+        'deploy',
+        'start',
+        'stop',
+        'restart',
+        'env_upsert',
+        'read_logs',
+        'provision',
+        'rollback',
+        'backup',
+      ],
       { required: true, label: 'Action' }
     ),
     outcome: fields.enum(['queued', 'succeeded', 'failed', 'rejected'], {
@@ -145,6 +274,6 @@ export const PaasActionLog = defineModel('paas.action_log', {
     }),
     external_ref: fields.string({ label: 'External reference' }),
     summary: fields.text({ label: 'Summary' }),
-    executed_at: fields.string({ required: true, label: 'Executed at' }),
+    executed_at: fields.string({ label: 'Executed at' }),
   },
 });

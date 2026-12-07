@@ -8,7 +8,9 @@ import {
   isPrivateIpv4,
   manifest as paasManifest,
   PaasActionLog,
+  PaasBlueprint,
   PaasConnector,
+  PaasProvisionJob,
   PaasWorkload,
   parseConnectorEndpoint,
   resolveConnectorSecretRef,
@@ -39,12 +41,14 @@ describe('paas addon', () => {
     await db.destroy();
   });
 
-  it('declares connector, workload, and action log models with base dependency', () => {
+  it('declares connector, workload, blueprint, provision job, and action log models', () => {
     expect(paasManifest.name).toBe('paas');
     expect(paasManifest.depends).toEqual(['base']);
     expect(paasManifest.models.map((model) => model.modelName)).toEqual([
       PaasConnector.modelName,
       PaasWorkload.modelName,
+      PaasBlueprint.modelName,
+      PaasProvisionJob.modelName,
       PaasActionLog.modelName,
     ]);
   });
@@ -77,6 +81,8 @@ describe('paas addon', () => {
       .whereIn('model_name', [
         PaasConnector.modelName,
         PaasWorkload.modelName,
+        PaasBlueprint.modelName,
+        PaasProvisionJob.modelName,
         PaasActionLog.modelName,
       ])
       .withGraphFetched('group')
@@ -86,6 +92,8 @@ describe('paas addon', () => {
     ).toEqual([
       [PaasConnector.modelName, 'superadmin', true, true],
       [PaasWorkload.modelName, 'superadmin', true, true],
+      [PaasBlueprint.modelName, 'superadmin', true, true],
+      [PaasProvisionJob.modelName, 'superadmin', true, true],
       [PaasActionLog.modelName, 'superadmin', true, true],
     ]);
   });
