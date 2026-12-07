@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scan:
     name: Scan repository history for secrets
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 15
     steps:
       - name: Checkout full history
