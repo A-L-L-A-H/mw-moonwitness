@@ -262,11 +262,9 @@ async function validateConformanceFixtures() {
     console.log(
       `Validating ${relative} against ${path.relative(conformanceRoot, schema)} (${ajvSpec}).`
     );
-    run('npm', [
-      'exec',
+    run('bunx', [
       '--yes',
       '--package=ajv-cli@5',
-      '--',
       'ajv',
       'validate',
       `--spec=${ajvSpec}`,
