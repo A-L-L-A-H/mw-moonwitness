@@ -25,6 +25,8 @@ export interface IdentityClaims {
   email: string | null;
   role: string;
   scope: string;
+  /** mw-identity platform-admin flag. Only this grants cross-tenant administrator rights. */
+  platformAdmin: boolean;
 }
 
 interface Jwk {
@@ -136,6 +138,7 @@ export async function verifyIdentityToken(
     email: typeof payload.email === 'string' ? payload.email : null,
     role: typeof payload.role === 'string' ? payload.role : 'member',
     scope: typeof payload.scope === 'string' ? payload.scope : '',
+    platformAdmin: payload.padmin === true,
   };
 }
 

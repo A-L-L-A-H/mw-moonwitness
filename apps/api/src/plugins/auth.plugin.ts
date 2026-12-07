@@ -110,9 +110,9 @@ const authPlugin: FastifyPluginAsync<AuthPluginOptions> = async (fastify, option
         try {
           const resolved = await resolveIdentityUser(claims);
           userId = resolved.userId;
-          const mappedRole: Role =
-            claims.role === 'superadmin' || claims.role === 'owner' ? 'superadmin' : 'user';
-          externalRole = mappedRole;
+          // mw-identity roles are tenant-scoped (owner/admin/member/viewer). Only the
+          // platform-admin flag grants cross-tenant administrator rights here.
+          externalRole = claims.platformAdmin ? 'superadmin' : 'user';
         } catch (error) {
           request.log.warn({ err: error }, 'identity user provisioning failed');
           return reply
