@@ -1,10 +1,10 @@
 ---
 title: 'Operations'
-description: 'Operational runbooks and evidence for MoonWitness: release, security, WhatsApp, platform audit, and local AI.'
+description: 'Operational runbooks and evidence for MoonWitness: PaaS, release, security, WhatsApp, platform audit, and local AI.'
 audience: 'operator'
 status: 'active'
 owner: 'operations'
-lastVerified: '2026-12-03'
+lastVerified: '2026-12-07'
 tags: ['operations', 'runbook', 'release', 'security', 'whatsapp', 'audit']
 generated: false
 ---
@@ -20,10 +20,12 @@ Operational runbooks and evidence for MoonWitness.
 ## Runbooks
 
 - [Attachment storage](attachment-storage.md)
+- [Coolify v4 operator onboarding](coolify-onboarding.md)
 - [GitHub bootstrap](github-bootstrap.md)
 - [Local AI evaluation](local-ai-evaluation.md)
 - [Local AI hardware survey](local-ai-hardware-survey.md)
 - [Platform audit](platform-audit.md)
+- [PaaS database backup and restore drill](paas-backup-restore.md)
 - [Release activation checklist](release-activation-checklist.md)
 - [Release artifact flow](release-artifact-flow.md)
 - [Roadmap sync](roadmap-sync.md)

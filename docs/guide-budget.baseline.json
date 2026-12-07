@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 309988,
+  "totalBytes": 316846,
   "pages": [
     {
       "path": "docs/guide/index.md",
@@ -9,7 +9,7 @@
     },
     {
       "path": "docs/guide/tutorials/quickstart.md",
-      "bytes": 4409
+      "bytes": 4973
     },
     {
       "path": "docs/guide/explanations/architecture.md",
@@ -73,15 +73,15 @@
     },
     {
       "path": "docs/guide/reference/generated/generated-api.md",
-      "bytes": 10914
+      "bytes": 12034
     },
     {
       "path": "docs/guide/reference/generated/models/index.md",
-      "bytes": 2062
+      "bytes": 2165
     },
     {
       "path": "docs/guide/reference/generated/models/ai-routing.md",
-      "bytes": 3087
+      "bytes": 3227
     },
     {
       "path": "docs/guide/reference/generated/models/ai-usage.md",
@@ -113,7 +113,7 @@
     },
     {
       "path": "docs/guide/reference/generated/models/paas.md",
-      "bytes": 7078
+      "bytes": 11487
     },
     {
       "path": "docs/guide/reference/generated/models/orm-integration.md",
@@ -141,7 +141,7 @@
     },
     {
       "path": "docs/guide/reference/generated/generated-platform.md",
-      "bytes": 26726
+      "bytes": 27248
     },
     {
       "path": "docs/guide/reference/integrations.md",

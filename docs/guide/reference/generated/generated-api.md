@@ -1,6 +1,6 @@
 # Generated API route reference
 
-Extracted from literal Fastify route declarations. Source fingerprint: `94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39`. Generic handler request payloads are not inferred where the source does not declare a static schema.
+Extracted from literal Fastify route declarations. Source fingerprint: `3b139c901771676bda1b42cc0b74f8e54404821f5f62c124b2da3fdb15505391`. Generic handler request payloads are not inferred where the source does not declare a static schema.
 
 | Method | Path                                                     |
 | ------ | -------------------------------------------------------- |
@@ -53,14 +53,24 @@ Extracted from literal Fastify route declarations. Source fingerprint: `94680614
 | GET    | `/api/corpus/passages/:editionId/:locator`               |
 | GET    | `/api/corpus/sources/:sourceId`                          |
 | GET    | `/api/models`                                            |
+| GET    | `/api/paas/approvals`                                    |
+| GET    | `/api/paas/approvals/:reference`                         |
+| POST   | `/api/paas/approvals/:reference/execute`                 |
+| GET    | `/api/paas/blueprints`                                   |
+| GET    | `/api/paas/blueprints/:slug`                             |
 | GET    | `/api/paas/connectors`                                   |
 | POST   | `/api/paas/connectors`                                   |
 | DELETE | `/api/paas/connectors/:code`                             |
 | PATCH  | `/api/paas/connectors/:code`                             |
+| POST   | `/api/paas/connectors/:code/provision`                   |
 | POST   | `/api/paas/connectors/:code/sync`                        |
 | POST   | `/api/paas/connectors/:code/test`                        |
 | GET    | `/api/paas/drivers`                                      |
 | GET    | `/api/paas/logs`                                         |
+| GET    | `/api/paas/provision-jobs`                               |
+| GET    | `/api/paas/provision-jobs/:id`                           |
+| POST   | `/api/paas/webhooks/:code`                               |
+| GET    | `/api/paas/webhooks/health`                              |
 | GET    | `/api/paas/workloads`                                    |
 | PATCH  | `/api/paas/workloads/:id`                                |
 | POST   | `/api/paas/workloads/:id/actions`                        |
