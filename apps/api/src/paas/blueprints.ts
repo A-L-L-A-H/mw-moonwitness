@@ -235,8 +235,10 @@ export function collectTemplatePlaceholders(templateSpec: unknown): string[] {
  * Fail-closed rules:
  * - Every token used by the template must be supplied.
  * - Every supplied key must be declared (no extra keys).
- * - Every declared secret must be supplied.
+ * - Every declared secret must be supplied, even when it is not a template placeholder.
  * - A secret value must never be empty.
+ * - Declared secrets that are not template placeholders are retained for idempotency
+ *   fingerprinting without being rendered into the upstream template.
  *
  * @returns The validated value map, keyed by placeholder token.
  * @throws PaasBlueprintError with statusCode 400 on any violation
@@ -287,13 +289,22 @@ export function validateBlueprintParameters(
 
   for (const parameter of spec.parameters) {
     if (!parameter.is_secret) continue;
-    if (!(parameter.key in resolved)) {
+    const raw = supplied[parameter.key];
+    if (raw === undefined || raw === null) {
       throw new PaasBlueprintError(
         `Blueprint '${spec.slug}' is missing declared secret parameter '${parameter.key}'`,
         400,
         'BLUEPRINT_MISSING_PARAMETER'
       );
     }
+    if (typeof raw !== 'string' || raw.length === 0) {
+      throw new PaasBlueprintError(
+        `Blueprint '${spec.slug}' parameter '${parameter.key}' must not be empty`,
+        400,
+        'BLUEPRINT_INVALID_PARAMETER'
+      );
+    }
+    resolved[parameter.key] ??= raw;
   }
 
   return resolved;

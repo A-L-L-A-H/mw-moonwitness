@@ -1019,7 +1019,7 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
       const actor = actorLogin(request);
 
       try {
-        const job = await provisionBlueprint(fastify.db, options.drivers ?? createDefaultPaasDriverRegistry(), {
+        const job = await provisionBlueprint(fastify.db, drivers, {
           connectorId: Number(connector.id),
           blueprintSlug,
           parameterValues,
@@ -1030,6 +1030,7 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
           actorLogin: actor,
           config,
           environment: env,
+          fetchImpl,
           name: name || undefined,
         });
         return reply.code(201).send({ success: true, data: job });

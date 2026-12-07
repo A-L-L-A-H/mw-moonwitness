@@ -163,6 +163,19 @@ describe('M18.08 / validateBlueprintParameters', () => {
     });
     expect(() => validateBlueprintParameters(narrow, { a_key: 'v' })).toThrow(PaasBlueprintError);
   });
+
+  it('keeps an unreferenced declared secret for idempotency without rendering it', () => {
+    const narrow = spec({
+      templateSpec: { services: { a: { environment: { P: '{a_key}' } } } },
+      parameters: [
+        { key: 'a_key', is_secret: false },
+        { key: 'unused_secret', is_secret: true },
+      ],
+    });
+    const values = validateBlueprintParameters(narrow, { a_key: 'v', unused_secret: 's3cret' });
+    expect(values).toEqual({ a_key: 'v', unused_secret: 's3cret' });
+    expect(JSON.stringify(resolveBlueprintTemplate(narrow, values))).not.toContain('s3cret');
+  });
 });
 
 describe('M18.08 / resolveBlueprintTemplate', () => {
