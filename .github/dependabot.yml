@@ -2,15 +2,12 @@
 # auto-merges, and the read-only plan lane (`dependency-update-plan.yml`, which
 # emits major candidates without writing) keeps working alongside it.
 #
-# Blocked on an owner setting, measured on this repository: the `Two branches only:
-# main and dev` ruleset (24436078) blocks creation of other refs with no bypass
-# actors, and the alert pages already report `Failed publishing content to GitHub:
-# Cannot create ref due to creations being restricted.` Dependabot therefore keeps
-# scanning and filing alerts, but no proposal branch can appear until that ruleset
-# exempts the Dependabot actor. This file is the code-side half of that pair.
+# The `Two branches only: main and dev` ruleset (24436078) blocks creation of
+# other refs with no bypass actors. Dependabot cannot create proposal branches
+# unless that ruleset exempts the Dependabot actor.
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
     target-branch: dev
     schedule:
