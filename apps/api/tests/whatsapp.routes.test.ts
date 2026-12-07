@@ -179,6 +179,8 @@ describe('WhatsApp API GoWA bridge', () => {
   let phoneCheckResult: boolean | null = true;
   let phoneCheckRequests: URL[] = [];
   const previousGateway = process.env.WHATSAPP_GATEWAY_URL;
+  const previousGatewayUsername = process.env.WHATSAPP_GATEWAY_USERNAME;
+  const previousGatewayPassword = process.env.WHATSAPP_GATEWAY_PASSWORD;
   const previousWebhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
   const previousWebhookSecret = process.env.WHATSAPP_WEBHOOK_SECRET;
   const stored = new Map<string, Buffer>();
@@ -321,6 +323,8 @@ describe('WhatsApp API GoWA bridge', () => {
 
   beforeEach(async () => {
     process.env.WHATSAPP_GATEWAY_URL = 'http://gowa.test';
+    process.env.WHATSAPP_GATEWAY_USERNAME = 'test-gateway-user';
+    process.env.WHATSAPP_GATEWAY_PASSWORD = 'test-gateway-password';
     delete process.env.WHATSAPP_WEBHOOK_URL;
     delete process.env.WHATSAPP_WEBHOOK_SECRET;
     deviceExists = false;
@@ -808,6 +812,10 @@ describe('WhatsApp API GoWA bridge', () => {
   afterAll(async () => {
     if (previousGateway === undefined) delete process.env.WHATSAPP_GATEWAY_URL;
     else process.env.WHATSAPP_GATEWAY_URL = previousGateway;
+    if (previousGatewayUsername === undefined) delete process.env.WHATSAPP_GATEWAY_USERNAME;
+    else process.env.WHATSAPP_GATEWAY_USERNAME = previousGatewayUsername;
+    if (previousGatewayPassword === undefined) delete process.env.WHATSAPP_GATEWAY_PASSWORD;
+    else process.env.WHATSAPP_GATEWAY_PASSWORD = previousGatewayPassword;
     if (previousWebhookUrl === undefined) delete process.env.WHATSAPP_WEBHOOK_URL;
     else process.env.WHATSAPP_WEBHOOK_URL = previousWebhookUrl;
     if (previousWebhookSecret === undefined) delete process.env.WHATSAPP_WEBHOOK_SECRET;

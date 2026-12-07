@@ -17,15 +17,9 @@ function parseTimeout(value: string | undefined): number {
 export function readWhatsAppGatewayConfig(
   env: NodeJS.ProcessEnv = process.env
 ): WhatsAppGatewayConfig {
-  const username = env.WHATSAPP_GATEWAY_USERNAME || '';
-  const password = env.WHATSAPP_GATEWAY_PASSWORD || '';
-
-  if (!username || !password) {
-    throw new Error(
-      'WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD are required for WhatsApp gateway requests'
-    );
-  }
-
+  // Validate the URL and timeout before the credential pair so that an insecure
+  // or malformed gateway URL and an out-of-range timeout always surface their
+  // own diagnostics, regardless of whether credentials happen to be set.
   const rawUrl = env.WHATSAPP_GATEWAY_URL || 'https://wa.moonwitness.biz.id';
   let url: URL;
   try {
@@ -40,11 +34,22 @@ export function readWhatsAppGatewayConfig(
     throw new Error('WHATSAPP_GATEWAY_URL must not contain embedded credentials');
   }
 
+  const timeoutMs = parseTimeout(env.WHATSAPP_GATEWAY_TIMEOUT_MS);
+
+  const username = env.WHATSAPP_GATEWAY_USERNAME || '';
+  const password = env.WHATSAPP_GATEWAY_PASSWORD || '';
+
+  if (!username || !password) {
+    throw new Error(
+      'WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD are required for WhatsApp gateway requests'
+    );
+  }
+
   return {
     url: url.toString().replace(/\/$/u, ''),
     username,
     password,
-    timeoutMs: parseTimeout(env.WHATSAPP_GATEWAY_TIMEOUT_MS),
+    timeoutMs,
   };
 }
 
