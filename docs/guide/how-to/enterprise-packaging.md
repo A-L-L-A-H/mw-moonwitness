@@ -70,6 +70,7 @@ Jadwalkan `bash scripts/backup-postgres.sh` dengan `DATABASE_URL`, `BACKUP_DIR` 
 terenkripsi/terpisah, dan `BACKUP_RETENTION_DAYS` (default 14).
 
 Pulihkan dengan `bash scripts/restore-postgres.sh` setelah mengatur `BACKUP_FILE`,
-`DATABASE_URL`, dan `ALLOW_DATABASE_RESTORE=true`.
+`DATABASE_URL`, dan `ALLOW_DATABASE_RESTORE=true`. Untuk prosedur restore dua langkah lengkap,
+lihat [recovery](recovery.md).
 
-Lihat juga [runtime operations](../engineering/runtime-operations.md).
+Lihat juga [runtime operations](../../engineering/runtime-operations.md).

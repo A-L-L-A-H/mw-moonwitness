@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Recorded guide page sizes. While this file exists the budget check fails only on growth; delete it once every page is under the documented target to switch to strict enforcement (see docs/engineering/docs-system-plan.md Fase 3).",
-  "totalBytes": 316846,
+  "totalBytes": 321225,
   "pages": [
     {
       "path": "docs/guide/index.md",
@@ -10,6 +10,10 @@
     {
       "path": "docs/guide/tutorials/quickstart.md",
       "bytes": 4973
+    },
+    {
+      "path": "docs/guide/tutorials/quickstart-15-minutes.md",
+      "bytes": 1477
     },
     {
       "path": "docs/guide/explanations/architecture.md",
@@ -58,6 +62,10 @@
     {
       "path": "docs/guide/how-to/release-upgrade.md",
       "bytes": 4989
+    },
+    {
+      "path": "docs/guide/how-to/enterprise-packaging.md",
+      "bytes": 2902
     },
     {
       "path": "docs/guide/how-to/developer-portal.md",

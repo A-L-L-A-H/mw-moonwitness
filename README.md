@@ -103,8 +103,8 @@ partner, negara, dan contoh data lain untuk eksplorasi; jangan dipakai di produc
 
 Panduan langkah demi langkah, termasuk tes PostgreSQL terisolasi, ada di
 [quickstart](docs/guide/tutorials/quickstart.md). Untuk jalur cepat 15 menit dan packaging
-production, lihat [quickstart 15 menit](docs/guides/quickstart-15-minutes.md) dan
-[enterprise packaging](docs/guides/enterprise-packaging.md).
+production, lihat [quickstart 15 menit](docs/guide/tutorials/quickstart-15-minutes.md) dan
+[enterprise packaging](docs/guide/how-to/enterprise-packaging.md).
 
 ## Arsitektur
 
