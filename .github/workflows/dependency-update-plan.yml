@@ -15,7 +15,7 @@ concurrency:
 jobs:
   plan:
     name: generate read-only dependency candidates
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 20
     permissions:
       contents: read
