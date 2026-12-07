@@ -18,4 +18,4 @@ generated: true
 |------|-------|--------|----------|------|
 | `architecture/diagrams/README.md` | Architecture diagrams | ✅ active | developer | architecture, readme, workflow, release, addon, api, model |
 | `architecture/ISP_INTEGRATION_BRAINSTORM.md` | ISP Server Integration Brainstorm | ✅ active | developer | architecture, isp, cloud-agent, radius, acs, telemetry, contract |
-| `architecture/knowledge-domain-ownership.md` | Knowledge domain ownership and data flow | ✅ active | developer | ['architecture', 'knowledge', 'domain', 'ownership', 'workflow', 'release', 'security', 'addon'] |
+| `architecture/knowledge-domain-ownership.md` | Knowledge domain ownership and data flow | ✅ active | developer | architecture, knowledge, domain, ownership, workflow, release, security, addon |
