@@ -17,12 +17,12 @@ Single source of truth for every port used by MoonWitness apps, services, and in
 
 ## Application Ports (Development)
 
-| App                  | Dev Port | Preview Port | URL                   | Notes                                                                       |
-| -------------------- | -------- | ------------ | --------------------- | --------------------------------------------------------------------------- |
-| api (Fastify)        | 3000     | —            | http://localhost:3000 | Controlled by `API_PORT` env (default 3000 in `apps/api/src/config/env.ts`) |
-| board (Next.js)      | 5173     | —            | http://localhost:5173 | `package.json` dev uses `-p 5173`; `BOARD_PORT=5173` in `.env.example`      |
-| ui-catalog (Vite)    | 5174     | 5174         | http://localhost:5174 | `vite.config.ts` `server.port = 5174`, `preview.port = 5174`                |
-| docs (Vite)          | 5175     | 5175         | http://localhost:5175 | `vite.config.ts` `server.port = 5175`, `preview.port = 5175`                |
+| App               | Dev Port | Preview Port | URL                   | Notes                                                                       |
+| ----------------- | -------- | ------------ | --------------------- | --------------------------------------------------------------------------- |
+| api (Fastify)     | 3000     | —            | http://localhost:3000 | Controlled by `API_PORT` env (default 3000 in `apps/api/src/config/env.ts`) |
+| board (Next.js)   | 5173     | —            | http://localhost:5173 | `package.json` dev uses `-p 5173`; `BOARD_PORT=5173` in `.env.example`      |
+| ui-catalog (Vite) | 5174     | 5174         | http://localhost:5174 | `vite.config.ts` `server.port = 5174`, `preview.port = 5174`                |
+| docs (Vite)       | 5175     | 5175         | http://localhost:5175 | `vite.config.ts` `server.port = 5175`, `preview.port = 5175`                |
 
 ---
 
@@ -105,6 +105,7 @@ bun --filter @moonwitness/docs dev         # 5175
 ### Web Avatar (standalone)
 
 ```bash
+
 ```
 
 ### Production stack
