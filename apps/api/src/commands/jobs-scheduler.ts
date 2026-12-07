@@ -7,11 +7,16 @@ import { manifest as workflowAddon } from '@moonwitness/orm-workflow';
 import { manifest as notificationAddon } from '@moonwitness/orm-notification';
 import { createProcessShutdownController } from '../lifecycle/process-shutdown.js';
 import { manifest as storageManifest } from '@moonwitness/orm-storage';
+import { manifest as paasManifest } from '@moonwitness/orm-paas';
 import { whatsappManifest } from '../whatsapp/manifest.js';
 import {
   ensureWhatsAppAttachmentCron,
   registerWhatsAppAttachmentJob,
 } from './whatsapp-attachments-job.js';
+import { createDefaultPaasDriverRegistry } from '../paas/index.js';
+import { createPaasAlertDelivery } from '../paas/alerts.js';
+import { ensurePaasSyncCron, registerPaasSyncJob } from '../jobs/paas-sync.job.js';
+import { enqueueNotification } from '@moonwitness/orm-notification';
 
 const db = createDatabase();
 let workerHealth: Awaited<ReturnType<typeof startWorkerHealthServer>> = null;
@@ -27,9 +32,18 @@ try {
     workflowAddon,
     storageManifest,
     whatsappManifest,
+    paasManifest,
   ]);
   await ensureWhatsAppAttachmentCron(db);
   const unregisterWhatsAppAttachmentJob = registerWhatsAppAttachmentJob(db);
+
+  // Scheduled PaaS connector reconciliation plus deploy-regression alerting.
+  await ensurePaasSyncCron(db);
+  const unregisterPaasSyncJob = registerPaasSyncJob({
+    db,
+    drivers: createDefaultPaasDriverRegistry(),
+    deliver: createPaasAlertDelivery({ db, enqueueNotification }),
+  });
   if (!shutdown.signal.aborted) {
     workerHealth = await startWorkerHealthServer({
       db,
@@ -44,6 +58,7 @@ try {
   try {
     await runSchedulerLoop(shutdown.signal);
   } finally {
+    unregisterPaasSyncJob();
     unregisterWhatsAppAttachmentJob();
   }
 } finally {

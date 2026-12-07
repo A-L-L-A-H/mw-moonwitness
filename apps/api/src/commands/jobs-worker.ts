@@ -15,6 +15,11 @@ import { createProcessShutdownController } from '../lifecycle/process-shutdown.j
 import { manifest as storageManifest } from '@moonwitness/orm-storage';
 import { whatsappManifest } from '../whatsapp/manifest.js';
 import { registerWhatsAppAttachmentJob } from './whatsapp-attachments-job.js';
+import { manifest as paasManifest } from '@moonwitness/orm-paas';
+import { enqueueNotification } from '@moonwitness/orm-notification';
+import { createDefaultPaasDriverRegistry } from '../paas/index.js';
+import { createPaasAlertDelivery } from '../paas/alerts.js';
+import { registerPaasSyncJob } from '../jobs/paas-sync.job.js';
 
 const db = createDatabase();
 let workerHealth: Awaited<ReturnType<typeof startWorkerHealthServer>> = null;
@@ -30,8 +35,14 @@ try {
     workflowAddon,
     storageManifest,
     whatsappManifest,
+    paasManifest,
   ]);
   const unregisterWhatsAppAttachmentJob = registerWhatsAppAttachmentJob(db);
+  const unregisterPaasSyncJob = registerPaasSyncJob({
+    db,
+    drivers: createDefaultPaasDriverRegistry(),
+    deliver: createPaasAlertDelivery({ db, enqueueNotification }),
+  });
   const handlerModule = process.env.JOB_HANDLERS_MODULE;
   if (handlerModule) await import(pathToFileURL(path.resolve(handlerModule)).href);
   if (!shutdown.signal.aborted) {
@@ -58,6 +69,7 @@ try {
   } finally {
     unregisterWorkflow();
     unregisterExample();
+    unregisterPaasSyncJob();
     unregisterWhatsAppAttachmentJob();
   }
 } finally {
