@@ -56,7 +56,8 @@ function config(): IdentityAuthConfig {
 
 function withJwks(jwks: unknown) {
   const original = globalThis.fetch;
-  globalThis.fetch = (async () => new Response(JSON.stringify(jwks), { status: 200 })) as typeof fetch;
+  globalThis.fetch = (async () =>
+    new Response(JSON.stringify(jwks), { status: 200 })) as typeof fetch;
   return () => {
     globalThis.fetch = original;
   };
@@ -135,7 +136,11 @@ describe('identity-auth plugin', () => {
   });
 
   it('rejects an expired token', async () => {
-    const { token, jwks } = signToken({ sub: 'u', tid: 't', exp: Math.floor(Date.now() / 1000) - 60 });
+    const { token, jwks } = signToken({
+      sub: 'u',
+      tid: 't',
+      exp: Math.floor(Date.now() / 1000) - 60,
+    });
     const restore = withJwks(jwks);
     try {
       expect(await verifyIdentityToken(token, config())).toBeNull();
@@ -176,7 +181,9 @@ describe('identity-auth plugin', () => {
   });
 
   it('extracts a bearer token only from a Bearer header', () => {
-    expect(bearerToken({ headers: { authorization: 'Bearer abc.def.ghi' } } as never)).toBe('abc.def.ghi');
+    expect(bearerToken({ headers: { authorization: 'Bearer abc.def.ghi' } } as never)).toBe(
+      'abc.def.ghi'
+    );
     expect(bearerToken({ headers: { authorization: 'Basic x' } } as never)).toBeNull();
     expect(bearerToken({ headers: {} } as never)).toBeNull();
   });
