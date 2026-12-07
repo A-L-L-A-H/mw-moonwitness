@@ -16,7 +16,7 @@ concurrency:
 jobs:
   audit:
     name: inventory platform and retention
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 20
     outputs:
       status: ${{ steps.generate.outputs.status }}
@@ -75,7 +75,7 @@ jobs:
     name: Report monthly platform audit failure
     if: always() && (needs.audit.result == 'failure' || needs.audit.outputs.status == 'partial') && github.ref == 'refs/heads/main'
     needs: [audit]
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-platform-audit
@@ -107,7 +107,7 @@ jobs:
     name: Resolve recovered monthly platform audit incident
     if: always() && needs.audit.result == 'success' && needs.audit.outputs.status == 'complete' && github.ref == 'refs/heads/main'
     needs: [audit]
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-platform-audit

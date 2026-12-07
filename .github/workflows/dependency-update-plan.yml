@@ -15,7 +15,7 @@ concurrency:
 jobs:
   plan:
     name: generate read-only dependency candidates
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 20
     permissions:
       contents: read
