@@ -15,8 +15,11 @@ function serviceBlock(source, name) {
 
 test('development Compose runs WhatsApp outbox and attachment cleanup jobs with scoped secrets', () => {
   const source = readFileSync('docker-compose.development.yml', 'utf8');
-  assert.match(serviceBlock(source, 'outbox-worker'), /WHATSAPP_GATEWAY_USERNAME:/u);
-  assert.match(serviceBlock(source, 'outbox-worker'), /WHATSAPP_GATEWAY_PASSWORD:/u);
+  for (const service of ['api', 'outbox-worker']) {
+    const block = serviceBlock(source, service);
+    assert.match(block, /WHATSAPP_GATEWAY_USERNAME:\s*\$\{WHATSAPP_GATEWAY_USERNAME:-\}/u);
+    assert.match(block, /WHATSAPP_GATEWAY_PASSWORD:\s*\$\{WHATSAPP_GATEWAY_PASSWORD:-\}/u);
+  }
   for (const name of ['jobs-worker', 'jobs-scheduler']) {
     const block = serviceBlock(source, name);
     assert.doesNotMatch(block, /WHATSAPP_GATEWAY_(?:USERNAME|PASSWORD)|WHATSAPP_WEBHOOK_SECRET/u);

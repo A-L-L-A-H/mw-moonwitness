@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   readWhatsAppGatewayConfig,
   validateWhatsAppProductionConfig,
@@ -6,33 +6,39 @@ import {
 import { GowaError, gowaRequest } from '../src/whatsapp/gowa-client.js';
 import { renderMetrics } from '../src/observability/metrics.js';
 
+beforeEach(() => {
+  vi.stubEnv('WHATSAPP_GATEWAY_USERNAME', 'test-gateway-user');
+  vi.stubEnv('WHATSAPP_GATEWAY_PASSWORD', 'test-gateway-password');
+});
+
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
 describe('WhatsApp gateway configuration', () => {
-  it('uses the hosted GoWA development default and a bounded default timeout', () => {
-    const config = readWhatsAppGatewayConfig({ NODE_ENV: 'development' });
+  it('requires explicit credentials and keeps the default timeout bounded', () => {
+    expect(() => readWhatsAppGatewayConfig({ NODE_ENV: 'development' })).toThrow(
+      'WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD are required'
+    );
+    const config = readWhatsAppGatewayConfig({
+      NODE_ENV: 'development',
+      WHATSAPP_GATEWAY_USERNAME: 'test-gateway-user',
+      WHATSAPP_GATEWAY_PASSWORD: 'test-gateway-password',
+    });
 
     expect(config).toEqual({
       url: 'https://wa.moonwitness.biz.id',
-      username: 'moonwitness',
-      password: 'moonwitness',
+      username: 'test-gateway-user',
+      password: 'test-gateway-password',
       timeoutMs: 20_000,
     });
   });
 
-  it('requires unique gateway credentials in production', () => {
+  it('requires explicit gateway credentials in production', () => {
     expect(() => readWhatsAppGatewayConfig({ NODE_ENV: 'production' })).toThrow(
-      'Production requires non-default WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD'
+      'WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD are required'
     );
-    expect(() =>
-      readWhatsAppGatewayConfig({
-        NODE_ENV: 'production',
-        WHATSAPP_GATEWAY_USERNAME: 'tenant',
-        WHATSAPP_GATEWAY_PASSWORD: 'moonwitness',
-      })
-    ).toThrow('Production requires non-default');
     expect(
       readWhatsAppGatewayConfig({
         NODE_ENV: 'production',

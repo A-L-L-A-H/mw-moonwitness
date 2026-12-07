@@ -5,9 +5,6 @@ export interface WhatsAppGatewayConfig {
   timeoutMs: number;
 }
 
-const DEV_USERNAME = 'moonwitness';
-const DEV_PASSWORD = 'moonwitness';
-
 function parseTimeout(value: string | undefined): number {
   if (!value) return 20_000;
   const timeout = Number(value);
@@ -20,16 +17,12 @@ function parseTimeout(value: string | undefined): number {
 export function readWhatsAppGatewayConfig(
   env: NodeJS.ProcessEnv = process.env
 ): WhatsAppGatewayConfig {
-  const production = env.NODE_ENV === 'production';
-  const username = env.WHATSAPP_GATEWAY_USERNAME || (production ? '' : DEV_USERNAME);
-  const password = env.WHATSAPP_GATEWAY_PASSWORD || (production ? '' : DEV_PASSWORD);
+  const username = env.WHATSAPP_GATEWAY_USERNAME || '';
+  const password = env.WHATSAPP_GATEWAY_PASSWORD || '';
 
-  if (
-    production &&
-    (!username || !password || username === DEV_USERNAME || password === DEV_PASSWORD)
-  ) {
+  if (!username || !password) {
     throw new Error(
-      'Production requires non-default WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD'
+      'WHATSAPP_GATEWAY_USERNAME and WHATSAPP_GATEWAY_PASSWORD are required for WhatsApp gateway requests'
     );
   }
 
