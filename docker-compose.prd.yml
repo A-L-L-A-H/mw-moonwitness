@@ -30,17 +30,22 @@ x-app-environment: &app-environment
   # Point WHATSAPP_GATEWAY_URL at the real GoWA gateway; credentials come from .env.prd.
   WHATSAPP_GATEWAY_URL: ${WHATSAPP_GATEWAY_URL:-https://wa.moonwitness.biz.id}
   ATTACHMENT_STORAGE_DIR: /var/lib/moonwitness/attachments
-  # Garage bucket endpoints are non-secret defaults; the key pair comes from .env.prd.
-  # Set ATTACHMENT_STORAGE_DRIVER=local to keep attachments on the local volume instead.
-  ATTACHMENT_STORAGE_DRIVER: ${ATTACHMENT_STORAGE_DRIVER:-s3}
+  # Default to the mounted local volume; set ATTACHMENT_STORAGE_DRIVER=s3 with a real
+  # key pair in .env.prd to use the Garage bucket instead.
+  ATTACHMENT_STORAGE_DRIVER: ${ATTACHMENT_STORAGE_DRIVER:-local}
   ATTACHMENT_S3_ENDPOINT: ${ATTACHMENT_S3_ENDPOINT:-https://s3.moonwitness.biz.id}
   ATTACHMENT_S3_REGION: ${ATTACHMENT_S3_REGION:-garage}
   ATTACHMENT_S3_BUCKET: ${ATTACHMENT_S3_BUCKET:-default}
-  ATTACHMENT_S3_ACCESS_KEY: ${ATTACHMENT_S3_ACCESS_KEY:?ATTACHMENT_S3_ACCESS_KEY missing - set it in .env.prd}
-  ATTACHMENT_S3_SECRET_KEY: ${ATTACHMENT_S3_SECRET_KEY:?ATTACHMENT_S3_SECRET_KEY missing - set it in .env.prd}
+  ATTACHMENT_S3_ACCESS_KEY: ${ATTACHMENT_S3_ACCESS_KEY:-}
+  ATTACHMENT_S3_SECRET_KEY: ${ATTACHMENT_S3_SECRET_KEY:-}
   ATTACHMENT_S3_FORCE_PATH_STYLE: ${ATTACHMENT_S3_FORCE_PATH_STYLE:-true}
   JOB_HANDLERS_MODULE: ${JOB_HANDLERS_MODULE:-}
   OUTBOX_HANDLERS_MODULE: ${OUTBOX_HANDLERS_MODULE:-}
+  # mw-identity RS256. Empty JWKS URL keeps the built-in HS256 sessions as the only path.
+  IDENTITY_JWKS_URL: ${IDENTITY_JWKS_URL:-}
+  IDENTITY_ISSUER: ${IDENTITY_ISSUER:-}
+  IDENTITY_AUDIENCE: ${IDENTITY_AUDIENCE:-mw-identity}
+  IDENTITY_TENANT_CLAIM: ${IDENTITY_TENANT_CLAIM:-tid}
 
 x-whatsapp-gateway-credentials: &whatsapp-gateway-credentials
   WHATSAPP_GATEWAY_USERNAME: ${WHATSAPP_GATEWAY_USERNAME:?WHATSAPP_GATEWAY_USERNAME missing - set it in .env.prd}
