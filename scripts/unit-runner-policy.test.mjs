@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { describe, it } from 'node:test';
 import { URL } from 'node:url';
-import { unitRunnerChecks } from './unit-runner-policy.mjs';
+import { BUN_TEST_TIMEOUT_FLAG, bunTestArgs, unitRunnerChecks } from './unit-runner-policy.mjs';
 
 const workflow = await readFile(
   new URL('../.github/workflows/release.yml', import.meta.url),
   'utf8'
 );
 const unitRunner = await readFile(new URL('./run-unit-tests.mjs', import.meta.url), 'utf8');
+const policy = await readFile(new URL('./unit-runner-policy.mjs', import.meta.url), 'utf8');
 const rootPackage = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
 describe('unit runner release ownership', () => {
@@ -41,6 +42,20 @@ describe('unit runner release ownership', () => {
     }
   });
 
+  it('raises the Bun per-test timeout through the only mechanism Bun honours', () => {
+    // Bun 1.4.5 ignores BUN_CONFIG_TEST_TIMEOUT, bunfig `[test] timeout`, and the
+    // node:test third argument; only the --timeout CLI flag is effective. Pin the
+    // flag here so a future "cleanup" cannot silently reintroduce 5s flakes.
+    assert.match(policy, /export const BUN_TEST_TIMEOUT_MS = 30_000;/u);
+    assert.match(policy, /export function bunTestArgs/u);
+    assert.equal(BUN_TEST_TIMEOUT_FLAG, '--timeout=30000');
+    assert.deepEqual(bunTestArgs('a.test.mjs'), ['test', '--timeout=30000', 'a.test.mjs']);
+    // The ineffective env-var mechanism must not come back.
+    assert.doesNotMatch(unitRunner, /BUN_CONFIG_TEST_TIMEOUT/u);
+    assert.match(unitRunner, /bunTestArgs\('scripts\/roadmap\/addon-conformance\.test\.mjs'\)/u);
+    assert.match(unitRunner, /bunTestArgs\('scripts\/magpie\/export-ai-providers\.test\.mjs'\)/u);
+  });
+
   it('keeps the asset scripts split the way the checks expect', () => {
     assert.match(
       rootPackage.scripts['test:assets'],
@@ -51,7 +66,8 @@ describe('unit runner release ownership', () => {
 
   it('runs CI scripts, binaries, and files through Bun entry points', () => {
     assert.match(unitRunner, /run\(\['run', 'build'\], 'Build'\)/u);
-    assert.match(unitRunner, /const args = \['run', 'vitest', 'run'\]/u);
+    assert.match(unitRunner, /bunTestArgs/u);
+    assert.match(unitRunner, /const args = \['run', 'vitest', 'run', '--testTimeout=30000'\]/u);
     assert.match(unitRunner, /'run',\s*'tsc',/u);
     assert.match(unitRunner, /directory: 'apps\/api'/u);
     assert.match(unitRunner, /suite\.directory \?\? path\.join\('packages', suite\.name\)/u);

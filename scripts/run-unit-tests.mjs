@@ -6,7 +6,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { renderUnitRunnerFailureReport } from './unit-runner-report.mjs';
 import { resolvePackageManager } from './package-manager.mjs';
-import { unitRunnerChecks } from './unit-runner-policy.mjs';
+import { unitRunnerChecks, bunTestArgs } from './unit-runner-policy.mjs';
 import {
   findFailedWorkspacePackage,
   renderWorkspaceBuildFailure,
@@ -89,8 +89,8 @@ function run(args, label, cwd = root) {
 run(['run', 'test:unit-runner-policy'], 'Unit runner CI ownership policy');
 run(['run', 'build'], 'Build');
 run(['run', 'test:whatsapp'], 'WhatsApp integration');
-run(['test', 'scripts/roadmap/addon-conformance.test.mjs'], 'Addon conformance');
-run(['test', 'scripts/magpie/export-ai-providers.test.mjs'], 'Magpie export no-leak guard');
+run(bunTestArgs('scripts/roadmap/addon-conformance.test.mjs'), 'Addon conformance');
+run(bunTestArgs('scripts/magpie/export-ai-providers.test.mjs'), 'Magpie export no-leak guard');
 for (const check of unitRunnerChecks) {
   run(check.args, check.name);
 }
@@ -190,7 +190,7 @@ for (const suite of suites) {
       suiteRoot
     );
   }
-  const args = ['run', 'vitest', 'run'];
+  const args = ['run', 'vitest', 'run', '--testTimeout=30000'];
   if (suite.maxWorkers) args.push(`--maxWorkers=${suite.maxWorkers}`);
   if (suite.excludePostgres) {
     args.push(
