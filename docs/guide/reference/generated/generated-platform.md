@@ -194,11 +194,15 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run release:verify-attestations`
 - `bun run reset:superadmin-password`
 - `bun run revoke:auth-sessions`
+- `bun run roadmap:complete`
+- `bun run roadmap:enrich`
 - `bun run roadmap:issues:audit`
 - `bun run roadmap:issues:plan`
 - `bun run roadmap:progress`
+- `bun run roadmap:promote-evidence`
 - `bun run roadmap:query`
 - `bun run roadmap:reindex`
+- `bun run roadmap:set`
 - `bun run start`
 - `bun run start:built`
 - `bun run test`
