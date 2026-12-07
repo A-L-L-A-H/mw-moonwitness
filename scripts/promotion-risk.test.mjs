@@ -113,6 +113,46 @@ test('API routes, add-on manifests, and operational scripts require a CODEOWNER'
   }
 });
 
+test('orm-project WorkGraph state and plan-sync changes require approval', () => {
+  // AGENTS.md makes @moonwitness/orm-project the owner of project, milestone, task,
+  // dependency, agent-session, escalation, and sync-log state. A diff that only touches
+  // its CAS plan-sync service, data seed, setup hook, or views previously classified as a
+  // non-sensitive path, so a promotion could carry that state change through as patch.
+  for (const filePath of [
+    'packages/orm-project/src/services/plan-sync.ts',
+    'packages/orm-project/src/data.ts',
+    'packages/orm-project/src/setup.ts',
+    'packages/orm-project/src/views.ts',
+    'packages/orm-project/src/index.ts',
+  ]) {
+    const result = classifyPromotionRisk({
+      commits: [commit('i9', 'fix(api): keep the response shape')],
+      changes: [{ status: 'M', path: filePath }],
+    });
+    assert.equal(result.requiresApproval, true, filePath);
+    assert.equal(result.riskTier, 'runtime-data', filePath);
+    assert.ok(result.reasons.includes(`sensitive-path:${filePath}`), filePath);
+  }
+});
+
+test('orm-project is scoped like auth and orm-base, tests included', () => {
+  // The runtime-data tier is package-level: packages/auth/** and packages/orm-base/**
+  // already classify their own tests as sensitive. orm-project follows that convention
+  // rather than inventing a tests-are-exempt carve-out, so an invariant-suite edit
+  // travels with the same review bar as the runtime it pins.
+  for (const filePath of [
+    'packages/orm-project/tests/plan-sync.test.ts',
+    'packages/orm-project/tests/models.test.ts',
+  ]) {
+    const result = classifyPromotionRisk({
+      commits: [commit('j1', 'test(orm-project): widen the invariant coverage')],
+      changes: [{ status: 'M', path: filePath }],
+    });
+    assert.equal(result.requiresApproval, true, filePath);
+    assert.equal(result.riskTier, 'runtime-data', filePath);
+  }
+});
+
 test('breaking, security, and destructive changes require approval', () => {
   const result = classifyPromotionRisk({
     commits: [

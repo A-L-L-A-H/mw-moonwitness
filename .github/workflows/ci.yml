@@ -59,6 +59,10 @@ jobs:
         run: bun run format:check
       - name: Build every workspace and typecheck Board
         run: bun run typecheck
+      - name: Check architecture boundaries and addon contracts
+        run: bun run arch:check
+      - name: Verify roadmap manifest index sync
+        run: bun run roadmap:reindex -- --check
       - name: Configure sudo for network isolation tests
         run: |
           sudo bash -c 'echo "Defaults secure_path=\"${PATH}\"" > /etc/sudoers.d/preserve-path'

@@ -32,11 +32,34 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
     'bun run lint',
     'bun run format:check',
     'bun run typecheck',
+    'bun run arch:check',
+    'bun run roadmap:reindex -- --check',
     'bun run test:unit:ci',
     'bun run test:integration',
     'bun run docs:links',
     'bun run readme:check',
   ]) {
     assert.ok(ci.includes(command), `CI must run ${command}`);
+  }
+});
+
+test('CI gates the orm-project WorkGraph ownership lane before promotion', () => {
+  // AGENTS.md makes @moonwitness/orm-project the owner of project/milestone/task/
+  // dependency/agent-session/escalation/sync-log state. These four gates are where
+  // that ownership is actually enforced: the unit runner typechecks and tests it, the
+  // architecture check holds its layer and manifest contract, and the generated
+  // reference and workspace diagrams are what expose its schema to reviewers.
+  const scripts = [
+    'scripts/run-unit-tests.mjs',
+    'scripts/check-architecture-boundaries.mjs',
+    'scripts/docs/generate-reference.mjs',
+    'scripts/architecture/generate-diagrams.mjs',
+  ];
+  for (const script of scripts) {
+    const contents = readFileSync(script, 'utf8');
+    assert.ok(
+      contents.includes('orm-project'),
+      `${script} must stay aware of packages/orm-project`
+    );
   }
 });

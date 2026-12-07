@@ -22,6 +22,10 @@ const riskTiers = [
     patterns: [
       /^apps\/api\/src\//,
       /^packages\/(?:auth|orm|orm-base|jobs)\//,
+      // @moonwitness/orm-project owns project, milestone, task, dependency, agent-session,
+      // escalation, and sync-log state (AGENTS.md), including the CAS plan-sync service
+      // pinned by invariants I1-I6 and the WorkGraph SDK exported from @moonwitness/client.
+      /^packages\/orm-project\//,
       /^packages\/[^/]+\/(?:.*\/)?(?:models|addons|manifest)(?:\/|\.|$)/,
       /^apps\/[^/]+\/package\.json$/,
       /^packages\/[^/]+\/package\.json$/,
