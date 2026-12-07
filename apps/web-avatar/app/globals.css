@@ -3608,6 +3608,16 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+.admin-row-select {
+  all: unset;
+  cursor: pointer;
+}
+
+.admin-row-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .admin-cell-primary {
   font-weight: 600;
   color: var(--ink);
@@ -7211,12 +7221,6 @@ button.footer-kbd-hint:hover {
   gap: 14px;
 }
 
-/* Admin keyboard row focus */
-.admin-table tbody tr:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-  background: var(--surface);
-}
 
 @media (max-width: 720px) {
   .home-companion-art {

@@ -223,22 +223,22 @@ export function InquiriesPanel({
                   return (
                     <tr
                       key={item.id}
-                      tabIndex={0}
-                      aria-selected={isSelected}
                       className={isSelected ? 'is-selected' : undefined}
                       onClick={() => {
                         onSelect(item.id);
                         setAssigneeDraft(item.assignedTo);
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          onSelect(item.id);
-                          setAssigneeDraft(item.assignedTo);
-                        }
-                      }}
                     >
-                      <td className="admin-mono">{item.referenceCode}</td>
+                      <td className="admin-mono">
+                        <button
+                          type="button"
+                          className="admin-row-select"
+                          aria-pressed={isSelected}
+                          aria-label={`${locale === 'id' ? 'Pilih inquiry' : 'Select inquiry'} ${item.referenceCode}`}
+                        >
+                          {item.referenceCode}
+                        </button>
+                      </td>
                       <td>
                         <div className="admin-cell-primary">{item.name}</div>
                         <div className="admin-cell-sub">
