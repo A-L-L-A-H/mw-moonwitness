@@ -4,6 +4,9 @@
   "allowed": [
     "docs/archive/2026-10-15-master-roadmap.md",
     "docs/archive/2026-12-03-transform.md",
+    "docs/design/avatar-blueprint.md",
+    "docs/design/avatar-brand-identity.md",
+    "docs/design/avatar-voice-website-copy.md",
     "docs/design/components.md",
     "docs/design/icons.md",
     "docs/design/illustrations.md",
