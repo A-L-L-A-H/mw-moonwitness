@@ -27,6 +27,34 @@ import {
   type StoredConnectorRow,
   type StoredWorkloadRow,
 } from '../paas/index.js';
+import {
+  listBlueprints,
+  loadBlueprint,
+  validateBlueprintParameters,
+  resolveBlueprintTemplate,
+  blueprintCommandId,
+  summarizeProvisionError,
+  type PaasBlueprintSpec,
+  PaasBlueprintError,
+} from '../paas/blueprints.js';
+import {
+  provisionBlueprint,
+  listProvisionJobs,
+  getProvisionJob,
+  PaasProvisionError,
+  type PaasProvisionStatus,
+} from '../paas/provision.js';
+import {
+  getPaasApprovalStatus,
+  listPendingPaasApprovals,
+  requestPaasApproval,
+  requiresApproval,
+  type PaasMutationKind,
+} from '../paas/approvals.js';
+import {
+  executeApprovedPaasMutation,
+  PaasApprovalGateError,
+} from '../paas/approval-gate.js';
 
 export interface PaasRoutesOptions {
   readonly config?: PaasEnvConfig;
@@ -592,6 +620,55 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
       const driver = drivers.get(connector.driver);
       if (!driver) return badRequest(reply, `No registered driver for '${connector.driver}'`);
 
+      // Production and destructive mutations are gated on a second-actor approval.
+      // The protected_self guard above is never bypassed by an approval.
+      const environmentName = (workload.environment_name ?? '').toLowerCase();
+      const mutationEnvironment =
+        environmentName === 'production'
+          ? 'production'
+          : environmentName === 'staging'
+            ? 'staging'
+            : 'development';
+      const decision = requiresApproval({
+        action: action as PaasMutationKind,
+        environment: mutationEnvironment,
+      });
+      if (decision.requiresApproval) {
+        const auth = request.auth!;
+        const approval = await requestPaasApproval(
+          {
+            connectorId: Number(connector.id),
+            workloadId: Number(workload.id),
+            externalId: String(workload.external_uuid),
+            companyId: workload.company_id === null ? null : Number(workload.company_id),
+            action: action as PaasMutationKind,
+            environment: mutationEnvironment,
+            requestedBy: auth.userId,
+            idempotencyKey: `paas-approval-request-${String(connector.id)}-${String(workload.id)}-${action}-${Date.now()}`,
+            payload: { action, force: request.body.force === true },
+          },
+          { db: fastify.db, role: auth.role as 'user' | 'superadmin' }
+        );
+        await recordPaasActionLog(fastify.db, {
+          connectorId: connector.id,
+          workloadId: Number(workload.id),
+          companyId: workload.company_id,
+          actorLogin: actorLogin(request),
+          action,
+          outcome: 'rejected',
+          summary: `Held for approval (${approval.reference}): ${approval.reason}`,
+        });
+        return reply.code(202).send({
+          success: true,
+          data: {
+            pending: true,
+            reference: approval.reference,
+            workflowInstanceId: approval.workflowInstanceId,
+            reason: approval.reason,
+          },
+        });
+      }
+
       try {
         const baseUrl = validateConnectorEgress(connector, config);
         const credential = await resolveConnectorCredential(connector, env);
@@ -843,6 +920,282 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
       }
       const items = await query;
       return reply.send({ success: true, data: { items } });
+    }
+  );
+
+  // Blueprint catalog - lists enabled blueprints visible to the requesting tenant
+  fastify.get<{ Querystring: { limit?: string; offset?: string } }>(
+    '/api/paas/blueprints',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+
+      const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 200 });
+      if (!page) return reply;
+
+      const companyId = request.auth!.role === 'superadmin' ? null : (request.auth!.companyId ?? null);
+      const specs = await listBlueprints(fastify.db, companyId);
+      // Apply pagination
+      const start = page.offset;
+      const end = start + page.limit;
+      const items = specs.slice(start, end).map((spec) => ({
+        slug: spec.slug,
+        label: spec.label,
+        category: spec.category,
+        driverCompatibility: spec.driverCompatibility,
+        capabilities: spec.capabilities,
+        defaultPort: spec.defaultPort,
+        parameters: spec.parameters,
+        healthcheck: spec.healthcheck,
+        enabled: spec.enabled,
+      }));
+      return reply.send({
+        success: true,
+        data: { items, total: specs.length },
+      });
+    }
+  );
+
+  // Get single blueprint by slug
+  fastify.get<{ Params: { slug: string } }>(
+    '/api/paas/blueprints/:slug',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+
+      const companyId = request.auth!.role === 'superadmin' ? null : (request.auth!.companyId ?? null);
+      try {
+        const spec = await loadBlueprint(fastify.db, request.params.slug, companyId);
+        return reply.send({
+          success: true,
+          data: {
+            slug: spec.slug,
+            label: spec.label,
+            category: spec.category,
+            driverCompatibility: spec.driverCompatibility,
+            templateSpec: spec.templateSpec,
+            capabilities: spec.capabilities,
+            defaultPort: spec.defaultPort,
+            healthcheck: spec.healthcheck,
+            parameters: spec.parameters,
+            enabled: spec.enabled,
+          },
+        });
+      } catch (error) {
+        if (error instanceof PaasBlueprintError && error.statusCode === 404) {
+          return reply.code(404).send({ success: false, error: error.message });
+        }
+        return reply.code(500).send({ success: false, error: 'Failed to load blueprint' });
+      }
+    }
+  );
+
+  // Provision a blueprint on a connector
+  fastify.post<{ Params: { code: string }; Body: Record<string, unknown> }>(
+    '/api/paas/connectors/:code/provision',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireSuperadmin(request, reply)) return reply;
+      if (!isRecord(request.body)) return badRequest(reply, 'Request body must be a JSON object');
+
+      const connector = await fastify
+        .db('paas_connectors')
+        .where({ code: request.params.code })
+        .first<StoredConnectorRow>();
+      if (!connector) return reply.code(404).send({ success: false, error: 'Connector not found' });
+
+      const blueprintSlug = readOptionalString(request.body, 'blueprint_slug') ?? '';
+      const targetProject = readOptionalString(request.body, 'target_project') ?? '';
+      const targetEnvironment = readOptionalString(request.body, 'target_environment') ?? '';
+      const name = readOptionalString(request.body, 'name') ?? '';
+      const parameterValues = (request.body.parameters as Record<string, unknown>) ?? {};
+
+      if (!blueprintSlug) return badRequest(reply, 'blueprint_slug is required');
+      if (!targetProject) return badRequest(reply, 'target_project is required');
+      if (!targetEnvironment) return badRequest(reply, 'target_environment is required');
+
+      const env = options.environment ?? process.env;
+      const companyId = connector.company_id ?? null;
+      const actor = actorLogin(request);
+      const config = readPaasConfig(env);
+
+      try {
+        const job = await provisionBlueprint(fastify.db, options.drivers ?? createDefaultPaasDriverRegistry(), {
+          connectorId: Number(connector.id),
+          blueprintSlug,
+          parameterValues,
+          targetProject,
+          targetEnvironment,
+          companyId,
+          requestedBy: actor,
+          actorLogin: actor,
+          config,
+          environment: env,
+          name: name || undefined,
+        });
+        return reply.code(201).send({ success: true, data: job });
+      } catch (error) {
+        if (error instanceof PaasProvisionError) {
+          const provisionError = error as PaasProvisionError;
+          return reply
+            .code(provisionError.statusCode)
+            .send({ success: false, error: provisionError.message });
+        }
+        if (error instanceof PaasBlueprintError) {
+          const blueprintError = error as PaasBlueprintError;
+          return reply
+            .code(blueprintError.statusCode)
+            .send({ success: false, error: blueprintError.message });
+        }
+        if (error instanceof PaasDriverError) {
+          const driverError = error as PaasDriverError;
+          return reply
+            .code(driverError.statusCode)
+            .send({ success: false, error: redactSensitiveText(driverError.message) });
+        }
+        const safeError = redactSensitiveText(error instanceof Error ? error.message : 'Provisioning failed');
+        return reply.code(502).send({ success: false, error: safeError });
+      }
+    }
+  );
+
+  // List provision jobs
+  fastify.get<{ Querystring: { connector?: string; blueprint?: string; status?: string; limit?: string; offset?: string } }>(
+    '/api/paas/provision-jobs',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+
+      const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 200 });
+      if (!page) return reply;
+
+      let connectorId: number | undefined;
+      if (request.query.connector) {
+        const conn = await fastify.db('paas_connectors').where({ code: request.query.connector }).first<{ id: number }>();
+        if (conn) connectorId = Number(conn.id);
+      }
+
+      const companyId = request.auth!.role === 'superadmin' ? undefined : (request.auth!.companyId ?? undefined);
+      const filters: { connectorId?: number; blueprintSlug?: string; status?: PaasProvisionStatus; companyId?: number | null; limit?: number; offset?: number } = {
+        limit: page.limit,
+        offset: page.offset,
+        companyId,
+      };
+      if (connectorId !== undefined) filters.connectorId = connectorId;
+      if (request.query.blueprint) filters.blueprintSlug = request.query.blueprint;
+      if (request.query.status) filters.status = request.query.status as PaasProvisionStatus;
+
+      const result = await listProvisionJobs(fastify.db, filters);
+      return reply.send({ success: true, data: result });
+    }
+  );
+
+  // Get single provision job
+  fastify.get<{ Params: { id: string } }>(
+    '/api/paas/provision-jobs/:id',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+
+      const job = await getProvisionJob(fastify.db, Number(request.params.id));
+      if (!job) return reply.code(404).send({ success: false, error: 'Provision job not found' });
+
+      // Check company scope
+      if (request.auth!.role !== 'superadmin') {
+        if (job.company_id !== null && typeof request.auth!.companyId === 'number' && Number(job.company_id) !== request.auth!.companyId) {
+          return reply.code(404).send({ success: false, error: 'Provision job not found' });
+        }
+      }
+
+      return reply.send({ success: true, data: job });
+    }
+  );
+
+  // ---------------------------------------------------------------------------
+  // Approval gate: list / inspect / execute approved mutations
+  // ---------------------------------------------------------------------------
+
+  fastify.get<{ Querystring: { limit?: string; offset?: string } }>(
+    '/api/paas/approvals',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+      const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 200 });
+      if (!page) return reply;
+
+      const companyId =
+        request.auth!.role === 'superadmin' ? undefined : (request.auth!.companyId ?? undefined);
+      const approvals = await listPendingPaasApprovals(
+        { db: fastify.db },
+        { companyId, limit: page.limit, offset: page.offset }
+      );
+      return reply.send({ success: true, data: approvals });
+    }
+  );
+
+  fastify.get<{ Params: { reference: string } }>(
+    '/api/paas/approvals/:reference',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+
+      const approval = await getPaasApprovalStatus(request.params.reference, { db: fastify.db });
+      if (!approval) {
+        return reply.code(404).send({ success: false, error: 'Approval not found' });
+      }
+      if (
+        request.auth!.role !== 'superadmin' &&
+        approval.companyId !== null &&
+        approval.companyId !== request.auth!.companyId
+      ) {
+        // Uniform 404: an approval must not leak across tenant boundaries.
+        return reply.code(404).send({ success: false, error: 'Approval not found' });
+      }
+      return reply.send({ success: true, data: approval });
+    }
+  );
+
+  fastify.post<{ Params: { reference: string } }>(
+    '/api/paas/approvals/:reference/execute',
+    async (request, reply) => {
+      noStore(reply);
+      if (!requireAuth(request, reply)) return reply;
+
+      const approval = await getPaasApprovalStatus(request.params.reference, { db: fastify.db });
+      if (!approval) {
+        return reply.code(404).send({ success: false, error: 'Approval not found' });
+      }
+      if (
+        request.auth!.role !== 'superadmin' &&
+        approval.companyId !== null &&
+        approval.companyId !== request.auth!.companyId
+      ) {
+        return reply.code(404).send({ success: false, error: 'Approval not found' });
+      }
+
+      try {
+        const result = await executeApprovedPaasMutation({
+          reference: request.params.reference,
+          db: fastify.db,
+          drivers,
+          config,
+          environment: env,
+          fetchImpl,
+          actorLogin: actorLogin(request),
+          approvedBy: request.auth!.userId,
+        });
+        return reply.send({ success: true, data: result });
+      } catch (error) {
+        if (error instanceof PaasApprovalGateError) {
+          return reply
+            .code(error.statusCode)
+            .send({ success: false, error: error.message, code: error.code });
+        }
+        const safeError = redactSensitiveText(
+          error instanceof Error ? error.message : 'Approved mutation failed'
+        );
+        return reply.code(502).send({ success: false, error: safeError });
+      }
     }
   );
 };

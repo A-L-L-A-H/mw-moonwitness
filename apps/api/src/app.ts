@@ -43,6 +43,7 @@ import { aiGatewaySettingsRoutes } from './routes/ai-gateway-settings.routes.js'
 import { aiGatewayDashboardRoutes } from './routes/ai-gateway-dashboard.routes.js';
 import { aiProviderHealthRoutes } from './routes/ai-provider-health.routes.js';
 import { paasRoutes } from './routes/paas.routes.js';
+import { paasWebhookRoutes } from './routes/paas-webhook.routes.js';
 import type { PaasDriverRegistry, PaasEnvConfig } from './paas/index.js';
 import aiRoutingPlugin from './plugins/ai-routing.fastify.js';
 import type { AiProviderQuery } from './plugins/ai-routing.plugin.js';
@@ -50,6 +51,7 @@ import { readAiRoutingConfig } from './config/ai-routing.js';
 import { createUsageRecorder } from '@moonwitness/orm-ai-usage';
 import { createRouteEventLogger } from './ai/gateway-observability.js';
 import { ensureResearchReviewWorkflow } from './research-review-workflow.js';
+import { ensurePaasApprovalWorkflow } from './paas/approval-workflow.js';
 import { config, localAiConfig, aiRoutingConfig, aiRoutingMode } from './config/env.js';
 import { checkWhatsAppGatewayVersion } from './whatsapp/version-guard.js';
 import { whatsappLogErrorContext } from './whatsapp/log-redaction.js';
@@ -150,6 +152,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   try {
     await installAddons(db, addonManifests);
     await ensureResearchReviewWorkflow(db);
+    await ensurePaasApprovalWorkflow(db);
     await initializeSuperadminPassword(superadminPassword);
   } catch (error) {
     if (!options.db) await db.destroy();
@@ -415,6 +418,10 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
     vaultPath: options.paasVaultPath,
     drivers: options.paasDrivers,
     fetchImpl: options.paasFetch,
+    environment: options.paasEnvironment,
+  });
+  await app.register(paasWebhookRoutes, {
+    config: options.paasConfig,
     environment: options.paasEnvironment,
   });
 
