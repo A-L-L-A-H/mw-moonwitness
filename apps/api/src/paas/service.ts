@@ -195,7 +195,10 @@ export async function recordPaasActionLog(
       | 'stop'
       | 'restart'
       | 'env_upsert'
-      | 'read_logs';
+      | 'read_logs'
+      | 'provision'
+      | 'rollback'
+      | 'backup';
     readonly outcome: 'queued' | 'succeeded' | 'failed' | 'rejected';
     readonly externalRef?: string | null;
     readonly summary: string;

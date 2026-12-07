@@ -1,7 +1,7 @@
 export type PaasDriverId = 'coolify' | 'cloud_agent' | 'dokploy' | 'portainer' | 'custom';
 export type PaasWorkloadKind = 'server' | 'project' | 'application' | 'service' | 'database';
 export type PaasControlAction = 'deploy' | 'start' | 'stop' | 'restart';
-export type PaasCapability = PaasControlAction | 'logs' | 'envs';
+export type PaasCapability = PaasControlAction | 'logs' | 'envs' | 'discover';
 
 export interface PaasDriverContext {
   readonly baseUrl: string;
@@ -56,6 +56,33 @@ export interface PaasEnvUpsertInput {
   readonly isPreview?: boolean;
 }
 
+/**
+ * Input for provisioning a blueprint-rendered stack on an upstream PaaS.
+ * Never carries a credential; credentials travel only in the driver context.
+ */
+export interface PaasProvisionInput {
+  /** Blueprint slug that produced this template, for audit and idempotency. */
+  readonly blueprintSlug: string;
+  /** Rendered Compose / image template document with placeholders resolved. */
+  readonly template: Readonly<Record<string, unknown>>;
+  /** Upstream project name receiving the stack. */
+  readonly targetProject: string;
+  /** Upstream environment name, e.g. production. */
+  readonly targetEnvironment: string;
+  /** Stack name derived from the blueprint slug when the caller does not override it. */
+  readonly name: string;
+}
+
+/** Result of a successful upstream blueprint provision. */
+export interface PaasProvisionResult {
+  readonly accepted: boolean;
+  readonly message: string;
+  /** Upstream identity of the created resource, when the driver can report it. */
+  readonly externalUuid: string | null;
+  readonly externalKind: PaasWorkloadKind;
+  readonly externalRef: string | null;
+}
+
 export interface PaasDriverDescriptor {
   readonly id: PaasDriverId;
   readonly label: string;
@@ -88,6 +115,21 @@ export interface PaasConnectorDriver {
     target: { readonly externalUuid: string; readonly externalKind: PaasWorkloadKind },
     input: PaasEnvUpsertInput
   ): Promise<{ readonly key: string; readonly updated: boolean }>;
+  provisionBlueprint?(
+    ctx: PaasDriverContext,
+    input: PaasProvisionInput
+  ): Promise<PaasProvisionResult>;
+  /**
+   * Compensating delete for a blueprint provision that must be undone.
+   *
+   * Optional: drivers that cannot safely destroy upstream state omit it, and the orchestrator
+   * then records a `failed` job without claiming a rollback it did not perform.
+   * Return `true` only when the upstream resource is confirmed gone or already absent.
+   */
+  rollbackProvision?(
+    ctx: PaasDriverContext,
+    target: { readonly externalUuid: string; readonly externalKind: PaasWorkloadKind }
+  ): Promise<boolean>;
 }
 
 export class PaasDriverError extends Error {
