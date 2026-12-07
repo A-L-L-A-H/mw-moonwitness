@@ -28,3 +28,18 @@ apps/web-avatar/.next/
 playwright-report/
 .qoder-tmp/
 .DS_Store
+
+# Local TaskOS brain store and runtime sidecars. ADR-001 under
+# .plan/claude-magpie-delivery-optimization/ states that .plan/.brain/ is never
+# committed, so the SQLite database and its WAL sidecars stay local.
+.plan/.brain/*.sqlite
+.plan/.brain/*.sqlite-shm
+.plan/.brain/*.sqlite-wal
+.plan/.brain/*.sqlite-journal
+
+# Editor/agent local state and ad-hoc run dumps produced while triaging CI.
+.commandcode/
+runs*.json
+taskos-runs*.json
+task.json
+test-triggers.mjs
