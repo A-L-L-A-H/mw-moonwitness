@@ -146,6 +146,16 @@ export function EispWorkbench({ locale }: { locale: Locale }) {
       if (data.snapshot) {
         setSnapshot(data.snapshot);
         setSource(data.source || 'portable-simulator');
+      } else {
+        setNotice({
+          tone: 'err',
+          text: readEispError(
+            data.error,
+            isId
+              ? 'Snapshot E-ISP tidak tersedia. Coba muat ulang.'
+              : 'E-ISP snapshot is unavailable. Please retry.'
+          ),
+        });
       }
     } catch {
       setNotice({

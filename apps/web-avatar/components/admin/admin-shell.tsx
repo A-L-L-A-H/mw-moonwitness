@@ -60,6 +60,18 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
 
   const provider = getOperationsProvider();
 
+  // Every mutation below rejects on failure; without this the operator sees no
+  // message and cannot tell whether the action succeeded.
+  const runMutation = useCallback(async (action: () => Promise<void>) => {
+    setBannerError(null);
+    setBannerNotice(null);
+    try {
+      await action();
+    } catch (err) {
+      setBannerError(err instanceof Error ? err.message : 'Action failed.');
+    }
+  }, []);
+
   useEffect(() => {
     const unsubscribe = subscribeAdminAuth((user) => {
       if (!user) {
@@ -420,67 +432,77 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
           notesLoading={notesLoading}
           onSelect={(id) => setSelectedInquiryId(id)}
           onUpdate={async (id, patch) => {
-            setBannerError(null);
-            await provider.inquiries.updateInquiry(id, patch);
-            setInquiries((prev) =>
-              prev.map((item) =>
-                item.id === id ? { ...item, ...patch, updatedAt: new Date().toISOString() } : item
-              )
-            );
-            setBannerNotice(locale === 'id' ? 'Status inquiry diperbarui.' : 'Inquiry updated.');
+            await runMutation(async () => {
+              await provider.inquiries.updateInquiry(id, patch);
+              setInquiries((prev) =>
+                prev.map((item) =>
+                  item.id === id ? { ...item, ...patch, updatedAt: new Date().toISOString() } : item
+                )
+              );
+              setBannerNotice(locale === 'id' ? 'Status inquiry diperbarui.' : 'Inquiry updated.');
+            });
           }}
           onArchive={async (id) => {
-            setBannerError(null);
-            await provider.inquiries.archiveInquiry(id);
-            setInquiries((prev) =>
-              prev.map((item) =>
-                item.id === id
-                  ? { ...item, status: 'archived', updatedAt: new Date().toISOString() }
-                  : item
-              )
-            );
-            setBannerNotice(locale === 'id' ? 'Inquiry diarsipkan.' : 'Inquiry archived.');
+            await runMutation(async () => {
+              await provider.inquiries.archiveInquiry(id);
+              setInquiries((prev) =>
+                prev.map((item) =>
+                  item.id === id
+                    ? { ...item, status: 'archived', updatedAt: new Date().toISOString() }
+                    : item
+                )
+              );
+              setBannerNotice(locale === 'id' ? 'Inquiry diarsipkan.' : 'Inquiry archived.');
+            });
           }}
           onAddNote={async (inquiryId, kind: InquiryNoteKind, content, dueDate) => {
-            setBannerError(null);
-            const created = await provider.inquiries.addInquiryNote(
-              inquiryId,
-              { kind, content, dueDate },
-              actor
-            );
-            setInquiryNotes((prev) => [created, ...prev]);
+            await runMutation(async () => {
+              const created = await provider.inquiries.addInquiryNote(
+                inquiryId,
+                { kind, content, dueDate },
+                actor
+              );
+              setInquiryNotes((prev) => [created, ...prev]);
+            });
           }}
           onToggleNote={async (inquiryId, noteId, completed) => {
-            setBannerError(null);
-            await provider.inquiries.toggleInquiryNoteComplete(inquiryId, noteId, completed);
-            setInquiryNotes((prev) => prev.map((n) => (n.id === noteId ? { ...n, completed } : n)));
+            await runMutation(async () => {
+              await provider.inquiries.toggleInquiryNoteComplete(inquiryId, noteId, completed);
+              setInquiryNotes((prev) =>
+                prev.map((n) => (n.id === noteId ? { ...n, completed } : n))
+              );
+            });
           }}
           onDeleteNote={async (inquiryId, noteId) => {
-            setBannerError(null);
-            await provider.inquiries.deleteInquiryNote(inquiryId, noteId);
-            setInquiryNotes((prev) => prev.filter((n) => n.id !== noteId));
+            await runMutation(async () => {
+              await provider.inquiries.deleteInquiryNote(inquiryId, noteId);
+              setInquiryNotes((prev) => prev.filter((n) => n.id !== noteId));
+            });
           }}
           onConvertToProject={async (inquiry) => {
-            setBannerError(null);
-            const result = await provider.inquiries.convertToProjectAtomically(inquiry, actor);
-            const created = result.project;
-            setProjects((prev) =>
-              prev.some((p) => p.id === created.id) ? prev : [created, ...prev]
-            );
-            setInquiries((prev) =>
-              prev.map((item) => (item.id === inquiry.id ? { ...item, status: 'accepted' } : item))
-            );
-            setSelectedProjectId(created.id);
-            setTab('projects');
-            setBannerNotice(
-              result.alreadyConverted
-                ? locale === 'id'
-                  ? `Inquiry ${inquiry.referenceCode} sudah terhubung ke proyek ${created.code} (idempoten).`
-                  : `Inquiry ${inquiry.referenceCode} was already converted to project ${created.code}.`
-                : locale === 'id'
-                  ? `Proyek ${created.code} dibuat secara atomik dari inquiry ${inquiry.referenceCode}.`
-                  : `Project ${created.code} created atomically from inquiry ${inquiry.referenceCode}.`
-            );
+            await runMutation(async () => {
+              const result = await provider.inquiries.convertToProjectAtomically(inquiry, actor);
+              const created = result.project;
+              setProjects((prev) =>
+                prev.some((p) => p.id === created.id) ? prev : [created, ...prev]
+              );
+              setInquiries((prev) =>
+                prev.map((item) =>
+                  item.id === inquiry.id ? { ...item, status: 'accepted' } : item
+                )
+              );
+              setSelectedProjectId(created.id);
+              setTab('projects');
+              setBannerNotice(
+                result.alreadyConverted
+                  ? locale === 'id'
+                    ? `Inquiry ${inquiry.referenceCode} sudah terhubung ke proyek ${created.code} (idempoten).`
+                    : `Inquiry ${inquiry.referenceCode} was already converted to project ${created.code}.`
+                  : locale === 'id'
+                    ? `Proyek ${created.code} dibuat secara atomik dari inquiry ${inquiry.referenceCode}.`
+                    : `Project ${created.code} created atomically from inquiry ${inquiry.referenceCode}.`
+              );
+            });
           }}
         />
       ) : tab === 'projects' ? (
