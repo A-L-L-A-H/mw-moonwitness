@@ -176,12 +176,13 @@ export function parseBlueprintRow(row: {
       ? defaultPortRaw
       : null;
 
-  let capabilityList: unknown = [];
-  try {
-    capabilityList = JSON.parse(String(row.capabilities ?? '[]'));
-  } catch {
-    capabilityList = [];
-  }
+  const capabilityList: unknown = (() => {
+    try {
+      return JSON.parse(String(row.capabilities ?? '[]'));
+    } catch {
+      return [];
+    }
+  })();
 
   return {
     slug,

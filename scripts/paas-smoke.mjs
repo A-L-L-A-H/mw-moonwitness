@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import process from 'node:process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 const HELP = `Usage: bun scripts/paas-smoke.mjs [options]

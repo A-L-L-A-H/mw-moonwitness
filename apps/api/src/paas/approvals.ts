@@ -7,7 +7,6 @@ import {
   type WorkflowRole,
 } from '@moonwitness/orm-workflow';
 import { redactSensitiveText } from './coolify-driver.js';
-import type { StoredConnectorRow, StoredWorkloadRow } from './service.js';
 
 /**
  * PaaS mutation kinds that can require approval.
@@ -468,12 +467,9 @@ export async function listPendingPaasApprovals(
 
   const results: PaasApprovalLookup[] = [];
   for (const instance of instances) {
-    let snapshot: { paasMetadata?: unknown } = {};
-    try {
-      snapshot = JSON.parse(instance.definition_snapshot ?? '{}');
-    } catch {
-      continue;
-    }
+    const snapshot = JSON.parse(instance.definition_snapshot ?? '{}') as {
+      paasMetadata?: unknown;
+    };
     const metadata = readPaasApprovalMetadata(snapshot.paasMetadata);
     if (!metadata) continue;
 

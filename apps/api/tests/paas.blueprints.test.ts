@@ -185,7 +185,11 @@ describe('M18.08 / resolveBlueprintTemplate', () => {
       gowa_password: 's3cret',
       gowa_phone_number: '628123',
     });
-    const env = (rendered as any).services.gowa.environment;
+    const env = (
+      rendered as {
+        services: Record<string, { environment: Record<string, string> }>;
+      }
+    ).services.gowa.environment;
     expect(env.WHATSAPP_PASSWORD).toBe('s3cret');
     expect(env.WHATSAPP_PHONE_NUMBER).toBe('628123');
     expect(JSON.stringify(rendered)).not.toContain('{gowa_password}');
