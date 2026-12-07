@@ -1,15 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import {
-  requiresApproval,
-  type PaasMutationKind,
-} from '../src/paas/approvals.js';
+import { requiresApproval, type PaasMutationKind } from '../src/paas/approvals.js';
 import {
   assertApprovalSatisfied,
   isProtectedSelfViolation,
   PaasApprovalGateError,
   type GuardedWorkload,
 } from '../src/paas/approval-gate.js';
-import type { PaasApprovalDecision, PaasApprovalLookup, PaasApprovalStatus } from '../src/paas/approvals.js';
+import type {
+  PaasApprovalDecision,
+  PaasApprovalLookup,
+  PaasApprovalStatus,
+} from '../src/paas/approvals.js';
 
 const APPROVAL_ACTIONS: readonly PaasMutationKind[] = [
   'deploy',
@@ -58,15 +59,22 @@ describe('M18.12 / requiresApproval truth table', () => {
   });
 
   it('requires approval for production deploy but not development/staging deploy', () => {
-    expect(requiresApproval({ action: 'deploy', environment: 'production' }).requiresApproval).toBe(true);
-    expect(requiresApproval({ action: 'deploy', environment: 'staging' }).requiresApproval).toBe(false);
-    expect(requiresApproval({ action: 'deploy', environment: 'development' }).requiresApproval).toBe(false);
+    expect(requiresApproval({ action: 'deploy', environment: 'production' }).requiresApproval).toBe(
+      true
+    );
+    expect(requiresApproval({ action: 'deploy', environment: 'staging' }).requiresApproval).toBe(
+      false
+    );
+    expect(
+      requiresApproval({ action: 'deploy', environment: 'development' }).requiresApproval
+    ).toBe(false);
   });
 
   it('requires approval for env_upsert overwrite in any environment', () => {
     for (const environment of ['development', 'staging', 'production'] as const) {
       expect(
-        requiresApproval({ action: 'env_upsert', environment, isEnvOverwrite: true }).requiresApproval,
+        requiresApproval({ action: 'env_upsert', environment, isEnvOverwrite: true })
+          .requiresApproval,
         `overwrite in ${environment}`
       ).toBe(true);
     }
@@ -84,8 +92,12 @@ describe('M18.12 / requiresApproval truth table', () => {
   });
 
   it('does not require approval for non-production start', () => {
-    expect(requiresApproval({ action: 'start', environment: 'development' }).requiresApproval).toBe(false);
-    expect(requiresApproval({ action: 'start', environment: 'staging' }).requiresApproval).toBe(false);
+    expect(requiresApproval({ action: 'start', environment: 'development' }).requiresApproval).toBe(
+      false
+    );
+    expect(requiresApproval({ action: 'start', environment: 'staging' }).requiresApproval).toBe(
+      false
+    );
   });
 
   it('always returns a non-empty reason and reference for every action/environment pair', () => {
@@ -126,17 +138,19 @@ describe('M18.12 / isProtectedSelfViolation', () => {
 describe('M18.12 / assertApprovalSatisfied', () => {
   it('passes when approval is not required', () => {
     expect(() =>
-      assertApprovalSatisfied(approvedDecision({ requiresApproval: false }), lookup({ status: 'pending' }))
+      assertApprovalSatisfied(
+        approvedDecision({ requiresApproval: false }),
+        lookup({ status: 'pending' })
+      )
     ).not.toThrow();
   });
 
   it('rejects when the approval is not approved', () => {
     const statuses: readonly PaasApprovalStatus[] = ['pending', 'rejected', 'expired'];
     for (const status of statuses) {
-      expect(
-        () => assertApprovalSatisfied(approvedDecision(), lookup({ status })),
-        status
-      ).toThrow(PaasApprovalGateError);
+      expect(() => assertApprovalSatisfied(approvedDecision(), lookup({ status })), status).toThrow(
+        PaasApprovalGateError
+      );
     }
   });
 
@@ -165,7 +179,9 @@ describe('M18.12 / assertApprovalSatisfied', () => {
   });
 
   it('passes when the approval is approved and not yet executed', () => {
-    expect(() => assertApprovalSatisfied(approvedDecision(), lookup({ status: 'approved' }))).not.toThrow();
+    expect(() =>
+      assertApprovalSatisfied(approvedDecision(), lookup({ status: 'approved' }))
+    ).not.toThrow();
   });
 });
 

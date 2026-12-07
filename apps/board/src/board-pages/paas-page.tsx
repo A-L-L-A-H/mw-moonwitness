@@ -202,17 +202,27 @@ export function PaasPage() {
   const blueprintsQuery = useQuery({
     queryKey: ['paas', 'blueprints'],
     queryFn: async () =>
-      (await client.request<{ data: { items: BlueprintSpec[]; total: number } }>('/api/paas/blueprints?limit=200')).data,
+      (
+        await client.request<{ data: { items: BlueprintSpec[]; total: number } }>(
+          '/api/paas/blueprints?limit=200'
+        )
+      ).data,
     enabled: Boolean(user) && isSuperadmin,
   });
 
   const provisionJobsQuery = useQuery({
     queryKey: ['paas', 'provision-jobs'],
     queryFn: async () =>
-      (await client.request<{ data: { items: ProvisionJobItem[]; total: number } }>('/api/paas/provision-jobs?limit=20')).data,
+      (
+        await client.request<{ data: { items: ProvisionJobItem[]; total: number } }>(
+          '/api/paas/provision-jobs?limit=20'
+        )
+      ).data,
     enabled: Boolean(user) && isSuperadmin,
     refetchInterval: (query) => {
-      const active = query.state.data?.items.some((job) => job.status === 'queued' || job.status === 'running');
+      const active = query.state.data?.items.some(
+        (job) => job.status === 'queued' || job.status === 'running'
+      );
       return active ? 3000 : false;
     },
   });
@@ -292,17 +302,21 @@ export function PaasPage() {
 
   const provisionBlueprint = useMutation({
     mutationFn: async () => {
-      if (!selectedConnector || !selectedBlueprint) throw new Error('Select a connector and blueprint');
-      return client.request<{ data: ProvisionJobItem }>(`/api/paas/connectors/${encodeURIComponent(selectedConnector)}/provision`, {
-        method: 'POST',
-        body: {
-          blueprint_slug: selectedBlueprint,
-          target_project: targetProject,
-          target_environment: targetEnvironment,
-          ...(provisionName.trim() ? { name: provisionName.trim() } : {}),
-          parameters: provisionParams,
-        },
-      });
+      if (!selectedConnector || !selectedBlueprint)
+        throw new Error('Select a connector and blueprint');
+      return client.request<{ data: ProvisionJobItem }>(
+        `/api/paas/connectors/${encodeURIComponent(selectedConnector)}/provision`,
+        {
+          method: 'POST',
+          body: {
+            blueprint_slug: selectedBlueprint,
+            target_project: targetProject,
+            target_environment: targetEnvironment,
+            ...(provisionName.trim() ? { name: provisionName.trim() } : {}),
+            parameters: provisionParams,
+          },
+        }
+      );
     },
     onSuccess: (res) => {
       setProvisionJob(res.data);
@@ -846,21 +860,31 @@ export function PaasPage() {
                 </div>
               </div>
 
-              {(blueprintsQuery.data?.items ?? []).find((b) => b.slug === selectedBlueprint)?.parameters.map((param) => (
-                <div key={param.key} className="flex items-center gap-3 p-3 rounded-lg border border-muted/30 bg-muted/20">
-                  <Label htmlFor={`catalog-param-${param.key}`} className="font-medium min-w-[150px]">
-                    {param.key}
-                  </Label>
-                  <Input
-                    id={`catalog-param-${param.key}`}
-                    type={param.is_secret ? 'password' : 'text'}
-                    value={provisionParams[param.key] ?? ''}
-                    onChange={(e) => setProvisionParams({ ...provisionParams, [param.key]: e.target.value })}
-                    placeholder={param.is_secret ? 'Enter secret value' : 'Enter parameter value'}
-                    className="flex-1"
-                  />
-                </div>
-              ))}
+              {(blueprintsQuery.data?.items ?? [])
+                .find((b) => b.slug === selectedBlueprint)
+                ?.parameters.map((param) => (
+                  <div
+                    key={param.key}
+                    className="flex items-center gap-3 p-3 rounded-lg border border-muted/30 bg-muted/20"
+                  >
+                    <Label
+                      htmlFor={`catalog-param-${param.key}`}
+                      className="font-medium min-w-[150px]"
+                    >
+                      {param.key}
+                    </Label>
+                    <Input
+                      id={`catalog-param-${param.key}`}
+                      type={param.is_secret ? 'password' : 'text'}
+                      value={provisionParams[param.key] ?? ''}
+                      onChange={(e) =>
+                        setProvisionParams({ ...provisionParams, [param.key]: e.target.value })
+                      }
+                      placeholder={param.is_secret ? 'Enter secret value' : 'Enter parameter value'}
+                      className="flex-1"
+                    />
+                  </div>
+                ))}
 
               <Button
                 type="button"
@@ -877,16 +901,28 @@ export function PaasPage() {
                   </CardHeader>
                   <CardContent>
                     <div className="flex flex-wrap gap-2">
-                      <Badge variant={provisionJob.status === 'succeeded' ? 'success' : provisionJob.status === 'failed' ? 'destructive' : 'cyan'}>
+                      <Badge
+                        variant={
+                          provisionJob.status === 'succeeded'
+                            ? 'success'
+                            : provisionJob.status === 'failed'
+                              ? 'destructive'
+                              : 'cyan'
+                        }
+                      >
                         {provisionJob.status}
                       </Badge>
-                      <span className="text-xs font-mono text-muted-foreground">{provisionJob.command_id}</span>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {provisionJob.command_id}
+                      </span>
                     </div>
                     <div className="mt-2 text-sm">
                       {provisionJob.target_project}/{provisionJob.target_environment}
                     </div>
                     {provisionJob.error_summary && (
-                      <div className="mt-2 text-xs text-destructive">{provisionJob.error_summary}</div>
+                      <div className="mt-2 text-xs text-destructive">
+                        {provisionJob.error_summary}
+                      </div>
                     )}
                   </CardContent>
                 </Card>
@@ -913,12 +949,22 @@ export function PaasPage() {
                   {(provisionJobsQuery.data?.items ?? []).map((job) => (
                     <TableRow key={job.id}>
                       <TableCell>{job.blueprint_slug ?? '—'}</TableCell>
-                      <TableCell className="font-mono text-xs">{job.connector_code ?? '—'}</TableCell>
+                      <TableCell className="font-mono text-xs">
+                        {job.connector_code ?? '—'}
+                      </TableCell>
                       <TableCell className="text-sm font-mono text-muted-foreground">
                         {job.target_project ?? '—'} / {job.target_environment ?? '—'}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={job.status === 'succeeded' ? 'success' : job.status === 'failed' ? 'destructive' : 'cyan'}>
+                        <Badge
+                          variant={
+                            job.status === 'succeeded'
+                              ? 'success'
+                              : job.status === 'failed'
+                                ? 'destructive'
+                                : 'cyan'
+                          }
+                        >
                           {job.status}
                         </Badge>
                       </TableCell>
@@ -930,7 +976,6 @@ export function PaasPage() {
             </CardContent>
           </Card>
         </TabsContent>
-
       </Tabs>
     </div>
   );

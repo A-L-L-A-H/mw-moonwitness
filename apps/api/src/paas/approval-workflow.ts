@@ -54,7 +54,9 @@ export async function ensurePaasApprovalWorkflow(db: Knex): Promise<void> {
       .forUpdate()
       .first('version', 'config');
     if (latest && (Number(latest.version) !== 1 || String(latest.config) !== config)) {
-      throw new Error('The selected paas.mutation_approval workflow definition differs from the API contract');
+      throw new Error(
+        'The selected paas.mutation_approval workflow definition differs from the API contract'
+      );
     }
     const existing = await trx('workflow_definitions')
       .where({ code, version: 1 })
@@ -64,7 +66,9 @@ export async function ensurePaasApprovalWorkflow(db: Knex): Promise<void> {
         String(existing.config) !== config ||
         (existing.enabled !== true && existing.enabled !== 1 && existing.enabled !== '1')
       ) {
-        throw new Error('The installed paas.mutation_approval workflow definition differs from the API contract');
+        throw new Error(
+          'The installed paas.mutation_approval workflow definition differs from the API contract'
+        );
       }
       return;
     }

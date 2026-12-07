@@ -451,7 +451,12 @@ export function blueprintCommandId(
     targetEnvironment,
     values: Object.keys(values)
       .sort()
-      .map((key) => [key, createHash('sha256').update(values[key] ?? '').digest('hex')]),
+      .map((key) => [
+        key,
+        createHash('sha256')
+          .update(values[key] ?? '')
+          .digest('hex'),
+      ]),
   });
   return `paas_provision_${createHash('sha256').update(canonical).digest('hex').slice(0, 40)}`;
 }

@@ -62,7 +62,10 @@ function parsePaasSyncPayload(payload: unknown): PaasSyncPayload {
   const candidate = payload as Record<string, unknown>;
   const result: { connector?: string; companyId?: number } = {};
   if (candidate.connector !== undefined) {
-    if (typeof candidate.connector !== 'string' || !/^[a-z][a-z0-9_-]{1,39}$/u.test(candidate.connector)) {
+    if (
+      typeof candidate.connector !== 'string' ||
+      !/^[a-z][a-z0-9_-]{1,39}$/u.test(candidate.connector)
+    ) {
       throw new Error('connector must be a lowercase connector code');
     }
     result.connector = candidate.connector;
@@ -84,7 +87,13 @@ function parsePaasSyncPayload(payload: unknown): PaasSyncPayload {
 async function readStatusSnapshots(db: Knex, connectorId: number): Promise<PaasStatusSnapshot[]> {
   const rows = (await db('paas_workloads')
     .where({ connector_id: connectorId })
-    .select('id', 'external_kind', 'external_uuid', 'name', 'runtime_status')) as StoredWorkloadRow[];
+    .select(
+      'id',
+      'external_kind',
+      'external_uuid',
+      'name',
+      'runtime_status'
+    )) as StoredWorkloadRow[];
   return rows.map((row) => ({
     id: Number(row.id),
     externalKind: String(row.external_kind),
@@ -159,12 +168,19 @@ export async function runPaasSyncSweep(
       const regressions = detectPaasRegressions(
         { id: connectorId, code: String(connector.code) },
         previous,
-        discovered.map((item: { externalUuid: string; externalKind: string; name: string; runtimeStatus: string }) => ({
-          externalUuid: item.externalUuid,
-          externalKind: item.externalKind,
-          name: item.name,
-          runtimeStatus: item.runtimeStatus,
-        }))
+        discovered.map(
+          (item: {
+            externalUuid: string;
+            externalKind: string;
+            name: string;
+            runtimeStatus: string;
+          }) => ({
+            externalUuid: item.externalUuid,
+            externalKind: item.externalKind,
+            name: item.name,
+            runtimeStatus: item.runtimeStatus,
+          })
+        )
       );
 
       const counts = await syncDiscoveredWorkloads(db, connectorId, discovered);
@@ -198,7 +214,10 @@ export async function runPaasSyncSweep(
       ).slice(0, 1_000);
       await db('paas_connectors')
         .where({ id: connectorId })
-        .update({ connection_status: statusCode === 401 || statusCode === 403 ? 'error' : 'degraded', last_error: safeError });
+        .update({
+          connection_status: statusCode === 401 || statusCode === 403 ? 'error' : 'degraded',
+          last_error: safeError,
+        });
       await recordPaasActionLog(db, {
         connectorId,
         companyId: connector.company_id,
@@ -251,17 +270,15 @@ export function createPaasSyncHandler(deps: PaasSyncDeps) {
 }
 
 /** Convenience wrapper: reads runtime config and registers the handler. */
-export function registerPaasSyncJob(
-  options: {
-    readonly db: Knex;
-    readonly drivers: PaasDriverRegistry;
-    readonly config?: PaasEnvConfig;
-    readonly environment?: Readonly<Record<string, string | undefined>>;
-    readonly fetchImpl?: typeof fetch;
-    readonly deliver: PaasAlertDelivery;
-    readonly throttle?: PaasAlertThrottle;
-  }
-): () => void {
+export function registerPaasSyncJob(options: {
+  readonly db: Knex;
+  readonly drivers: PaasDriverRegistry;
+  readonly config?: PaasEnvConfig;
+  readonly environment?: Readonly<Record<string, string | undefined>>;
+  readonly fetchImpl?: typeof fetch;
+  readonly deliver: PaasAlertDelivery;
+  readonly throttle?: PaasAlertThrottle;
+}): () => void {
   const environment = options.environment ?? process.env;
   return registerJobHandler(
     createPaasSyncHandler({

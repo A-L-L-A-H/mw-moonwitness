@@ -54,7 +54,9 @@ export const paasWebhookRoutes: FastifyPluginAsync<PaasWebhookRoutesOptions> = a
 
       const rawBody = request.body;
       if (!Buffer.isBuffer(rawBody) || rawBody.length === 0) {
-        return reply.code(400).send({ success: false, error: 'Webhook body must be a JSON payload' });
+        return reply
+          .code(400)
+          .send({ success: false, error: 'Webhook body must be a JSON payload' });
       }
 
       const connector = await fastify

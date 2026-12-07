@@ -80,7 +80,8 @@ describe('M18.08 / blueprint catalog', () => {
     expect(() =>
       parseBlueprintRow(
         row({
-          parameter_schema: '[{"key":"gowa_password","is_secret":true},{"key":"gowa_password","is_secret":true}]',
+          parameter_schema:
+            '[{"key":"gowa_password","is_secret":true},{"key":"gowa_password","is_secret":true}]',
         })
       )
     ).toThrow(PaasBlueprintError);
@@ -117,9 +118,9 @@ describe('M18.08 / validateBlueprintParameters', () => {
   });
 
   it('rejects a missing template placeholder', () => {
-    expect(() =>
-      validateBlueprintParameters(spec(), { gowa_password: 'pw' })
-    ).toThrow(PaasBlueprintError);
+    expect(() => validateBlueprintParameters(spec(), { gowa_password: 'pw' })).toThrow(
+      PaasBlueprintError
+    );
   });
 
   it('rejects an undeclared extra key', () => {
@@ -242,9 +243,15 @@ describe('M18.08 / blueprintCommandId idempotency', () => {
   });
 
   it('changes when the connector, project, or environment changes', () => {
-    const reference = blueprintCommandId(base.slug, base.connectorId, base.project, base.environment, {
-      gowa_password: 'pw',
-    });
+    const reference = blueprintCommandId(
+      base.slug,
+      base.connectorId,
+      base.project,
+      base.environment,
+      {
+        gowa_password: 'pw',
+      }
+    );
     expect(
       blueprintCommandId(base.slug, 6, base.project, base.environment, { gowa_password: 'pw' })
     ).not.toBe(reference);

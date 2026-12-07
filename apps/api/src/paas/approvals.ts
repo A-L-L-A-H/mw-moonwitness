@@ -13,13 +13,7 @@ import type { StoredConnectorRow, StoredWorkloadRow } from './service.js';
  * PaaS mutation kinds that can require approval.
  */
 export type PaasMutationKind =
-  | 'deploy'
-  | 'start'
-  | 'stop'
-  | 'restart'
-  | 'env_upsert'
-  | 'delete'
-  | 'backup_restore';
+  'deploy' | 'start' | 'stop' | 'restart' | 'env_upsert' | 'delete' | 'backup_restore';
 
 /**
  * Input for requesting a PaaS approval.
@@ -156,7 +150,12 @@ export function requiresApproval(input: {
   const { action, environment, isEnvOverwrite = false } = input;
 
   // Destructive actions always require approval
-  const destructiveActions: readonly PaasMutationKind[] = ['stop', 'restart', 'delete', 'backup_restore'];
+  const destructiveActions: readonly PaasMutationKind[] = [
+    'stop',
+    'restart',
+    'delete',
+    'backup_restore',
+  ];
   if (destructiveActions.includes(action)) {
     return {
       requiresApproval: true,
@@ -207,7 +206,9 @@ export function requiresApproval(input: {
  * @param payload - The original mutation payload
  * @returns Redacted summary safe for persistence
  */
-function createRedactedPayload(payload: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>> {
+function createRedactedPayload(
+  payload: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>> {
   const redacted: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(payload)) {
     if (typeof value === 'string') {
@@ -241,7 +242,10 @@ export async function requestPaasApproval(
     action: input.action,
     environment: input.environment,
     // Check if env_upsert is an overwrite from the payload
-    isEnvOverwrite: input.action === 'env_upsert' && 'overwrite' in input.payload && input.payload.overwrite === true,
+    isEnvOverwrite:
+      input.action === 'env_upsert' &&
+      'overwrite' in input.payload &&
+      input.payload.overwrite === true,
   });
 
   if (!decision.requiresApproval) {
@@ -268,18 +272,21 @@ export async function requestPaasApproval(
     // Store the PaaS-specific metadata in the workflow instance's definition_snapshot
     // We'll also need to store the approval-specific data. Since workflow_instances
     // doesn't have a direct payload field, we encode it in definition_snapshot.
-    const snapshot = { paasMetadata: {
-      connectorId: input.connectorId,
-      workloadId: input.workloadId,
-      externalId: input.externalId,
-      companyId: input.companyId,
-      action: input.action,
-      environment: input.environment,
-      requestedBy: input.requestedBy,
-      payload: createRedactedPayload(input.payload),
-    } };
+    const snapshot = {
+      paasMetadata: {
+        connectorId: input.connectorId,
+        workloadId: input.workloadId,
+        externalId: input.externalId,
+        companyId: input.companyId,
+        action: input.action,
+        environment: input.environment,
+        requestedBy: input.requestedBy,
+        payload: createRedactedPayload(input.payload),
+      },
+    };
 
-    await deps.db('workflow_instances')
+    await deps
+      .db('workflow_instances')
       .where({ id: instance.id })
       .update({ definition_snapshot: JSON.stringify(snapshot) });
 
@@ -292,11 +299,13 @@ export async function requestPaasApproval(
   } catch (error) {
     if (error instanceof WorkflowError && error.code === 'IDEMPOTENCY_CONFLICT') {
       // Idempotent retry: find the existing instance
-      const priorEvent = await deps.db('workflow_events')
+      const priorEvent = await deps
+        .db('workflow_events')
         .where({ idempotency_key: `start:${workflowIdempotencyKey}` })
         .first('instance_id');
       if (priorEvent) {
-        const existing = await deps.db('workflow_instances')
+        const existing = await deps
+          .db('workflow_instances')
           .where({ id: priorEvent.instance_id })
           .first();
         if (existing) {
@@ -328,7 +337,8 @@ export async function getPaasApprovalStatus(
   if (!match) return null;
   const instanceId = Number(match[1]);
 
-  const instance = await deps.db('workflow_instances as wi')
+  const instance = await deps
+    .db('workflow_instances as wi')
     .leftJoin('workflow_definitions as wd', 'wd.id', 'wi.definition_id')
     .where({ 'wi.id': instanceId })
     .first(
@@ -375,7 +385,8 @@ export async function getPaasApprovalStatus(
   };
 
   // Get the latest approval decision if any
-  const approval = await deps.db('workflow_approvals')
+  const approval = await deps
+    .db('workflow_approvals')
     .where({ instance_id: instanceId })
     .orderBy('decided_at', 'desc')
     .first('decision', 'actor_id', 'decided_at');
@@ -390,7 +401,8 @@ export async function getPaasApprovalStatus(
   }
 
   // Check if already executed (we track this via a special event or by checking if action_log has an entry)
-  const executedEvent = await deps.db('workflow_events')
+  const executedEvent = await deps
+    .db('workflow_events')
     .where({ instance_id: instanceId, action: 'execute' })
     .first();
   if (executedEvent) {
@@ -428,7 +440,8 @@ export async function listPendingPaasApprovals(
 ): Promise<readonly PaasApprovalLookup[]> {
   const { companyId, connectorId, action, environment, limit = 50, offset = 0 } = filters;
 
-  let query = deps.db('workflow_instances as wi')
+  let query = deps
+    .db('workflow_instances as wi')
     .leftJoin('workflow_definitions as wd', 'wd.id', 'wi.definition_id')
     .where({ 'wd.code': PAAS_APPROVAL_WORKFLOW_CODE })
     .whereIn('wi.status', ['active'])
@@ -468,7 +481,8 @@ export async function listPendingPaasApprovals(
     if (action !== undefined && metadata.action !== action) continue;
     if (environment !== undefined && metadata.environment !== environment) continue;
 
-    const approval = await deps.db('workflow_approvals')
+    const approval = await deps
+      .db('workflow_approvals')
       .where({ instance_id: instance.id })
       .orderBy('decided_at', 'desc')
       .first('decision', 'actor_id', 'decided_at');
@@ -482,7 +496,8 @@ export async function listPendingPaasApprovals(
       status = 'expired';
     }
 
-    const executedEvent = await deps.db('workflow_events')
+    const executedEvent = await deps
+      .db('workflow_events')
       .where({ instance_id: instance.id, action: 'execute' })
       .first();
     if (executedEvent) {

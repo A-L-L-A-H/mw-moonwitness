@@ -434,7 +434,8 @@ export const coolifyDriver: PaasConnectorDriver = {
     const res = await protectedJsonRequest(ctx, 'POST', '/services', { body });
     const record = asRecord(res.data);
     const externalUuid =
-      pickString(record ?? {}, 'uuid', 'id') ?? pickString(asRecord(record?.service) ?? {}, 'uuid', 'id');
+      pickString(record ?? {}, 'uuid', 'id') ??
+      pickString(asRecord(record?.service) ?? {}, 'uuid', 'id');
 
     return {
       accepted: true,

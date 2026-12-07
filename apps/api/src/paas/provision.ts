@@ -32,12 +32,7 @@ import {
 
 /** Terminal or in-flight state of a provision job. Mirrors `paas.provision_job.status`. */
 export type PaasProvisionStatus =
-  | 'queued'
-  | 'running'
-  | 'succeeded'
-  | 'failed'
-  | 'rolled_back'
-  | 'cancelled';
+  'queued' | 'running' | 'succeeded' | 'failed' | 'rolled_back' | 'cancelled';
 
 /** Row shape read back from `paas_provision_jobs`. */
 interface ProvisionJobRow {
@@ -414,9 +409,7 @@ export async function provisionBlueprint(
       });
     }
 
-    const finished = await db('paas_provision_jobs')
-      .where({ id: jobId })
-      .first<ProvisionJobRow>();
+    const finished = await db('paas_provision_jobs').where({ id: jobId }).first<ProvisionJobRow>();
     if (!finished) {
       throw new PaasProvisionError(
         `Provision job ${jobId} disappeared after execution`,
@@ -430,13 +423,11 @@ export async function provisionBlueprint(
     });
   } catch (error) {
     const summary = summarizeProvisionError(error);
-    await db('paas_provision_jobs')
-      .where({ id: jobId })
-      .update({
-        status: 'failed',
-        completed_at: new Date().toISOString(),
-        error_summary: summary,
-      });
+    await db('paas_provision_jobs').where({ id: jobId }).update({
+      status: 'failed',
+      completed_at: new Date().toISOString(),
+      error_summary: summary,
+    });
 
     await recordPaasActionLog(db, {
       connectorId: params.connectorId,
@@ -450,7 +441,11 @@ export async function provisionBlueprint(
     if (error instanceof PaasProvisionError) throw error;
     if (error instanceof PaasBlueprintError) throw error;
     if (error instanceof PaasDriverError) {
-      throw new PaasProvisionError(redactSensitiveText(error.message), error.statusCode, error.code);
+      throw new PaasProvisionError(
+        redactSensitiveText(error.message),
+        error.statusCode,
+        error.code
+      );
     }
     throw new PaasProvisionError(
       `Blueprint '${spec.slug}' provisioning failed: ${summary}`,
@@ -505,7 +500,8 @@ export async function listProvisionJobs(
     .leftJoin('paas_blueprints as pb', 'pb.id', 'pj.blueprint_id')
     .leftJoin('paas_connectors as pc', 'pc.id', 'pj.connector_id');
 
-  if (filters.connectorId !== undefined) query = query.where('pj.connector_id', filters.connectorId);
+  if (filters.connectorId !== undefined)
+    query = query.where('pj.connector_id', filters.connectorId);
   if (filters.blueprintSlug !== undefined) query = query.where('pb.slug', filters.blueprintSlug);
   if (filters.status !== undefined) query = query.where('pj.status', filters.status);
   if (filters.companyId !== undefined && filters.companyId !== null) {
@@ -520,11 +516,7 @@ export async function listProvisionJobs(
     .orderBy('pj.id', 'desc')
     .limit(limit)
     .offset(offset)
-    .select(
-      'pj.*',
-      'pb.slug as blueprint_slug',
-      'pc.code as connector_code'
-    );
+    .select('pj.*', 'pb.slug as blueprint_slug', 'pc.code as connector_code');
 
   const items = rows.map((row) => {
     const record = row as ProvisionJobRow & {
@@ -551,11 +543,7 @@ export async function getProvisionJob(
     .leftJoin('paas_blueprints as pb', 'pb.id', 'pj.blueprint_id')
     .leftJoin('paas_connectors as pc', 'pc.id', 'pj.connector_id')
     .where('pj.id', id)
-    .first(
-      'pj.*',
-      'pb.slug as blueprint_slug',
-      'pc.code as connector_code'
-    );
+    .first('pj.*', 'pb.slug as blueprint_slug', 'pc.code as connector_code');
   if (!row) return null;
   const record = row as ProvisionJobRow & {
     blueprint_slug?: string | null;

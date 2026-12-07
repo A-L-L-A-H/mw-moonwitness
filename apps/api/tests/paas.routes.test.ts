@@ -106,13 +106,31 @@ describe('PaaS connector and Coolify adapter routes', () => {
       connection: { filename: ':memory:' },
       useNullAsDefault: true,
     });
-    await installAddons(db, [baseManifest, paasManifest, jobsManifest, notificationManifest, workflowManifest]);
+    await installAddons(db, [
+      baseManifest,
+      paasManifest,
+      jobsManifest,
+      notificationManifest,
+      workflowManifest,
+    ]);
     await ensurePaasApprovalWorkflow(db);
     // Seed minimal partner + user so workflow started_by_id FK resolves; auth hooks use userId 1 for superadmin.
-    await db('partners').insert({ id: 1, name: 'Test Partner', email: 'test@moonwitness.local' }).onConflict(['id']).ignore();
-    await db('users').insert({ id: 1, login: 'test-superadmin', role: 'superadmin', partner_id: 1 }).onConflict(['id']).ignore();
-    await db('partners').insert({ id: 99, name: 'Tenant Two User', email: 'tenant2@moonwitness.local' }).onConflict(['id']).ignore();
-    await db('users').insert({ id: 99, login: 'tenant-two-user', role: 'user', partner_id: 99 }).onConflict(['id']).ignore();
+    await db('partners')
+      .insert({ id: 1, name: 'Test Partner', email: 'test@moonwitness.local' })
+      .onConflict(['id'])
+      .ignore();
+    await db('users')
+      .insert({ id: 1, login: 'test-superadmin', role: 'superadmin', partner_id: 1 })
+      .onConflict(['id'])
+      .ignore();
+    await db('partners')
+      .insert({ id: 99, name: 'Tenant Two User', email: 'tenant2@moonwitness.local' })
+      .onConflict(['id'])
+      .ignore();
+    await db('users')
+      .insert({ id: 99, login: 'tenant-two-user', role: 'user', partner_id: 99 })
+      .onConflict(['id'])
+      .ignore();
     const [c2] = await db('companies').insert({ name: 'Tenant Two ISP' }).returning('id');
     companyTwoId = Number(typeof c2 === 'object' ? c2.id : c2);
 
@@ -165,7 +183,10 @@ describe('PaaS connector and Coolify adapter routes', () => {
         return Response.json({ message: 'Deployment queued', deployment_uuid: 'dep-999' });
       }
       if (method === 'POST' && url.endsWith('/services')) {
-        return Response.json({ uuid: 'svc-provisioned', message: 'Service created' }, { status: 201 });
+        return Response.json(
+          { uuid: 'svc-provisioned', message: 'Service created' },
+          { status: 201 }
+        );
       }
       if (method === 'POST' && url.endsWith('/applications/app-worker/restart')) {
         return Response.json({ message: 'Restarting' });
@@ -466,7 +487,11 @@ describe('PaaS connector and Coolify adapter routes', () => {
   });
 
   it('lists the blueprint catalog, provisions a stack idempotently, and gates provisioning to superadmin', async () => {
-    const catalog = await app.inject({ method: 'GET', url: '/api/paas/blueprints', headers: user1 });
+    const catalog = await app.inject({
+      method: 'GET',
+      url: '/api/paas/blueprints',
+      headers: user1,
+    });
     expect(catalog.statusCode).toBe(200);
     const slugs = (catalog.json().data.items as Array<{ slug: string }>).map((item) => item.slug);
     expect(slugs).toEqual(['fastify-postgres', 'garage-s3', 'gowa-whatsapp', 'nextjs-app']);
@@ -555,7 +580,9 @@ describe('PaaS connector and Coolify adapter routes', () => {
     expect(provisioned.json().data.status).toBe('succeeded');
     expect(JSON.stringify(provisioned.json())).not.toContain('sup3r-secret');
 
-    const upstream = capturedRequests.filter((r) => r.method === 'POST' && r.url.endsWith('/services'));
+    const upstream = capturedRequests.filter(
+      (r) => r.method === 'POST' && r.url.endsWith('/services')
+    );
     expect(upstream).toHaveLength(1);
     expect(upstream[0]!.body).toContain('docker_compose_raw');
 
@@ -567,7 +594,9 @@ describe('PaaS connector and Coolify adapter routes', () => {
     });
     expect(replay.statusCode).toBe(201);
     expect(replay.json().data.command_id).toBe(provisioned.json().data.command_id);
-    expect(capturedRequests.filter((r) => r.method === 'POST' && r.url.endsWith('/services'))).toHaveLength(1);
+    expect(
+      capturedRequests.filter((r) => r.method === 'POST' && r.url.endsWith('/services'))
+    ).toHaveLength(1);
 
     const jobRow = await db('paas_provision_jobs').first();
     expect(JSON.stringify(jobRow)).not.toContain('sup3r-secret');

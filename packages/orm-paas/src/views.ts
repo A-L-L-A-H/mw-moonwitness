@@ -1,5 +1,11 @@
 import { defineView } from '@moonwitness/orm';
-import { PaasActionLog, PaasBlueprint, PaasConnector, PaasProvisionJob, PaasWorkload } from './models.js';
+import {
+  PaasActionLog,
+  PaasBlueprint,
+  PaasConnector,
+  PaasProvisionJob,
+  PaasWorkload,
+} from './models.js';
 
 export const views = [
   defineView(PaasConnector, {
@@ -99,18 +105,17 @@ export const views = [
       sections: [
         {
           title: 'Catalog',
-          fields: [
-            'slug',
-            'label',
-            'category',
-            'company',
-            'driver_compatibility',
-            'enabled',
-          ],
+          fields: ['slug', 'label', 'category', 'company', 'driver_compatibility', 'enabled'],
         },
         {
           title: 'Specification',
-          fields: ['template_spec', 'capabilities', 'default_port', 'healthcheck', 'parameter_schema'],
+          fields: [
+            'template_spec',
+            'capabilities',
+            'default_port',
+            'healthcheck',
+            'parameter_schema',
+          ],
         },
         { title: 'Notes', fields: ['notes'] },
       ],
@@ -147,13 +152,7 @@ export const views = [
         },
         {
           title: 'Target',
-          fields: [
-            'connector',
-            'blueprint',
-            'target_project',
-            'target_environment',
-            'workload',
-          ],
+          fields: ['connector', 'blueprint', 'target_project', 'target_environment', 'workload'],
         },
         {
           title: 'Execution',

@@ -38,7 +38,10 @@ export interface DockerSshExecutor {
    * @param argv - The command and arguments as an array (no shell).
    * @param options.timeoutMs - Maximum execution time in milliseconds.
    */
-  run(argv: readonly string[], options: { readonly timeoutMs: number }): Promise<{ readonly stdout: string; readonly stderr: string }>;
+  run(
+    argv: readonly string[],
+    options: { readonly timeoutMs: number }
+  ): Promise<{ readonly stdout: string; readonly stderr: string }>;
 }
 
 const CONTAINER_ID_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/;
@@ -61,7 +64,11 @@ function resolveAndValidateComposePath(filePath: string): string {
   const normalizedRoot = root.replace(/\/+$/, '');
   const normalizedPath = filePath.replace(/\/+$/, '');
   if (!normalizedPath.startsWith(normalizedRoot + '/') && normalizedPath !== normalizedRoot) {
-    throw new PaasDriverError('Compose file path must be within the configured root', 400, 'COMPOSE_PATH_OUTSIDE_ROOT');
+    throw new PaasDriverError(
+      'Compose file path must be within the configured root',
+      400,
+      'COMPOSE_PATH_OUTSIDE_ROOT'
+    );
   }
   return normalizedPath;
 }
@@ -71,7 +78,11 @@ function validateContainerId(containerId: string): void {
     throw new PaasDriverError('Invalid container ID format', 400, 'INVALID_CONTAINER_ID');
   }
   if (/[;&|`$\n\r]/.test(containerId)) {
-    throw new PaasDriverError('Container ID contains forbidden characters', 400, 'INVALID_CONTAINER_ID');
+    throw new PaasDriverError(
+      'Container ID contains forbidden characters',
+      400,
+      'INVALID_CONTAINER_ID'
+    );
   }
 }
 
@@ -90,10 +101,20 @@ export function assertAllowedDockerCommand(argv: readonly string[]): void {
   });
 
   if (!isAllowed) {
-    throw new PaasDriverError(`Command not in allowlist: ${argv.join(' ')}`, 403, 'COMMAND_NOT_ALLOWED');
+    throw new PaasDriverError(
+      `Command not in allowlist: ${argv.join(' ')}`,
+      403,
+      'COMMAND_NOT_ALLOWED'
+    );
   }
 
-  if (argv[1] === 'inspect' || argv[1] === 'start' || argv[1] === 'stop' || argv[1] === 'restart' || argv[1] === 'logs') {
+  if (
+    argv[1] === 'inspect' ||
+    argv[1] === 'start' ||
+    argv[1] === 'stop' ||
+    argv[1] === 'restart' ||
+    argv[1] === 'logs'
+  ) {
     if (argv.length < 3) {
       throw new PaasDriverError(`Missing container ID for ${argv[1]}`, 400, 'MISSING_CONTAINER_ID');
     }
@@ -103,20 +124,36 @@ export function assertAllowedDockerCommand(argv: readonly string[]): void {
   if (argv[1] === 'compose') {
     if (argv[2] === '-f') {
       if (argv.length < 5) {
-        throw new PaasDriverError('docker compose -f requires a file path and subcommand', 400, 'INVALID_COMPOSE_CMD');
+        throw new PaasDriverError(
+          'docker compose -f requires a file path and subcommand',
+          400,
+          'INVALID_COMPOSE_CMD'
+        );
       }
       resolveAndValidateComposePath(argv[3]);
       if (!(argv[4] === 'up' && argv[5] === '-d') && !(argv[4] === 'down')) {
-        throw new PaasDriverError('Only docker compose up -d and docker compose down are allowed', 403, 'COMPOSE_SUBCMD_NOT_ALLOWED');
+        throw new PaasDriverError(
+          'Only docker compose up -d and docker compose down are allowed',
+          403,
+          'COMPOSE_SUBCMD_NOT_ALLOWED'
+        );
       }
     } else if (argv[2] === 'up' && argv[3] === '-d') {
       if (argv.length < 5 || argv[4] !== '-f') {
-        throw new PaasDriverError('docker compose up -d requires -f <file>', 400, 'INVALID_COMPOSE_CMD');
+        throw new PaasDriverError(
+          'docker compose up -d requires -f <file>',
+          400,
+          'INVALID_COMPOSE_CMD'
+        );
       }
       resolveAndValidateComposePath(argv[5]);
     } else if (argv[2] === 'down') {
       if (argv.length < 4 || argv[3] !== '-f') {
-        throw new PaasDriverError('docker compose down requires -f <file>', 400, 'INVALID_COMPOSE_CMD');
+        throw new PaasDriverError(
+          'docker compose down requires -f <file>',
+          400,
+          'INVALID_COMPOSE_CMD'
+        );
       }
       resolveAndValidateComposePath(argv[4]);
     }
@@ -130,7 +167,11 @@ export function assertAllowedDockerCommand(argv: readonly string[]): void {
         }
         i++;
       } else if (argv[i].startsWith('-')) {
-        throw new PaasDriverError(`Flag ${argv[i]} not allowed for docker ps`, 403, 'FLAG_NOT_ALLOWED');
+        throw new PaasDriverError(
+          `Flag ${argv[i]} not allowed for docker ps`,
+          403,
+          'FLAG_NOT_ALLOWED'
+        );
       }
     }
   }
@@ -138,23 +179,28 @@ export function assertAllowedDockerCommand(argv: readonly string[]): void {
   // Check for forbidden subcommands with word boundaries to avoid false positives
   const joined = argv.slice(1).join(' ');
   const hasForbidden =
-    /\brm\b/.test(joined) ||
-    /\bexec\b/.test(joined) ||
-    /\brun\s+--privileged\b/.test(joined);
+    /\brm\b/.test(joined) || /\bexec\b/.test(joined) || /\brun\s+--privileged\b/.test(joined);
   if (hasForbidden) {
     throw new PaasDriverError('Forbidden docker subcommand detected', 403, 'FORBIDDEN_SUBCOMMAND');
   }
 }
 
-export function buildDockerSshCommand(
-  input: {
-    readonly command: 'ps' | 'inspect' | 'start' | 'stop' | 'restart' | 'logs' | 'images' | 'compose-up' | 'compose-down';
-    readonly containerId?: string;
-    readonly composeFile?: string;
-    readonly format?: string;
-    readonly filter?: string;
-  }
-): { readonly argv: readonly string[]; readonly remoteCommand: string } {
+export function buildDockerSshCommand(input: {
+  readonly command:
+    | 'ps'
+    | 'inspect'
+    | 'start'
+    | 'stop'
+    | 'restart'
+    | 'logs'
+    | 'images'
+    | 'compose-up'
+    | 'compose-down';
+  readonly containerId?: string;
+  readonly composeFile?: string;
+  readonly format?: string;
+  readonly filter?: string;
+}): { readonly argv: readonly string[]; readonly remoteCommand: string } {
   let argv: string[];
 
   switch (input.command) {
@@ -169,31 +215,36 @@ export function buildDockerSshCommand(
       break;
     }
     case 'inspect': {
-      if (!input.containerId) throw new PaasDriverError('containerId required for inspect', 400, 'MISSING_CONTAINER_ID');
+      if (!input.containerId)
+        throw new PaasDriverError('containerId required for inspect', 400, 'MISSING_CONTAINER_ID');
       validateContainerId(input.containerId);
       argv = ['docker', 'inspect', input.containerId];
       break;
     }
     case 'start': {
-      if (!input.containerId) throw new PaasDriverError('containerId required for start', 400, 'MISSING_CONTAINER_ID');
+      if (!input.containerId)
+        throw new PaasDriverError('containerId required for start', 400, 'MISSING_CONTAINER_ID');
       validateContainerId(input.containerId);
       argv = ['docker', 'start', input.containerId];
       break;
     }
     case 'stop': {
-      if (!input.containerId) throw new PaasDriverError('containerId required for stop', 400, 'MISSING_CONTAINER_ID');
+      if (!input.containerId)
+        throw new PaasDriverError('containerId required for stop', 400, 'MISSING_CONTAINER_ID');
       validateContainerId(input.containerId);
       argv = ['docker', 'stop', input.containerId];
       break;
     }
     case 'restart': {
-      if (!input.containerId) throw new PaasDriverError('containerId required for restart', 400, 'MISSING_CONTAINER_ID');
+      if (!input.containerId)
+        throw new PaasDriverError('containerId required for restart', 400, 'MISSING_CONTAINER_ID');
       validateContainerId(input.containerId);
       argv = ['docker', 'restart', input.containerId];
       break;
     }
     case 'logs': {
-      if (!input.containerId) throw new PaasDriverError('containerId required for logs', 400, 'MISSING_CONTAINER_ID');
+      if (!input.containerId)
+        throw new PaasDriverError('containerId required for logs', 400, 'MISSING_CONTAINER_ID');
       validateContainerId(input.containerId);
       argv = ['docker', 'logs', input.containerId];
       break;
@@ -203,13 +254,23 @@ export function buildDockerSshCommand(
       break;
     }
     case 'compose-up': {
-      if (!input.composeFile) throw new PaasDriverError('composeFile required for compose-up', 400, 'MISSING_COMPOSE_FILE');
+      if (!input.composeFile)
+        throw new PaasDriverError(
+          'composeFile required for compose-up',
+          400,
+          'MISSING_COMPOSE_FILE'
+        );
       const resolved = resolveAndValidateComposePath(input.composeFile);
       argv = ['docker', 'compose', '-f', resolved, 'up', '-d'];
       break;
     }
     case 'compose-down': {
-      if (!input.composeFile) throw new PaasDriverError('composeFile required for compose-down', 400, 'MISSING_COMPOSE_FILE');
+      if (!input.composeFile)
+        throw new PaasDriverError(
+          'composeFile required for compose-down',
+          400,
+          'MISSING_COMPOSE_FILE'
+        );
       const resolved = resolveAndValidateComposePath(input.composeFile);
       argv = ['docker', 'compose', '-f', resolved, 'down'];
       break;
@@ -238,7 +299,10 @@ function createDefaultExecutor(): DockerSshExecutor {
 }
 
 function parseDockerPsOutput(output: string): readonly Record<string, unknown>[] {
-  const lines = output.trim().split('\n').filter((l) => l.trim().length > 0);
+  const lines = output
+    .trim()
+    .split('\n')
+    .filter((l) => l.trim().length > 0);
   if (lines.length === 0) return [];
   const header = lines[0];
   const headerParts = header.split(/\s{2,}|\t/).map((h) => h.trim().toLowerCase());
@@ -259,25 +323,49 @@ function mapDockerContainer(
   item: Record<string, unknown>,
   capabilities: readonly PaasCapability[]
 ): DiscoveredWorkload | null {
-  const id = typeof item.id === 'string' ? item.id :
-    typeof item.ID === 'string' ? item.ID :
-    typeof item.container_id === 'string' ? item.container_id : null;
+  const id =
+    typeof item.id === 'string'
+      ? item.id
+      : typeof item.ID === 'string'
+        ? item.ID
+        : typeof item.container_id === 'string'
+          ? item.container_id
+          : null;
   if (!id) return null;
-  const name = typeof item.names === 'string' ? item.names :
-    typeof item.Names === 'string' ? item.Names :
-    `container-${id.slice(0, 8)}`;
-  const status = typeof item.status === 'string' ? item.status :
-    typeof item.Status === 'string' ? item.Status : 'unknown';
-  const image = typeof item.image === 'string' ? item.image :
-    typeof item.Image === 'string' ? item.Image : '';
+  const name =
+    typeof item.names === 'string'
+      ? item.names
+      : typeof item.Names === 'string'
+        ? item.Names
+        : `container-${id.slice(0, 8)}`;
+  const status =
+    typeof item.status === 'string'
+      ? item.status
+      : typeof item.Status === 'string'
+        ? item.Status
+        : 'unknown';
+  const image =
+    typeof item.image === 'string' ? item.image : typeof item.Image === 'string' ? item.Image : '';
   const metadata: Record<string, unknown> = {
     image,
-    command: typeof item.command === 'string' ? item.command :
-      typeof item.Command === 'string' ? item.Command : null,
-    created: typeof item.created === 'string' ? item.created :
-      typeof item.Created === 'string' ? item.Created : null,
-    ports: typeof item.ports === 'string' ? item.ports :
-      typeof item.Ports === 'string' ? item.Ports : null,
+    command:
+      typeof item.command === 'string'
+        ? item.command
+        : typeof item.Command === 'string'
+          ? item.Command
+          : null,
+    created:
+      typeof item.created === 'string'
+        ? item.created
+        : typeof item.Created === 'string'
+          ? item.Created
+          : null,
+    ports:
+      typeof item.ports === 'string'
+        ? item.ports
+        : typeof item.Ports === 'string'
+          ? item.Ports
+          : null,
   };
 
   return {
@@ -309,7 +397,10 @@ export function createDockerSshDriver(executor?: DockerSshExecutor): PaasConnect
     async testConnection(ctx): Promise<PaasConnectionResult> {
       const started = Date.now();
       try {
-        const { argv } = buildDockerSshCommand({ command: 'ps', format: '{{.ID}}\\t{{.Names}}\\t{{.Status}}\\t{{.Image}}' });
+        const { argv } = buildDockerSshCommand({
+          command: 'ps',
+          format: '{{.ID}}\\t{{.Names}}\\t{{.Status}}\\t{{.Image}}',
+        });
         const result = await sshExecutor.run(argv, { timeoutMs: ctx.timeoutMs });
         const latencyMs = Math.max(1, Date.now() - started);
         return {
@@ -331,7 +422,10 @@ export function createDockerSshDriver(executor?: DockerSshExecutor): PaasConnect
     },
 
     async discoverWorkloads(ctx): Promise<readonly DiscoveredWorkload[]> {
-      const { argv } = buildDockerSshCommand({ command: 'ps', format: '{{.ID}}\\t{{.Names}}\\t{{.Status}}\\t{{.Image}}' });
+      const { argv } = buildDockerSshCommand({
+        command: 'ps',
+        format: '{{.ID}}\\t{{.Names}}\\t{{.Status}}\\t{{.Image}}',
+      });
       const result = await sshExecutor.run(argv, { timeoutMs: ctx.timeoutMs });
       const containers = parseDockerPsOutput(result.stdout);
       const discovered: DiscoveredWorkload[] = [];

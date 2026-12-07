@@ -138,10 +138,13 @@ describe('M18.16 / applyCloudflareIngress — fail-closed network behaviour', ()
     const token = 'cf-super-secret-token-abc123';
     const { impl } = spyFetch(
       () =>
-        new Response(JSON.stringify({ success: false, errors: [{ message: `bad token ${token}` }] }), {
-          status: 200,
-          headers: { 'content-type': 'application/json' },
-        })
+        new Response(
+          JSON.stringify({ success: false, errors: [{ message: `bad token ${token}` }] }),
+          {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          }
+        )
     );
 
     const result = await applyCloudflareIngress(baseOptions({ token }), {

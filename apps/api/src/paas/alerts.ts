@@ -310,7 +310,9 @@ export function createPaasAlertDelivery(deps: {
     if (!template) return;
 
     // `company_memberships` has no soft-delete column: every row is a live grant.
-    const recipients = await db('company_memberships').where({ company_id: companyId }).pluck('user_id');
+    const recipients = await db('company_memberships')
+      .where({ company_id: companyId })
+      .pluck('user_id');
 
     for (const recipientId of recipients) {
       const numericRecipient = Number(recipientId);

@@ -1,5 +1,10 @@
 import type { Knex } from 'knex';
-import { PaasDriverError, PaasDriverRegistry, type PaasControlAction, type PaasWorkloadKind } from './driver.js';
+import {
+  PaasDriverError,
+  PaasDriverRegistry,
+  type PaasControlAction,
+  type PaasWorkloadKind,
+} from './driver.js';
 import {
   getPaasApprovalStatus,
   type PaasApprovalDecision,
@@ -140,11 +145,7 @@ export async function executeApprovedPaasMutation(
   // Look up approval by reference - fail closed if not found
   const status = await getPaasApprovalStatus(reference, { db });
   if (!status) {
-    throw new PaasApprovalGateError(
-      `Approval ${reference} not found.`,
-      'APPROVAL_NOT_FOUND',
-      404
-    );
+    throw new PaasApprovalGateError(`Approval ${reference} not found.`, 'APPROVAL_NOT_FOUND', 404);
   }
 
   // Verify approval is satisfied (approved, not already executed)

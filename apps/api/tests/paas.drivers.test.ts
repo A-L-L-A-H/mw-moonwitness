@@ -7,7 +7,12 @@ import {
   PaasDriverError,
 } from '../src/paas/driver.js';
 import { createDefaultPaasDriverRegistry } from '../src/paas/index.js';
-import { DOCKER_SSH_ALLOWED_COMMANDS, assertAllowedDockerCommand, buildDockerSshCommand, createDockerSshDriver } from '../src/paas/docker-ssh-driver.js';
+import {
+  DOCKER_SSH_ALLOWED_COMMANDS,
+  assertAllowedDockerCommand,
+  buildDockerSshCommand,
+  createDockerSshDriver,
+} from '../src/paas/docker-ssh-driver.js';
 
 function mockContext(overrides: Partial<PaasDriverContext> = {}): PaasDriverContext {
   return {
@@ -36,7 +41,14 @@ describe('PaaS Driver Registry', () => {
     const driver = registry.get('coolify') as PaasConnectorDriver;
     expect(driver.descriptor.id).toBe('coolify');
     expect(driver.descriptor.label).toBe('Coolify v4');
-    expect(driver.descriptor.capabilities).toEqual(['deploy', 'start', 'stop', 'restart', 'logs', 'envs']);
+    expect(driver.descriptor.capabilities).toEqual([
+      'deploy',
+      'start',
+      'stop',
+      'restart',
+      'logs',
+      'envs',
+    ]);
   });
 
   it('dokploy driver has correct descriptor', () => {
@@ -44,7 +56,15 @@ describe('PaaS Driver Registry', () => {
     const driver = registry.get('dokploy') as PaasConnectorDriver;
     expect(driver.descriptor.id).toBe('dokploy');
     expect(driver.descriptor.label).toBe('Dokploy');
-    expect(driver.descriptor.capabilities).toEqual(['deploy', 'start', 'stop', 'restart', 'logs', 'envs', 'discover']);
+    expect(driver.descriptor.capabilities).toEqual([
+      'deploy',
+      'start',
+      'stop',
+      'restart',
+      'logs',
+      'envs',
+      'discover',
+    ]);
   });
 
   it('portainer driver has correct descriptor', () => {
@@ -52,7 +72,15 @@ describe('PaaS Driver Registry', () => {
     const driver = registry.get('portainer') as PaasConnectorDriver;
     expect(driver.descriptor.id).toBe('portainer');
     expect(driver.descriptor.label).toBe('Portainer');
-    expect(driver.descriptor.capabilities).toEqual(['deploy', 'start', 'stop', 'restart', 'logs', 'envs', 'discover']);
+    expect(driver.descriptor.capabilities).toEqual([
+      'deploy',
+      'start',
+      'stop',
+      'restart',
+      'logs',
+      'envs',
+      'discover',
+    ]);
   });
 
   it('docker_ssh driver has correct descriptor', () => {
@@ -60,7 +88,14 @@ describe('PaaS Driver Registry', () => {
     const driver = registry.get('custom') as PaasConnectorDriver;
     expect(driver.descriptor.id).toBe('custom');
     expect(driver.descriptor.label).toBe('Docker over SSH');
-    expect(driver.descriptor.capabilities).toEqual(['deploy', 'start', 'stop', 'restart', 'logs', 'discover']);
+    expect(driver.descriptor.capabilities).toEqual([
+      'deploy',
+      'start',
+      'stop',
+      'restart',
+      'logs',
+      'discover',
+    ]);
   });
 });
 
@@ -72,7 +107,9 @@ describe('Docker SSH Allowlist', () => {
   it('ACCEPTS permitted docker ps shapes', () => {
     expect(() => assertAllowedDockerCommand(['docker', 'ps'])).not.toThrow();
     expect(() => assertAllowedDockerCommand(['docker', 'ps', '--format', '{{.ID}}'])).not.toThrow();
-    expect(() => assertAllowedDockerCommand(['docker', 'ps', '--filter', 'name=foo'])).not.toThrow();
+    expect(() =>
+      assertAllowedDockerCommand(['docker', 'ps', '--filter', 'name=foo'])
+    ).not.toThrow();
   });
 
   it('ACCEPTS permitted docker inspect/start/stop/restart/logs with container ID', () => {
@@ -88,10 +125,44 @@ describe('Docker SSH Allowlist', () => {
   });
 
   it('ACCEPTS permitted docker compose up -d and down with -f', () => {
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', '-f', '/opt/moonwitness/compose/app.yml', 'up', '-d'])).not.toThrow();
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', '-f', '/opt/moonwitness/compose/app.yml', 'down'])).not.toThrow();
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', 'up', '-d', '-f', '/opt/moonwitness/compose/app.yml'])).not.toThrow();
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', 'down', '-f', '/opt/moonwitness/compose/app.yml'])).not.toThrow();
+    expect(() =>
+      assertAllowedDockerCommand([
+        'docker',
+        'compose',
+        '-f',
+        '/opt/moonwitness/compose/app.yml',
+        'up',
+        '-d',
+      ])
+    ).not.toThrow();
+    expect(() =>
+      assertAllowedDockerCommand([
+        'docker',
+        'compose',
+        '-f',
+        '/opt/moonwitness/compose/app.yml',
+        'down',
+      ])
+    ).not.toThrow();
+    expect(() =>
+      assertAllowedDockerCommand([
+        'docker',
+        'compose',
+        'up',
+        '-d',
+        '-f',
+        '/opt/moonwitness/compose/app.yml',
+      ])
+    ).not.toThrow();
+    expect(() =>
+      assertAllowedDockerCommand([
+        'docker',
+        'compose',
+        'down',
+        '-f',
+        '/opt/moonwitness/compose/app.yml',
+      ])
+    ).not.toThrow();
   });
 
   it('REJECTS rm command', () => {
@@ -104,30 +175,61 @@ describe('Docker SSH Allowlist', () => {
   });
 
   it('REJECTS docker run --privileged', () => {
-    expect(() => assertAllowedDockerCommand(['docker', 'run', '--privileged', 'alpine'])).toThrow(PaasDriverError);
+    expect(() => assertAllowedDockerCommand(['docker', 'run', '--privileged', 'alpine'])).toThrow(
+      PaasDriverError
+    );
   });
 
   it('REJECTS docker exec', () => {
-    expect(() => assertAllowedDockerCommand(['docker', 'exec', 'x', 'sh'])).toThrow(PaasDriverError);
+    expect(() => assertAllowedDockerCommand(['docker', 'exec', 'x', 'sh'])).toThrow(
+      PaasDriverError
+    );
   });
 
   it('REJECTS injection attempts in docker ps flags', () => {
-    expect(() => assertAllowedDockerCommand(['docker', 'ps', '--format', 'x;rm'])).toThrow(PaasDriverError);
+    expect(() => assertAllowedDockerCommand(['docker', 'ps', '--format', 'x;rm'])).toThrow(
+      PaasDriverError
+    );
   });
 
   it('REJECTS container IDs with forbidden characters', () => {
-    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc;def'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc|def'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc&&def'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc`def'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc\ndef'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc\rdef'])).toThrow(PaasDriverError);
+    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc;def'])).toThrow(
+      PaasDriverError
+    );
+    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc|def'])).toThrow(
+      PaasDriverError
+    );
+    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc&&def'])).toThrow(
+      PaasDriverError
+    );
+    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc`def'])).toThrow(
+      PaasDriverError
+    );
+    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc\ndef'])).toThrow(
+      PaasDriverError
+    );
+    expect(() => assertAllowedDockerCommand(['docker', 'inspect', 'abc\rdef'])).toThrow(
+      PaasDriverError
+    );
   });
 
   it('REJECTS compose file path outside configured root', () => {
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', '-f', '/etc/passwd', 'up', '-d'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', '-f', '/opt/moonwitness/../etc/passwd', 'up', '-d'])).toThrow(PaasDriverError);
-    expect(() => assertAllowedDockerCommand(['docker', 'compose', '-f', 'relative/path.yml', 'up', '-d'])).toThrow(PaasDriverError);
+    expect(() =>
+      assertAllowedDockerCommand(['docker', 'compose', '-f', '/etc/passwd', 'up', '-d'])
+    ).toThrow(PaasDriverError);
+    expect(() =>
+      assertAllowedDockerCommand([
+        'docker',
+        'compose',
+        '-f',
+        '/opt/moonwitness/../etc/passwd',
+        'up',
+        '-d',
+      ])
+    ).toThrow(PaasDriverError);
+    expect(() =>
+      assertAllowedDockerCommand(['docker', 'compose', '-f', 'relative/path.yml', 'up', '-d'])
+    ).toThrow(PaasDriverError);
   });
 });
 
@@ -137,7 +239,11 @@ describe('Docker SSH buildDockerSshCommand', () => {
   });
 
   it('builds ps command with format and filter', () => {
-    const { argv } = buildDockerSshCommand({ command: 'ps', format: '{{.ID}}', filter: 'name=foo' });
+    const { argv } = buildDockerSshCommand({
+      command: 'ps',
+      format: '{{.ID}}',
+      filter: 'name=foo',
+    });
     expect(argv).toEqual(['docker', 'ps', '--format', '{{.ID}}', '--filter', 'name=foo']);
   });
 
@@ -155,25 +261,36 @@ describe('Docker SSH buildDockerSshCommand', () => {
   });
 
   it('builds compose-up and compose-down with absolute path', () => {
-    const { argv: up } = buildDockerSshCommand({ command: 'compose-up', composeFile: '/opt/moonwitness/compose/app.yml' });
+    const { argv: up } = buildDockerSshCommand({
+      command: 'compose-up',
+      composeFile: '/opt/moonwitness/compose/app.yml',
+    });
     expect(up).toEqual(['docker', 'compose', '-f', '/opt/moonwitness/compose/app.yml', 'up', '-d']);
 
-    const { argv: down } = buildDockerSshCommand({ command: 'compose-down', composeFile: '/opt/moonwitness/compose/app.yml' });
+    const { argv: down } = buildDockerSshCommand({
+      command: 'compose-down',
+      composeFile: '/opt/moonwitness/compose/app.yml',
+    });
     expect(down).toEqual(['docker', 'compose', '-f', '/opt/moonwitness/compose/app.yml', 'down']);
   });
 
   it('throws on relative compose path', () => {
-    expect(() => buildDockerSshCommand({ command: 'compose-up', composeFile: 'relative.yml' })).toThrow(PaasDriverError);
+    expect(() =>
+      buildDockerSshCommand({ command: 'compose-up', composeFile: 'relative.yml' })
+    ).toThrow(PaasDriverError);
   });
 
   it('throws on path outside root', () => {
-    expect(() => buildDockerSshCommand({ command: 'compose-up', composeFile: '/etc/passwd' })).toThrow(PaasDriverError);
+    expect(() =>
+      buildDockerSshCommand({ command: 'compose-up', composeFile: '/etc/passwd' })
+    ).toThrow(PaasDriverError);
   });
 });
 
 describe('Portainer credential redaction', () => {
   it('X-API-Key value never appears in error message', async () => {
-    const { portainerDriver, redactSensitiveText } = await import('../src/paas/portainer-driver.js');
+    const { portainerDriver, redactSensitiveText } =
+      await import('../src/paas/portainer-driver.js');
     const ctx = mockContext({
       baseUrl: 'https://portainer.example.com',
       credential: 'ptk_my-secret-api-key-12345',

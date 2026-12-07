@@ -51,10 +51,7 @@ import {
   requiresApproval,
   type PaasMutationKind,
 } from '../paas/approvals.js';
-import {
-  executeApprovedPaasMutation,
-  PaasApprovalGateError,
-} from '../paas/approval-gate.js';
+import { executeApprovedPaasMutation, PaasApprovalGateError } from '../paas/approval-gate.js';
 
 export interface PaasRoutesOptions {
   readonly config?: PaasEnvConfig;
@@ -933,7 +930,8 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
       const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 200 });
       if (!page) return reply;
 
-      const companyId = request.auth!.role === 'superadmin' ? null : (request.auth!.companyId ?? null);
+      const companyId =
+        request.auth!.role === 'superadmin' ? null : (request.auth!.companyId ?? null);
       const specs = await listBlueprints(fastify.db, companyId);
       // Apply pagination
       const start = page.offset;
@@ -963,7 +961,8 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
       noStore(reply);
       if (!requireAuth(request, reply)) return reply;
 
-      const companyId = request.auth!.role === 'superadmin' ? null : (request.auth!.companyId ?? null);
+      const companyId =
+        request.auth!.role === 'superadmin' ? null : (request.auth!.companyId ?? null);
       try {
         const spec = await loadBlueprint(fastify.db, request.params.slug, companyId);
         return reply.send({
@@ -1053,42 +1052,60 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
             .code(driverError.statusCode)
             .send({ success: false, error: redactSensitiveText(driverError.message) });
         }
-        const safeError = redactSensitiveText(error instanceof Error ? error.message : 'Provisioning failed');
+        const safeError = redactSensitiveText(
+          error instanceof Error ? error.message : 'Provisioning failed'
+        );
         return reply.code(502).send({ success: false, error: safeError });
       }
     }
   );
 
   // List provision jobs
-  fastify.get<{ Querystring: { connector?: string; blueprint?: string; status?: string; limit?: string; offset?: string } }>(
-    '/api/paas/provision-jobs',
-    async (request, reply) => {
-      noStore(reply);
-      if (!requireAuth(request, reply)) return reply;
+  fastify.get<{
+    Querystring: {
+      connector?: string;
+      blueprint?: string;
+      status?: string;
+      limit?: string;
+      offset?: string;
+    };
+  }>('/api/paas/provision-jobs', async (request, reply) => {
+    noStore(reply);
+    if (!requireAuth(request, reply)) return reply;
 
-      const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 200 });
-      if (!page) return reply;
+    const page = readPagination(request, reply, { defaultLimit: 50, maxLimit: 200 });
+    if (!page) return reply;
 
-      let connectorId: number | undefined;
-      if (request.query.connector) {
-        const conn = await fastify.db('paas_connectors').where({ code: request.query.connector }).first<{ id: number }>();
-        if (conn) connectorId = Number(conn.id);
-      }
-
-      const companyId = request.auth!.role === 'superadmin' ? undefined : (request.auth!.companyId ?? undefined);
-      const filters: { connectorId?: number; blueprintSlug?: string; status?: PaasProvisionStatus; companyId?: number | null; limit?: number; offset?: number } = {
-        limit: page.limit,
-        offset: page.offset,
-        companyId,
-      };
-      if (connectorId !== undefined) filters.connectorId = connectorId;
-      if (request.query.blueprint) filters.blueprintSlug = request.query.blueprint;
-      if (request.query.status) filters.status = request.query.status as PaasProvisionStatus;
-
-      const result = await listProvisionJobs(fastify.db, filters);
-      return reply.send({ success: true, data: result });
+    let connectorId: number | undefined;
+    if (request.query.connector) {
+      const conn = await fastify
+        .db('paas_connectors')
+        .where({ code: request.query.connector })
+        .first<{ id: number }>();
+      if (conn) connectorId = Number(conn.id);
     }
-  );
+
+    const companyId =
+      request.auth!.role === 'superadmin' ? undefined : (request.auth!.companyId ?? undefined);
+    const filters: {
+      connectorId?: number;
+      blueprintSlug?: string;
+      status?: PaasProvisionStatus;
+      companyId?: number | null;
+      limit?: number;
+      offset?: number;
+    } = {
+      limit: page.limit,
+      offset: page.offset,
+      companyId,
+    };
+    if (connectorId !== undefined) filters.connectorId = connectorId;
+    if (request.query.blueprint) filters.blueprintSlug = request.query.blueprint;
+    if (request.query.status) filters.status = request.query.status as PaasProvisionStatus;
+
+    const result = await listProvisionJobs(fastify.db, filters);
+    return reply.send({ success: true, data: result });
+  });
 
   // Get single provision job
   fastify.get<{ Params: { id: string } }>(
@@ -1102,7 +1119,11 @@ export const paasRoutes: FastifyPluginAsync<PaasRoutesOptions> = async (fastify,
 
       // Check company scope
       if (request.auth!.role !== 'superadmin') {
-        if (job.company_id !== null && typeof request.auth!.companyId === 'number' && Number(job.company_id) !== request.auth!.companyId) {
+        if (
+          job.company_id !== null &&
+          typeof request.auth!.companyId === 'number' &&
+          Number(job.company_id) !== request.auth!.companyId
+        ) {
           return reply.code(404).send({ success: false, error: 'Provision job not found' });
         }
       }

@@ -171,7 +171,9 @@ export function isCloudflareIngressAllowed(
     validateConnectorEgress(cloudflareEgressRow(), policy);
   } catch (error) {
     const detail =
-      error instanceof Error ? redactSensitiveText(error.message) : 'egress policy rejected the host';
+      error instanceof Error
+        ? redactSensitiveText(error.message)
+        : 'egress policy rejected the host';
     return {
       allowed: false,
       reason: `EGRESS_NOT_ALLOWED: ${CLOUDFLARE_API_HOST} is missing from PAAS_ALLOWED_HOSTS (PAAS_EGRESS=allowlist) - ${detail}`,

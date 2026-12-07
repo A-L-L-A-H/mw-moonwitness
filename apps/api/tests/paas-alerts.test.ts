@@ -26,7 +26,11 @@ import {
   ensurePaasSyncCron,
   runPaasSyncSweep,
 } from '../src/jobs/paas-sync.job.js';
-import { PaasDriverError, PaasDriverRegistry, type PaasConnectorDriver } from '../src/paas/driver.js';
+import {
+  PaasDriverError,
+  PaasDriverRegistry,
+  type PaasConnectorDriver,
+} from '../src/paas/driver.js';
 import type { PaasEnvConfig } from '../src/paas/config.js';
 
 const CONFIG: PaasEnvConfig = {
@@ -54,11 +58,7 @@ function buildRegression(overrides: Partial<PaasRegression> = {}): PaasRegressio
   };
 }
 
-function discovered(overrides: {
-  externalUuid: string;
-  name: string;
-  runtimeStatus: string;
-}): {
+function discovered(overrides: { externalUuid: string; name: string; runtimeStatus: string }): {
   externalUuid: string;
   externalKind: 'application';
   name: string;
@@ -168,10 +168,34 @@ describe('PaaS status classification', () => {
 describe('PaaS regression detection', () => {
   it('emits only transitions away from a healthy state', () => {
     const previous: PaasStatusSnapshot[] = [
-      { id: 1, externalKind: 'application', externalUuid: 'a', name: 'api', runtimeStatus: 'running' },
-      { id: 2, externalKind: 'application', externalUuid: 'b', name: 'board', runtimeStatus: 'exited:1' },
-      { id: 3, externalKind: 'application', externalUuid: 'c', name: 'worker', runtimeStatus: 'running' },
-      { id: 4, externalKind: 'application', externalUuid: 'd', name: 'db', runtimeStatus: 'unknown' },
+      {
+        id: 1,
+        externalKind: 'application',
+        externalUuid: 'a',
+        name: 'api',
+        runtimeStatus: 'running',
+      },
+      {
+        id: 2,
+        externalKind: 'application',
+        externalUuid: 'b',
+        name: 'board',
+        runtimeStatus: 'exited:1',
+      },
+      {
+        id: 3,
+        externalKind: 'application',
+        externalUuid: 'c',
+        name: 'worker',
+        runtimeStatus: 'running',
+      },
+      {
+        id: 4,
+        externalKind: 'application',
+        externalUuid: 'd',
+        name: 'db',
+        runtimeStatus: 'unknown',
+      },
     ];
     const observed = [
       discovered({ externalUuid: 'a', name: 'api', runtimeStatus: 'exited:1' }),
@@ -196,7 +220,13 @@ describe('PaaS regression detection', () => {
 
   it('is silent when a workload recovers or was never healthy', () => {
     const previous: PaasStatusSnapshot[] = [
-      { id: 1, externalKind: 'application', externalUuid: 'a', name: 'api', runtimeStatus: 'exited:1' },
+      {
+        id: 1,
+        externalKind: 'application',
+        externalUuid: 'a',
+        name: 'api',
+        runtimeStatus: 'exited:1',
+      },
     ];
     const observed = [discovered({ externalUuid: 'a', name: 'api', runtimeStatus: 'running' })];
     expect(detectPaasRegressions({ id: 1, code: 'c' }, previous, observed)).toHaveLength(0);
@@ -296,9 +326,7 @@ describe('PaaS alert delivery sink', () => {
     companyId: number;
   }> {
     const instance = await createPaasDb();
-    const [company] = await instance('companies')
-      .insert({ name: 'Alert Tenant' })
-      .returning('id');
+    const [company] = await instance('companies').insert({ name: 'Alert Tenant' }).returning('id');
     const companyId = Number(typeof company === 'object' ? company.id : company);
     await instance('company_memberships').insert({ company_id: companyId, user_id: 1 });
     const connectorId = await insertConnector(instance, {
@@ -516,7 +544,9 @@ describe('PaaS scheduled reconciliation sweep', () => {
     expect(result.results).toHaveLength(0);
 
     await db('paas_connectors').where({ code: 'coolify-prod' }).update({ enabled: true });
-    const filtered = await runPaasSyncSweep(buildDeps(db, drivers), { connector: 'does-not-exist' });
+    const filtered = await runPaasSyncSweep(buildDeps(db, drivers), {
+      connector: 'does-not-exist',
+    });
     expect(filtered.connectors).toBe(0);
   });
 

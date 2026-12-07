@@ -305,12 +305,10 @@ export async function applyWebhookUpdates(
       if (!existing) continue;
       matched += 1;
 
-      const changed = await trx('paas_workloads')
-        .where({ id: existing.id })
-        .update({
-          runtime_status: update.runtimeStatus,
-          last_synced_at: now,
-        });
+      const changed = await trx('paas_workloads').where({ id: existing.id }).update({
+        runtime_status: update.runtimeStatus,
+        last_synced_at: now,
+      });
       if (changed > 0) updated += 1;
     }
 

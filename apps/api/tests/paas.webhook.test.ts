@@ -121,9 +121,7 @@ describe('M18.10 / verifyWebhookRequest', () => {
     const now = 1_700_000_000_000;
     const freshSeconds = Math.floor(now / 1000);
     const headers = { ...signedHeaders(body), 'x-timestamp': String(freshSeconds) };
-    expect(() =>
-      verifyWebhookRequest({ headers, rawBody: body }, SECRET, now)
-    ).not.toThrow();
+    expect(() => verifyWebhookRequest({ headers, rawBody: body }, SECRET, now)).not.toThrow();
 
     resetWebhookReplayCache();
     const staleHeaders = {
@@ -211,9 +209,12 @@ describe('M18.10 / extractWorkloadUpdates', () => {
 describe('M18.10 / resolveWebhookSecret', () => {
   it('resolves a declared environment reference', () => {
     expect(
-      resolveWebhookSecret({ code: 'cool', secret_ref: 'MW_PAAS_SECRET_COOL' }, {
-        MW_PAAS_SECRET_COOL: 'value',
-      })
+      resolveWebhookSecret(
+        { code: 'cool', secret_ref: 'MW_PAAS_SECRET_COOL' },
+        {
+          MW_PAAS_SECRET_COOL: 'value',
+        }
+      )
     ).toBe('value');
   });
 

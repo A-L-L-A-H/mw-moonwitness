@@ -106,12 +106,7 @@ describe('paas blueprint and provision job catalog', () => {
   it('seeds exactly four global baseline blueprints with unique slugs', () => {
     expect(blueprintSeeds).toHaveLength(4);
     const slugs = blueprintSeeds.map((record) => seedString(record, 'slug'));
-    expect(slugs).toEqual([
-      'gowa-whatsapp',
-      'garage-s3',
-      'nextjs-app',
-      'fastify-postgres',
-    ]);
+    expect(slugs).toEqual(['gowa-whatsapp', 'garage-s3', 'nextjs-app', 'fastify-postgres']);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const record of blueprintSeeds) {
       expect(record.values.company ?? null).toBeNull();

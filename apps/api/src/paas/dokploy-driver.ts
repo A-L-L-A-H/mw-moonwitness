@@ -247,10 +247,10 @@ export const dokployDriver: PaasConnectorDriver = {
         healthRes.status !== 404
           ? typeof healthRes.data === 'string'
             ? healthRes.data.trim()
-            : pickString(asRecord(healthRes.data) ?? {}, 'status', 'message') ?? 'ok'
+            : (pickString(asRecord(healthRes.data) ?? {}, 'status', 'message') ?? 'ok')
           : typeof settingsRes.data === 'string'
             ? settingsRes.data.trim()
-            : pickString(asRecord(settingsRes.data) ?? {}, 'status', 'version') ?? 'ok';
+            : (pickString(asRecord(settingsRes.data) ?? {}, 'status', 'version') ?? 'ok');
 
       return {
         ok: true,
