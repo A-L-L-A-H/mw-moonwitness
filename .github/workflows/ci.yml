@@ -23,27 +23,54 @@ jobs:
     name: ci-gate
     runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: moonwitness_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d moonwitness_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-          -c max_connections=200
     env:
       POSTGRES_TEST_URL: postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_test
       DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_test
       JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
       REQUIRE_POSTGRES_TESTS: 'true'
     steps:
+      # Service containers cannot receive a command, so `-c max_connections=200`
+      # cannot be expressed in `services.options` (docker create parses `-c` as
+      # --cpu-shares and aborts). Start PostgreSQL explicitly instead so the
+      # parallel Postgres integration suites do not exhaust the default 100
+      # connection slots.
+      - name: Start PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          port=$((55000 + (${{ github.run_id }} % 400)))
+          name="mw-pg-${{ github.run_id }}-${{ github.run_attempt }}"
+          echo "MW_PG_NAME=$name" >> "$GITHUB_ENV"
+          if ss -lnt 2>/dev/null | awk '{print $4}' | grep -q ":${port}$"; then
+            echo "::error::Host port ${port} is already in use on this runner"
+            exit 1
+          fi
+          docker rm -f "$name" >/dev/null 2>&1 || true
+          docker run -d --name "$name" \
+            -p "${port}:5432" \
+            -e POSTGRES_USER=postgres \
+            -e POSTGRES_PASSWORD=postgres \
+            -e POSTGRES_DB=moonwitness_test \
+            --health-cmd "pg_isready -U postgres -d moonwitness_test" \
+            --health-interval 5s \
+            --health-timeout 5s \
+            --health-retries 20 \
+            postgres:16-alpine \
+            -c max_connections=400 -c shared_buffers=256MB
+          for i in $(seq 1 60); do
+            status="$(docker inspect --format '{{.State.Health.Status}}' "$name" 2>/dev/null || echo starting)"
+            if [ "$status" = "healthy" ]; then
+              echo "PostgreSQL healthy on host port ${port}"
+              echo "POSTGRES_TEST_URL=postgresql://postgres:postgres@127.0.0.1:${port}/moonwitness_test" >> "$GITHUB_ENV"
+              echo "DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:${port}/moonwitness_test" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::PostgreSQL did not become healthy"
+          docker logs "$name" || true
+          exit 1
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-bun
         with:
@@ -78,6 +105,11 @@ jobs:
         run: bun run readme:check
       - name: Check documentation guardrails (orphans, scripts, budget)
         run: bun run docs:gate
+
+      - name: Stop PostgreSQL
+        if: always()
+        shell: bash
+        run: docker rm -f "${MW_PG_NAME:-none}" >/dev/null 2>&1 || true
 
   # Container and dependency vulnerability scanning
   # Runs on every PR/push to dev/main, uploads full SARIF, and gates on CRITICAL only
