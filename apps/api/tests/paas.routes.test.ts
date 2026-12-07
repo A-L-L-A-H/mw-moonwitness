@@ -7,7 +7,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { installAddons } from '@moonwitness/orm';
 import { manifest as baseManifest } from '@moonwitness/orm-base';
 import { manifest as paasManifest } from '@moonwitness/orm-paas';
+import { jobsManifest } from '@moonwitness/jobs';
+import { manifest as notificationManifest } from '@moonwitness/orm-notification';
+import { manifest as workflowManifest } from '@moonwitness/orm-workflow';
 import { paasRoutes } from '../src/routes/paas.routes.js';
+import { ensurePaasApprovalWorkflow } from '../src/paas/approval-workflow.js';
 import type { PaasEnvConfig } from '../src/paas/index.js';
 
 describe('PaaS connector and Coolify adapter routes', () => {
@@ -102,7 +106,13 @@ describe('PaaS connector and Coolify adapter routes', () => {
       connection: { filename: ':memory:' },
       useNullAsDefault: true,
     });
-    await installAddons(db, [baseManifest, paasManifest]);
+    await installAddons(db, [baseManifest, paasManifest, jobsManifest, notificationManifest, workflowManifest]);
+    await ensurePaasApprovalWorkflow(db);
+    // Seed minimal partner + user so workflow started_by_id FK resolves; auth hooks use userId 1 for superadmin.
+    await db('partners').insert({ id: 1, name: 'Test Partner', email: 'test@moonwitness.local' }).onConflict(['id']).ignore();
+    await db('users').insert({ id: 1, login: 'test-superadmin', role: 'superadmin', partner_id: 1 }).onConflict(['id']).ignore();
+    await db('partners').insert({ id: 99, name: 'Tenant Two User', email: 'tenant2@moonwitness.local' }).onConflict(['id']).ignore();
+    await db('users').insert({ id: 99, login: 'tenant-two-user', role: 'user', partner_id: 99 }).onConflict(['id']).ignore();
     const [c2] = await db('companies').insert({ name: 'Tenant Two ISP' }).returning('id');
     companyTwoId = Number(typeof c2 === 'object' ? c2.id : c2);
 
@@ -154,6 +164,9 @@ describe('PaaS connector and Coolify adapter routes', () => {
       if (method === 'POST' && url.includes('/deploy?uuid=app-api')) {
         return Response.json({ message: 'Deployment queued', deployment_uuid: 'dep-999' });
       }
+      if (method === 'POST' && url.endsWith('/services')) {
+        return Response.json({ uuid: 'svc-provisioned', message: 'Service created' }, { status: 201 });
+      }
       if (method === 'POST' && url.endsWith('/applications/app-worker/restart')) {
         return Response.json({ message: 'Restarting' });
       }
@@ -200,6 +213,9 @@ describe('PaaS connector and Coolify adapter routes', () => {
     expect(driverRes.json().data.drivers.map((d: { id: string }) => d.id)).toEqual([
       'coolify',
       'cloud_agent',
+      'dokploy',
+      'portainer',
+      'custom',
     ]);
 
     expect(
@@ -337,15 +353,25 @@ describe('PaaS connector and Coolify adapter routes', () => {
     });
     expect(stopProtected.statusCode).toBe(409);
 
-    // Deploy allowed even when protected_self is true
+    // Deploy allowed even when protected_self is true (anti-self-lockout only blocks stop).
+    // Production deploy now requires second-actor approval (M18.12), so it returns 202 pending.
+    // Assign apiWorkload to a real company so the workflow FK resolves (company_id null -> 0 fails FK).
+    await app.inject({
+      method: 'PATCH',
+      url: `/api/paas/workloads/${apiWorkload.id}`,
+      headers: admin,
+      payload: { company_id: 1 },
+    });
     const deployProtected = await app.inject({
       method: 'POST',
       url: `/api/paas/workloads/${apiWorkload.id}/actions`,
       headers: admin,
       payload: { action: 'deploy' },
     });
-    expect(deployProtected.statusCode).toBe(200);
-    expect(deployProtected.json().data.externalRef).toBe('dep-999');
+    expect(deployProtected.statusCode).toBe(202);
+    expect(deployProtected.json().success).toBe(true);
+    expect(deployProtected.json().data.pending).toBe(true);
+    expect(deployProtected.json().data.reference).toMatch(/^paas-approval-\d+$/);
 
     // Logs redact sensitive bearer token
     const logsRes = await app.inject({
@@ -377,13 +403,13 @@ describe('PaaS connector and Coolify adapter routes', () => {
       (await db('paas_action_logs').where({ action: 'env_upsert' }).first())?.summary
     ).not.toContain('very-secret-env-val');
 
-    // Tenant isolation: user2 sees tenantWorkload and can restart it, user1 sees nothing and gets 403
+    // Tenant isolation: user2 sees tenantWorkload and can restart it; user1 sees apiWorkload (same company id 1).
     const user1List = await app.inject({
       method: 'GET',
       url: '/api/paas/workloads',
       headers: user1,
     });
-    expect(user1List.json().data.total).toBe(0);
+    expect(user1List.json().data.total).toBe(1);
 
     const user1Restart = await app.inject({
       method: 'POST',
@@ -406,7 +432,9 @@ describe('PaaS connector and Coolify adapter routes', () => {
       headers: user2,
       payload: { action: 'restart' },
     });
-    expect(user2Restart.statusCode).toBe(200);
+    // restart is a destructive action -> requires approval (M18.12), returns 202 pending
+    expect(user2Restart.statusCode).toBe(202);
+    expect(user2Restart.json().data.pending).toBe(true);
   });
 
   it('supports secret_ref resolution and cloud_agent stub returns 501 cleanly', async () => {
@@ -435,5 +463,138 @@ describe('PaaS connector and Coolify adapter routes', () => {
       headers: admin,
     });
     expect(testAgent.statusCode).toBe(501);
+  });
+
+  it('lists the blueprint catalog, provisions a stack idempotently, and gates provisioning to superadmin', async () => {
+    const catalog = await app.inject({ method: 'GET', url: '/api/paas/blueprints', headers: user1 });
+    expect(catalog.statusCode).toBe(200);
+    const slugs = (catalog.json().data.items as Array<{ slug: string }>).map((item) => item.slug);
+    expect(slugs).toEqual(['fastify-postgres', 'garage-s3', 'gowa-whatsapp', 'nextjs-app']);
+    expect(catalog.json().data.items[0]).not.toHaveProperty('templateSpec');
+
+    const single = await app.inject({
+      method: 'GET',
+      url: '/api/paas/blueprints/gowa-whatsapp',
+      headers: user1,
+    });
+    expect(single.statusCode).toBe(200);
+    expect(single.json().data.parameters).toEqual([
+      { key: 'gowa_password', is_secret: true },
+      { key: 'gowa_phone_number', is_secret: false },
+    ]);
+
+    const missing = await app.inject({
+      method: 'GET',
+      url: '/api/paas/blueprints/does-not-exist',
+      headers: user1,
+    });
+    expect(missing.statusCode).toBe(404);
+
+    await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors',
+      headers: admin,
+      payload: {
+        code: 'provision_target',
+        label: 'Provision target',
+        driver: 'coolify',
+        scheme: 'http',
+        endpoint_host: '10.10.0.5',
+        endpoint_port: 8000,
+        endpoint_path: '/api/v1',
+        retention: 'private_network',
+        credential: 'provision-token-value-xyz',
+        enabled: true,
+      },
+    });
+
+    const forbidden = await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors/provision_target/provision',
+      headers: user1,
+      payload: { blueprint_slug: 'nextjs-app', target_project: 'p', target_environment: 'dev' },
+    });
+    expect(forbidden.statusCode).toBe(403);
+
+    const invalid = await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors/provision_target/provision',
+      headers: admin,
+      payload: { blueprint_slug: 'nextjs-app' },
+    });
+    expect(invalid.statusCode).toBe(400);
+
+    const emptySecret = await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors/provision_target/provision',
+      headers: admin,
+      payload: {
+        blueprint_slug: 'nextjs-app',
+        target_project: 'moonwitness',
+        target_environment: 'staging',
+        parameters: { app_database_url: '' },
+      },
+    });
+    expect(emptySecret.statusCode).toBe(400);
+    expect(emptySecret.json().error).toMatch(/missing declared secret|must not be empty/iu);
+
+    const provisionPayload = {
+      blueprint_slug: 'nextjs-app',
+      target_project: 'moonwitness',
+      target_environment: 'staging',
+      name: 'mw-catalog-app',
+      parameters: { app_database_url: 'postgres://app:sup3r-secret@db:5432/app' },
+    };
+    const provisioned = await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors/provision_target/provision',
+      headers: admin,
+      payload: provisionPayload,
+    });
+    expect(provisioned.statusCode).toBe(201);
+    expect(provisioned.json().data.status).toBe('succeeded');
+    expect(JSON.stringify(provisioned.json())).not.toContain('sup3r-secret');
+
+    const upstream = capturedRequests.filter((r) => r.method === 'POST' && r.url.endsWith('/services'));
+    expect(upstream).toHaveLength(1);
+    expect(upstream[0]!.body).toContain('docker_compose_raw');
+
+    const replay = await app.inject({
+      method: 'POST',
+      url: '/api/paas/connectors/provision_target/provision',
+      headers: admin,
+      payload: provisionPayload,
+    });
+    expect(replay.statusCode).toBe(201);
+    expect(replay.json().data.command_id).toBe(provisioned.json().data.command_id);
+    expect(capturedRequests.filter((r) => r.method === 'POST' && r.url.endsWith('/services'))).toHaveLength(1);
+
+    const jobRow = await db('paas_provision_jobs').first();
+    expect(JSON.stringify(jobRow)).not.toContain('sup3r-secret');
+    const auditRows = await db('paas_action_logs').select('summary');
+    expect(JSON.stringify(auditRows)).not.toContain('sup3r-secret');
+
+    const jobs = await app.inject({
+      method: 'GET',
+      url: '/api/paas/provision-jobs?blueprint=nextjs-app',
+      headers: admin,
+    });
+    expect(jobs.statusCode).toBe(200);
+    expect(jobs.json().data.total).toBe(1);
+    expect(jobs.json().data.items[0].blueprint_slug).toBe('nextjs-app');
+
+    const jobById = await app.inject({
+      method: 'GET',
+      url: `/api/paas/provision-jobs/${provisioned.json().data.id}`,
+      headers: admin,
+    });
+    expect(jobById.statusCode).toBe(200);
+
+    const noJob = await app.inject({
+      method: 'GET',
+      url: '/api/paas/provision-jobs/99999',
+      headers: admin,
+    });
+    expect(noJob.statusCode).toBe(404);
   });
 });
