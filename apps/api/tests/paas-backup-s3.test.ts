@@ -171,6 +171,60 @@ describe('PaaS encrypted backup to S3-compatible storage', () => {
     ).rejects.toThrow(/Backup dump size is outside the allowed range/);
   });
 
+  it('audits a redacted failed outcome when the dump or upload fails', async () => {
+    const storage = new MemoryStorage();
+    const plaintext = Buffer.from('connector=primary\nrows=42\n', 'utf8');
+
+    await expect(
+      backupPaaSDatabaseToS3({
+        db,
+        storage,
+        connectorId: 1,
+        environment: {
+          PAAS_BACKUP_KEY: base64Key(5),
+          PAAS_BACKUP_ACTOR: 'operator@example.test',
+        },
+        dump: async () => {
+          throw new Error('pg_dump failed with PGPASSWORD=hunter2-secret');
+        },
+        context,
+      })
+    ).rejects.toThrow(/pg_dump failed/);
+
+    const failingStorage = new MemoryStorage();
+    failingStorage.put = async () => {
+      throw new Error('upload rejected for TOKEN=abc123');
+    };
+    await expect(
+      backupPaaSDatabaseToS3({
+        db,
+        storage: failingStorage,
+        connectorId: 1,
+        environment: { PAAS_BACKUP_KEY: base64Key(6) },
+        dump: async () => plaintext,
+        context,
+      })
+    ).rejects.toThrow(/upload rejected/);
+
+    const logs = await db('paas_action_logs').where({ action: 'backup' }).orderBy('id', 'asc');
+    expect(logs).toHaveLength(2);
+    for (const log of logs) {
+      expect(log).toMatchObject({
+        action: 'backup',
+        outcome: 'failed',
+        external_ref: null,
+        connector_id: 1,
+      });
+      expect(String(log.summary)).toContain('[REDACTED]');
+      expect(String(log.summary)).not.toContain('hunter2-secret');
+      expect(String(log.summary)).not.toContain('abc123');
+    }
+    expect(logs[0].actor_login).toBe('operator@example.test');
+    expect(logs[1].actor_login).toBe('system');
+    expect(storage.objects.size).toBe(0);
+    expect(failingStorage.objects.size).toBe(0);
+  });
+
   it('resolves connector credentials through the existing vault/reference path', async () => {
     const credential = await backupCredential(
       { code: 'primary', secret_ref: 'MW_PAAS_SECRET_TEST', secret_vault_path: null } as never,
