@@ -29,6 +29,7 @@ function signToken(
       iss: ISSUER,
       aud: AUDIENCE,
       exp: Math.floor(Date.now() / 1000) + 3600,
+      typ: 'access',
       ...claims,
     })
   );
@@ -94,6 +95,8 @@ describe('identity-auth plugin', () => {
         role: 'admin',
         scope: 'read write',
         platformAdmin: false,
+        machine: false,
+        tokenType: 'access',
       });
     } finally {
       restore();
@@ -111,6 +114,8 @@ describe('identity-auth plugin', () => {
         role: 'member',
         scope: '',
         platformAdmin: false,
+        machine: false,
+        tokenType: 'access',
       });
     } finally {
       restore();
@@ -134,6 +139,18 @@ describe('identity-auth plugin', () => {
       expect((await verifyIdentityToken(token, config()))?.platformAdmin).toBe(false);
     } finally {
       restore();
+    }
+  });
+
+  it('marks client_credentials tokens as machine tokens', async () => {
+    for (const claims of [{ m2m: true }, { role: 'service' }]) {
+      const { token, jwks } = signToken({ sub: 'svc', tid: 't', ...claims });
+      const restore = withJwks(jwks);
+      try {
+        expect((await verifyIdentityToken(token, config()))?.machine).toBe(true);
+      } finally {
+        restore();
+      }
     }
   });
 

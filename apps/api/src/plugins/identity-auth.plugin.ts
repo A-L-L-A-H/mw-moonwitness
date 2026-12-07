@@ -27,6 +27,10 @@ export interface IdentityClaims {
   scope: string;
   /** mw-identity platform-admin flag. Only this grants cross-tenant administrator rights. */
   platformAdmin: boolean;
+  /** m2m=true marks a client_credentials token, which must never become a user session. */
+  machine: boolean;
+  /** typ identifies the token kind issued by mw-identity (access, id, session). */
+  tokenType: string | null;
 }
 
 interface Jwk {
@@ -140,6 +144,8 @@ export async function verifyIdentityToken(
     role: typeof payload.role === 'string' ? payload.role : 'member',
     scope: typeof payload.scope === 'string' ? payload.scope : '',
     platformAdmin: payload.padmin === true,
+    machine: payload.m2m === true || payload.role === 'service',
+    tokenType: typeof payload.typ === 'string' ? payload.typ : null,
   };
 }
 
