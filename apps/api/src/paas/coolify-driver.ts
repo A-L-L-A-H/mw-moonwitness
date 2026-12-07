@@ -10,6 +10,8 @@ import {
   type PaasEnvSummary,
   type PaasEnvUpsertInput,
   type PaasLogsResult,
+  type PaasProvisionInput,
+  type PaasProvisionResult,
   type PaasWorkloadKind,
 } from './driver.js';
 
@@ -400,6 +402,66 @@ export const coolifyDriver: PaasConnectorDriver = {
         return { key: input.key, updated: true };
       }
       throw error;
+    }
+  },
+
+  /**
+   * Provisions a rendered blueprint stack as a Coolify Docker Compose service.
+   *
+   * Distinct from `executeAction`: this creates a new upstream resource rather than acting on an
+   * existing one, and the rendered template is the only thing transmitted (never the credential).
+   */
+  async provisionBlueprint(ctx, input: PaasProvisionInput): Promise<PaasProvisionResult> {
+    const projectName = input.targetProject.trim();
+    const environmentName = input.targetEnvironment.trim();
+    const stackName = input.name.trim();
+    if (projectName.length === 0 || environmentName.length === 0 || stackName.length === 0) {
+      throw new PaasDriverError(
+        'Blueprint provisioning requires a non-empty project, environment, and stack name',
+        400,
+        'PROVISION_INVALID_INPUT'
+      );
+    }
+
+    const body = {
+      name: stackName,
+      project_name: projectName,
+      environment_name: environmentName,
+      docker_compose_raw: JSON.stringify(input.template),
+      instant_deploy: false,
+    };
+
+    const res = await protectedJsonRequest(ctx, 'POST', '/services', { body });
+    const record = asRecord(res.data);
+    const externalUuid =
+      pickString(record ?? {}, 'uuid', 'id') ?? pickString(asRecord(record?.service) ?? {}, 'uuid', 'id');
+
+    return {
+      accepted: true,
+      message:
+        pickString(record ?? {}, 'message') ??
+        `Blueprint '${input.blueprintSlug}' provisioned as Coolify service '${stackName}'`,
+      externalUuid,
+      externalKind: 'service',
+      externalRef: externalUuid,
+    };
+  },
+
+  /**
+   * Compensating delete for a partially provisioned Compose service.
+   *
+   * Coolify signals an already-deleted resource with 404, which counts as success: the caller's
+   * intent ("that stack must not exist") is satisfied either way.
+   */
+  async rollbackProvision(ctx, target): Promise<boolean> {
+    if (target.externalKind !== 'service') return false;
+    const uuid = encodeURIComponent(target.externalUuid);
+    try {
+      await protectedJsonRequest(ctx, 'DELETE', `/services/${uuid}`, { allowNotFound: true });
+      return true;
+    } catch (error) {
+      if (error instanceof PaasDriverError) return false;
+      return false;
     }
   },
 };
