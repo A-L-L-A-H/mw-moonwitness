@@ -93,6 +93,7 @@ describe('identity-auth plugin', () => {
         email: 'a@example.com',
         role: 'admin',
         scope: 'read write',
+        platformAdmin: false,
       });
     } finally {
       restore();
@@ -109,7 +110,28 @@ describe('identity-auth plugin', () => {
         email: null,
         role: 'member',
         scope: '',
+        platformAdmin: false,
       });
+    } finally {
+      restore();
+    }
+  });
+
+  it('carries the platform-admin flag from the token', async () => {
+    const { token, jwks } = signToken({ sub: 'u', tid: 't', padmin: true });
+    const restore = withJwks(jwks);
+    try {
+      expect((await verifyIdentityToken(token, config()))?.platformAdmin).toBe(true);
+    } finally {
+      restore();
+    }
+  });
+
+  it('treats a non-boolean padmin claim as not platform admin', async () => {
+    const { token, jwks } = signToken({ sub: 'u', tid: 't', padmin: 'true' });
+    const restore = withJwks(jwks);
+    try {
+      expect((await verifyIdentityToken(token, config()))?.platformAdmin).toBe(false);
     } finally {
       restore();
     }
