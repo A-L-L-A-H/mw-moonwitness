@@ -19,7 +19,7 @@ generated: false
   <a href="https://www.postgresql.org"><img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" /></a>
   <a href="https://fastify.dev"><img alt="Fastify 5" src="https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white" /></a>
   <a href="https://nextjs.org"><img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white" /></a>
-  <img alt="Status 1.0.0-rc.1" src="https://img.shields.io/badge/status-1.0.0--rc.1-2ea44f" />
+  <img alt="Status 2.1.0-rc.1" src="https://img.shields.io/badge/status-2.1.0-rc.1-2ea44f" />
 </p>
 
 **MoonWitness** adalah monorepo TypeScript untuk aplikasi bisnis _metadata-driven_. Model
@@ -27,7 +27,7 @@ dideklarasikan sekali di addon; `@moonwitness/orm` menurunkan tipe, validasi, ta
 akses, REST/JSON-RPC, dan tampilan data dari deklarasi yang sama. API, Board, audit, job queue, dan
 operasi produksi bergerak dari satu sumber kebenaran.
 
-> **Status rilis:** `1.0.0-rc.1` · [Changelog](CHANGELOG.md) · [Master Roadmap](ROADMAP.md) ·
+> **Status rilis:** `2.1.0-rc.1` · [Changelog](CHANGELOG.md) · [Master Roadmap](ROADMAP.md) ·
 > [Kebijakan kompatibilitas](docs/engineering/compatibility.md)
 
 Mulai cepat: [Quickstart](#quickstart) · [Panduan developer](docs/guide/index.md) ·
