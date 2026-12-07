@@ -15,7 +15,7 @@ concurrency:
 jobs:
   postgres-recovery:
     name: PostgreSQL upgrade, jobs recovery, and restore drill
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 60
     services:
       postgres:
@@ -69,7 +69,7 @@ jobs:
     name: Report deep regression failure
     if: always() && needs.postgres-recovery.result == 'failure' && github.ref == 'refs/heads/main'
     needs: [postgres-recovery]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-deep-regression
@@ -100,7 +100,7 @@ jobs:
     name: Resolve recovered deep regression
     if: always() && needs.postgres-recovery.result == 'success' && github.ref == 'refs/heads/main'
     needs: [postgres-recovery]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-deep-regression
