@@ -163,6 +163,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@moonwitness/eslint-config": "2.1.0-rc.2",
     "@playwright/test": "^1.63.0",
     "cross-spawn": "7.1.1",
     "eslint": "^10.11.0",

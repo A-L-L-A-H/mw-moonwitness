@@ -1,4 +1,4 @@
-import baseConfig from './packages/eslint-config/index.js';
+import baseConfig from '@moonwitness/eslint-config';
 
 export default [
   ...baseConfig,
