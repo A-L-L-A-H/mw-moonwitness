@@ -2,6 +2,10 @@
 
 Durable operating rules for coding agents in this repository. Read source files, tests, and the linked source-of-truth documents before relying on any summary.
 
+## API boundary
+
+The API is no longer hosted in this repository. Consumers call the deployed API through `@moonwitness/client` from its public export, targeting `api.e-isp.id`, `api.moonwitness.biz.id`, or `api.a-l-l-a-h.com`. This repository ships the Board web app only and has no embedded database.
+
 ## Agent startup
 
 1. Read this file and the current plan shard under `docs/roadmap/milestones/`.
