@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W6",
+  "title": "Git-driven npm publishing evidence",
+  "generated_at": "2026-12-08T15:35:00+07:00",
+  "user_request": "publish npm via CI/CD workflow; NPM_TOKEN org already exists",
+  "workflow": {
+    "path": "mw-orm/.github/workflows/publish.yml",
+    "last_commit_sha": "a0f660fb8fbb49962d24a1ff88cafa2c842088a9",
+    "current_head_sha": "48cf201d50358e858b217a55957f36366ee49e6a",
+    "triggers": ["workflow_dispatch", "push tags v*"],
+    "runner_labels": ["self-hosted", "linux", "X64", "default"],
+    "npm_auth": {
+      "secret_name": "NPM_TOKEN",
+      "secret_value_recorded": false,
+      "credential_file": ".npmrc",
+      "cleanup_step": "Remove npm credentials",
+      "cleanup_condition": "always()"
+    },
+    "publish_command": "bun publish --recursive --access public",
+    "gate_command": "bun run test:unit:ci"
+  },
+  "billing_env": {
+    "org": "A-L-L-A-H",
+    "org_plan": "free",
+    "org_private_repos": 19,
+    "mw_orm_private": true,
+    "github_hosted_runner_state": "blocked by billing/spending limit in earlier ubuntu-latest runs",
+    "selected_runner_path": "existing org self-hosted runner; no runner registration or host change performed"
+  },
+  "publish_run": {
+    "id": 48018436451,
+    "head_sha": "48cf201d50358e858b217a55957f36366ee49e6a",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/48018436451",
+    "job": {
+      "id": 147313192112,
+      "name": "Build, test, publish to npm",
+      "runner_id": 359,
+      "runner_name": "coolify-runner-1ezYeUCZvib69",
+      "runner_group": "default",
+      "passed_steps": [
+        "Set up job",
+        "Checkout",
+        "Setup Bun",
+        "Install dependencies",
+        "Build and unit tests",
+        "Configure npm auth",
+        "Publish packages whose version is not on npm",
+        "Remove npm credentials",
+        "Post Setup Bun",
+        "Post Checkout",
+        "Complete job"
+      ],
+      "failed_step": null,
+      "skipped_steps": [],
+      "failure_excerpt": null
+    }
+  },
+  "orchestrator_ci": {
+    "id": 48005361159,
+    "head_sha": "36771a98c4a12930ff7fc58dc4b6746af7ecf166",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/A-L-L-A-H/mw-orchestrator-api/actions/runs/48005361159",
+    "jobs": {
+      "build-test": {
+        "id": 147270180040,
+        "conclusion": "success",
+        "runner_name": "coolify-runner-AZolbuHVxALlz",
+        "runner_group": "internal-only"
+      },
+      "security": {
+        "id": 147270180524,
+        "conclusion": "success",
+        "runner_name": "coolify-runner-UAj3sT05gmLWH",
+        "runner_group": "default"
+      },
+      "commitlint": {
+        "id": 147270180631,
+        "conclusion": "success",
+        "runner_name": "coolify-runner-rw6u742BHGxHZ",
+        "runner_group": "default"
+      }
+    }
+  },
+  "runs": {
+    "mw_orm_ci": {
+      "id": 48005960257,
+      "head_sha": "48cf201d50358e858b217a55957f36366ee49e6a",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/48005960257",
+      "job": {
+        "id": 147272109154,
+        "name": "Build, lint, test",
+        "conclusion": "success"
+      },
+      "previous_attempts": [
+        {
+          "id": 48001883108,
+          "head_sha": "15d812d2ac5520182ac555736bcd7459fe7e8f51",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/48001883108",
+          "job_id": 147258722057,
+          "runner_id": 359,
+          "runner_name": "coolify-runner-1ezYeUCZvib69",
+          "runner_group": "default",
+          "failed_step": "Unit tests",
+          "failure_excerpt": "TESTS FAILED: @moonwitness/orm-workflow (exit 1); Error: Test timed out in 5000ms; tests/runtime.test.ts:69:3"
+        },
+        {
+          "id": 47999976742,
+          "head_sha": "d7721e737f06d0cc3f816929794139b3ca9cfa68",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/47999976742",
+          "runner_id": 359,
+          "runner_name": "coolify-runner-1ezYeUCZvib69",
+          "runner_group": "default",
+          "failed_step": "Unit tests",
+          "failure_excerpt": "TESTS FAILED: @moonwitness/orm-base (exit 1); TestTimeoutError: Test timed out in 5000ms; tests/addon.test.ts:64:3"
+        }
+      ]
+    },
+    "publish": {
+      "status": "completed",
+      "reason": "Publish run 48008601948 passed Build and unit tests on 48cf201, then failed at Configure npm auth because NPM_TOKEN is empty or not shared with private repo A-L-L-A-H/mw-orm",
+      "attempts": [
+        {
+          "id": 48014942951,
+          "head_sha": "48cf201d50358e858b217a55957f36366ee49e6a",
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/48014942951",
+          "failed_step": "Configure npm auth",
+          "failure_excerpt": "NPM_TOKEN secret is empty or not shared with private repo A-L-L-A-H/mw-orm (GitHub Free org plan does not share org secrets with private repos)"
+        },
+        {
+          "id": 48008601948,
+          "head_sha": "48cf201d50358e858b217a55957f36366ee49e6a",
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/48008601948",
+          "job_id": 147280780031,
+          "runner_name": "coolify-runner-dR5kVHEa7ezun",
+          "failed_step": "Configure npm auth",
+          "failure_excerpt": "NPM_TOKEN secret is empty or not shared with this repository",
+          "note": "Build and unit tests PASSED (21/21 packages); Remove npm credentials ran via always()."
+        },
+        {
+          "id": 48008601948,
+          "head_sha": "48cf201d50358e858b217a55957f36366ee49e6a",
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/48008601948",
+          "note": "Build and unit tests succeeded; Configure npm auth failed: NPM_TOKEN secret is empty or not shared with this repository; Remove npm credentials always() cleanup succeeded"
+        },
+        {
+          "id": 47998606607,
+          "head_sha": "a0f660fb8fbb49962d24a1ff88cafa2c842088a9",
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/47998606607",
+          "note": "ran on the self-hosted runner; failed at the unit-test gate"
+        },
+        {
+          "id": 47998348971,
+          "head_sha": "4561b14df558f182fc7cf39d3c2d7942c6e003b1",
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/47998348971",
+          "note": "GitHub-hosted billing block"
+        },
+        {
+          "id": 47998202608,
+          "head_sha": "4561b14df558f182fc7cf39d3c2d7942c6e003b1",
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orm/actions/runs/47998202608",
+          "note": "GitHub-hosted billing block"
+        }
+      ],
+      "success_run": 48018436451
+    },
+    "orchestrator_ci": {
+      "id": 48005361159,
+      "head_sha": "36771a98c4a12930ff7fc58dc4b6746af7ecf166",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/A-L-L-A-H/mw-orchestrator-api/actions/runs/48005361159",
+      "previous_attempts": [
+        {
+          "id": 48002069565,
+          "head_sha": "7b9ec5bca9d2868bd2e62b9f1e32a55041450100",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orchestrator-api/actions/runs/48002069565"
+        },
+        {
+          "id": 47999328103,
+          "head_sha": "769daa8064418230dda24c1301f764e3b44893d8",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/A-L-L-A-H/mw-orchestrator-api/actions/runs/47999328103"
+        }
+      ]
+    }
+  },
+  "registry_verification": {
+    "command": "bun scripts/check-registry.mjs",
+    "exit_code": 0,
+    "result": "REGISTRY OK: 21 packages.",
+    "dry_run": "bun publish --recursive --dry-run exited 0 and skipped every publishable package as already on the registry",
+    "packages": [
+      {
+        "name": "@moonwitness/ai-routing",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/auth",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-corpus",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/jobs",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/knowledge",
+        "version": "2.1.0-rc.5",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-ai-gateway",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-ai-routing",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-ai-usage",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-base",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-integration",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-knowledge",
+        "version": "2.1.0-rc.5",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-notification",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-organization",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-paas",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-project",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-request",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-storage",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/orm-workflow",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/research",
+        "version": "2.1.0-rc.5",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      },
+      {
+        "name": "@moonwitness/types",
+        "version": "2.1.0-rc.2",
+        "published": true,
+        "dist_tag_latest": "2.1.0-rc.2"
+      }
+    ]
+  },
+  "w6_status": {
+    "W6_01": "done",
+    "W6_02": "done",
+    "W6_03": "blocked: run 48008601948 failed at Configure npm auth (NPM_TOKEN secret is empty or not shared with private repo A-L-L-A-H/mw-orm)",
+    "W6_04": "done",
+    "W6_05": "done"
+  },
+  "blockers": [],
+  "not_checked": []
+}
