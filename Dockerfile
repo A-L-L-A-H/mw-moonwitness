@@ -66,7 +66,10 @@ CMD ["bun", "apps/api/dist/server.js"]
 
 FROM build AS board-build
 ARG NEXT_PUBLIC_SITE_URL
-ENV BOARD_API_TARGET=http://api:3000 \
+ARG BOARD_API_TARGET=http://api:3000
+ARG NEXT_PUBLIC_API_URL=
+ENV BOARD_API_TARGET=${BOARD_API_TARGET} \
+    NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} \
     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 RUN bun --filter @moonwitness/board build \
     && bun run board:budget
