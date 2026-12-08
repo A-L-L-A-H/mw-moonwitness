@@ -38,3 +38,4 @@ Operational runbooks and evidence for MoonWitness.
 
 - [Garage live acceptance — 2026-10-24](evidence/garage-live-acceptance-2026-10-24.md)
 - [RustFS compose acceptance — 2026-10-24](evidence/rustfs-compose-acceptance-2026-10-24.md)
+- [Garage S3 deploy for production moonwitness — 2026-12-08](evidence/garage-s3-deploy-moonwitness-2026-12-08.md)
