@@ -15,6 +15,16 @@ This checklist turns the release dry-run plan into the ordered, owner-gated step
 
 The plan snapshot for `dev` `319879b2` is committed at [M7.16-release-plan.json](../roadmap/evidence/M7.16-release-plan.json) (regenerate with `bun scripts/release-dry-run.mjs --date <YYYY-MM-DD> --output <file>`). The hosted equivalent is produced by dispatching the read-only [Release dry-run plan](../../.github/workflows/release-plan.yml) workflow on `dev`; that run uploads `release-plan-<sha>` for 30 days. The full release pipeline is described in [release artifact flow](release-artifact-flow.md); the trust rules for each trigger are in [workflow triggers](workflow-triggers.md).
 
+## Ecosystem Unification v3 CI state (2026-12-08)
+
+Measured on `dev` after the shared-infra/Forgejo documentation and plan-metadata commits:
+
+- `mw-web-avatar` `f6b510fa12439f399d01641fbc5d31f75ae87db5` has CI run `48058989013` concluded `success`. The earlier `1952a6e` run `48056845520` failed at the host-port healthcheck and is superseded.
+- `mw-moonwitness` `d4d07a91e63fa7bdd80887f183c14cb7d816d16c` had CI runs `48060044088` and `48060054032` still queued/in progress at the last observation, so no `ci-gate` result can be quoted yet. Gitleaks run `48060044100` concluded `success`.
+- Documentation Pages run `48060041834` failed with `This run likely failed because of a workflow file issue`. `actionlint .github/workflows/pages.yml` isolated the syntax blocker as `.github/workflows/pages.yml:310`: a step named `Build documentation package UI` had no `run` or `uses`. That no-op step was removed; the remaining actionlint findings are custom `default` runner labels.
+- Local `bun run docs:links` passes: 552 Markdown files, 8 tests, 0 failures.
+- Promotion PR [A-L-L-A-H/mw-moonwitness#117](https://github.com/A-L-L-A-H/mw-moonwitness/pull/117) is open on `dev` and must not be merged until `ci-gate` is green for the exact head SHA.
+
 ## A. Preconditions (local, read-only)
 
 | #   | Step                                                               | Command / evidence                                                                                                                                                                                               | Status                                                                                                                                                                            |

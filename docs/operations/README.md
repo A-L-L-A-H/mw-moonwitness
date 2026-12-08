@@ -21,6 +21,7 @@ Operational runbooks and evidence for MoonWitness.
 
 - [Attachment storage](attachment-storage.md)
 - [Coolify v4 operator onboarding](coolify-onboarding.md)
+- [Forgejo on Coolify blueprint](forgejo-coolify-blueprint.md)
 - [GitHub bootstrap](github-bootstrap.md)
 - [Local AI evaluation](local-ai-evaluation.md)
 - [Local AI hardware survey](local-ai-hardware-survey.md)
@@ -30,6 +31,8 @@ Operational runbooks and evidence for MoonWitness.
 - [Release artifact flow](release-artifact-flow.md)
 - [Roadmap sync](roadmap-sync.md)
 - [Security incident response](security-incident-response.md)
+- [Shared PostgreSQL cutover](shared-postgres-cutover.md)
+- [Shared Redis cutover](shared-redis-cutover.md)
 - [WhatsApp operations](whatsapp.md)
 - [WhatsApp WhatsMeow migration plan](whatsapp-whatsmeow-migration-plan.md)
 - [Workflow triggers](workflow-triggers.md)
