@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "ecosystem-unification-v3",
+  "task_id": "T01",
+  "task_urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
+  "status": "verified_dev",
+  "sha": "d41fdfcf9978eed0a0d96e7b1b9d61af67450fcf",
+  "commands": [
+    "bun run format:check",
+    "bun run typecheck",
+    "bun run build",
+    "bun run lint",
+    "bun run docs:gate",
+    "bun run docs:links",
+    "bun run docs:index:check",
+    "bun run docs:front-matter",
+    "bun run automation:check:roadmap",
+    "bun run board:budget",
+    "actionlint .github/workflows/pages.yml",
+    "gh run list --repo A-L-L-A-H/mw-web-avatar --branch dev --limit 2"
+  ],
+  "results": {
+    "format:check": "exit 0",
+    "typecheck": "exit 0",
+    "build": "exit 0",
+    "lint": "exit 0, 67 warnings",
+    "docs:gate": "exit 0",
+    "docs:links": "exit 0, 8 pass 0 fail",
+    "docs:index:check": "exit 0",
+    "docs:front-matter": "exit 0, 0 errors",
+    "automation:check:roadmap": "exit 0, 311 tasks validated",
+    "board:budget": "exit 0, all budgets pass",
+    "actionlint": "one syntax-check finding at pages.yml:310 removed; remaining findings are custom default runner labels",
+    "mw-web-avatar CI": "run 48058989013 conclusion success for f6b510fa12439f399d01641fbc5d31f75ae87db5"
+  },
+  "ci_pending": {
+    "repository": "A-L-L-A-H/mw-moonwitness",
+    "sha": "d41fdfcf9978eed0a0d96e7b1b9d61af67450fcf",
+    "runs_at_observation": {
+      "Documentation Pages": "48061851865 queued",
+      "CI": "48061851960 queued",
+      "Gitleaks": "48061852080 queued"
+    }
+  }
+}
