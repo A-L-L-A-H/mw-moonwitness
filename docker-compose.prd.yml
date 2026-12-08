@@ -41,6 +41,10 @@ x-app-environment: &app-environment
   ATTACHMENT_S3_FORCE_PATH_STYLE: ${ATTACHMENT_S3_FORCE_PATH_STYLE:-true}
   JOB_HANDLERS_MODULE: ${JOB_HANDLERS_MODULE:-}
   OUTBOX_HANDLERS_MODULE: ${OUTBOX_HANDLERS_MODULE:-}
+  # Worker probes (worker-health.ts): distinct ports per container; 0 disables the probe server.
+  JOBS_WORKER_HEALTH_PORT: ${JOBS_WORKER_HEALTH_PORT:-9091}
+  JOBS_SCHEDULER_HEALTH_PORT: ${JOBS_SCHEDULER_HEALTH_PORT:-9092}
+  OUTBOX_WORKER_HEALTH_PORT: ${OUTBOX_WORKER_HEALTH_PORT:-9093}
   # mw-identity RS256. Empty JWKS URL keeps the built-in HS256 sessions as the only path.
   IDENTITY_JWKS_URL: ${IDENTITY_JWKS_URL:-}
   IDENTITY_ISSUER: ${IDENTITY_ISSUER:-}
@@ -126,9 +130,17 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
-    # Workers run no HTTP server; the api image's /readyz healthcheck would mark them unhealthy forever.
+    # Worker probe from worker-health.ts (JOBS_WORKER_HEALTH_PORT); the image's api probe (:3000) does not apply here.
     healthcheck:
-      disable: true
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:9091/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     read_only: true
     cap_drop:
       - ALL
@@ -147,7 +159,15 @@ services:
     init: true
     stop_grace_period: 30s
     healthcheck:
-      disable: true
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:9092/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     read_only: true
     cap_drop:
       - ALL
@@ -166,7 +186,15 @@ services:
     init: true
     stop_grace_period: 2m
     healthcheck:
-      disable: true
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:9093/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     read_only: true
     cap_drop:
       - ALL
