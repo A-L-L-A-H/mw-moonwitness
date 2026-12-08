@@ -616,7 +616,7 @@ Referensi model, field, relasi, akses, environment, dan endpoint yang dihasilkan
 
 ## Generated workspace reference
 
-Monorepo version: `2.1.0-rc.2` · metadata fingerprint: `c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6a2a2e`.
+Monorepo version: `2.1.0-rc.2` · metadata fingerprint: `efae436bd9e5e09c9a79d9804651cef5f8737bd1ca3ad0210d5e249b92b0ea3f`.
 
 | App/package                     | Kind    | Version      | Workspace scripts                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------- | ------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

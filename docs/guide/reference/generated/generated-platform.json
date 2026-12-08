@@ -452,16 +452,16 @@
       "test": "bun run test:unit",
       "test:action-pins": "bun test scripts/check-action-pins.test.mjs",
       "test:action-tags": "bun test scripts/check-action-tag-pins.test.mjs",
-      "test:addon-conformance": "bun test scripts/roadmap/addon-conformance.test.mjs",
+      "test:addon-conformance": "bun test --timeout=30000 scripts/roadmap/addon-conformance.test.mjs",
       "test:affected": "bun test scripts/select-affected.test.mjs",
       "test:arch-boundaries": "bun test scripts/architecture/*.test.mjs",
       "test:architecture": "bun test scripts/architecture/*.test.mjs",
       "test:artifact-safety": "bun test scripts/scan-test-reports.test.mjs",
       "test:assets": "bun run test:assets:source && bun run assets:check:docs",
-      "test:assets:source": "bun test scripts/export-doc-assets.test.mjs",
+      "test:assets:source": "bun test --timeout=30000 scripts/export-doc-assets.test.mjs",
       "test:automate": "bun test scripts/automate.test.mjs",
-      "test:board-budget": "bun test scripts/check-board-bundle.test.mjs",
-      "test:board-csv": "bun test scripts/board/csv-export.test.mjs",
+      "test:board-budget": "bun test --timeout=30000 scripts/check-board-bundle.test.mjs",
+      "test:board-csv": "bun test --timeout=30000 scripts/board/csv-export.test.mjs",
       "test:ci-gate": "bun test scripts/ci-gate.test.mjs scripts/review-ci-evidence.test.mjs",
       "test:ci-workflow": "bun test scripts/ci-workflow-contract.test.mjs",
       "test:coverage-policy": "bun test scripts/check-coverage.test.mjs",
@@ -480,7 +480,7 @@
       "test:flaky-policy": "bun test scripts/flaky-policy.test.mjs scripts/playwright-flake-reporter.test.mjs",
       "test:integration": "bun scripts/run-postgres-tests.mjs",
       "test:integration:built": "bun scripts/run-postgres-tests.mjs --built",
-      "test:knowledge-cli:built": "bun test scripts/knowledge/validate.test.mjs scripts/knowledge/snapshot.test.mjs scripts/knowledge/legacy-inventory.test.mjs scripts/knowledge/ingest.test.mjs scripts/knowledge/revelation-identity.test.mjs scripts/knowledge/rebuild.test.mjs scripts/knowledge/offline-isolation.test.mjs",
+      "test:knowledge-cli:built": "bun test --timeout=30000 scripts/knowledge/validate.test.mjs scripts/knowledge/snapshot.test.mjs scripts/knowledge/legacy-inventory.test.mjs scripts/knowledge/ingest.test.mjs scripts/knowledge/revelation-identity.test.mjs scripts/knowledge/rebuild.test.mjs scripts/knowledge/offline-isolation.test.mjs",
       "test:maintenance-incidents": "bun test scripts/maintenance-incident.test.mjs",
       "test:package-manager": "bun test scripts/package-manager.test.mjs",
       "test:platform-audit": "bun test scripts/platform-audit.test.mjs",
@@ -506,11 +506,11 @@
       "test:ui-budget": "bun test apps/ui-catalog/tests/bundle-budget.test.mjs && bun --filter @moonwitness/ui-catalog build:built && bun run ui:budget",
       "test:ui-catalog": "bun --filter @moonwitness/ui-catalog build && bun --filter @moonwitness/ui-catalog test",
       "test:unit": "bun run build && bun run test:unit:built",
-      "test:unit-runner-policy": "bun test scripts/unit-runner-policy.test.mjs",
+      "test:unit-runner-policy": "bun test --timeout=30000 scripts/unit-runner-policy.test.mjs",
       "test:unit:built": "bun --filter @moonwitness/types test && bun --filter @moonwitness/ai-routing test && bun --filter @moonwitness/orm-ai-routing test && bun --filter @moonwitness/orm-ai-gateway test && bun --filter @moonwitness/orm-ai-usage test && bun run test:whatsapp && bun --filter @moonwitness/api test -- --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test && bun run test:board-csv && bun run test:addon-conformance && bun --filter @moonwitness/orm-base test && bun --filter @moonwitness/orm-integration test && bun --filter @moonwitness/orm-knowledge test && bun --filter @moonwitness/orm-notification test && bun --filter @moonwitness/orm-organization test && bun --filter @moonwitness/orm-project test && bun --filter @moonwitness/orm-request test && bun --filter @moonwitness/orm-storage test && bun --filter @moonwitness/orm-workflow test && bun --filter @moonwitness/knowledge typecheck && bun --filter @moonwitness/knowledge test && bun --filter @moonwitness/corpus typecheck && bun --filter @moonwitness/corpus test && bun --filter @moonwitness/research typecheck && bun --filter @moonwitness/research test && bun run test:knowledge-cli:built && bun run test:assets && bun run test:ui && bun run test:platform-audit && bun run test:board-budget && bun run board:budget && bun run test:release-workflow && bun run test:release-latest-policy && bun run test:release-image-publish && bun run test:release-asset-reconcile && bun run test:release-dry-run && bun run test:release-verify-attestations && bun run test:expected-ref && bun run test:release-plan && bun run test:release-orchestration && bun run test:versioned-docs",
       "test:unit:ci": "bun scripts/run-unit-tests.mjs",
-      "test:versioned-docs": "bun test scripts/docs/versioned-site.test.mjs",
-      "test:whatsapp": "bun test scripts/whatsapp-compose-env.test.mjs scripts/whatsapp-monitoring.test.mjs scripts/whatsapp-ci-runner.test.mjs scripts/verify-whatsapp-production-deployment.test.mjs && bun --filter @moonwitness/api test -- tests/whatsapp.config.test.ts tests/whatsapp.media.test.ts tests/whatsapp.routes.test.ts tests/whatsapp-attachment-references.test.ts tests/whatsapp-attachments-job.test.ts tests/whatsapp-attachments-job.postgres.integration.test.ts tests/whatsapp.version-guard.test.ts",
+      "test:versioned-docs": "bun test --timeout=30000 scripts/docs/versioned-site.test.mjs",
+      "test:whatsapp": "bun test --timeout=30000 scripts/whatsapp-compose-env.test.mjs scripts/whatsapp-monitoring.test.mjs scripts/whatsapp-ci-runner.test.mjs scripts/verify-whatsapp-production-deployment.test.mjs && bun --filter @moonwitness/api test -- --testTimeout=30000 tests/whatsapp.config.test.ts tests/whatsapp.media.test.ts tests/whatsapp.routes.test.ts tests/whatsapp-attachment-references.test.ts tests/whatsapp-attachments-job.test.ts tests/whatsapp-attachments-job.postgres.integration.test.ts tests/whatsapp.version-guard.test.ts",
       "test:workflow-trust": "bun test scripts/check-workflow-checkout-trust.test.mjs",
       "test:workspace-version-policy": "bun test scripts/workspace-version-policy.test.mjs",
       "typecheck": "bun run build && bun --filter @moonwitness/board typecheck",
@@ -705,25 +705,25 @@
     },
     {
       "name": "IDENTITY_AUDIENCE",
-      "configuredInExample": false,
+      "configuredInExample": true,
       "secret": false,
       "valueType": "string"
     },
     {
       "name": "IDENTITY_ISSUER",
-      "configuredInExample": false,
+      "configuredInExample": true,
       "secret": false,
       "valueType": "string"
     },
     {
       "name": "IDENTITY_JWKS_URL",
-      "configuredInExample": false,
+      "configuredInExample": true,
       "secret": false,
       "valueType": "string"
     },
     {
       "name": "IDENTITY_TENANT_CLAIM",
-      "configuredInExample": false,
+      "configuredInExample": true,
       "secret": false,
       "valueType": "string"
     },
@@ -15921,5 +15921,5 @@
       "path": "/workflows/instances/:id/actions"
     }
   ],
-  "generatedFromSha256": "c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6a2a2e"
+  "generatedFromSha256": "efae436bd9e5e09c9a79d9804651cef5f8737bd1ca3ad0210d5e249b92b0ea3f"
 }

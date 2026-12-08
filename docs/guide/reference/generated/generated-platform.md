@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6a2a2e`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `efae436bd9e5e09c9a79d9804651cef5f8737bd1ca3ad0210d5e249b92b0ea3f`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -71,10 +71,10 @@ Source fingerprint: `c17819b6fdf03602dbb794c6b2d621391282139d7fbce439989adb4c4c6
 | `DB_STATEMENT_TIMEOUT_MS`           | integer        | Yes                       | No                       |
 | `DOCS_PORT`                         | integer        | Yes                       | No                       |
 | `HOST`                              | string         | No                        | No                       |
-| `IDENTITY_AUDIENCE`                 | string         | No                        | No                       |
-| `IDENTITY_ISSUER`                   | string         | No                        | No                       |
-| `IDENTITY_JWKS_URL`                 | string         | No                        | No                       |
-| `IDENTITY_TENANT_CLAIM`             | string         | No                        | No                       |
+| `IDENTITY_AUDIENCE`                 | string         | Yes                       | No                       |
+| `IDENTITY_ISSUER`                   | string         | Yes                       | No                       |
+| `IDENTITY_JWKS_URL`                 | string         | Yes                       | No                       |
+| `IDENTITY_TENANT_CLAIM`             | string         | Yes                       | No                       |
 | `JOB_HANDLERS_MODULE`               | string         | Yes                       | No                       |
 | `JOBS_SCHEDULER_HEALTH_PORT`        | integer        | Yes                       | No                       |
 | `JOBS_WORKER_HEALTH_PORT`           | integer        | Yes                       | No                       |
