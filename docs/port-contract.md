@@ -79,14 +79,11 @@ API_PORT=3000
 # Terminal 1: infrastructure (Postgres, ClamAV, Omniroute)
 docker compose up -d
 
-# Terminal 2: API + Board + workers (uses ports 3000, 5173)
+# Terminal 2: Board (uses port 5173)
 bun run dev
 
 # Or individually:
-bun run dev:api        # API on 3000
 bun run dev:board      # Board on 5173
-bun run dev:ui-catalog # UI Catalog on 5174
-bun run dev:docs       # Docs Portal on 5175
 ```
 
 ### UI Catalog (standalone)

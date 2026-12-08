@@ -57,7 +57,6 @@ Board tersedia di `http://localhost:5173` setelah `bun run dev` siap. Jika hanya
 salah satu proses, gunakan perintah ini dari root repository:
 
 ```bash
-bun run dev:api
 bun run dev:board
 ```
 

@@ -1,6 +1,6 @@
 # Generated platform reference
 
-Source fingerprint: `efae436bd9e5e09c9a79d9804651cef5f8737bd1ca3ad0210d5e249b92b0ea3f`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
+Source fingerprint: `352726872ae71fd8c0f55c33aaa3d993ef63f4d3524b57e5e85982ddced34a54`. This reference contains package names, script names and environment variable names only; it does not contain local environment values.
 
 ## Workspace packages and apps
 
@@ -31,6 +31,7 @@ Source fingerprint: `efae436bd9e5e09c9a79d9804651cef5f8737bd1ca3ad0210d5e249b92b
 | `@moonwitness/orm-organization` | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-paas`         | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-project`      | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
+| `@moonwitness/orm-rainmaker`    | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-request`      | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-storage`      | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
 | `@moonwitness/orm-workflow`     | Package | 2.1.0-rc.2 | `build`, `test`                                                                                                                                                                                                                                                                                                                                |
@@ -150,10 +151,7 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run dependency:candidate`
 - `bun run dependency:plan`
 - `bun run dev`
-- `bun run dev:api`
 - `bun run dev:board`
-- `bun run dev:docs`
-- `bun run dev:ui-catalog`
 - `bun run docs:build`
 - `bun run docs:build:built`
 - `bun run docs:change:classify`
@@ -260,8 +258,6 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run test:secrets`
 - `bun run test:security-policy`
 - `bun run test:ui`
-- `bun run test:ui-budget`
-- `bun run test:ui-catalog`
 - `bun run test:unit`
 - `bun run test:unit-runner-policy`
 - `bun run test:unit:built`
@@ -271,8 +267,6 @@ Value categories are inferred from variable names and example syntax; requiredne
 - `bun run test:workflow-trust`
 - `bun run test:workspace-version-policy`
 - `bun run typecheck`
-- `bun run ui:budget`
-- `bun run ui:visual:update`
 - `bun run verify`
 - `bun run verify:fast`
 - `bun run verify:preflight`
