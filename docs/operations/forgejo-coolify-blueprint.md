@@ -57,7 +57,7 @@ services:
     environment:
       FORGEJO_URL: https://${FORGEJO_DOMAIN}
       REGISTRATION_TOKEN: ${ACT_RUNNER_REGISTRATION_TOKEN}
-      LABELS: 'linux,docker'
+      LABELS: 'self-hosted,linux,X64,default'
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - act-runner-data:/data
@@ -77,7 +77,7 @@ services:
 
 ## 3. act_runner per trust boundary
 
-Satu runner per trust boundary (mis. `infra`, `apps`, `data`). Registrasi via `REGISTRATION_TOKEN` yang dihasilkan di Forgejo **Admin → Actions → Runners**. Label `linux,docker` memastikan runner memenuhi `runtime.ci_runner_labels` kontrak ekosistem.
+Satu runner per trust boundary (mis. `infra`, `apps`, `data`). Registrasi via `REGISTRATION_TOKEN` yang dihasilkan di Forgejo **Admin → Actions → Runners**. Label `self-hosted,linux,X64,default` memastikan runner memenuhi `runtime.ci_runner_labels` kontrak ekosistem.
 
 ## 4. Webhook wiring
 
@@ -106,7 +106,7 @@ Satu runner per trust boundary (mis. `infra`, `apps`, `data`). Registrasi via `R
 | DNS                   | `forgejo.example.com` → A/AAAA ke Coolify host; `ssh.forgejo.example.com` (opsional) ke host yang sama                                                        |
 | TLS                   | Sertifikat valid (Let's Encrypt/ACME via Coolify) untuk domain Forgejo                                                                                        |
 | SSH port              | `${SSH_PORT}` (mis. 2222) terbuka di firewall host dan Coolify; tidak bentrok dengan SSH host (port 22)                                                       |
-| Runner registration   | `act_runner` terdaftar di Forgejo, status `Online`, label `linux,docker` terlihat                                                                             |
+| Runner registration   | `act_runner` terdaftar di Forgejo, status `Online`, label `self-hosted,linux,X64,default` terlihat                                                            |
 | Webhook delivery test | `ping` → 200; satu `push` ke repo tes → payload diterima `mw-webhook` dengan `connector_code=forgejo`                                                         |
 | Rollback plan         | GitHub tetap _authoritative remote_; `origin` di lokal developer belum diganti; dokumentasi rollback: `git remote set-url origin git@github.com:org/repo.git` |
 
