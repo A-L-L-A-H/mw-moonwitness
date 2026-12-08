@@ -23,10 +23,7 @@
         "do_not": ["Never modify files outside owner_files/owner_globs"]
       },
       "graph": {
-        "depends_on": [
-          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
-          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T07"
-        ]
+        "depends_on": ["T01", "T07"]
       },
       "knowledge": {
         "spec_files": [".plan/ecosystem-unification-v3/specs/W2.md"],
@@ -66,10 +63,7 @@
         "do_not": ["Never modify files outside owner_files/owner_globs"]
       },
       "graph": {
-        "depends_on": [
-          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
-          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T07"
-        ]
+        "depends_on": ["T01", "T07"]
       },
       "knowledge": {
         "spec_files": [".plan/ecosystem-unification-v3/specs/W2.md"],
