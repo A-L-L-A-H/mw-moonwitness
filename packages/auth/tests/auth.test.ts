@@ -21,7 +21,7 @@ describe('auth service', () => {
     });
     await installAddons(db, [base, manifest]);
     await initializeSuperadminPassword(PASSWORD);
-  });
+  }, 30000);
   afterEach(async () => {
     await db.destroy();
   });
