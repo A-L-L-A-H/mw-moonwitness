@@ -126,6 +126,9 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
+    # Workers run no HTTP server; the api image's /readyz healthcheck would mark them unhealthy forever.
+    healthcheck:
+      disable: true
     read_only: true
     cap_drop:
       - ALL
@@ -143,6 +146,8 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 30s
+    healthcheck:
+      disable: true
     read_only: true
     cap_drop:
       - ALL
@@ -160,6 +165,8 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
+    healthcheck:
+      disable: true
     read_only: true
     cap_drop:
       - ALL
