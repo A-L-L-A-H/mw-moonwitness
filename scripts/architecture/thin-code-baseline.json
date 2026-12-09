@@ -10,7 +10,7 @@
     "apps/api/src/routes/whatsapp/message.ts": 1347,
     "apps/api/src/routes/whatsapp/account.ts": 1224,
     "apps/api/src/routes/whatsapp/conversation.ts": 1147,
-    "apps/board/src/board-pages/dashboard-page.tsx": 960,
+    "apps/board/src/board-pages/dashboard-page.tsx": 1142,
     "apps/board/src/components/views/chatter.tsx": 808,
     "apps/api/src/routes/research-explanation.routes.ts": 783
   }

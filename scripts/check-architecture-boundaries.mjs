@@ -14,10 +14,14 @@ import { execFileSync } from 'node:child_process';
 export const REPO_ROOT = resolve(import.meta.dirname, '..');
 const PACKAGES_DIR = join(REPO_ROOT, 'packages');
 const APPS_DIR = join(REPO_ROOT, 'apps');
+// Workspace roots whose own directory is the package root (package.json at the root,
+// not one level down). Root package.json declares `contracts` as a workspace.
+const SINGLE_PACKAGE_ROOTS = [join(REPO_ROOT, 'contracts')];
 const BASELINE_PATH = join(REPO_ROOT, 'scripts/architecture/thin-code-baseline.json');
 
 const LAYER_ORDER = new Map([
   ['types', 0],
+  ['isp-contracts', 0],
   ['orm', 1],
   ['orm-base', 2],
   ['orm-workflow', 3],
@@ -94,6 +98,17 @@ export async function collectWorkspaceManifests() {
         json,
       });
     }
+  }
+  for (const base of SINGLE_PACKAGE_ROOTS) {
+    const packagePath = join(base, 'package.json');
+    if (!existsSync(packagePath)) continue;
+    const json = await readJson(packagePath);
+    if (!json.name || !json.name.startsWith('@moonwitness/')) continue;
+    manifests.push({
+      name: json.name,
+      relativePath: relative(REPO_ROOT, packagePath).replace(/\\/g, '/'),
+      json,
+    });
   }
   return manifests;
 }

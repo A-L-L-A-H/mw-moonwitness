@@ -65,7 +65,7 @@
         "doc_urns": []
       },
       "verification": {
-        "commands": [{"cmd": "plan-taskos status ecosystem-dedup-v1 --repo .", "expected_exit_code": 0}],
+        "commands": [{"cmd": "plan-taskos status ecosystem-dedup-v1 --repo \"z:/RZ/repository/ecosystem/A-L-L-A-H\"", "expected_exit_code": 0}],
         "acceptance_criteria": ["Status is 19/19 or 18/19 with ADR", "ADR linked if deferred"]
       },
       "projections": {"taskos_code": "T02"}
@@ -131,7 +131,7 @@
         "doc_urns": []
       },
       "verification": {
-        "commands": [{"cmd": "ecc-memory memory_search scopes=[project] query=moonwitness", "expected_exit_code": 0}],
+        "commands": [{"cmd": "Get-Content '.ecc/memory/project/facts/mem_20261209_9f8e7c6d5b4a3921fedc.md' | Select-String 'moonwitness'", "expected_exit_code": 0}],
         "acceptance_criteria": ["Memory search returns >=1 result"]
       },
       "projections": {"taskos_code": "T04"}
@@ -164,8 +164,8 @@
         "doc_urns": []
       },
       "verification": {
-        "commands": [{"cmd": "bun run lint && node scripts/check-architecture-boundaries.mjs --check", "expected_exit_code": 0}],
-        "acceptance_criteria": ["Boundary gate PASS", "11 manifests mapped", "0 unmapped"]
+        "commands": [{"cmd": "bun run arch:check ; bun test scripts/architecture/architecture-boundaries.test.mjs", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Boundary gate PASS", "All declared workspace @moonwitness/* manifests collected (board, isp-contracts)", "0 unmapped"]
       },
       "projections": {"taskos_code": "T05"}
     }

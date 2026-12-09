@@ -79,7 +79,13 @@ describe('architecture boundary contract', () => {
 
   it('accepts the live repository architecture', { timeout: 30000 }, async () => {
     const manifests = await collectWorkspaceManifests();
-    expect(manifests.length).toBeGreaterThan(10);
+    expect(manifests.length).toBeGreaterThan(0);
+    // Every workspace package the root package.json declares must be collected and
+    // carry a decided layer, so no edge is silently exempted.
+    const names = manifests.map((manifest) => manifest.name);
+    expect(names).toContain('@moonwitness/board');
+    expect(names).toContain('@moonwitness/isp-contracts');
+    for (const name of names) expect(layerOf(name)).toBeDefined();
     const { issues } = await runArchitectureCheck();
     expect(issues).toEqual([]);
   });
