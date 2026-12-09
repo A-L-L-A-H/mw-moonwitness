@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const root = process.cwd();
-const expectedVersion = '12.0.0';
+const expectedVersion = '15.1.1';
 const consumers = ['apps/board/package.json'];
 const npmPackages = ['@moonwitness/ui', '@moonwitness/assets'];
 // @moonwitness/ui does not export ./package.json, so its installed manifest is found by
