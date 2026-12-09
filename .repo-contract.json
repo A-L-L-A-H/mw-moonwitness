@@ -5,9 +5,7 @@
   "managed": true,
   "branch": "dev",
   "github": "A-L-L-A-H/mw-moonwitness",
-  "domains": [
-    "moonwitness.e-isp.id"
-  ],
+  "domains": ["moonwitness.e-isp.id"],
   "composeFile": "docker-compose.yml",
   "consumer": true,
   "stack": [],
@@ -18,5 +16,5 @@
     "test": true
   },
   "generatedBy": "tools/sync-repo-contracts.mjs",
-  "generatedAt": "2026-12-09T08:46:49.798Z"
+  "generatedAt": "2026-12-09T08:52:12.107Z"
 }

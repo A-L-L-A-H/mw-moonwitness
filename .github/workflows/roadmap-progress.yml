@@ -9,8 +9,6 @@ on:
       - 'docs/roadmap/**'
       - 'scripts/roadmap/**'
       - 'ROADMAP.md'
-      - 'packages/types/src/workgraph.ts'
-      - 'packages/orm-project/**'
       - 'apps/api/src/routes/project-plan-sync.routes.ts'
       - 'scripts/docs/build-guide.mjs'
       - 'scripts/docs/generate-openapi.mjs'

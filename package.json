@@ -175,6 +175,6 @@
     "typescript": "~5.7.3"
   },
   "dependencies": {
-    "@moonwitness/ui": "^13.0.0"
+    "@moonwitness/ui": "^15.1.1"
   }
 }

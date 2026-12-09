@@ -21,6 +21,11 @@ updates:
         update-types:
           - patch
           - minor
+      moonwitness-design-system:
+        patterns:
+          - '@moonwitness/ui'
+          - '@moonwitness/assets'
+          - '@moonwitness/design-tokens'
     commit-message:
       prefix: chore(deps)
     allow:

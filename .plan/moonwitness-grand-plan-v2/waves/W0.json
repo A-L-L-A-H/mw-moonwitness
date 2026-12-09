@@ -10,11 +10,12 @@
       "kind": "task",
       "title": "Baseline repo state: git HEAD, branch, dirty count",
       "lifecycle": {
-        "status": "done",
-        "delivery_stage": "verified_dev",
-        "model_tier": "fast",
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "human",
         "risk_tier": "R1",
-        "attempts": 0
+        "attempts": 6,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
       },
       "governance": {
         "owner_files": [
@@ -122,8 +123,8 @@
         "delivery_stage": "na",
         "model_tier": "human",
         "risk_tier": "R1",
-        "attempts": 3,
-        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
+        "attempts": 5,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS: verify command creates .ecc vault side-effect files outside owner scope; human/deferred"
       },
       "governance": {
         "owner_files": [
