@@ -53,7 +53,7 @@ test('static docs exports preserve manifest paths and record exact source hashes
   assert.equal(mapping.basePath, 'assets/moonwitness');
   assert.equal(mapping.assets[0].output, 'docs/assets/moonwitness/brand/readme-banner.svg');
   assert.equal(mapping.assets[0].sha256.length, 64);
-  assert.equal(mapping.stylesheets[0].source, 'npm:@moonwitness/ui@12.0.0/src/styles/tokens.css');
+  assert.equal(mapping.stylesheets[0].source, 'npm:@moonwitness/ui/src/styles/tokens.css');
   assert.equal(mapping.sources.tokensSha256.length, 64);
 });
 

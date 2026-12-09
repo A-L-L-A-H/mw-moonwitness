@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "basePath": "assets/moonwitness",
-  "generatedFrom": "npm:@moonwitness/assets@12.0.0/manifest.json and npm:@moonwitness/ui@12.0.0/src/styles/tokens.css",
+  "generatedFrom": "npm:@moonwitness/assets@12.0.0/manifest.json and npm:@moonwitness/ui@13.0.0/src/styles/tokens.css",
   "sources": {
     "assetManifest": "manifest.json",
     "assetManifestSha256": "60f8d07002109e329bad2644b44a74c80d2cffd37053beb86bf804df7c63791e",
-    "tokens": "npm:@moonwitness/ui@12.0.0/src/styles/tokens.css",
-    "tokensSha256": "2133e03e16bfded9e0e3e496952637e8f6439911afff831bd2e9c9b41ce80615"
+    "tokens": "npm:@moonwitness/ui@13.0.0/src/styles/tokens.css",
+    "tokensSha256": "96d1d0fd4184a2eeb731df038c6db2167c7017ea21ef25d9173c6b21e327828f"
   },
   "assets": [
     {
@@ -7634,9 +7634,9 @@
   ],
   "stylesheets": [
     {
-      "source": "npm:@moonwitness/ui@12.0.0/src/styles/tokens.css",
+      "source": "npm:@moonwitness/ui@13.0.0/src/styles/tokens.css",
       "output": "docs/assets/moonwitness/styles/tokens.css",
-      "sha256": "2133e03e16bfded9e0e3e496952637e8f6439911afff831bd2e9c9b41ce80615"
+      "sha256": "96d1d0fd4184a2eeb731df038c6db2167c7017ea21ef25d9173c6b21e327828f"
     }
   ]
 }
