@@ -11,7 +11,7 @@ generated: false
 
 # Shared Redis cutover runbook
 
-Target: **ecosystem-redis** (contract image `redis:8-alpine`; Coolify UUID is `null`), contract policy `single-shared-host-prefix-isolation`.
+Target: **ecosystem-redis** (contract image `redis:8-alpine`; Coolify UUID `nfaquulallqvctsiwdfqqivx`), contract policy `single-shared-host-prefix-isolation`.
 
 ## 1. Declared namespaces (from contract)
 

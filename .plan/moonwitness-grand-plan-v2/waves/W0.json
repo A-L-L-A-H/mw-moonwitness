@@ -64,11 +64,11 @@
       "kind": "task",
       "title": "Classify 119 dirty files by owner (agent vs user)",
       "lifecycle": {
-        "status": "done",
-        "delivery_stage": "verified_dev",
+        "status": "blocked",
+        "delivery_stage": "na",
         "model_tier": "human",
         "risk_tier": "R1",
-        "attempts": 3,
+        "attempts": 4,
         "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
       },
       "governance": {
@@ -123,8 +123,8 @@
         "delivery_stage": "na",
         "model_tier": "human",
         "risk_tier": "R1",
-        "attempts": 5,
-        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS: verify command creates .ecc vault side-effect files outside owner scope; human/deferred"
+        "attempts": 7,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
       },
       "governance": {
         "owner_files": [
