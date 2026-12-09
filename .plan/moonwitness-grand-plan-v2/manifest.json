@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "title": "Mega Grand Plan v2 - mw-moonwitness & A-L-L-A-H Ecosystem",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "moonwitness-grand-plan-v2",
+    "orm_project_code": "moonwitness-grand-plan-v2"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/moonwitness-grand-plan-v2/waves/W0.json",
+      "spec_file": ".plan/moonwitness-grand-plan-v2/specs/W0.md",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "P0 - Close Board-Only Residue",
+      "wave_file": ".plan/moonwitness-grand-plan-v2/waves/W1.json",
+      "spec_file": ".plan/moonwitness-grand-plan-v2/specs/W1.md",
+      "depends_on": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "P1 - Proof Bundle v0",
+      "wave_file": ".plan/moonwitness-grand-plan-v2/waves/W2.json",
+      "spec_file": ".plan/moonwitness-grand-plan-v2/specs/W2.md",
+      "depends_on": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "P2 - Settlement Layer",
+      "wave_file": ".plan/moonwitness-grand-plan-v2/waves/W3.json",
+      "spec_file": ".plan/moonwitness-grand-plan-v2/specs/W3.md",
+      "depends_on": [
+        "W2"
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "P3 - External Distribution",
+      "wave_file": ".plan/moonwitness-grand-plan-v2/waves/W4.json",
+      "spec_file": ".plan/moonwitness-grand-plan-v2/specs/W4.md",
+      "depends_on": [
+        "W3"
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "Deferred - Human-Only & Never Items",
+      "wave_file": ".plan/moonwitness-grand-plan-v2/waves/W5.json",
+      "spec_file": ".plan/moonwitness-grand-plan-v2/specs/W5.md",
+      "depends_on": [
+        "W4"
+      ]
+    }
+  ],
+  "documents": []
+}

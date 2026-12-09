@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "wave_id": "W3",
+  "title": "P2 - Settlement Layer",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W3/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "P2-1: OpenAPI endpoint POST /v1/settlement/intents (read-only verdict)",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R4",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["mw-orchestrator-api/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs", "Never call verifier again in this path", "No write endpoint on settlement"]
+      },
+      "graph": {
+        "depends_on": ["W2/T04"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W3-T01.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run typecheck mw-orchestrator-api/ && bun test mw-orchestrator-api/", "expected_exit_code": 0}],
+        "acceptance_criteria": ["OpenAPI spec for POST /v1/settlement/intents", "1 integration test", "Endpoint reads verdict only, no recompute"]
+      },
+      "projections": {"taskos_code": "T01"}
+    }
+  ]
+}

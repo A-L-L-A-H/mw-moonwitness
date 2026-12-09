@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "wave_id": "W2",
+  "title": "P1 - Proof Bundle v0",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W2/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Create contracts/proof/v1/proof.schema.json + fixtures/proof.golden.json",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["contracts/proof/v1/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W1/T05"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W2-T01.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run typecheck contracts/proof/v1/proof.schema.json && bun test contracts/proof/v1/fixtures/proof.test.ts", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Schema validates 3 broken fixtures", "Schema accepts 1 valid fixture", "No sensitive data in schema"]
+      },
+      "projections": {"taskos_code": "T01"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W2/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Verifier in mw-taskos: recompute DAG-Merkle root, check hash-chain",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["mw-taskos/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2/T01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W2-T02.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run verify W5T04", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Verifier output ok:true for commit W5T04", "Manipulated commit gives ok:false", "Verification under 10 minutes"]
+      },
+      "projections": {"taskos_code": "T02"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W2/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Proof emitter CLI: emit bundle from completed task",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["mw-taskos/src/cli/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2/T02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W2-T03.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run emit-proof W5T04 && bun run verify W5T04", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Bundle emitted for W5T04", "Third-party can verify without repo access", "No credential needed for verify"]
+      },
+      "projections": {"taskos_code": "T03"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W2/T04",
+      "code": "T04",
+      "kind": "task",
+      "title": "Display 1 bundle on Board as read-only page",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["apps/board/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2/T03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W2-T04.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run typecheck apps/board/ && bun test apps/board/", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Board renders verdict from verifier", "Board is read-only", "No write endpoint on board"]
+      },
+      "projections": {"taskos_code": "T04"}
+    }
+  ]
+}
