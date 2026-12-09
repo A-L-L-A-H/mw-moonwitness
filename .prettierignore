@@ -40,5 +40,6 @@ contracts/generated
 .plan
 .ecc
 scratch
+.repo-policy.json
 task.json
 test-triggers.mjs
