@@ -351,18 +351,18 @@ Control plane PaaS pluggable (Coolify v4, Dokploy, Portainer, Docker SSH), servi
 - [x] M18.04 Fastify /api/paas/* control-plane routes, protected_self guard & offline tests. [Bukti](docs/roadmap/evidence/M18.04.md)
 - [x] M18.05 Board /board/paas UI (Connectors, Services, Audit Log) & navigation wiring. [Bukti](docs/roadmap/evidence/M18.05.md)
 - [x] M18.06 Workspace CI, Dockerfile manifests, docs/diagrams & architecture boundary wiring. [Bukti](docs/roadmap/evidence/M18.06.md)
-- [ ] M18.07 ORM paas.blueprint & paas.provision_job models in @moonwitness/orm-paas.
-- [ ] M18.08 Coolify v4 provisioning driver & 1-click service catalog recipes.
-- [ ] M18.09 Provisioning API route & Board 1-click Service Catalog deploy wizard.
-- [ ] M18.10 Coolify HMAC webhook receiver & real-time workload status sync.
-- [ ] M18.11 Scheduled PaaS sync job & WhatsApp/notification deploy-failure alerting.
-- [ ] M18.12 Production Approval Gate integrating orm-workflow/orm-request.
-- [ ] M18.13 Dokploy REST connector driver registered in PaasDriverRegistry.
-- [ ] M18.14 Portainer API connector driver for Docker/Swarm stacks.
-- [ ] M18.15 Agentless docker_ssh connector driver for bare Linux VPS hosts.
-- [ ] M18.16 Cloudflare DNS & Tunnel companion hook for automated service ingress.
-- [ ] M18.17 Live Coolify v4 operator onboarding runbook, smoke check & protected_self lock.
-- [ ] M18.18 Unified PaaS database backup to Garage/S3 & automated restore-drill.
+- [x] M18.07 ORM paas.blueprint & paas.provision_job models in @moonwitness/orm-paas. [Bukti](docs/roadmap/evidence/M18.07.md)
+- [x] M18.08 Coolify v4 provisioning driver & 1-click service catalog recipes. [Bukti](docs/roadmap/evidence/M18.08.md)
+- [x] M18.09 Provisioning API route & Board 1-click Service Catalog deploy wizard. [Bukti](docs/roadmap/evidence/M18.09.md)
+- [x] M18.10 Coolify HMAC webhook receiver & real-time workload status sync. [Bukti](docs/roadmap/evidence/M18.10.md)
+- [x] M18.11 Scheduled PaaS sync job & WhatsApp/notification deploy-failure alerting. [Bukti](docs/roadmap/evidence/M18.11.md)
+- [x] M18.12 Production Approval Gate integrating orm-workflow/orm-request. [Bukti](docs/roadmap/evidence/M18.12.md)
+- [x] M18.13 Dokploy REST connector driver registered in PaasDriverRegistry. [Bukti](docs/roadmap/evidence/M18.13.md)
+- [x] M18.14 Portainer API connector driver for Docker/Swarm stacks. [Bukti](docs/roadmap/evidence/M18.14.md)
+- [x] M18.15 Agentless docker_ssh connector driver for bare Linux VPS hosts. [Bukti](docs/roadmap/evidence/M18.15.md)
+- [x] M18.16 Cloudflare DNS & Tunnel companion hook for automated service ingress. [Bukti](docs/roadmap/evidence/M18.16.md)
+- [x] M18.17 Live Coolify v4 operator onboarding runbook, smoke check & protected_self lock. [Bukti](docs/roadmap/evidence/M18.17.md)
+- [x] M18.18 Unified PaaS database backup to Garage/S3 & automated restore-drill. [Bukti](docs/roadmap/evidence/M18.18.md)
 
 ## M19 — AI DevOps Operator & HITL Triage
 

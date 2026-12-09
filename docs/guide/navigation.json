@@ -16,6 +16,11 @@
           "path": "docs/guide/tutorials/quickstart.md"
         },
         {
+          "title": "Quickstart 15 menit",
+          "kind": "tutorial",
+          "path": "docs/guide/tutorials/quickstart-15-minutes.md"
+        },
+        {
           "title": "Arsitektur",
           "kind": "explanation",
           "path": "docs/guide/explanations/architecture.md"
@@ -74,6 +79,11 @@
           "title": "Recovery",
           "kind": "how-to",
           "path": "docs/guide/how-to/recovery.md"
+        },
+        {
+          "title": "Packaging enterprise",
+          "kind": "how-to",
+          "path": "docs/guide/how-to/enterprise-packaging.md"
         },
         {
           "title": "Release dan upgrade",

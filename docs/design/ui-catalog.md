@@ -32,12 +32,9 @@ the built output at that nested path and check responsive layout, theme
 switching, filtering, fragment navigation, tabs, and dialog keyboard/focus
 behavior.
 
-`bun run test:ui-catalog` also runs WCAG 2.1 A/AA scans in light and dark themes
-and checks a representative layout/token baseline. Review a changed visual
-contract JSON before updating it with `bun run ui:visual:update`; desktop/mobile
-screenshots are retained as CI artifacts. `bun run test:ui-budget` checks that
-bundled JavaScript stays below 512 KiB raw / 160 KiB gzip and CSS below 64 KiB
-raw / 16 KiB gzip.
+WCAG 2.1 A/AA scans, the visual contract baseline, and the 512 KiB JavaScript /
+64 KiB CSS budget checks ship with the UI Catalog app, which now lives outside
+this repository.
 
 The build output is `apps/ui-catalog/dist`. The docs portal build includes this
 output at `/components/` and links it from the Project navigation. GitHub Pages

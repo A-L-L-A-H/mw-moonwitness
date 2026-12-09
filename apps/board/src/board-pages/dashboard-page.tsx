@@ -211,9 +211,48 @@ export function DashboardPage() {
     enabled: isAdmin,
   });
 
+  const { data: pendingOutbox, isLoading: pendingOutboxLoading } = useQuery({
+    queryKey: scopedQueryKey(['admin', 'outbox', 'pending']),
+    queryFn: () =>
+      client.request<{
+        success: boolean;
+        data: Array<{
+          id: number;
+          event_type: string;
+          aggregate_model: string;
+          aggregate_id: number;
+          attempts: number;
+          max_attempts: number;
+          available_at: string;
+          created_at: string;
+        }>;
+      }>('/admin/outbox?status=pending&limit=20'),
+    enabled: isAdmin,
+  });
+
   const [failuresModalOpen, setFailuresModalOpen] = useState(false);
-  const [failureTab, setFailureTab] = useState<'jobs' | 'outbox'>('jobs');
+  const [failureTab, setFailureTab] = useState<'jobs' | 'pending' | 'outbox'>('jobs');
+  const [runsJobId, setRunsJobId] = useState<number | null>(null);
   const [actionInProgressId, setActionInProgressId] = useState<string | null>(null);
+
+  const { data: jobRuns, isLoading: jobRunsLoading } = useQuery({
+    queryKey: scopedQueryKey(['admin', 'jobs', runsJobId ?? 0, 'runs']),
+    queryFn: () =>
+      client.request<{
+        success: boolean;
+        data: Array<{
+          id: number;
+          attempt: number;
+          worker_id: string;
+          status: string;
+          started_at: string | null;
+          finished_at: string | null;
+          error_code?: string;
+          error_message?: string;
+        }>;
+      }>(`/admin/jobs/${runsJobId}/runs`),
+    enabled: isAdmin && runsJobId !== null,
+  });
 
   const handleRetryJob = async (jobId: number) => {
     try {
@@ -648,6 +687,27 @@ export function DashboardPage() {
                 </div>
               </div>
 
+              <div className="border-2 border-ink bg-paper/40 px-3 py-2 font-mono text-[11px] text-ink-soft flex flex-wrap items-center gap-2">
+                <span className="font-bold uppercase tracking-wider text-ink-faint">
+                  Oldest queued:
+                </span>
+                <span
+                  className={cn(
+                    'font-bold',
+                    jobsHealth?.data?.oldestQueuedAt ? 'text-pink' : 'text-ink'
+                  )}
+                >
+                  {jobsHealthLoading
+                    ? '—'
+                    : jobsHealth?.data?.oldestQueuedAt
+                      ? formatDateTime(jobsHealth.data.oldestQueuedAt)
+                      : 'none'}
+                </span>
+                {(jobsHealth?.data?.queued ?? 0) > 0 && (
+                  <span className="text-ink-faint">· queue backlog active</span>
+                )}
+              </div>
+
               <BarChart
                 title="Background job status distribution"
                 locale={readPreferences().language}
@@ -818,6 +878,18 @@ export function DashboardPage() {
             </Button>
             <Button
               type="button"
+              onClick={() => setFailureTab('pending')}
+              className={cn(
+                'flex-1 py-2 text-center font-bold uppercase transition-colors',
+                failureTab === 'pending'
+                  ? 'bg-ink text-paper'
+                  : 'text-ink-soft hover:bg-paper-raised'
+              )}
+            >
+              Pending Outbox ({pendingOutbox?.data?.length ?? 0})
+            </Button>
+            <Button
+              type="button"
               onClick={() => setFailureTab('outbox')}
               className={cn(
                 'flex-1 py-2 text-center font-bold uppercase transition-colors',
@@ -870,6 +942,14 @@ export function DashboardPage() {
                       <Button
                         size="xs"
                         variant="outline"
+                        onClick={() => setRunsJobId(job.id)}
+                        className="gap-1 hover:bg-ink hover:text-paper"
+                      >
+                        <Cpu className="size-3" /> Runs
+                      </Button>
+                      <Button
+                        size="xs"
+                        variant="outline"
                         disabled={actionInProgressId !== null}
                         onClick={() => handleCancelJob(job.id)}
                         className="gap-1 hover:bg-ink hover:text-paper"
@@ -890,6 +970,46 @@ export function DashboardPage() {
                         />
                         Retry Job
                       </Button>
+                    </div>
+                  </div>
+                ))
+              )
+            ) : failureTab === 'pending' ? (
+              pendingOutboxLoading ? (
+                <div className="p-8 text-center text-ink-faint">
+                  Loading pending outbox events...
+                </div>
+              ) : !pendingOutbox?.data || pendingOutbox.data.length === 0 ? (
+                <div className="p-8 text-center border-2 border-dashed border-ink/20 text-ink-faint">
+                  ✓ No pending outbox events.
+                </div>
+              ) : (
+                pendingOutbox.data.map((event) => (
+                  <div
+                    key={event.id}
+                    className="border-2 border-ink bg-card p-3 shadow-ink-sm space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="border border-ink/30 bg-ink/5 px-1.5 py-0.2 font-bold uppercase text-ink-faint text-[10px]">
+                          PENDING
+                        </span>
+                        <span className="font-bold text-ink text-sm">Event #{event.id}</span>
+                      </div>
+                      <span className="text-[10px] text-ink-faint">
+                        Attempts: {event.attempts} / {event.max_attempts}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-ink-soft space-y-0.5">
+                      <p>
+                        Type: <span className="font-bold text-ink">{event.event_type}</span>
+                      </p>
+                      <p>
+                        Target: {event.aggregate_model} #{event.aggregate_id}
+                      </p>
+                      <p className="text-ink-faint text-[10px] mt-0.5">
+                        Available: {formatDateTime(event.available_at)}
+                      </p>
                     </div>
                   </div>
                 ))
@@ -947,6 +1067,68 @@ export function DashboardPage() {
                       />
                       Retry Event
                     </Button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={runsJobId !== null} onOpenChange={(open) => !open && setRunsJobId(null)}>
+        <DialogContent className="max-w-2xl font-sans">
+          <DialogHeader>
+            <div className="flex items-center gap-2">
+              <span className="border-2 border-ink bg-ink p-1 text-paper shadow-[1px_1px_0_0_var(--ink)]">
+                <Cpu className="size-4" />
+              </span>
+              <DialogTitle className="font-display text-xl uppercase tracking-wider text-ink">
+                Job #{runsJobId} — Execution Runs
+              </DialogTitle>
+            </div>
+            <DialogDescription className="font-mono text-xs text-ink-soft">
+              Attempt history from the worker. Each row is one lease and its outcome.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="max-h-80 overflow-y-auto space-y-2.5 font-mono text-xs pr-1">
+            {jobRunsLoading ? (
+              <div className="p-8 text-center text-ink-faint">Loading runs...</div>
+            ) : !jobRuns?.data || jobRuns.data.length === 0 ? (
+              <div className="p-8 text-center border-2 border-dashed border-ink/20 text-ink-faint">
+                No execution runs recorded for this job.
+              </div>
+            ) : (
+              jobRuns.data.map((run) => (
+                <div
+                  key={run.id}
+                  className="border-2 border-ink bg-card p-3 shadow-ink-sm space-y-1"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-ink text-sm">Attempt #{run.attempt}</span>
+                    <span
+                      className={cn(
+                        'border px-1.5 py-0.2 font-bold uppercase text-[10px]',
+                        run.status === 'succeeded'
+                          ? 'border-lime bg-lime/20 text-lime-700'
+                          : 'border-pink bg-pink/20 text-pink'
+                      )}
+                    >
+                      {run.status}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-ink-soft space-y-0.5">
+                    <p>
+                      Worker: <span className="font-bold text-ink">{run.worker_id || '—'}</span>
+                    </p>
+                    <p>
+                      Started: {run.started_at ? formatDateTime(run.started_at) : '—'} · Finished:{' '}
+                      {run.finished_at ? formatDateTime(run.finished_at) : '—'}
+                    </p>
+                    {(run.error_code || run.error_message) && (
+                      <p className="border border-pink/30 bg-pink/5 p-1 text-[10px] text-pink truncate mt-1">
+                        {run.error_code}: {run.error_message}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))

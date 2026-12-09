@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan",
+  "wave_id": "W2",
+  "title": "P1 - Proof bundle v0",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan:W2/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Buat contracts/proof/v1/proof.schema.json",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "contracts/proof/"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan/ADR-001-moonwitness-grand-plan.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run typecheck contracts/proof/proof.schema.json",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "skema validasi 3 contoh fixture lulus"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan:W2/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Verifier di mw-taskos: hitung ulang root, cek hash-chain",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "mw-taskos/"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan/ADR-001-moonwitness-grand-plan.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run verify W5T04",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "verifier output 'ok:true' untuk commit W5T04"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T02"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan:W2/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Buat contracts/proof/v1/fixtures/proof.golden.json",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "contracts/proof/"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan/ADR-001-moonwitness-grand-plan.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun test contracts/proof/fixtures/proof.test",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "3 fixture lulus validasi skema"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T03"
+      }
+    }
+  ]
+}

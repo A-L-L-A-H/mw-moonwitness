@@ -24,7 +24,7 @@
   --on-accent: var(--mw-on-accent);
   --halftone-dot: var(--mw-halftone-dot);
 
-  /* Existing component tokens are aliases; values remain owned by packages/ui. */
+  /* Existing component tokens are aliases; values remain owned by the shared package. */
   --background: var(--mw-background);
   --foreground: var(--mw-foreground);
   --card: var(--mw-surface);

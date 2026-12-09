@@ -14,10 +14,14 @@ import { execFileSync } from 'node:child_process';
 export const REPO_ROOT = resolve(import.meta.dirname, '..');
 const PACKAGES_DIR = join(REPO_ROOT, 'packages');
 const APPS_DIR = join(REPO_ROOT, 'apps');
+// Workspace roots whose own directory is the package root (package.json at the root,
+// not one level down). Root package.json declares `contracts` as a workspace.
+const SINGLE_PACKAGE_ROOTS = [join(REPO_ROOT, 'contracts')];
 const BASELINE_PATH = join(REPO_ROOT, 'scripts/architecture/thin-code-baseline.json');
 
 const LAYER_ORDER = new Map([
   ['types', 0],
+  ['isp-contracts', 0],
   ['orm', 1],
   ['orm-base', 2],
   ['orm-workflow', 3],
@@ -39,11 +43,20 @@ const LAYER_ORDER = new Map([
   ['ui-catalog', 4],
 ]);
 
+// Workspace packages that are shared tooling rather than a layer participant.
+// They neither declare a tier nor participate in layer-direction checks.
+const NON_LAYERED_PACKAGES = new Set(['eslint-config']);
+
 export function layerOf(name) {
   const normalized = name.replace(/^@moonwitness\//, '');
   if (LAYER_ORDER.has(normalized)) return LAYER_ORDER.get(normalized);
   if (normalized.startsWith('orm-')) return 3;
-  return undefined;
+  if (NON_LAYERED_PACKAGES.has(normalized)) return undefined;
+  // Conservative default: an unmapped workspace package is treated as a
+  // layer-3 (service/domain) participant so its dependency edges are checked
+  // instead of being silently exempted in both directions. Promote it into
+  // LAYER_ORDER once its tier is intentionally decided.
+  return 3;
 }
 
 export function isTracked(relativePath) {
@@ -85,6 +98,17 @@ export async function collectWorkspaceManifests() {
         json,
       });
     }
+  }
+  for (const base of SINGLE_PACKAGE_ROOTS) {
+    const packagePath = join(base, 'package.json');
+    if (!existsSync(packagePath)) continue;
+    const json = await readJson(packagePath);
+    if (!json.name || !json.name.startsWith('@moonwitness/')) continue;
+    manifests.push({
+      name: json.name,
+      relativePath: relative(REPO_ROOT, packagePath).replace(/\\/g, '/'),
+      json,
+    });
   }
   return manifests;
 }

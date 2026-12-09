@@ -81,7 +81,11 @@ export async function checkDocScripts({
   const { scripts: knownScripts } = JSON.parse(
     await readFile(path.join(repositoryRoot, 'package.json'), 'utf8')
   );
-  const markdownFiles = await listMarkdownFiles(repositoryRoot);
+  const ignoredPrefixes = ['.plan/', '.ecc/', 'mw-moonwitness/.plan/', 'scratch/'];
+  const markdownFiles = (await listMarkdownFiles(repositoryRoot)).filter((file) => {
+    const rel = path.relative(repositoryRoot, file).replaceAll(path.sep, '/');
+    return !ignoredPrefixes.some((prefix) => rel.startsWith(prefix));
+  });
   const findings = await collectUnknownScriptReferences(
     markdownFiles,
     repositoryRoot,

@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "wave_id": "W5",
+  "title": "Deferred - Human-Only & Never Items",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W5/D01",
+      "code": "D01",
+      "kind": "task",
+      "title": "Escrow / custody of funds (B2 Verify-then-Pay) — HUMAN ONLY",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R5",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No autonomous execution", "No credential storage", "No money movement by agent"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W5-D01.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "N/A - human gate", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Human approval required", "No money/credentials/DNS mutation by agent", "Legal review completed"]
+      },
+      "projections": {"taskos_code": "D01"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W5/D02",
+      "code": "D02",
+      "kind": "task",
+      "title": "x402 pay-per-call for verification endpoint — HUMAN ONLY",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R5",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No autonomous execution", "No wallet setup by agent"]
+      },
+      "graph": {
+        "depends_on": ["W5/D01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W5-D02.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "N/A - human gate", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Human approval required", "Testnet wallet by human", "No credential stored in repo"]
+      },
+      "projections": {"taskos_code": "D02"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W5/D03",
+      "code": "D03",
+      "kind": "task",
+      "title": "Completion insurance pool (I5) — NEVER until >=500 verified tasks",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R5",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No autonomous execution", "No underwriting without historical data"]
+      },
+      "graph": {
+        "depends_on": ["W5/D02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W5-D03.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "N/A - human gate", "expected_exit_code": 0}],
+        "acceptance_criteria": [">=500 verified tasks with outcome data", "Written consent from data owners", ">=3 buyers identified"]
+      },
+      "projections": {"taskos_code": "D03"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W5/D04",
+      "code": "D04",
+      "kind": "task",
+      "title": "Failure corpus dataset (I9) — NEVER until explicit data-owner consent",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R5",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No autonomous execution", "No anonymized data sale without consent"]
+      },
+      "graph": {
+        "depends_on": ["W5/D03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W5-D04.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "N/A - human gate", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Written consent from data owners", ">=3 buyers identified", "No personal data leaked"]
+      },
+      "projections": {"taskos_code": "D04"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W5/D05",
+      "code": "D05",
+      "kind": "task",
+      "title": "Kill dashboard (I12) — NEVER until >=70% CLI/API interaction for 2 months",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R5",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["No autonomous execution", "No board removal without trigger met"]
+      },
+      "graph": {
+        "depends_on": ["W5/D04"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W5-D05.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "N/A - human gate", "expected_exit_code": 0}],
+        "acceptance_criteria": [">=70% interaction via CLI/API for 2 consecutive months", "Human decision to remove dashboard", "No data loss in removal"]
+      },
+      "projections": {"taskos_code": "D05"}
+    }
+  ]
+}

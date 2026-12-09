@@ -45,7 +45,7 @@ jobs:
   plan:
     name: Build read-only issue reconciliation plan
     if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 35
     permissions:
       actions: read
@@ -130,7 +130,7 @@ jobs:
     name: Apply a changed-task, backfill, or explicit bounded issue batch
     if: (github.event_name == 'push' && github.ref == 'refs/heads/dev' && needs.plan.outputs.changed_task_ids != '') || (github.event_name == 'workflow_dispatch' && inputs.apply && github.ref == 'refs/heads/dev' && ((inputs.backfill_next_batch && needs.plan.outputs.backfill_task_ids != '') || inputs.task_ids != '')) || (github.event_name == 'schedule' && github.ref == 'refs/heads/main' && needs.plan.outputs.backfill_task_ids != '')
     needs: [plan]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     concurrency:
       group: roadmap-issue-sync

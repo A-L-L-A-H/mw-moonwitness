@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "wave_id": "W1",
+  "title": "Quick fix backlog (audit leftovers)",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T04",
+      "code": "T04",
+      "kind": "task",
+      "title": "Regenerate coolify reference.md from 25 real MCP tools",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\coolify-ops"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W1.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t04.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "reference docs list exactly the 25 registered MCP tools",
+          "zero-arg tools documented with explicit empty-object argument",
+          "each tool doc shows the correct argument schema"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T04",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T04.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T05",
+      "code": "T05",
+      "kind": "task",
+      "title": "Port plugin SKILL.md examples to PowerShell 5.1 syntax",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\plugin"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W1.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t05.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "no POSIX command chaining remains in examples",
+          "file has no UTF-8 BOM",
+          "examples use PowerShell 5.1 compatible syntax"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T05"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T06",
+      "code": "T06",
+      "kind": "task",
+      "title": "Fix scanner false positives in broken-local-ref rule",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W1.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t06.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "broken-local-ref findings drop below 10 from 45",
+          "scanner still reports a planted missing local link",
+          "URL references are no longer falsely flagged as broken local paths"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T06",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T06.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T07",
+      "code": "T07",
+      "kind": "task",
+      "title": "Normalize firebase provisioning deploy commands to non-interactive form",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\firebase\\skills\\firebase_firestore\\references"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W1.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t07.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "every firebase deploy example passes the non-interactive flag",
+          "both provisioning reference files updated",
+          "no interactive firebase login examples remain in those files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T07",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T07.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T08",
+      "code": "T08",
+      "kind": "task",
+      "title": "Fix antigravity_guide frontmatter name to match folder",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\antigravity_guide"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W1.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t08.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "frontmatter name equals antigravity_guide",
+          "file has no UTF-8 BOM",
+          "folder name and frontmatter name match exactly"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T08"
+      }
+    }
+  ]
+}

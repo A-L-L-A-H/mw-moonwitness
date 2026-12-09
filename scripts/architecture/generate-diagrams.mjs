@@ -67,6 +67,11 @@ const addonManifestPaths = [
     manifest: 'manifest.ts',
   },
   {
+    entry: 'packages/orm-rainmaker/dist/manifest.js',
+    sourceRoot: 'packages/orm-rainmaker/src',
+    manifest: 'manifest.ts',
+  },
+  {
     entry: 'packages/orm-knowledge/dist/manifest.js',
     sourceRoot: 'packages/orm-knowledge/src',
     manifest: 'manifest.ts',

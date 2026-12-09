@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W0/T02",
+  "code": "T02",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "git status --short",
+      "exit_code": 0,
+      "duration_ms": 817,
+      "stdout_sha256": "6223b4e41d3453bc8ec9695e54c33a647796665c03d56d90cc7a6f991433f6c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": " M .plan/claude-magpie-delivery-optimization/.leases.local.json\n M .plan/claude-magpie-delivery-optimization/waves/W1.json\n M .plan/memory/episodes.jsonl\n M .plan/moonwitness-grand-plan-v2/.leases.local.json\n M .repo-contract.json\n M apps/board/src/index.css\nA  mw-moonwitness/.plan/.brain/taskos.sqlite\nA  mw-moonwitness/.plan/moonwitness-grand-plan-v2.md\nA  mw-moonwitness/.plan/moonwitness-grand-p"
+    }
+  ],
+  "diff_files": [
+    ".plan/claude-magpie-delivery-optimization/.leases.local.json",
+    ".plan/claude-magpie-delivery-optimization/waves/W1.json",
+    ".plan/memory/episodes.jsonl",
+    ".plan/moonwitness-grand-plan-v2/.leases.local.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "Classification complete",
+      "satisfied": true
+    },
+    {
+      "criterion": "Agent-owned files listed",
+      "satisfied": true
+    },
+    {
+      "criterion": "User-owned files listed",
+      "satisfied": true
+    },
+    {
+      "criterion": "Zero unclassified",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "human",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-09T13:04:52.529Z",
+  "envelope_sha256": "c357abe011397085e51a6ececdd707f36144d3c0faa05b897214c084af8d8830"
+}

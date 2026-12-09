@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan",
+  "title": "Mega Grand Plan mw-moonwitness & A-L-L-A-H Ecosystem",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/moonwitness-grand-plan/ADR-001-moonwitness-grand-plan.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "moonwitness-grand-plan",
+    "orm_project_code": "moonwitness-grand-plan"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/moonwitness-grand-plan/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "P0 - Tutup residu board-only",
+      "wave_file": ".plan/moonwitness-grand-plan/waves/W1.json",
+      "spec_file": ".plan/moonwitness-grand-plan/specs/W1.md",
+      "depends_on": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "P1 - Proof bundle v0",
+      "wave_file": ".plan/moonwitness-grand-plan/waves/W2.json",
+      "spec_file": ".plan/moonwitness-grand-plan/specs/W2.md",
+      "depends_on": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "P2 - Settlement",
+      "wave_file": ".plan/moonwitness-grand-plan/waves/W3.json",
+      "spec_file": ".plan/moonwitness-grand-plan/specs/W3.md",
+      "depends_on": [
+        "W2"
+      ]
+    }
+  ],
+  "documents": []
+}

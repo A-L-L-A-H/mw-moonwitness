@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W4",
+  "title": "CI parity across split repos",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W4/W4_01",
+      "code": "W4_01",
+      "kind": "task",
+      "title": "Write the CI parity emitter with a per-repo job matrix",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["scripts/ci-parity.mjs"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W4.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun scripts/ci-parity.mjs --dry-run",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "the dry-run lists one target path per repository",
+          "each matrix entry names only declared scripts",
+          "the dry-run writes no file"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W4_01",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W4_01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W4/W4_02",
+      "code": "W4_02",
+      "kind": "task",
+      "title": "Write local CI briefs for the ten target repositories",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/briefs/ci-briefs.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W4_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W4.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const fs=require('fs');const d='.plan/mw-ecosystem-phase2/briefs/ci';const f=fs.readdirSync(d).filter(x=>x.endsWith('.md'));process.exit(f.length===11?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "ten CI brief files exist",
+          "each brief names its target repository",
+          "each brief names only declared scripts"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W4_02",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W4_02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W4/W4_03",
+      "code": "W4_03",
+      "kind": "task",
+      "title": "Record dev branch protection evidence for the split repositories",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "human",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/branch-protection.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W4_02", "W1_03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W4.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/branch-protection.json','utf8'));process.exit(Array.isArray(d.protected)&&d.protected.length>=10?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "at least ten repositories are recorded",
+          "each entry records the required check name",
+          "mw-knowledge policy is recorded"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W4_03",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W4_03.proof.json"
+      }
+    }
+  ]
+}

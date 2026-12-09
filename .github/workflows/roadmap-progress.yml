@@ -9,8 +9,6 @@ on:
       - 'docs/roadmap/**'
       - 'scripts/roadmap/**'
       - 'ROADMAP.md'
-      - 'packages/types/src/workgraph.ts'
-      - 'packages/orm-project/**'
       - 'apps/api/src/routes/project-plan-sync.routes.ts'
       - 'scripts/docs/build-guide.mjs'
       - 'scripts/docs/generate-openapi.mjs'
@@ -30,7 +28,7 @@ jobs:
   report:
     name: generate source-bound progress artifact
     if: github.event_name == 'schedule' || github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     permissions:
       contents: read

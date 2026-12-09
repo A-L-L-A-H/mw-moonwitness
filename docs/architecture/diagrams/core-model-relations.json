@@ -11,11 +11,12 @@
     "orm-storage",
     "paas",
     "project",
+    "rainmaker",
     "request",
     "workflow"
   ],
   "generatedFrom": "addon manifests and model field metadata; no seed values included",
-  "sourceSha256": "8643a745cf537adb911d7ea253c79a4475715d53985fc31d85ee730cefc7acf8",
+  "sourceSha256": "5f38076dee34cd303da42c2c247f1a4c165aa48e67d1c512983c9c1e31a6ff4d",
   "models": [
     {
       "name": "auth.refresh_token",
@@ -242,12 +243,24 @@
       "table": "paas_action_logs"
     },
     {
+      "name": "paas.blueprint",
+      "table": "paas_blueprints"
+    },
+    {
       "name": "paas.connector",
       "table": "paas_connectors"
     },
     {
+      "name": "paas.provision_job",
+      "table": "paas_provision_jobs"
+    },
+    {
       "name": "paas.workload",
       "table": "paas_workloads"
+    },
+    {
+      "name": "project.agent_session",
+      "table": "project_agent_sessions"
     },
     {
       "name": "project.comment",
@@ -260,6 +273,10 @@
     {
       "name": "project.discussion_category",
       "table": "project_discussion_categories"
+    },
+    {
+      "name": "project.escalation",
+      "table": "project_escalations"
     },
     {
       "name": "project.field",
@@ -336,6 +353,30 @@
     {
       "name": "project.webhook_event",
       "table": "project_webhook_events"
+    },
+    {
+      "name": "rainmaker.campaign",
+      "table": "rainmaker_campaigns"
+    },
+    {
+      "name": "rainmaker.opportunity",
+      "table": "rainmaker_opportunities"
+    },
+    {
+      "name": "rainmaker.ops_event",
+      "table": "rainmaker_ops_events"
+    },
+    {
+      "name": "rainmaker.publish_job",
+      "table": "rainmaker_publish_jobs"
+    },
+    {
+      "name": "rainmaker.render_job",
+      "table": "rainmaker_render_jobs"
+    },
+    {
+      "name": "rainmaker.signal",
+      "table": "rainmaker_signals"
     },
     {
       "name": "request.purchase",
@@ -990,9 +1031,44 @@
       "kind": "belongsTo"
     },
     {
+      "from": "paas.blueprint",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
       "from": "paas.connector",
       "field": "company",
       "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.provision_job",
+      "field": "blueprint",
+      "to": "paas.blueprint",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.provision_job",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.provision_job",
+      "field": "connector",
+      "to": "paas.connector",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "paas.provision_job",
+      "field": "workload",
+      "to": "paas.workload",
       "cardinality": "N:1",
       "kind": "belongsTo"
     },
@@ -1007,6 +1083,27 @@
       "from": "paas.workload",
       "field": "connector",
       "to": "paas.connector",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.agent_session",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.agent_session",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.agent_session",
+      "field": "task",
+      "to": "project.task",
       "cardinality": "N:1",
       "kind": "belongsTo"
     },
@@ -1105,6 +1202,41 @@
       "from": "project.discussion_category",
       "field": "repository",
       "to": "project.repository",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.escalation",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.escalation",
+      "field": "project",
+      "to": "project.project",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.escalation",
+      "field": "resolved_by",
+      "to": "base.user",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.escalation",
+      "field": "session",
+      "to": "project.agent_session",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "project.escalation",
+      "field": "task",
+      "to": "project.task",
       "cardinality": "N:1",
       "kind": "belongsTo"
     },
@@ -1497,6 +1629,76 @@
       "from": "project.webhook_event",
       "field": "task",
       "to": "project.task",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.campaign",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.campaign",
+      "field": "opportunity",
+      "to": "rainmaker.opportunity",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.opportunity",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.opportunity",
+      "field": "signal",
+      "to": "rainmaker.signal",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.ops_event",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.publish_job",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.publish_job",
+      "field": "render_job",
+      "to": "rainmaker.render_job",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.render_job",
+      "field": "campaign",
+      "to": "rainmaker.campaign",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.render_job",
+      "field": "company",
+      "to": "base.company",
+      "cardinality": "N:1",
+      "kind": "belongsTo"
+    },
+    {
+      "from": "rainmaker.signal",
+      "field": "company",
+      "to": "base.company",
       "cardinality": "N:1",
       "kind": "belongsTo"
     },

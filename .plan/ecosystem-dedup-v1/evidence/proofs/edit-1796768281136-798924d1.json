@@ -1,0 +1,15 @@
+{
+  "harness": "antigravity",
+  "tool": "Edit",
+  "file": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\package.json",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "timestamp": "2026-12-08T22:18:01.136Z",
+  "taskUrn": "urn:mw:work:local/repo:ecosystem-dedup-v1:W2/W2T03"
+}

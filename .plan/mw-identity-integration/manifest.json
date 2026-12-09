@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-identity-integration",
+  "title": "Integrate mw-identity RS256 into MoonWitness API",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/mw-identity-integration/ADR-001-mw-identity-integration.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "mw-identity-integration",
+    "orm_project_code": "mw-identity-integration"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/mw-identity-integration/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Identity auth plugin, config wiring and tests",
+      "wave_file": ".plan/mw-identity-integration/waves/W1.json",
+      "spec_file": ".plan/mw-identity-integration/specs/W1.md",
+      "depends_on": []
+    }
+  ],
+  "documents": []
+}

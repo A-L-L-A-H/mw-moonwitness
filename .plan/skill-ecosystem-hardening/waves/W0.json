@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "wave_id": "W0",
+  "title": "Wave 0",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W0/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Trace hidden skill-sync process",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:\\Users\\bjo16\\.gemini", ".plan/skill-ecosystem-hardening"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W0.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t01.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "culprit process identified and documented",
+          "reproduction steps written to wave spec"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W0/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Secret hygiene sweep",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R1",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.claude.json",
+          "C:\\Users\\bjo16\\.config\\magpie\\library.json"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W0.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t02.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "library.json parses as valid JSON",
+          "no bare FIREBASE_TOKEN or service-account key material in mcp env blocks",
+          "token references use secret_ref or env var indirection pattern"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T02",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W0/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Register observe.sh in ECC hooks.json",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\hooks.json",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\hooks\\observe.sh"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W0.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t03.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "hooks.json parses as valid JSON",
+          "hooks.json contains a SessionStart entry invoking observe.sh",
+          "observe.sh passes bash -n syntax check"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T03",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T03.proof.json"
+      }
+    }
+  ]
+}

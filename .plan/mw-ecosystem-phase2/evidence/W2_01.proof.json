@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_01",
+  "code": "W2_01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun -e \"const t=require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md','utf8');process.exit(['## Commit','## Discard','## Ignore'].every(x=>t.includes(x))?0:1)\"",
+      "exit_code": 0,
+      "duration_ms": 1590,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "every path from git status appears in the file",
+      "satisfied": true
+    },
+    {
+      "criterion": "each path appears under exactly one bucket",
+      "satisfied": true
+    },
+    {
+      "criterion": "no file outside the evidence path is written",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T20:25:24.321Z",
+  "envelope_sha256": "07fb091609822f665daae0632319a68a9bbb6dc044c42a36328dbe61e6564994"
+}

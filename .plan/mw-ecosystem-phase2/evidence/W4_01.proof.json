@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W4/W4_01",
+  "code": "W4_01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun scripts/ci-parity.mjs --dry-run",
+      "exit_code": 0,
+      "duration_ms": 678,
+      "stdout_sha256": "0bb51984c124a413ec22cc5a6aea7d718646433fa1806eeef72b0dbe7aeb2e27",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "CI parity dry run (13 repositories)\nmw-orm: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-orm\nmw-taskos: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-taskos\nmw-client: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-client\nmw-knowledge: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-knowledge\nmw-types: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-types\nmw-cloud-contract: Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-cloud-contract\nmw"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json",
+    "scripts/ci-parity.mjs"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "the dry-run lists one target path per repository",
+      "satisfied": true
+    },
+    {
+      "criterion": "each matrix entry names only declared scripts",
+      "satisfied": true
+    },
+    {
+      "criterion": "the dry-run writes no file",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T20:36:45.391Z",
+  "envelope_sha256": "588f53e3f38177e713466a129a2c1529319dae1d752a7ae9c40af8d79eabad7e"
+}

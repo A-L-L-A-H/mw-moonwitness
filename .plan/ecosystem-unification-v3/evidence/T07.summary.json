@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "ecosystem-unification-v3",
+  "task_id": "T07",
+  "task_urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T07",
+  "status": "verified_dev",
+  "repository": "A-L-L-A-H/mw-web-avatar",
+  "sha": "f6b510fa12439f399d01641fbc5d31f75ae87db5",
+  "commit": "fix(web-avatar): probe healthcheck inside container [T07]",
+  "commands": [
+    "bunx prettier --check .github/workflows/ci.yml",
+    "gh run list --repo A-L-L-A-H/mw-web-avatar --branch dev --limit 2"
+  ],
+  "results": {
+    "format": "exit 0, all matched files use Prettier code style",
+    "CI": "run 48058989013 conclusion success; previous run 48056845520 failure is superseded"
+  }
+}

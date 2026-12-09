@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "wave_id": "W5",
+  "title": "De-duplication & Vendor Hardening",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W5/T20",
+      "code": "T20",
+      "kind": "task",
+      "title": "Delete 6 shadow copies of universal-swarm across roots",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.agents\\skills\\universal-swarm",
+          "C:\\Users\\bjo16\\.claude\\skills\\universal-swarm",
+          "C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\universal-swarm",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\universal-swarm",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\plan-taskos\\universal-swarm"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify canonical at C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\universal-swarm\\SKILL.md"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W5.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t20.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Only 1 universal-swarm remains at canonical ecc path",
+          "No nested universal-swarm inside plan-taskos",
+          "All agent roots resolve to canonical via symlink or single copy"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T20"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W5/T21",
+      "code": "T21",
+      "kind": "task",
+      "title": "Delete 3 shadow copies of plan-taskos across roots",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.agents\\skills\\plan-taskos",
+          "C:\\Users\\bjo16\\.claude\\skills\\plan-taskos",
+          "C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\plan-taskos"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify canonical at C:\\Users\\bjo16\\.gemini\\config\\skills\\plan-taskos\\SKILL.md"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W5.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t21.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Only 1 plan-taskos remains at canonical config path",
+          "magpie-library variant removed (had stale empire-convergence-v4 state)",
+          "sync-skills.ps1 updated to reflect only 2 targets"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T21"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W5/T22",
+      "code": "T22",
+      "kind": "task",
+      "title": "Retire continuous-learning v1 (post-cooldown)",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\continuous-learning"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Cooldown ended 2026-12-22 per ADR; safe to delete"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W5.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t22.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "continuous-learning folder deleted",
+          "config-gc/SKILL.md references only continuous-learning-v2",
+          "No catalog entries reference v1"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T22"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W5/T23",
+      "code": "T23",
+      "kind": "task",
+      "title": "Add FIREBASE_TOKEN headless path to firebase_basics",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\firebase\\skills\\firebase_basics\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Must comply with remote-env-auth.md rule"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W5.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t23.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "firebase_basics documents FIREBASE_TOKEN / GOOGLE_APPLICATION_CREDENTIALS non-interactive auth",
+          "Removes mandatory interactive login requirement",
+          "Node version claim aligned (>=20 per local-env-setup.md)"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T23"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W5/T24",
+      "code": "T24",
+      "kind": "task",
+      "title": "Normalize frontmatter on 14 non-standard skills",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\native_swarm\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\antigravity_guide\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\generative_ui\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\swarm_monitor\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\swarm_pane\\SKILL.md",
+          "C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\coolify-ops\\SKILL.md",
+          "C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\vps-ops\\SKILL.md",
+          "C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\plan-taskos\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Standard keys only: name, description; vendor skills may keep version/author in comment block"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W5.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t24.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "All 14 skills have name matching folder (kebab-case)",
+          "Non-standard keys removed or moved to comment block",
+          "frontmatter-lint gate passes on all modified files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T24"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W5/T25",
+      "code": "T25",
+      "kind": "task",
+      "title": "Normalize 13 Firebase skill folder names to match frontmatter name",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:\\Users\\bjo16\\.gemini\\config\\plugins\\firebase\\skills\\"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Rename folders to kebab-case matching name field; update all cross-refs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W5.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t25.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "All 13 Firebase skills: folder name == frontmatter name (kebab-case)",
+          "firebase_data_connect_basics folder renamed to firebase-data-connect-basics",
+          "All cross-refs updated"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T25"
+      }
+    }
+  ]
+}

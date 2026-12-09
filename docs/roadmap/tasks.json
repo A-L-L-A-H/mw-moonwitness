@@ -26,12 +26,12 @@
   },
   "summary": {
     "total": 311,
-    "done": 191,
+    "done": 203,
     "in_progress": 17,
     "review": 0,
     "blocked": 2,
-    "todo": 101,
-    "open": 120
+    "todo": 89,
+    "open": 108
   },
   "milestones": [
     {
@@ -348,28 +348,15 @@
       "depends_on": [],
       "summary": {
         "total": 18,
-        "done": 6,
+        "done": 18,
         "in_progress": 0,
         "review": 0,
         "blocked": 0,
-        "todo": 12,
-        "open": 12
+        "todo": 0,
+        "open": 0
       },
-      "open_ids": [
-        "M18.07",
-        "M18.08",
-        "M18.09",
-        "M18.10",
-        "M18.11",
-        "M18.12",
-        "M18.13",
-        "M18.14",
-        "M18.15",
-        "M18.16",
-        "M18.17",
-        "M18.18"
-      ],
-      "ready_ids": ["M18.07", "M18.10", "M18.12", "M18.13", "M18.14", "M18.15", "M18.17"]
+      "open_ids": [],
+      "ready_ids": []
     },
     {
       "id": "M19",

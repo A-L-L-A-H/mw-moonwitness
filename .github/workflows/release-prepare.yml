@@ -27,7 +27,7 @@ concurrency:
 jobs:
   prepare:
     if: github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 45
     permissions:
       contents: write
@@ -76,7 +76,7 @@ jobs:
           git add -- package.json bun.lock CHANGELOG.md
           while IFS= read -r -d '' file; do
             case "$file" in
-              README.md|apps/*/package.json|packages/*/package.json|docs/*) git add -- "$file" ;;
+              README.md|apps/*/package.json|docs/*) git add -- "$file" ;;
               *) echo "Unexpected generated release path: $file" >&2; exit 1 ;;
             esac
           done < <(git diff --name-only -z)

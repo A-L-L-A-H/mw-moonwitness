@@ -14,6 +14,22 @@ docs/knowledge/legacy-source-inventory.json text eol=lf
 # The architecture generator writes LF and `architecture:check` compares the worktree bytes, so a
 # CRLF checkout reports every artifact as stale.
 docs/architecture/diagrams/** text eol=lf
+# `scripts/docs/build-index.mjs` writes LF and `docs:index:check` compares the worktree bytes, so a
+# CRLF checkout reports these generated area indexes as out of date. They are listed explicitly
+# because docs/knowledge/narratives/INDEX.md is hand-written (generated: false), not generator output.
+docs/addons/INDEX.md text eol=lf
+docs/agents/INDEX.md text eol=lf
+docs/architecture/INDEX.md text eol=lf
+docs/archive/INDEX.md text eol=lf
+docs/decisions/INDEX.md text eol=lf
+docs/design/INDEX.md text eol=lf
+docs/engineering/INDEX.md text eol=lf
+docs/governance/INDEX.md text eol=lf
+docs/knowledge/INDEX.md text eol=lf
+docs/operations/INDEX.md text eol=lf
+docs/planning/INDEX.md text eol=lf
+docs/roadmap/INDEX.md text eol=lf
+docs/testing/INDEX.md text eol=lf
 # The asset generator emits LF for the React icon wrappers and the generated favicon, so a CRLF
 # checkout marks every one of them dirty after any workspace build even though the content matches.
 packages/ui/src/icons/** text eol=lf

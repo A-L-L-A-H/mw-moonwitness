@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "mw-moonwitness",
+  "role": "observability-platform",
+  "managed": true,
+  "branch": "dev",
+  "github": "A-L-L-A-H/mw-moonwitness",
+  "domains": ["moonwitness.e-isp.id"],
+  "composeFile": "docker-compose.yml",
+  "consumer": true,
+  "stack": [],
+  "gates": {
+    "contract": true,
+    "lint": true,
+    "format": true,
+    "test": true
+  },
+  "generatedBy": "tools/sync-repo-contracts.mjs",
+  "generatedAt": "2026-12-09T08:52:12.107Z"
+}

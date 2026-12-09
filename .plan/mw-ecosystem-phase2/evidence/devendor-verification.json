@@ -1,0 +1,26 @@
+{
+  "task": "W5_03",
+  "repository": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-orchestrator-api",
+  "branch": "dev",
+  "commit_sha": "99c18105399c53b79c5acb00c76dacde96a794b5",
+  "pre_change_sha": "6a888e526a6ba68ce14e7eb48d5cb0968a069c9b",
+  "mw_orm_commit_sha": "ae82f9f8b30ba1f33346028c33c96045b7ec065d",
+  "lockfile_sha": "024bba4db1cd0a4488f2618394e2382ffb67fc08",
+  "lockfile_sha256": "8b7a1b322994641c6d489df98509d0f14292af21127cdc0f4fe45ad8cce1d179",
+  "build_exit": 0,
+  "test_exit": 0,
+  "build_output": "BUILD OK: @moonwitness/api built against published npm packages.",
+  "test_output": "Test Files  86 passed | 6 skipped (92)\nTests  702 passed | 29 skipped (731)",
+  "commands": ["bun install", "bun run build", "bun run test:unit:ci"],
+  "installed_from_npm": {
+    "@moonwitness/knowledge": "2.1.0-rc.5",
+    "@moonwitness/research": "2.1.0-rc.5",
+    "@moonwitness/orm-knowledge": "2.1.0-rc.5",
+    "other_21_packages": "2.1.0-rc.2"
+  },
+  "vendored_packages_directory_present": false,
+  "notes": [
+    "All 24 consumed @moonwitness/* packages resolve from apps/api/node_modules, not from a vendored packages/ tree.",
+    "The magpie fixture apps/api/tests/fixtures/test.magpie-backup is byte-identical to 6a888e5:packages/ai-routing/tests/fixtures/test.magpie-backup (blob e149c3c997589de0dc7542c7389baf0de9519c7b)."
+  ]
+}

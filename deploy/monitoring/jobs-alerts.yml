@@ -1,0 +1,32 @@
+groups:
+  - name: moonwitness.jobs
+    rules:
+      - alert: JobsDeadRepeatedly
+        expr: sum by (instance, handler) (moonwitness_jobs_dead_total{handler=~".+"}) > 0
+        for: 2m
+        labels:
+          severity: critical
+          component: jobs
+        annotations:
+          summary: Jobs are failing repeatedly
+          description: At least one MoonWitness job handler has dead (failed) records on {{ $labels.instance }}.
+
+      - alert: OutboxPendingPileup
+        expr: sum by (instance, event_type) (moonwitness_outbox_pending_total{event_type=~".+"}) > 0
+        for: 5m
+        labels:
+          severity: critical
+          component: outbox
+        annotations:
+          summary: Outbox pending events are piling up
+          description: Pending outbox events are not being dispatched on {{ $labels.instance }} for event type {{ $labels.event_type }}.
+
+      - alert: WorkerHealthProbeDown
+        expr: probe_success{job=~"moonwitness-jobs-worker-readyz|moonwitness-jobs-scheduler-readyz|moonwitness-outbox-worker-readyz"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          component: worker
+        annotations:
+          summary: Worker health probe is down
+          description: A MoonWitness worker readiness probe has failed for at least two minutes on {{ $labels.instance }}.

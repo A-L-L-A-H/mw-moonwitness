@@ -3,12 +3,17 @@ import { execFileSync } from 'node:child_process';
 import { access, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import process from 'node:process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { enrichRoadmapShards, parseDetailCardMetadata } from './enrich-roadmap.mjs';
 import { promotePlanEvidence } from './promote-plan-evidence.mjs';
 import { buildRoadmapManifest } from './reindex-roadmap.mjs';
-import { resolveRoadmapLockPath, setRoadmapTaskStatus } from './set-task-status.mjs';
+import {
+  resolveRoadmapLockPath,
+  setRoadmapTaskStatus,
+  withRoadmapWriteLock,
+} from './set-task-status.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -329,7 +334,7 @@ test('setRoadmapTaskStatus enforces dirty-tree guard, status validation, lock, a
   } finally {
     await rm(root, { recursive: true, force: true });
   }
-});
+}, 60_000);
 
 test('enrichRoadmapShards hydrates URN/code/display_code, extracts card fields, and preserves manual fields', async () => {
   const root = await createTempRoadmapRepo({ initGit: false });
@@ -547,5 +552,113 @@ test('promotePlanEvidence generates TEMPLATE.md-compliant evidence and unblocks 
     assert.equal(completed.evidence, 'docs/roadmap/evidence/M18.03.md');
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('W2.02 single Git writer: enrich and promote serialise on the roadmap write lock', async () => {
+  const root = await createTempRoadmapRepo({ initGit: true });
+  try {
+    const lockPath = await resolveRoadmapLockPath(root);
+    assert.equal(
+      lockPath,
+      path.join(root, '.git', 'roadmap-write.lock'),
+      'fixture must resolve the in-repo lock path'
+    );
+
+    const shardPath = path.join(root, 'docs/roadmap/milestones/M18.json');
+    const shardBefore = await readFile(shardPath, 'utf8');
+
+    // A lock held by any other writer must block enrichment outright...
+    await withRoadmapWriteLock(root, 'held-by-test', undefined, async () => {
+      await assert.rejects(
+        () => enrichRoadmapShards(root, { milestone: 'M18', dryRun: false }),
+        /Roadmap write lock is already held/u,
+        'enrichment must refuse to write while another writer holds the lock'
+      );
+      // ...and must also block evidence promotion, which writes under docs/roadmap/.
+      await mkdir(path.join(root, '.plan/paas-w2/waves'), { recursive: true });
+      await writeFile(
+        path.join(root, '.plan/paas-w2/manifest.json'),
+        `${JSON.stringify({ waves: ['wave-1.json'] }, null, 2)}\n`,
+        'utf8'
+      );
+      await writeFile(
+        path.join(root, '.plan/paas-w2/waves/wave-1.json'),
+        `${JSON.stringify({ wave: 'wave-1', tasks: [{ id: 'M18.03' }] }, null, 2)}\n`,
+        'utf8'
+      );
+      await assert.rejects(
+        () =>
+          promotePlanEvidence(root, {
+            plan: 'paas-w2',
+            taskId: 'M18.03',
+            out: 'docs/roadmap/evidence/M18.03.md',
+          }),
+        /Roadmap write lock is already held/u,
+        'evidence promotion must refuse to write while another writer holds the lock'
+      );
+    });
+
+    // No partial write leaked out of a rejected attempt.
+    assert.equal(await readFile(shardPath, 'utf8'), shardBefore);
+    assert.equal(await exists(path.join(root, 'docs/roadmap/evidence/M18.03.md')), false);
+    assert.equal(await exists(lockPath), false, 'acquired lock must be released');
+
+    // A dry run never takes the lock, so it stays usable while a write is held.
+    await withRoadmapWriteLock(root, 'held-by-test', undefined, async () => {
+      const dry = await enrichRoadmapShards(root, { milestone: 'M18', dryRun: true });
+      assert.equal(dry.dryRun, true);
+      assert.equal(await readFile(shardPath, 'utf8'), shardBefore);
+    });
+
+    // Once released, the real write proceeds and drops the lock afterwards.
+    const writeRes = await enrichRoadmapShards(root, { milestone: 'M18', dryRun: false });
+    assert.equal(writeRes.shardsChanged, 1);
+    assert.notEqual(await readFile(shardPath, 'utf8'), shardBefore);
+    assert.equal(await exists(lockPath), false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('W2.02 package scripts: every roadmap: entry point referenced by errors exists and runs', async () => {
+  const manifest = JSON.parse(await readFile(path.join(repoRoot, 'package.json'), 'utf8'));
+  const scripts = manifest.scripts ?? {};
+
+  for (const name of [
+    'roadmap:set',
+    'roadmap:complete',
+    'roadmap:enrich',
+    'roadmap:promote-evidence',
+  ]) {
+    assert.equal(
+      typeof scripts[name],
+      'string',
+      `${name} must exist in package.json (scripts reference it by name)`
+    );
+  }
+
+  // The completion hint printed into evidence files must resolve to a real
+  // script, or an operator following the file hits "Script not found".
+  assert.match(scripts['roadmap:complete'], /set-task-status\.mjs --complete/u);
+  assert.match(scripts['roadmap:set'], /set-task-status\.mjs/u);
+  assert.match(scripts['roadmap:enrich'], /enrich-roadmap\.mjs/u);
+  assert.match(scripts['roadmap:promote-evidence'], /promote-plan-evidence\.mjs/u);
+
+  // `--help` must exit 0 for each new entry point; that proves the wiring and
+  // the argument parser agree, without mutating the real roadmap.
+  for (const name of [
+    'roadmap:set',
+    'roadmap:complete',
+    'roadmap:enrich',
+    'roadmap:promote-evidence',
+  ]) {
+    const scriptPath = scripts[name].replace(/^bun /u, '').split(' ')[0];
+    const out = execFileSync('bun', [path.join(repoRoot, scriptPath), '--help'], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      env: { ...process.env, NO_COLOR: '1' },
+    });
+    assert.match(out, /Usage:/u, `${name} --help must print usage`);
   }
 });

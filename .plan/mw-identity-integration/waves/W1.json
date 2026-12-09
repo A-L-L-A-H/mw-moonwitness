@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-identity-integration",
+  "wave_id": "W1",
+  "title": "Identity auth plugin, config wiring and tests",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-identity-integration:W1/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Add identity-auth plugin tests for RS256 verification and user mapping",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R1",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": ["apps/api/tests/identity-auth.test.ts"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-identity-integration/specs/W1.md"],
+        "adr_files": [".plan/mw-identity-integration/ADR-001-mw-identity-integration.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "cd apps/api; bun run vitest run tests/identity-auth.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["tampered signature rejected"]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-identity-integration:W1/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Document IDENTITY_* environment configuration",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["README.md", ".env.example"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-identity-integration/specs/W1.md"],
+        "adr_files": [".plan/mw-identity-integration/ADR-001-mw-identity-integration.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "grep -q IDENTITY_JWKS_URL README.md",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["README documents all four IDENTITY_* variables"]
+      },
+      "projections": {
+        "taskos_code": "T02",
+        "evidence_ref": ".plan/mw-identity-integration/evidence/T02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-identity-integration:W1/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Fix Prettier violations in committed identity files",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R1",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": ["apps/api/tests/identity-auth.test.ts"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-identity-integration/specs/W1.md"],
+        "adr_files": [".plan/mw-identity-integration/ADR-001-mw-identity-integration.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bunx prettier --check apps/api/tests/identity-auth.test.ts",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["prettier check passes on committed blob"]
+      },
+      "projections": {
+        "taskos_code": "T03",
+        "evidence_ref": ".plan/mw-identity-integration/evidence/T03.proof.json"
+      }
+    }
+  ]
+}

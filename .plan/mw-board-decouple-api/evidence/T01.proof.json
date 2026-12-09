@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-board-decouple-api:W1/T01",
+  "code": "T01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun test scripts/whatsapp-compose-env.test.mjs scripts/docker-workspace-manifests.test.mjs",
+      "exit_code": 0,
+      "duration_ms": 389,
+      "stdout_sha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "bun test v1.4.5 (a7733435c)\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-board-decouple-api/.leases.local.json",
+    ".plan/mw-board-decouple-api/ADR-001-mw-board-decouple-api.md",
+    ".plan/mw-board-decouple-api/manifest.json",
+    ".plan/mw-board-decouple-api/specs/W0.md",
+    ".plan/mw-board-decouple-api/specs/W1.md",
+    ".plan/mw-board-decouple-api/waves/W0.json",
+    ".plan/mw-board-decouple-api/waves/W1.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "T01 verification command exits 0",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-08T18:57:30.804Z",
+  "envelope_sha256": "c31a887635ba1d7da6b75fc8fff76a041ed95341568b31bdaf16dd9e0ab7581e"
+}

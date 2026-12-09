@@ -1,0 +1,14 @@
+{
+  "leases": [
+    {
+      "taskUrn": "urn:mw:work:moonwitness/mw-moonwitness:roadmap:M8/M8_05",
+      "agentRuntime": "claude",
+      "sessionId": "8742b9ad",
+      "modelTier": "standard",
+      "acquiredAt": "2026-12-07T09:23:14.611Z",
+      "expiresAt": "2026-12-07T09:38:14.611Z",
+      "renewedAt": "2026-12-07T09:23:14.611Z"
+    }
+  ],
+  "updatedAt": "2026-12-07T09:23:14.622Z"
+}

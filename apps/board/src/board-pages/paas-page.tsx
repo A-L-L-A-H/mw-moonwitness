@@ -80,6 +80,37 @@ interface ActionLogItem {
   executed_at: string;
 }
 
+interface BlueprintSpec {
+  slug: string;
+  label: string;
+  category: string;
+  driverCompatibility: string;
+  capabilities: string[];
+  defaultPort: number | null;
+  parameters: { key: string; is_secret: boolean }[];
+  healthcheck: Record<string, unknown>;
+  enabled: boolean;
+}
+
+interface ProvisionJobItem {
+  id: number;
+  connector_id: number;
+  connector_code: string | null;
+  blueprint_id: number;
+  blueprint_slug: string | null;
+  company_id: number | null;
+  target_project: string | null;
+  target_environment: string | null;
+  requested_by: string;
+  status: string;
+  command_id: string;
+  workload_id: number | null;
+  error_summary: string | null;
+  started_at: string | null;
+  completed_at: string | null;
+  notes: string | null;
+}
+
 function statusBadgeVariant(status: string): 'success' | 'warning' | 'destructive' | 'cyan' {
   const lower = status.toLowerCase();
   if (
@@ -127,6 +158,15 @@ export function PaasPage() {
   const [credential, setCredential] = useState('');
   const [enabled, setEnabled] = useState(true);
 
+  // Catalog provisioning state (superadmin-only)
+  const [selectedConnector, setSelectedConnector] = useState('');
+  const [selectedBlueprint, setSelectedBlueprint] = useState('');
+  const [targetProject, setTargetProject] = useState('');
+  const [targetEnvironment, setTargetEnvironment] = useState('production');
+  const [provisionName, setProvisionName] = useState('');
+  const [provisionParams, setProvisionParams] = useState<Record<string, string>>({});
+  const [provisionJob, setProvisionJob] = useState<ProvisionJobItem | null>(null);
+
   const driversQuery = useQuery({
     queryKey: ['paas', 'drivers'],
     queryFn: async () =>
@@ -157,6 +197,34 @@ export function PaasPage() {
     queryFn: async () =>
       (await client.request<{ data: { items: ActionLogItem[] } }>('/api/paas/logs?limit=50')).data,
     enabled: Boolean(user),
+  });
+
+  const blueprintsQuery = useQuery({
+    queryKey: ['paas', 'blueprints'],
+    queryFn: async () =>
+      (
+        await client.request<{ data: { items: BlueprintSpec[]; total: number } }>(
+          '/api/paas/blueprints?limit=200'
+        )
+      ).data,
+    enabled: Boolean(user) && isSuperadmin,
+  });
+
+  const provisionJobsQuery = useQuery({
+    queryKey: ['paas', 'provision-jobs'],
+    queryFn: async () =>
+      (
+        await client.request<{ data: { items: ProvisionJobItem[]; total: number } }>(
+          '/api/paas/provision-jobs?limit=20'
+        )
+      ).data,
+    enabled: Boolean(user) && isSuperadmin,
+    refetchInterval: (query) => {
+      const active = query.state.data?.items.some(
+        (job) => job.status === 'queued' || job.status === 'running'
+      );
+      return active ? 3000 : false;
+    },
   });
 
   const createConnector = useMutation({
@@ -232,6 +300,32 @@ export function PaasPage() {
     onError: (err: Error) => toast.error(err.message),
   });
 
+  const provisionBlueprint = useMutation({
+    mutationFn: async () => {
+      if (!selectedConnector || !selectedBlueprint)
+        throw new Error('Select a connector and blueprint');
+      return client.request<{ data: ProvisionJobItem }>(
+        `/api/paas/connectors/${encodeURIComponent(selectedConnector)}/provision`,
+        {
+          method: 'POST',
+          body: {
+            blueprint_slug: selectedBlueprint,
+            target_project: targetProject,
+            target_environment: targetEnvironment,
+            ...(provisionName.trim() ? { name: provisionName.trim() } : {}),
+            parameters: provisionParams,
+          },
+        }
+      );
+    },
+    onSuccess: (res) => {
+      setProvisionJob(res.data);
+      queryClient.invalidateQueries({ queryKey: ['paas', 'provision-jobs'] });
+      toast.success(`Provision job ${res.data.status}`);
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+
   async function handleInspectLogs(item: WorkloadItem): Promise<void> {
     try {
       const res = await client.request<{ data: { raw: string } }>(
@@ -281,6 +375,7 @@ export function PaasPage() {
         <TabsList>
           {isSuperadmin && <TabsTrigger value="connectors">Connectors</TabsTrigger>}
           <TabsTrigger value="services">Services ({allWorkloads.length})</TabsTrigger>
+          {isSuperadmin && <TabsTrigger value="catalog">Service Catalog</TabsTrigger>}
           <TabsTrigger value="logs">Audit Log</TabsTrigger>
         </TabsList>
 
@@ -686,6 +781,194 @@ export function PaasPage() {
                         <Badge variant={statusBadgeVariant(item.outcome)}>{item.outcome}</Badge>
                       </TableCell>
                       <TableCell className="text-xs">{item.summary ?? '—'}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="catalog" className="mt-4 space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>1-Click Service Catalog</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <Label htmlFor="catalog-connector">Target Connector</Label>
+                  <select
+                    id="catalog-connector"
+                    className="border-2 border-ink bg-paper px-3 py-2 text-sm w-full"
+                    value={selectedConnector}
+                    onChange={(e) => setSelectedConnector(e.target.value)}
+                  >
+                    <option value="">Select a connector...</option>
+                    {connectors.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.code} ({c.driver})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <Label htmlFor="catalog-blueprint">Blueprint</Label>
+                  <select
+                    id="catalog-blueprint"
+                    className="border-2 border-ink bg-paper px-3 py-2 text-sm w-full"
+                    value={selectedBlueprint}
+                    onChange={(e) => setSelectedBlueprint(e.target.value)}
+                  >
+                    <option value="">Select a blueprint...</option>
+                    {(blueprintsQuery.data?.items ?? []).map((b) => (
+                      <option key={b.slug} value={b.slug}>
+                        {b.label} ({b.category})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <Label htmlFor="catalog-project">Target Project</Label>
+                  <Input
+                    id="catalog-project"
+                    value={targetProject}
+                    onChange={(e) => setTargetProject(e.target.value)}
+                    placeholder="my-project"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="catalog-environment">Environment</Label>
+                  <Input
+                    id="catalog-environment"
+                    value={targetEnvironment}
+                    onChange={(e) => setTargetEnvironment(e.target.value)}
+                    placeholder="production"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="catalog-name">Stack Name (optional)</Label>
+                  <Input
+                    id="catalog-name"
+                    value={provisionName}
+                    onChange={(e) => setProvisionName(e.target.value)}
+                    placeholder="auto-generated"
+                  />
+                </div>
+              </div>
+
+              {(blueprintsQuery.data?.items ?? [])
+                .find((b) => b.slug === selectedBlueprint)
+                ?.parameters.map((param) => (
+                  <div
+                    key={param.key}
+                    className="flex items-center gap-3 p-3 rounded-lg border border-muted/30 bg-muted/20"
+                  >
+                    <Label
+                      htmlFor={`catalog-param-${param.key}`}
+                      className="font-medium min-w-[150px]"
+                    >
+                      {param.key}
+                    </Label>
+                    <Input
+                      id={`catalog-param-${param.key}`}
+                      type={param.is_secret ? 'password' : 'text'}
+                      value={provisionParams[param.key] ?? ''}
+                      onChange={(e) =>
+                        setProvisionParams({ ...provisionParams, [param.key]: e.target.value })
+                      }
+                      placeholder={param.is_secret ? 'Enter secret value' : 'Enter parameter value'}
+                      className="flex-1"
+                    />
+                  </div>
+                ))}
+
+              <Button
+                type="button"
+                disabled={provisionBlueprint.isPending || !selectedConnector || !selectedBlueprint}
+                onClick={() => provisionBlueprint.mutate()}
+              >
+                {provisionBlueprint.isPending ? 'Provisioning...' : 'Deploy Blueprint'}
+              </Button>
+
+              {provisionJob && (
+                <Card className="border-l-4 border-blue">
+                  <CardHeader>
+                    <CardTitle>Provision Job #{provisionJob.id}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge
+                        variant={
+                          provisionJob.status === 'succeeded'
+                            ? 'success'
+                            : provisionJob.status === 'failed'
+                              ? 'destructive'
+                              : 'cyan'
+                        }
+                      >
+                        {provisionJob.status}
+                      </Badge>
+                      <span className="text-xs font-mono text-muted-foreground">
+                        {provisionJob.command_id}
+                      </span>
+                    </div>
+                    <div className="mt-2 text-sm">
+                      {provisionJob.target_project}/{provisionJob.target_environment}
+                    </div>
+                    {provisionJob.error_summary && (
+                      <div className="mt-2 text-xs text-destructive">
+                        {provisionJob.error_summary}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Provision Jobs</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Blueprint</TableHead>
+                    <TableHead>Connector</TableHead>
+                    <TableHead>Project / Env</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Command ID</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {(provisionJobsQuery.data?.items ?? []).map((job) => (
+                    <TableRow key={job.id}>
+                      <TableCell>{job.blueprint_slug ?? '—'}</TableCell>
+                      <TableCell className="font-mono text-xs">
+                        {job.connector_code ?? '—'}
+                      </TableCell>
+                      <TableCell className="text-sm font-mono text-muted-foreground">
+                        {job.target_project ?? '—'} / {job.target_environment ?? '—'}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            job.status === 'succeeded'
+                              ? 'success'
+                              : job.status === 'failed'
+                                ? 'destructive'
+                                : 'cyan'
+                          }
+                        >
+                          {job.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="font-mono text-xs">{job.command_id}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

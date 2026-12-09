@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T02",
+  "code": "T02",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "git status",
+      "exit_code": 0,
+      "duration_ms": 687,
+      "stdout_sha256": "f4e7df41655d0d328b2db6d0897eadf5bceafa0b11a725669bf314d79ea08e86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "On branch dev\nYour branch is up to date with 'origin/dev'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .plan/claude-magpie-delivery-optimization/waves/W1.json\n\tmodified:   bunfig.toml\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)"
+    }
+  ],
+  "diff_files": [
+    ".plan/ecosystem-unification-v3/.leases.local.json",
+    ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md",
+    ".plan/ecosystem-unification-v3/manifest.json",
+    ".plan/ecosystem-unification-v3/specs/W0.md",
+    ".plan/ecosystem-unification-v3/specs/W1.md",
+    ".plan/ecosystem-unification-v3/specs/W2.md",
+    ".plan/ecosystem-unification-v3/specs/W3.md",
+    ".plan/ecosystem-unification-v3/waves/W0.json",
+    ".plan/ecosystem-unification-v3/waves/W1.json",
+    ".plan/ecosystem-unification-v3/waves/W2.json",
+    ".plan/ecosystem-unification-v3/waves/W3.json",
+    ".plan/memory/episodes.jsonl"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "Workflow triggers dev and main",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-08T10:25:34.134Z",
+  "envelope_sha256": "dfbd9f90631ae07b5c82ea5a22d7987173d1a81d95066da9b3fe4936459dc266"
+}

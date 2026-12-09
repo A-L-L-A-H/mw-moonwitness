@@ -1,0 +1,556 @@
+commit d4d07a91e63fa7bdd80887f183c14cb7d816d16c
+Author: The-Batteries <bjo163@users.noreply.github.com>
+Date:   Tue Dec 8 19:28:40 2026 +0700
+
+    feat(plan): record ecosystem-unification-v3 waves and DAG [T01]
+
+diff --git a/.plan/ecosystem-unification-v3.md b/.plan/ecosystem-unification-v3.md
+new file mode 100644
+index 00000000..067b24c9
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3.md
+@@ -0,0 +1,11 @@
++# Ecosystem Unification and Self-Hosted Git Transition
++
++- **Plan ID:** `ecosystem-unification-v3`
++- **Total Micro-Tasks:** `0`
++- **Target Branch:** `main`
++
++## Global Micro-Task Checklist
++
++### Wave W0 — Wave 0
++
++## Execution Progress Ledger
+diff --git a/.plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md b/.plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md
+new file mode 100644
+index 00000000..71060650
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md
+@@ -0,0 +1,13 @@
++# ADR-001 — Ecosystem Unification and Self-Hosted Git Transition
++
++## Status
++
++accepted
++
++## Context
++
++Why this plan exists.
++
++## Decision
++
++What was decided.
+diff --git a/.plan/ecosystem-unification-v3/manifest.json b/.plan/ecosystem-unification-v3/manifest.json
+new file mode 100644
+index 00000000..e645bd27
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/manifest.json
+@@ -0,0 +1,53 @@
++{
++  "schema_version": "1.0.0",
++  "plan_id": "ecosystem-unification-v3",
++  "title": "Ecosystem Unification and Self-Hosted Git Transition",
++  "repo": {
++    "org": "local",
++    "name": "repo",
++    "target_branch": "main"
++  },
++  "adr_file": ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md",
++  "execution_policy": {
++    "max_attempts_per_task": 3,
++    "default_model_tier": "fast",
++    "escalation_chain": ["fast", "standard", "deep", "human"],
++    "require_clean_scope": true,
++    "auto_commit": false
++  },
++  "projections": {
++    "github_fold_mode": "wave",
++    "taskos_project": "ecosystem-unification-v3",
++    "orm_project_code": "ecosystem-unification-v3"
++  },
++  "waves": [
++    {
++      "id": "W0",
++      "title": "Wave 0",
++      "wave_file": ".plan/ecosystem-unification-v3/waves/W0.json",
++      "depends_on": []
++    },
++    {
++      "id": "W1",
++      "title": "CI Green Convergence",
++      "wave_file": ".plan/ecosystem-unification-v3/waves/W1.json",
++      "spec_file": ".plan/ecosystem-unification-v3/specs/W1.md",
++      "depends_on": []
++    },
++    {
++      "id": "W2",
++      "title": "Shared Infra Consolidation",
++      "wave_file": ".plan/ecosystem-unification-v3/waves/W2.json",
++      "spec_file": ".plan/ecosystem-unification-v3/specs/W2.md",
++      "depends_on": ["W1"]
++    },
++    {
++      "id": "W3",
++      "title": "Promotion and Self-Hosted Git Blueprint",
++      "wave_file": ".plan/ecosystem-unification-v3/waves/W3.json",
++      "spec_file": ".plan/ecosystem-unification-v3/specs/W3.md",
++      "depends_on": ["W2"]
++    }
++  ],
++  "documents": []
++}
+diff --git a/.plan/ecosystem-unification-v3/specs/W0.md b/.plan/ecosystem-unification-v3/specs/W0.md
+new file mode 100644
+index 00000000..55194aa8
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/specs/W0.md
+@@ -0,0 +1,3 @@
++# Wave 0 Spec — Ecosystem Unification and Self-Hosted Git Transition
++
++Describe the wave spec here.
+diff --git a/.plan/ecosystem-unification-v3/specs/W1.md b/.plan/ecosystem-unification-v3/specs/W1.md
+new file mode 100644
+index 00000000..22338060
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/specs/W1.md
+@@ -0,0 +1,19 @@
++# CI Green Convergence
++
++## T01 - Monitor and verify in-flight CI runs
++
++- **Tier:** `fast` | **Risk:** `R1`
++- **Owner Files:** `.plan/ecosystem-unification-v3/evidence/T01.proof.json`
++- **Verify:** `bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/check-ecosystem-contract.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H`
++
++## T02 - Align mw-web-avatar CI workflow triggers
++
++- **Tier:** `fast` | **Risk:** `R1`
++- **Owner Files:** `packages/web/components`
++- **Verify:** `git status`
++
++## T07 - Fix mw-web-avatar Docker healthcheck polling in CI
++
++- **Tier:** `fast` | **Risk:** `R1`
++- **Owner Files:** `.plan/ecosystem-unification-v3/evidence/T07.proof.json`
++- **Verify:** `gh run list --repo A-L-L-A-H/mw-web-avatar --branch dev --limit 1`
+diff --git a/.plan/ecosystem-unification-v3/specs/W2.md b/.plan/ecosystem-unification-v3/specs/W2.md
+new file mode 100644
+index 00000000..97cdd161
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/specs/W2.md
+@@ -0,0 +1,15 @@
++# Shared Infra Consolidation
++
++## T03 - Prepare shared Postgres cutover runbook and verification
++
++- **Tier:** `standard` | **Risk:** `R2`
++- **Owner Files:** `docs/operations/shared-postgres-cutover.md`
++- **Verify:** `bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/consolidate-shared-infra.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H --json`
++- **Depends On:** W1/T01, W1/T07
++
++## T04 - Align shared Redis namespace plan and compose check
++
++- **Tier:** `standard` | **Risk:** `R2`
++- **Owner Files:** `docs/operations/shared-redis-cutover.md`
++- **Verify:** `bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/consolidate-shared-infra.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H --repo mw-identity --json`
++- **Depends On:** W1/T01, W1/T07
+diff --git a/.plan/ecosystem-unification-v3/specs/W3.md b/.plan/ecosystem-unification-v3/specs/W3.md
+new file mode 100644
+index 00000000..d020f68b
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/specs/W3.md
+@@ -0,0 +1,15 @@
++# Promotion and Self-Hosted Git Blueprint
++
++## T05 - Verify ecosystem dev CI and promote green PRs to main
++
++- **Tier:** `standard` | **Risk:** `R2`
++- **Owner Files:** `docs/operations/release-activation-checklist.md`
++- **Verify:** `bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/check-ecosystem-contract.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H`
++- **Depends On:** W2/T03, W2/T04
++
++## T06 - Create Forgejo Coolify deployment and webhook blueprint
++
++- **Tier:** `standard` | **Risk:** `R1`
++- **Owner Files:** `docs/operations/forgejo-coolify-blueprint.md`, `docs/operations/INDEX.md`
++- **Verify:** `bun run docs:gate`
++- **Depends On:** W2/T03, W2/T04
+diff --git a/.plan/ecosystem-unification-v3/waves/W0.json b/.plan/ecosystem-unification-v3/waves/W0.json
+new file mode 100644
+index 00000000..be4bb59f
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/waves/W0.json
+@@ -0,0 +1,7 @@
++{
++  "schema_version": "1.0.0",
++  "plan_id": "ecosystem-unification-v3",
++  "wave_id": "W0",
++  "title": "Wave 0",
++  "tasks": []
++}
+diff --git a/.plan/ecosystem-unification-v3/waves/W1.json b/.plan/ecosystem-unification-v3/waves/W1.json
+new file mode 100644
+index 00000000..7c1e693d
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/waves/W1.json
+@@ -0,0 +1,159 @@
++{
++  "schema_version": "1.0.0",
++  "plan_id": "ecosystem-unification-v3",
++  "wave_id": "W1",
++  "title": "CI Green Convergence",
++  "tasks": [
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
++      "code": "T01",
++      "kind": "task",
++      "title": "Monitor and verify in-flight CI runs",
++      "lifecycle": {
++        "status": "todo",
++        "delivery_stage": "local",
++        "model_tier": "fast",
++        "risk_tier": "R1",
++        "attempts": 0
++      },
++      "governance": {
++        "owner_files": [
++          ".plan/ecosystem-unification-v3/evidence/T01.proof.json"
++        ],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": [
++          "Never modify files outside owner_files/owner_globs"
++        ]
++      },
++      "graph": {
++        "depends_on": []
++      },
++      "knowledge": {
++        "spec_files": [
++          ".plan/ecosystem-unification-v3/specs/W1.md"
++        ],
++        "adr_files": [
++          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
++        ],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/check-ecosystem-contract.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": [
++          "All repo contracts pass"
++        ]
++      },
++      "projections": {
++        "taskos_code": "T01"
++      }
++    },
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T02",
++      "code": "T02",
++      "kind": "task",
++      "title": "Align mw-web-avatar CI workflow triggers",
++      "lifecycle": {
++        "status": "done",
++        "delivery_stage": "verified_dev",
++        "model_tier": "standard",
++        "risk_tier": "R1",
++        "attempts": 1
++      },
++      "governance": {
++        "owner_files": [
++          "packages/web/components"
++        ],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": [
++          "Never modify files outside owner_files/owner_globs"
++        ]
++      },
++      "graph": {
++        "depends_on": []
++      },
++      "knowledge": {
++        "spec_files": [
++          ".plan/ecosystem-unification-v3/specs/W1.md"
++        ],
++        "adr_files": [
++          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
++        ],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "git status",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": [
++          "Workflow triggers dev and main"
++        ]
++      },
++      "projections": {
++        "taskos_code": "T02",
++        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T02.proof.json"
++      }
++    },
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T07",
++      "code": "T07",
++      "kind": "task",
++      "title": "Fix mw-web-avatar Docker healthcheck polling in CI",
++      "lifecycle": {
++        "status": "todo",
++        "delivery_stage": "local",
++        "model_tier": "standard",
++        "risk_tier": "R1",
++        "attempts": 1
++      },
++      "governance": {
++        "owner_files": [
++          ".plan/ecosystem-unification-v3/evidence/T07.proof.json"
++        ],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": [
++          "Never modify files outside owner_files/owner_globs"
++        ]
++      },
++      "graph": {
++        "depends_on": []
++      },
++      "knowledge": {
++        "spec_files": [
++          ".plan/ecosystem-unification-v3/specs/W1.md"
++        ],
++        "adr_files": [
++          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
++        ],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "gh run list --repo A-L-L-A-H/mw-web-avatar --branch dev --limit 1",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": [
++          "mw-web-avatar CI Healthcheck Test polls until 200 OK"
++        ]
++      },
++      "projections": {
++        "taskos_code": "T07"
++      }
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/.plan/ecosystem-unification-v3/waves/W2.json b/.plan/ecosystem-unification-v3/waves/W2.json
+new file mode 100644
+index 00000000..431bb91f
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/waves/W2.json
+@@ -0,0 +1,94 @@
++{
++  "schema_version": "1.0.0",
++  "plan_id": "ecosystem-unification-v3",
++  "wave_id": "W2",
++  "title": "Shared Infra Consolidation",
++  "tasks": [
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T03",
++      "code": "T03",
++      "kind": "task",
++      "title": "Prepare shared Postgres cutover runbook and verification",
++      "lifecycle": {
++        "status": "todo",
++        "delivery_stage": "local",
++        "model_tier": "standard",
++        "risk_tier": "R2",
++        "attempts": 0
++      },
++      "governance": {
++        "owner_files": ["docs/operations/shared-postgres-cutover.md"],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": ["Never modify files outside owner_files/owner_globs"]
++      },
++      "graph": {
++        "depends_on": [
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T07"
++        ]
++      },
++      "knowledge": {
++        "spec_files": [".plan/ecosystem-unification-v3/specs/W2.md"],
++        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/consolidate-shared-infra.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H --json",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": ["Shared moonwitness-db cutover runbook documented and tested"]
++      },
++      "projections": {
++        "taskos_code": "T03"
++      }
++    },
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T04",
++      "code": "T04",
++      "kind": "task",
++      "title": "Align shared Redis namespace plan and compose check",
++      "lifecycle": {
++        "status": "todo",
++        "delivery_stage": "local",
++        "model_tier": "standard",
++        "risk_tier": "R2",
++        "attempts": 0
++      },
++      "governance": {
++        "owner_files": ["docs/operations/shared-redis-cutover.md"],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": ["Never modify files outside owner_files/owner_globs"]
++      },
++      "graph": {
++        "depends_on": [
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T07"
++        ]
++      },
++      "knowledge": {
++        "spec_files": [".plan/ecosystem-unification-v3/specs/W2.md"],
++        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/consolidate-shared-infra.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H --repo mw-identity --json",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": ["Redis db0-db5 namespace allocation verified"]
++      },
++      "projections": {
++        "taskos_code": "T04"
++      }
++    }
++  ]
++}
+diff --git a/.plan/ecosystem-unification-v3/waves/W3.json b/.plan/ecosystem-unification-v3/waves/W3.json
+new file mode 100644
+index 00000000..2bae5721
+--- /dev/null
++++ b/.plan/ecosystem-unification-v3/waves/W3.json
+@@ -0,0 +1,94 @@
++{
++  "schema_version": "1.0.0",
++  "plan_id": "ecosystem-unification-v3",
++  "wave_id": "W3",
++  "title": "Promotion and Self-Hosted Git Blueprint",
++  "tasks": [
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W3/T05",
++      "code": "T05",
++      "kind": "task",
++      "title": "Verify ecosystem dev CI and promote green PRs to main",
++      "lifecycle": {
++        "status": "todo",
++        "delivery_stage": "local",
++        "model_tier": "standard",
++        "risk_tier": "R2",
++        "attempts": 0
++      },
++      "governance": {
++        "owner_files": ["docs/operations/release-activation-checklist.md"],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": ["Never modify files outside owner_files/owner_globs"]
++      },
++      "graph": {
++        "depends_on": [
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T03",
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T04"
++        ]
++      },
++      "knowledge": {
++        "spec_files": [".plan/ecosystem-unification-v3/specs/W3.md"],
++        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/check-ecosystem-contract.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": ["All repo dev CI green and promotion state recorded"]
++      },
++      "projections": {
++        "taskos_code": "T05"
++      }
++    },
++    {
++      "urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W3/T06",
++      "code": "T06",
++      "kind": "task",
++      "title": "Create Forgejo Coolify deployment and webhook blueprint",
++      "lifecycle": {
++        "status": "todo",
++        "delivery_stage": "local",
++        "model_tier": "standard",
++        "risk_tier": "R1",
++        "attempts": 0
++      },
++      "governance": {
++        "owner_files": ["docs/operations/forgejo-coolify-blueprint.md", "docs/operations/INDEX.md"],
++        "owner_globs": [],
++        "invariants": [],
++        "do_not": ["Never modify files outside owner_files/owner_globs"]
++      },
++      "graph": {
++        "depends_on": [
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T03",
++          "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T04"
++        ]
++      },
++      "knowledge": {
++        "spec_files": [".plan/ecosystem-unification-v3/specs/W3.md"],
++        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
++        "invariant_urns": [],
++        "doc_urns": []
++      },
++      "verification": {
++        "commands": [
++          {
++            "cmd": "bun run docs:gate",
++            "expected_exit_code": 0
++          }
++        ],
++        "acceptance_criteria": ["Forgejo Coolify compose and mw-webhook blueprint validated"]
++      },
++      "projections": {
++        "taskos_code": "T06"
++      }
++    }
++  ]
++}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "ecosystem-unification-v3",
+  "title": "Ecosystem Unification and Self-Hosted Git Transition",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "ecosystem-unification-v3",
+    "orm_project_code": "ecosystem-unification-v3"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/ecosystem-unification-v3/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "CI Green Convergence",
+      "wave_file": ".plan/ecosystem-unification-v3/waves/W1.json",
+      "spec_file": ".plan/ecosystem-unification-v3/specs/W1.md",
+      "depends_on": []
+    },
+    {
+      "id": "W2",
+      "title": "Shared Infra Consolidation",
+      "wave_file": ".plan/ecosystem-unification-v3/waves/W2.json",
+      "spec_file": ".plan/ecosystem-unification-v3/specs/W2.md",
+      "depends_on": ["W1"]
+    },
+    {
+      "id": "W3",
+      "title": "Promotion and Self-Hosted Git Blueprint",
+      "wave_file": ".plan/ecosystem-unification-v3/waves/W3.json",
+      "spec_file": ".plan/ecosystem-unification-v3/specs/W3.md",
+      "depends_on": ["W2"]
+    }
+  ],
+  "documents": []
+}

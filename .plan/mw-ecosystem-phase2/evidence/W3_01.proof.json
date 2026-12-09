@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W3/W3_01",
+  "code": "W3_01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun scripts/publish-manifest.mjs --check",
+      "exit_code": 0,
+      "duration_ms": 880,
+      "stdout_sha256": "5da3ad86d1fa849ab8b6cec75ba05ca2a5cc60dedea00b71f70cb28c13849e11",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "# Publish manifest (scope=mw-orm; 21 publishable of 21 discovered)\n\n 1. @moonwitness/ai-routing@2.1.0-rc.2\n 2. @moonwitness/knowledge@2.1.0-rc.2\n 3. @moonwitness/corpus@2.1.0-rc.2 <- @moonwitness/knowledge\n 4. @moonwitness/research@2.1.0-rc.2 <- @moonwitness/knowledge\n 5. @moonwitness/types@2.1.0-rc.2\n 6. @moonwitness/orm@2.1.0-rc.2 <- @moonwitness/types\n 7. @moonwitness/orm-base@2.1.0-rc.2 <- @mo"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json",
+    "scripts/publish-manifest.mjs"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "the command prints every publish target in dependency order",
+      "satisfied": true
+    },
+    {
+      "criterion": "exit code is zero when no dependency cycle exists",
+      "satisfied": true
+    },
+    {
+      "criterion": "the script reads only local package.json files",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T19:19:57.873Z",
+  "envelope_sha256": "0986c08e9c182cf08c294af3d42083846abf2603fcdce74f268d9b99dd05492e"
+}

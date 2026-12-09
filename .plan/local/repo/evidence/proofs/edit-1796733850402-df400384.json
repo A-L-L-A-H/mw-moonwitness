@@ -1,0 +1,15 @@
+{
+  "harness": "antigravity",
+  "tool": "Write",
+  "file": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\.plan\\ecosystem-unification-v3\\evidence\\T01.proof.json",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "5e8c2e8ce10b07d2c9db8167b034c56876f8de739be5d263c93933ff4b7b8611",
+    "length": 1571
+  },
+  "timestamp": "2026-12-08T12:44:10.401Z",
+  "taskUrn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01"
+}

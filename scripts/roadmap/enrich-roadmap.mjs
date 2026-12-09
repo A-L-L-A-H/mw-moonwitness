@@ -8,7 +8,7 @@ import {
   hydrateTaskContractFields,
   loadRoadmapManifest,
 } from './load-roadmap-index.mjs';
-import { atomicWriteFile } from './set-task-status.mjs';
+import { atomicWriteFile, withRoadmapWriteLock } from './set-task-status.mjs';
 import { milestonePattern } from './task-ids.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -305,6 +305,26 @@ function arraysEqual(left, right) {
  * }} [options]
  */
 export async function enrichRoadmapShards(root = repositoryRoot, options = {}) {
+  const dryRun = Boolean(options?.dryRun);
+
+  // Dry-run only reads shards and never touches the filesystem, so it must not
+  // contend for the write lock (an author editing the roadmap would otherwise
+  // block a harmless inspection).
+  if (dryRun) {
+    return enrichShardsUnlocked(root, options);
+  }
+
+  // W2.02: enrichment rewrites `docs/roadmap/milestones/*.json`, so it must
+  // serialise through the same lock module as `set-task-status.mjs`. The
+  // dirty-tree policy stays owned by the status transition (the authoritative
+  // state change); enrichment only re-derives fields and is expected to run on
+  // a working tree that already has the author's edits in it.
+  return withRoadmapWriteLock(root, 'enrich-roadmap', options?.lockPath, () =>
+    enrichShardsUnlocked(root, options)
+  );
+}
+
+async function enrichShardsUnlocked(root, options = {}) {
   const milestones = await resolveTargetMilestones(root, options);
   const dryRun = Boolean(options?.dryRun);
   const force = Boolean(options?.force);

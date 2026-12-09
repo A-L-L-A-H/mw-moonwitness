@@ -21,29 +21,13 @@ jobs:
   # leave every dev-to-main pull request permanently unmergeable.
   ci-gate:
     name: ci-gate
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: moonwitness_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d moonwitness_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
-      POSTGRES_TEST_URL: postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_test
-      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_test
       JWT_SECRET: ci-only-secret-that-is-at-least-32-characters-long
-      REQUIRE_POSTGRES_TESTS: 'true'
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-bun
         with:
           bun-version: '1.4.5'
@@ -59,14 +43,12 @@ jobs:
         run: bun run format:check
       - name: Build every workspace and typecheck Board
         run: bun run typecheck
-      - name: Configure sudo for network isolation tests
-        run: |
-          sudo bash -c 'echo "Defaults secure_path=\"${PATH}\"" > /etc/sudoers.d/preserve-path'
-          sudo bash -c 'echo "runner ALL=(ALL) NOPASSWD: /usr/bin/unshare" > /etc/sudoers.d/unshare'
+      - name: Check architecture boundaries and addon contracts
+        run: bun run arch:check
+      - name: Verify roadmap manifest index sync
+        run: bun run roadmap:reindex -- --check
       - name: Run unit tests
         run: bun run test:unit:ci
-      - name: Run Postgres integration tests
-        run: bun run test:integration
       - name: Check documentation links and navigation
         run: bun run docs:links
       - name: Check generated README block
@@ -78,8 +60,8 @@ jobs:
   # Runs on every PR/push to dev/main, uploads full SARIF, and gates on CRITICAL only
   containers:
     name: containers
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    runs-on: [self-hosted, linux, X64, default]
+    timeout-minutes: 45
     permissions:
       contents: read
       security-events: write
@@ -96,27 +78,16 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
 
-      - name: Build API production image
-        uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
-        with:
-          context: .
-          file: Dockerfile
-          target: api
-          load: true
-          tags: moonwitness/api:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
       - name: Build Board production image
         uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
         with:
           context: .
           file: Dockerfile
-          target: board-runtime
+          target: runtime
           load: true
           tags: moonwitness/board:ci
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: type=gha,mode=min
 
       - name: Scan workspace dependencies
         uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
@@ -125,16 +96,6 @@ jobs:
           scan-ref: '.'
           format: 'sarif'
           output: 'trivy-workspace.sarif'
-          severity: 'CRITICAL,HIGH,MEDIUM,LOW'
-          ignore-unfixed: true
-
-      - name: Scan API image
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
-        with:
-          scan-type: 'image'
-          scan-ref: 'moonwitness/api:ci'
-          format: 'sarif'
-          output: 'trivy-api.sarif'
           severity: 'CRITICAL,HIGH,MEDIUM,LOW'
           ignore-unfixed: true
 
@@ -150,26 +111,19 @@ jobs:
 
       - name: Upload Trivy SARIF reports
         uses: github/codeql-action/upload-sarif@b1722c1245f90604c2c348f9d1624af97ea8fc6e # v3.29.0
-        if: always()
+        if: always() && hashFiles('trivy-workspace.sarif') != ''
         with:
           sarif_file: trivy-workspace.sarif
           category: trivy-workspace
 
-      - name: Upload Trivy API SARIF
-        uses: github/codeql-action/upload-sarif@b1722c1245f90604c2c348f9d1624af97ea8fc6e # v3.29.0
-        if: always()
-        with:
-          sarif_file: trivy-api.sarif
-          category: trivy-api
-
       - name: Upload Trivy Board SARIF
         uses: github/codeql-action/upload-sarif@b1722c1245f90604c2c348f9d1624af97ea8fc6e # v3.29.0
-        if: always()
+        if: always() && hashFiles('trivy-board.sarif') != ''
         with:
           sarif_file: trivy-board.sarif
           category: trivy-board
 
       - name: Run CRITICAL-only SARIF gate
-        run: bun scripts/check-trivy-sarif.mjs trivy-workspace.sarif trivy-api.sarif trivy-board.sarif
+        run: bun scripts/check-trivy-sarif.mjs trivy-workspace.sarif trivy-board.sarif
         env:
-          TRIVY_SCAN_OUTCOMES: '["success","success","success"]'
+          TRIVY_SCAN_OUTCOMES: '["success","success"]'

@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "wave_id": "W4",
+  "title": "P3 - External Distribution",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W4/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "P3-1: Proof adapter OpenTelemetry (span + attribute proof)",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["mw-taskos/src/adapter/opentelemetry/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W3/T01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W4-T01.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run typecheck mw-taskos/src/adapter/opentelemetry/ && bun test mw-taskos/src/adapter/opentelemetry/", "expected_exit_code": 0}],
+        "acceptance_criteria": ["One external orchestrator sends bundle that passes verifier", "Span + proof attribute emitted", "No external credential required"]
+      },
+      "projections": {"taskos_code": "T01"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W4/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "P3-2: Proof wall public for 1 non-MoonWitness repo",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["apps/board/proof-wall/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs", "No write endpoint on board"]
+      },
+      "graph": {
+        "depends_on": ["W4/T01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W4-T02.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run typecheck apps/board/proof-wall/ && bun test apps/board/proof-wall/", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Public URL for proof wall", "Verified proof for external repo", "External repo owner consented"]
+      },
+      "projections": {"taskos_code": "T02"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W4/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "P3-3: Pilot proof-of-absence (I6) for one sensitive table",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["mw-taskos/src/prover/absence/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W4/T02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W4-T03.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run typecheck mw-taskos/src/prover/absence/ && bun test mw-taskos/src/prover/absence/", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Attestation 'not touched' verifiable", "Consumer willing to pay", "No data leaked in attestation"]
+      },
+      "projections": {"taskos_code": "T03"}
+    }
+  ]
+}

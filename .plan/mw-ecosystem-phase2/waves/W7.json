@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W7",
+  "title": "Coolify minimal deployment packs, shared DB/Redis consolidation, and webhook/SDK wiring",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W7/W7_01",
+      "code": "W7_01",
+      "kind": "task",
+      "title": "Upgrade coolify-mcp with full Coolify v4.7 CRUD tools including create_application and create_database",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": [
+          "C:/Users/bjo16/.gemini/config/mcp-servers/coolify-mcp/coolify-handlers.js",
+          "C:/Users/bjo16/.gemini/config/mcp-servers/coolify-mcp/index.js",
+          "C:/Users/bjo16/.gemini/config/mcp-servers/coolify-mcp/index.test.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never leak COOLIFY_API_TOKEN in tool errors or outputs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W7.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "node --test C:/Users/bjo16/.gemini/config/mcp-servers/coolify-mcp/index.test.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "76 tools registered cleanly with no duplicates",
+          "all 26 legacy tool names and schemas preserved",
+          "25/25 unit tests pass"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W7_01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W7/W7_02",
+      "code": "W7_02",
+      "kind": "task",
+      "title": "Prepare minimal shared-infra Coolify deploy pack for mw-orchestrator-api on dev",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R2",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": [
+          "mw-orchestrator-api/Dockerfile",
+          "mw-orchestrator-api/.dockerignore",
+          "mw-orchestrator-api/docker-compose.yml",
+          "mw-orchestrator-api/.env.example",
+          "mw-orchestrator-api/apps/api/src/config/production-env.ts",
+          "mw-orchestrator-api/apps/api/src/whatsapp/config.ts",
+          "mw-orchestrator-api/apps/api/tests/production-env.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never embed Postgres or Redis containers in orchestrator compose"]
+      },
+      "graph": {
+        "depends_on": ["W6_04"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W7.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [],
+        "acceptance_criteria": [
+          "Dockerfile builds and serves apps/api/dist/server.js on port 3000 with /readyz",
+          "production-env and whatsapp tests pass 100%",
+          "committed and pushed to origin/dev with green CI"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W7_02"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W7/W7_03",
+      "code": "W7_03",
+      "kind": "task",
+      "title": "Prepare minimal shared-Redis Coolify deploy pack for mw-webhook on dev",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R2",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": [
+          "mw-webhook/Dockerfile",
+          "mw-webhook/.dockerignore",
+          "mw-webhook/docker-compose.yml",
+          "mw-webhook/.env.example"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never embed Redis or Postgres containers in mw-webhook compose"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W7.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [],
+        "acceptance_criteria": [
+          "typecheck and package unit tests pass",
+          "api + worker consume external shared REDIS_URL",
+          "committed and pushed to origin/dev"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W7_03"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W7/W7_04",
+      "code": "W7_04",
+      "kind": "task",
+      "title": "Reload upgraded MCP and deploy ecosystem-redis, mw-orchestrator-api, and mw-webhook on Coolify",
+      "lifecycle": {
+        "status": "pending",
+        "delivery_stage": "na",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/deploy-record.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never drop legacy DBs without backup and verified cutover"]
+      },
+      "graph": {
+        "depends_on": ["W7_01", "W7_02", "W7_03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W7.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [],
+        "acceptance_criteria": [
+          "upgraded coolify_create_application/create_database loaded in active MCP session",
+          "orchestrator.apps.e-isp.id/readyz and webhook.apps.e-isp.id/health return HTTP 200"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W7_04"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Addon `base`
 
-Source fingerprint: `94680614bc1c7b97a2103c283b42da5a50b168d66c01edcdcccabdb64ddcbe39`. Seed values and field defaults are intentionally omitted.
+Source fingerprint: `352726872ae71fd8c0f55c33aaa3d993ef63f4d3524b57e5e85982ddced34a54`. Seed values and field defaults are intentionally omitted.
 
 Back to [generated model index](./index.md).
 

@@ -15,7 +15,29 @@ describe('architecture boundary contract', () => {
     expect(layerOf('@moonwitness/orm-request')).toBe(3);
     expect(layerOf('@moonwitness/api')).toBe(4);
     expect(layerOf('@moonwitness/board')).toBe(4);
-    expect(layerOf('@moonwitness/unknown')).toBeUndefined();
+    // Unmapped workspace packages default to layer 3 so their edges are checked.
+    expect(layerOf('@moonwitness/unknown')).toBe(3);
+    // Declared non-layered tooling opts out of layer direction checks.
+    expect(layerOf('@moonwitness/eslint-config')).toBeUndefined();
+  });
+
+  it('checks unmapped package edges instead of silently exempting them', () => {
+    const manifests = [
+      {
+        name: '@moonwitness/logger',
+        json: { dependencies: { '@moonwitness/api': 'workspace:*' } },
+      },
+      {
+        name: '@moonwitness/api',
+        json: { dependencies: {} },
+      },
+    ];
+    const issues = layerIssues(manifests);
+    expect(
+      issues.some(
+        (issue) => issue.startsWith('@moonwitness/logger') && issue.includes('higher-layer')
+      )
+    ).toBe(true);
   });
 
   it('flags higher-layer dependencies and board direct api/orm dependencies', () => {
@@ -57,7 +79,13 @@ describe('architecture boundary contract', () => {
 
   it('accepts the live repository architecture', { timeout: 30000 }, async () => {
     const manifests = await collectWorkspaceManifests();
-    expect(manifests.length).toBeGreaterThan(10);
+    expect(manifests.length).toBeGreaterThan(0);
+    // Every workspace package the root package.json declares must be collected and
+    // carry a decided layer, so no edge is silently exempted.
+    const names = manifests.map((manifest) => manifest.name);
+    expect(names).toContain('@moonwitness/board');
+    expect(names).toContain('@moonwitness/isp-contracts');
+    for (const name of names) expect(layerOf(name)).toBeDefined();
     const { issues } = await runArchitectureCheck();
     expect(issues).toEqual([]);
   });

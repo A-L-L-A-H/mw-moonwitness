@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T04",
+  "code": "T04",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t04.py\"",
+      "exit_code": 0,
+      "duration_ms": 361,
+      "stdout_sha256": "1792ece7b593817cff30f0b82551d118c22f708935121e8ee42ce0aff8c42e66",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "Reference tools (base): 26\r\nSKILL.md tools (base): 26\r\nLive tools (base): 26\r\nZero-arg OK: True\r\nLive tools: ['deploy_application', 'get_application', 'get_application_logs', 'get_deployment', 'get_project']...\r\nRef vs Live diff: set()\r\nSKILL vs Live diff: set()\r\nT04 verification PASS\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T03.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "reference docs list exactly the 25 registered MCP tools",
+      "satisfied": true
+    },
+    {
+      "criterion": "zero-arg tools documented with explicit empty-object argument",
+      "satisfied": true
+    },
+    {
+      "criterion": "each tool doc shows the correct argument schema",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T23:27:19.906Z",
+  "envelope_sha256": "f0b9c5e7e4cdcc41944c3344451789cf7ddbed5cbfec83c048c128c4a683f4bd"
+}

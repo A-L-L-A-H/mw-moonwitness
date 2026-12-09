@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "wave_id": "W2",
+  "title": "Hidden infra gaps (hooks, triggers, overlap)",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W2/T09",
+      "code": "T09",
+      "kind": "task",
+      "title": "Add PowerShell preflight for turnstile-spin setup",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\cloudflare\\skills\\turnstile-spin"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W2.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t09.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "skill documents PowerShell 5.1 preflight checks",
+          "skill lists required environment variables for Turnstile",
+          "examples use PowerShell syntax for server-side verification"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T09",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T09.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W2/T10",
+      "code": "T10",
+      "kind": "task",
+      "title": "Consolidate plan-canvas and ui-canvas routing guidance",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\plan-canvas",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\ui-canvas"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W2.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t10.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "each skill cross-references the other with a distinct trigger",
+          "routing rules state which skill owns plan review versus UI mockup editing",
+          "no overlapping trigger phrases that would cause ambiguity"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T10",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T10.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W2/T11",
+      "code": "T11",
+      "kind": "task",
+      "title": "Disambiguate wrangler and cf-cli routing guidance",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:\\Users\\bjo16\\.gemini\\config\\plugins\\cloudflare\\skills"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W2.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t11.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "umbrella skill points to wrangler for worker projects with a Wrangler config file",
+          "umbrella skill points to cf-cli for new projects and resource discovery",
+          "both skills carry negative-trigger guidance"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T11",
+        "evidence_ref": ".plan/skill-ecosystem-hardening/evidence/T11.proof.json"
+      }
+    }
+  ]
+}

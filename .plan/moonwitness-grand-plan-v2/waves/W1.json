@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "wave_id": "W1",
+  "title": "P0 - Close Board-Only Residue",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W1/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Remove residual packages references in manifest, config, CI",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["bunfig.toml", "package.json", ".github/workflows/"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W0/T03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W1-T01.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "git grep -n 'packages/' -- '*.toml' '*.json' '*.yml' '*.yaml' | Select-String -Pattern 'packages/' -NotMatch | Measure-Object -Line", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Zero packages references in config", "bun run typecheck PASS", "No build-breaking references"]
+      },
+      "projections": {"taskos_code": "T01"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W1/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Resolve ecosystem-dedup-v1 W3 cutover or defer with ADR",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/ecosystem-dedup-v1/waves/W3.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W1/T01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W1-T02.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "plan-taskos status ecosystem-dedup-v1 --repo \"z:/RZ/repository/ecosystem/A-L-L-A-H\"", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Status is 19/19 or 18/19 with ADR", "ADR linked if deferred"]
+      },
+      "projections": {"taskos_code": "T02"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W1/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Fix Redis UUID drift in docs/operations/shared-redis-cutover.md",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["docs/operations/shared-redis-cutover.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W1/T02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W1-T03.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "Select-String -Pattern 'nfaquulallqvctsiwdfqqivx' docs/operations/shared-redis-cutover.md", "expected_exit_code": 0}],
+        "acceptance_criteria": ["UUID matches contract", "No drift"]
+      },
+      "projections": {"taskos_code": "T03"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W1/T04",
+      "code": "T04",
+      "kind": "task",
+      "title": "Populate project memory (ecc-memory) with >=1 result",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/moonwitness-grand-plan-v2/specs/W1-T04.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W1/T03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W1-T04.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "Get-Content '.ecc/memory/project/facts/mem_20261209_9f8e7c6d5b4a3921fedc.md' | Select-String 'moonwitness'", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Memory search returns >=1 result"]
+      },
+      "projections": {"taskos_code": "T04"}
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W1/T05",
+      "code": "T05",
+      "kind": "task",
+      "title": "Expand boundary map: map all @moonwitness/* manifests (2->11)",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["scripts/check-architecture-boundaries.mjs"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W1/T04"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/moonwitness-grand-plan-v2/specs/W1-T05.md"],
+        "adr_files": [".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [{"cmd": "bun run arch:check ; bun test scripts/architecture/architecture-boundaries.test.mjs", "expected_exit_code": 0}],
+        "acceptance_criteria": ["Boundary gate PASS", "All declared workspace @moonwitness/* manifests collected (board, isp-contracts)", "0 unmapped"]
+      },
+      "projections": {"taskos_code": "T05"}
+    }
+  ]
+}

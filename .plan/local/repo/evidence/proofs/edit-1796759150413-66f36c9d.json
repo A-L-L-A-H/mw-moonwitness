@@ -1,0 +1,15 @@
+{
+  "harness": "claude",
+  "tool": "Edit",
+  "file": "Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\apps\\api\\src\\addon-registry.ts",
+  "before": {
+    "hash": "43ad2e0660d269cf01fb03336c24b5006a725a82b8d9829638bc30c67ec00bad",
+    "length": 76
+  },
+  "after": {
+    "hash": "c2768343baea1a3f7e48ba96acb60276c29e43204e7fda500f15583eaf556c3d",
+    "length": 149
+  },
+  "timestamp": "2026-12-08T19:45:50.412Z",
+  "taskUrn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01"
+}

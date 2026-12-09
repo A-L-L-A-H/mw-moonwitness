@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W0/T01",
+  "code": "T01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "git rev-parse HEAD ; git rev-parse --abbrev-ref HEAD ; git status --short | Measure-Object -Line",
+      "exit_code": 0,
+      "duration_ms": 1225,
+      "stdout_sha256": "1b07bd92f48265e5e4d73a5d3ccfe8fdfcb0a124b04fcb49ec26ee55705cdfbd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "c580ed05e148737920e4eafd7258d5dbd1a18364\ndev\n\r\nLines Words Characters Property\r\n----- ----- ---------- --------\r\n    1                          \r\n\r\n\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/moonwitness-grand-plan-v2/.leases.local.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "HEAD hash recorded",
+      "satisfied": true
+    },
+    {
+      "criterion": "Branch is dev",
+      "satisfied": true
+    },
+    {
+      "criterion": "Dirty count measured",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "human",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-09T13:44:18.283Z",
+  "envelope_sha256": "6fc62546322cd7ae5414407daf2e8b77215e92ad76ab5dbdc9d05311942d3394"
+}

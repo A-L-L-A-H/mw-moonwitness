@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W5/W5_02",
+  "code": "W5_02",
+  "parent_proof_hashes": ["db8943c48323d2170e5fd4c96177f4f504f3bbacbdbce3bb44eee0972c3a291a"],
+  "commands": [
+    {
+      "cmd": "bun -e \"const fs=require('fs');const d='.plan/mw-ecosystem-phase2/briefs/orchestrator';const f=fs.readdirSync(d).filter(x=>x.endsWith('.md'));process.exit(f.length===1?0:1)\"",
+      "exit_code": 0,
+      "duration_ms": 282,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-01-mw-orm.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-02-mw-taskos.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-03-mw-client.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-04-mw-knowledge.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-05-mw-types.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-06-mw-cloud-contract.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-07-mw-ai-routing.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-08-mw-research.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-09-mw-local-ai.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-10-mw-logger.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-11-mw-eslint-config.md",
+    ".plan/mw-ecosystem-phase2/briefs/orchestrator-devendor-01.md",
+    ".plan/mw-ecosystem-phase2/briefs/orchestrator/orchestrator-devendor.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_04.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W4_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W4_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W4_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W5_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/branch-protection.json",
+    ".plan/mw-ecosystem-phase2/evidence/contracts-commit.json",
+    ".plan/mw-ecosystem-phase2/evidence/deploy-record.json",
+    ".plan/mw-ecosystem-phase2/evidence/devendor-verification.json",
+    ".plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md",
+    ".plan/mw-ecosystem-phase2/evidence/docs-commit.json",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/evidence/scratch-removal.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "one de-vendoring brief exists",
+      "satisfied": true
+    },
+    {
+      "criterion": "the brief records the pre-change commit sha",
+      "satisfied": true
+    },
+    {
+      "criterion": "the brief orders rewrite, install, build, then delete",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "human",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-08T05:35:46.042Z",
+  "envelope_sha256": "7428af47b91c75017a8368941da867ca35031775b0f9d2ecfa6882f73293eea8"
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W3",
+  "title": "Publish readiness verification",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W3/W3_01",
+      "code": "W3_01",
+      "kind": "task",
+      "title": "Emit the dependency-ordered publish manifest for the ecosystem packages",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["scripts/publish-manifest.mjs"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W3.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun scripts/publish-manifest.mjs --check",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "the command prints every publish target in dependency order",
+          "exit code is zero when no dependency cycle exists",
+          "the script reads only local package.json files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W3_01",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W3/W3_02",
+      "code": "W3_02",
+      "kind": "task",
+      "title": "Record publish metadata and workspace closure checks as evidence",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/publish-readiness.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W3_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W3.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/publish-readiness.json','utf8'));process.exit(d.metadata_issues===0&&d.unknown_workspace_refs===0&&d.packages>=21?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "metadata_issues is zero",
+          "unknown_workspace_refs is zero",
+          "packages is at least 21"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W3_02",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W3/W3_03",
+      "code": "W3_03",
+      "kind": "task",
+      "title": "Encode the corpus naming strategy in the publish manifest",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["scripts/publish-manifest.mjs"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W3_01", "W1_02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W3.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun scripts/publish-manifest.mjs --explain corpus",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "the corpus entry states an npm dependency or an explicit exclusion",
+          "the manifest marks @moonwitness/corpus as not publishable here",
+          "the strategy matches decisions.json"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W3_03",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W3/W3_04",
+      "code": "W3_04",
+      "kind": "task",
+      "title": "Execute the authorized npm publish sequence and record the registry result",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/npm-publish-log.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W3_02", "W3_03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W3.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/npm-publish-log.json','utf8'));process.exit(Array.isArray(d.published)&&d.published.length>0?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "published is a non-empty array",
+          "no token value appears in the log",
+          "publish order matches the manifest"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W3_04"
+      }
+    }
+  ]
+}

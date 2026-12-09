@@ -16,4 +16,4 @@ generated: true
 
 | Path | Title | Status | Audience | Tags |
 |------|-------|--------|----------|------|
-| `governance/knowledge-privacy-and-safeguarding.md` | Knowledge privacy, consent, and safeguarding policy | ✅ active | developer | ['governance', 'knowledge', 'privacy', 'and', 'safeguarding', 'workflow', 'release', 'security'] |
+| `governance/knowledge-privacy-and-safeguarding.md` | Knowledge privacy, consent, and safeguarding policy | ✅ active | developer | governance, knowledge, privacy, and, safeguarding, workflow, release, security |

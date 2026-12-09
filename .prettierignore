@@ -35,6 +35,11 @@ docs/assets/moonwitness/**
 # `bun run contract:check` compares the generated tree byte-for-byte, so Prettier must not
 # rewrite them or the two gates would contradict each other permanently.
 contracts/generated
-apps/web-avatar/.next*
+# TaskOS/harness state under .plan is machine-written between commits (leases, edit proofs),
+# so demanding a stable form for it blocks every commit that was verified before the last write.
+.plan
+.ecc
+scratch
+.repo-policy.json
 task.json
 test-triggers.mjs

@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W5",
+  "title": "De-vendor orchestrator API onto npm packages and deploy",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W5/W5_01",
+      "code": "W5_01",
+      "kind": "task",
+      "title": "Write the de-vendoring rewrite that replaces workspace copies with npm versions",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["scripts/devendor-orchestrator.mjs"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W3_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W5.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun scripts/devendor-orchestrator.mjs --dry-run",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "the dry-run prints every dependency it would rewrite",
+          "the dry-run reports the packages directory as untouched",
+          "the script refuses a missing version"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W5_01",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W5_01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W5/W5_02",
+      "code": "W5_02",
+      "kind": "task",
+      "title": "Write the local orchestrator de-vendoring brief",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 3
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/briefs/orchestrator-devendor.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W5_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W5.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const fs=require('fs');const d='.plan/mw-ecosystem-phase2/briefs/orchestrator';const f=fs.readdirSync(d).filter(x=>x.endsWith('.md'));process.exit(f.length===1?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "one de-vendoring brief exists",
+          "the brief records the pre-change commit sha",
+          "the brief orders rewrite, install, build, then delete"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W5_02",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W5_02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W5/W5_03",
+      "code": "W5_03",
+      "kind": "task",
+      "title": "Record de-vendored API build and test evidence",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/devendor-verification.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W5_02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W5.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/devendor-verification.json','utf8'));process.exit(d.build_exit===0&&d.test_exit===0&&d.lockfile_sha?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "build_exit and test_exit are zero",
+          "lockfile_sha is present",
+          "recorded output is copied from the command result"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W5_03",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W5_03.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W5/W5_04",
+      "code": "W5_04",
+      "kind": "task",
+      "title": "Record the API deployment endpoint",
+      "lifecycle": {
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 1,
+        "blocked_reason": "Human-gated deployment: no mw-orchestrator-api target or public health endpoint exists"
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/deploy-record.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W5_03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W5.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/deploy-record.json','utf8'));process.exit(d.health_url&&d.health_status===200?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "health endpoint returns status 200",
+          "deployed commit sha is recorded",
+          "no credential value appears"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W5_04"
+      }
+    }
+  ]
+}

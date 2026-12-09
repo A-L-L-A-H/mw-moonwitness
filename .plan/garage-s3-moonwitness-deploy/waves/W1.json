@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "garage-s3-moonwitness-deploy",
+  "wave_id": "W1",
+  "title": "Service Deployment",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:garage-s3-moonwitness-deploy:W1/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Deploy Garage S3 service via Coolify API",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["coolify-admin"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/garage-s3-moonwitness-deploy/specs/W1.md"],
+        "adr_files": [".plan/garage-s3-moonwitness-deploy/ADR-001-garage-s3-moonwitness-deploy.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "garage service healthy",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["service running:healthy"]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:garage-s3-moonwitness-deploy:W1/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Apply Coolify env vars: BOARD_PORT=18080, DB_STATEMENT_TIMEOUT_MS=120000",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["coolify-admin"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/garage-s3-moonwitness-deploy/specs/W1.md"],
+        "adr_files": [".plan/garage-s3-moonwitness-deploy/ADR-001-garage-s3-moonwitness-deploy.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "env vars present",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["BOARD_PORT=18080 && DB_STATEMENT_TIMEOUT_MS=120000"]
+      },
+      "projections": {
+        "taskos_code": "T02"
+      }
+    }
+  ]
+}

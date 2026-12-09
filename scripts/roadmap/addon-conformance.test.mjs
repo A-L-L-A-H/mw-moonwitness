@@ -16,6 +16,7 @@ import * as storage from '../../packages/orm-storage/dist/index.js';
 import * as workflow from '../../packages/orm-workflow/dist/index.js';
 import * as request from '../../packages/orm-request/dist/index.js';
 import * as integration from '../../packages/orm-integration/dist/index.js';
+import * as rainmaker from '../../packages/orm-rainmaker/dist/index.js';
 import * as aiRouting from '../../packages/orm-ai-routing/dist/index.js';
 import * as aiGateway from '../../packages/orm-ai-gateway/dist/index.js';
 import * as aiUsage from '../../packages/orm-ai-usage/dist/index.js';
@@ -39,6 +40,7 @@ const addonPackages = [
   { directory: 'orm-workflow', module: workflow, manifest: workflow.manifest },
   { directory: 'orm-request', module: request, manifest: request.manifest },
   { directory: 'orm-integration', module: integration, manifest: integration.manifest },
+  { directory: 'orm-rainmaker', module: rainmaker, manifest: rainmaker.manifest },
   { directory: 'orm-ai-routing', module: aiRouting, manifest: aiRouting.manifest },
   { directory: 'orm-ai-gateway', module: aiGateway, manifest: aiGateway.manifest },
   { directory: 'orm-ai-usage', module: aiUsage, manifest: aiUsage.manifest },
@@ -226,6 +228,7 @@ describe('workspace addon conformance', () => {
         { id: 'workflow.definition_sample_request_v1', field: 'name' },
         { id: 'request.example_laptop', field: 'description' },
         { id: 'orm-integration.endpoint_example_disabled', field: 'name' },
+        { id: 'rainmaker.access_superadmin_rainmaker_signal', field: 'model_name' },
         {
           id: 'orm-whatsapp.access_superadmin_whatsapp_account',
           field: 'model_name',

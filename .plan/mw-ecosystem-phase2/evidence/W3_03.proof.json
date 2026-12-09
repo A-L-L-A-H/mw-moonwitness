@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W3/W3_03",
+  "code": "W3_03",
+  "parent_proof_hashes": [
+    "0986c08e9c182cf08c294af3d42083846abf2603fcdce74f268d9b99dd05492e",
+    "5e5e5b6df95eec70ffe9a7e9d29b2bb1d5235f90e9d755e0c68f823543f31f59"
+  ],
+  "commands": [
+    {
+      "cmd": "bun scripts/publish-manifest.mjs --explain corpus",
+      "exit_code": 0,
+      "duration_ms": 3848,
+      "stdout_sha256": "64a855f309d2f116bc2195204a7ead1f2eab95dda1d3b08f25bff0668c2fdf24",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "key: corpus\npackage: @moonwitness/corpus\ndecision: npm-dependency\npublishable here: false\nreason: The corpus is consumed as an npm dependency. It is not published from this workspace because its artifact is a separately released data bundle, not a library.\nfound in workspace: true\nlocation: mw-orm/packages/corpus/package.json\nversion: 2.1.0-rc.2\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json",
+    "scripts/publish-manifest.mjs"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "the corpus entry states an npm dependency or an explicit exclusion",
+      "satisfied": true
+    },
+    {
+      "criterion": "the manifest marks @moonwitness/corpus as not publishable here",
+      "satisfied": true
+    },
+    {
+      "criterion": "the strategy matches decisions.json",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "deep",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T19:28:38.364Z",
+  "envelope_sha256": "29c6002a6e187feeef2e38fc88b7076667eb57594f80f03a6a23f888d310c8e5"
+}

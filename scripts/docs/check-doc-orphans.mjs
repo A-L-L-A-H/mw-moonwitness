@@ -28,9 +28,13 @@ export const implicitRootPatterns = [
 // documentation.
 export const ignoredPrefixes = [
   'docs/roadmap/evidence/',
+  'docs/guide/reference/generated/models/',
   '.workbuddy-ai/',
   '.github/',
   '.plan/',
+  '.ecc/',
+  'mw-moonwitness/.plan/',
+  'scratch/',
   'memory/',
 ];
 

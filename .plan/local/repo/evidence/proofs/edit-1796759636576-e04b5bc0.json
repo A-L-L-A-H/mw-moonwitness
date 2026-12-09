@@ -1,0 +1,15 @@
+{
+  "harness": "claude",
+  "tool": "Edit",
+  "file": "Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\scripts\\docs\\generate-reference.mjs",
+  "before": {
+    "hash": "c9491ea35379aa7da047b55ba956723a2a11f055723b56921db6cb2080217211",
+    "length": 59
+  },
+  "after": {
+    "hash": "ab0e1501cade3587f9920003fe007042a3928cda5feaefc7a8b74ee068a32f3a",
+    "length": 88
+  },
+  "timestamp": "2026-12-08T19:53:56.575Z",
+  "taskUrn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01"
+}

@@ -1,0 +1,14 @@
+{
+  "leases": [
+    {
+      "taskUrn": "urn:mw:work:local/repo:moonwitness-grand-plan:W2/T01",
+      "agentRuntime": "coordinator",
+      "sessionId": "bc2fa11c",
+      "modelTier": "standard",
+      "acquiredAt": "2026-12-09T07:24:32.868Z",
+      "expiresAt": "2026-12-09T07:39:32.868Z",
+      "renewedAt": "2026-12-09T07:24:32.868Z"
+    }
+  ],
+  "updatedAt": "2026-12-09T07:24:32.921Z"
+}

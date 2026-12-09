@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan-v2",
+  "wave_id": "W0",
+  "title": "Wave 0",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W0/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Baseline repo state: git HEAD, branch, dirty count",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "human",
+        "risk_tier": "R1",
+        "attempts": 6,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
+      },
+      "governance": {
+        "owner_files": [
+          ".plan/moonwitness-grand-plan-v2/specs/W0-T01.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan-v2/specs/W0-T01.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "git rev-parse HEAD ; git rev-parse --abbrev-ref HEAD ; git status --short | Measure-Object -Line",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "HEAD hash recorded",
+          "Branch is dev",
+          "Dirty count measured"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01",
+        "evidence_ref": ".plan/moonwitness-grand-plan-v2/evidence/T01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W0/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Classify 119 dirty files by owner (agent vs user)",
+      "lifecycle": {
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "human",
+        "risk_tier": "R1",
+        "attempts": 4,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
+      },
+      "governance": {
+        "owner_files": [
+          ".plan/moonwitness-grand-plan-v2/specs/W0-T02.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan-v2/specs/W0-T02.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "git status --short",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Classification complete",
+          "Agent-owned files listed",
+          "User-owned files listed",
+          "Zero unclassified"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T02",
+        "evidence_ref": ".plan/moonwitness-grand-plan-v2/evidence/T02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W0/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Record baseline in project memory (ecc-memory)",
+      "lifecycle": {
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "human",
+        "risk_tier": "R1",
+        "attempts": 7,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
+      },
+      "governance": {
+        "owner_files": [
+          ".plan/moonwitness-grand-plan-v2/specs/W0-T03.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan-v2/specs/W0-T03.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan-v2/ADR-001-moonwitness-grand-plan-v2.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "node \"C:\\Users\\bjo16\\.local\\bin\\ecc-memory\" memory_save scope=project key=baseline_head value=5bd1542d0f0c113ff6563267e7798bd4e9cbf7b8 ; node \"C:\\Users\\bjo16\\.local\\bin\\ecc-memory\" memory_search scopes=[project] query=baseline_head",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Memory save succeeds",
+          "Memory search returns result"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T03"
+      }
+    }
+  ]
+}

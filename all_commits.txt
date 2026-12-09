@@ -1,0 +1,2302 @@
+28339cf2 chore(plan): record ecosystem-unification-v3 verification evidence [T01]
+d41fdfcf fix(ci): unblock documentation pages workflow and record release evidence [T01]
+d4d07a91 feat(plan): record ecosystem-unification-v3 waves and DAG [T01]
+a4befab7 feat(ops): document shared infra cutover and Forgejo blueprint [T01]
+90ad8c8e fix(ci): regenerate README reference so format gate passes
+a34de91e On dev: agent-format-check-scratch
+effd8e47 index on dev: af03e2fd chore(plan): mark W6_03 done after successful mw-orm publish run 48018436451
+4cd24fd6 untracked files on dev: af03e2fd chore(plan): mark W6_03 done after successful mw-orm publish run 48018436451
+af03e2fd chore(plan): mark W6_03 done after successful mw-orm publish run 48018436451
+9b983a4f fix(ecosystem): align identity issuer with live identity.apps.e-isp.id
+b1ea51b2 docs(operations): record Garage S3 production deploy evidence
+7835d072 fix(api): allow 90s boot before healthcheck start period expires
+474068f8 fix(workers): probe worker-health readyz instead of disabling healthchecks
+d891d383 fix(workers): disable inherited api healthcheck on background workers
+ecf18617 fix(workers): correct command paths to apps/api/dist/commands/*.js
+ea07711f fix(docs): allowlist the three avatar reference docs as known orphans
+1f508100 docs(design): regenerate avatar index links and format port contract
+00bf4572 fix(auth): reject machine tokens and carry identity tenant
+1560e91a fix(auth): require an expiry on identity tokens
+39c1c35b fix(ci): lowercase runner label Linux to linux
+38615414 test(auth): cover the platform-admin claim mapping
+88601bf4 fix(P0): map platform-admin claim and fix tenant scoping
+a98b04af fix(test): format identity-auth.test.ts for Prettier
+7f97deed fix(deploy): pass identity env vars and default attachments to local
+4be5a177 fix(test): centralize Bun test timeout via CLI flag
+0eafaf46 fix(ci): detect docker runner networking for PostgreSQL
+9a165713 feat(auth): integrate mw-identity RS256 token verification
+35206843 chore: extract web-avatar, avatar-db, avatar-ui to standalone mw-web-avatar repo
+4b7c7816 fix(ci): start PostgreSQL via docker run to set max_connections
+4ff862e3 chore(deps): fix dependabot.yml to use bun ecosystem
+d5c44e0d fix(ci): increase PostgreSQL max_connections for test suite
+371df037 fix(ci): run contract validation with bunx
+fcf3469f fix(whatsapp): reorder gateway config validation to catch URL and timeout errors first
+1f9c3b2d fix(docs): pin generated area indexes to LF for Windows checkouts
+c622ff58 docs(guide): consolidate guides into canonical guide tree
+16000502 fix(web-avatar): remove trailing blank line in globals.css for prettier compliance
+30efc63f chore(repo): keep the local TaskOS brain store out of version control
+69365992 chore(deps): sync lockfile with 2.1.0-rc.2 workspace versions
+f5819110 fix(web-avatar): make inquiry row selection a real button
+7e7ccccf fix(web-avatar): surface failed admin mutations and empty E-ISP snapshots
+11d99d7c feat(scripts): add `bun run setup:local` bootstrap helper
+df773cee fix(package): remove duplicated roadmap script keys
+8808ab26 fix(docs): parse inline tag sequences and refresh area indexes
+f54726f7 fix(whatsapp): drop hardcoded gateway credentials
+33256e94 fix(api): let PaaS provider webhooks bypass the bearer-token gate
+60a17c2c fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+e148573f fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+6d71f618 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+5702aef6 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+9564fc59 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+133c2e53 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+64f4dec8 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+93245591 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+4b4f7d3d fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+75fb64b3 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+20cb27bd fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+351462ee fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+a9d0de87 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+fd65c028 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+e938496d fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+f62ee937 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+8b2c6d2b fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+5b91e415 fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+9ee67f0e fix(ci): use correct runner labels (Linux, X64 case-sensitive)
+3291c739 docs(guides): fix generated guide links
+112fb650 feat(api): validate production environment contract
+847b4c98 chore(ci): run Linux jobs on self-hosted org runners
+a07ac757 chore(ci): run Linux jobs on self-hosted org runners
+60cb9bca chore(ci): run Linux jobs on self-hosted org runners
+bf36ed90 chore(ci): run Linux jobs on self-hosted org runners
+8a854f0c chore(ci): run Linux jobs on self-hosted org runners
+a598edbf chore(ci): run Linux jobs on self-hosted org runners
+f4ee2aec chore(ci): run Linux jobs on self-hosted org runners
+b243f9c3 chore(ci): run Linux jobs on self-hosted org runners
+e58bdf39 chore(ci): run Linux jobs on self-hosted org runners
+b0299870 chore(ci): run Linux jobs on self-hosted org runners
+1d7de29a chore(ci): run Linux jobs on self-hosted org runners
+f147b87a chore(ci): run Linux jobs on self-hosted org runners
+981a12b3 chore(ci): run Linux jobs on self-hosted org runners
+0baad102 chore(ci): run Linux jobs on self-hosted org runners
+2e4f5696 chore(ci): run Linux jobs on self-hosted org runners
+a9dd463f chore(ci): run Linux jobs on self-hosted org runners
+0885a0d9 chore(ci): run Linux jobs on self-hosted org runners
+f4e5c13d chore(ci): run Linux jobs on self-hosted org runners
+52c77541 chore(ci): run Linux jobs on self-hosted org runners
+b70088ca docs(guides): add quickstart and enterprise packaging
+2076d6bd docs: refresh generated README reference
+fbc52e88 docs(generated): refresh API reference output
+cc478393 fix(paas): finalize provision credential failure handling
+9b55d556 test(paas): close PaaS delivery gaps and finalize M18 evidence
+53c0c347 docs(paas): complete M18.07-M18.18 evidence, runbooks, and generated reference docs
+809cf4a8 fix(api): import PaasDriverRegistry type in approval-gate
+62b68877 fix(paas): record failed backup outcome in paas.action_log
+1e247a58 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OGVmMGIwOWFkZmEyZDBiMmY1ZjlhNTllZjc2ZDQ0MGU/ordinal/1
+d9ac9df4 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OGVmMGIwOWFkZmEyZDBiMmY1ZjlhNTllZjc2ZDQ0MGU/ordinal/0
+fa6b4453 fix(paas): clear lint errors in PaaS modules
+129ea8fd feat(paas): add backup drill and operator smoke runbooks
+4bba1cad style(paas): format PaaS implementation and tests
+3f7ec119 test(paas): add board catalog test
+c510506c feat(paas): register scheduled connector sync job
+ce7918bc fix(paas): honor declared secrets and injected fetch in provisioning
+d114629b fix(paas): provision route must not shadow injected egress config
+683c58d9 fix(paas): complete coolify provisionBlueprint and rollbackProvision driver methods
+a7638c97 feat(roadmap): route every mutator through one lock and expose roadmap scripts
+753f45b9 docs: align README release status badge
+5477696d test(paas): cover drivers, workflows and board page
+6a2fe54f feat(orm-paas): extend manifest with blueprint catalog
+32095d85 feat(paas): add provisioning workflows and webhook routes
+223cae4e feat(paas): add alternative provisioning drivers
+17555509 feat(contracts): add W6.04 three-domain WorkGraph v2 end-to-end gate
+2b513352 style: prettier fix for architecture test
+2175fd95 fix(architecture): check unmapped workspace packages instead of exempting them
+933be8ff merge: integrate origin/dev (history-only) before pushing roadmap tooling
+6d87e022 feat(roadmap): single Git writer via shared write lock and roadmap scripts
+fc15b914 fix(ci): gate architecture, roadmap index, and orm-project promotion risk
+bc69b77f feat(roadmap): route every mutator through one lock and expose roadmap scripts
+bd184bd4 fix(ci): gate orm-project changes in CI and promotion risk
+6914410a Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+6e8e8774 Merge pull request #116 from A-L-L-A-H/dev
+2f346cf6 fix(release): reuse a verified image tag by provenance labels, not rebuild ID
+1448cb66 fix(ci): align lifecycle snapshot gate name with ci-gate
+42f5243d fix(ci): align lifecycle snapshot gate name with ci-gate
+c30444d8 fix(release): find draft release via releases list when tags endpoint 404s
+15aa41cf docs(agents): replace project-specific contract with durable policy
+825928fd docs(roadmap): de-duplicate agent contract narrative
+d7534db1 docs(agent-contract): remove duplicated .github agent instruction files
+d5e32d83 docs(agent-contract): rewrite root AGENTS.md as lean durable contract
+4320c268 Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+48046e96 Merge pull request #115 from A-L-L-A-H/dev
+94817499 docs(agents): replace project-specific contract with durable policy
+a326b30f chore(release): prepare workspace release
+8600635c Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+5c68f7db Merge pull request #114 from A-L-L-A-H/dev
+5ba2b274 Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+904e7511 Merge pull request #113 from A-L-L-A-H/dev
+179abd8a fix(security): bump cross-spawn to 7.1.1 (GHSA-w3gc-668g-rf8f)
+0df9358b fix(web-avatar): migrate to @moonwitness/ui 14.0.0
+eeaedb64 fix(client): align plan sync response types
+4122036a docs(roadmap): document docs-only commit subject convention
+356a4f17 fix(ci): install Bun in release publish and attest jobs
+a935f9be fix(roadmap): use query-roadmap CLI in PaaS AI handoff protocol
+10939a94 Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+a812b3d2 Merge pull request #112 from A-L-L-A-H/dev
+6b91b255 fix(security): escape table cells and regex literals in roadmap scripts
+bca447f6 fix(ci): ignore local scratch and raise cold asset test timeout
+85ac2c46 fix(roadmap): reindex manifest summary after K4-005 status correction
+2e198d59 fix(roadmap): mark K4-005 in_progress to match open master checkbox
+7b314287 docs(chore): regenerate README workspace reference block
+71680fa1 feat(workgraph): add WorkGraph v2 contracts, client SDK, telemetry, and plan-sync invariants
+6d50ea3c feat(workgraph): add WorkGraph v2 contracts, client SDK, telemetry, and roadmap tooling (K5-005+)
+61557b23 docs(chore): restore stashed Wave 6 docs + plan-sync + generated reference (gate verified)
+e8a378f8 chore(release): prepare workspace release
+52459c89 Merge pull request #111 from A-L-L-A-H/dev
+43a5988a style(roadmap): format task manifest for CI
+334e09c5 Merge pull request #110 from A-L-L-A-H/dev
+3225cc24 feat(K5-004): mark K5-004 complete — story, episode, page/media manifest contracts (K5-004)
+0c4201b4 Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+ff6c55aa Merge pull request #109 from A-L-L-A-H/dev
+db8acf0e style(api): format the concurrency slot wait helper
+551502e2 test(api): wait for concurrency slot release before asserting re-admission
+0f78b497 fix(release): add setup-bun to attest-artifact job
+94a9a2ae Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+7921e8a6 Merge pull request #108 from A-L-L-A-H/dev
+94613feb fix(roadmap): align K4-005 checkbox and K5 shard formatting
+750aa6dd Merge branch 'dev' of https://github.com/A-L-L-A-H/mw-moonwitness into dev
+5be3eecb feat(K5-003): mark K5-003 complete — witness original/correction/provenance domain (K5-003)
+fce4b99a chore(release): sync architecture diagrams and portal version test for 2.0.0-rc.1
+f542e56d chore(release): prepare workspace release
+c449e2de fix(build): build orm-ai-gateway before jobs and build api in docs scripts
+8b50aee3 fix(git): scope docs/assets/moonwitness text eol=lf rule to text assets only
+9d363aac fix(ci): install bun before running maintenance-incident in pages workflow
+49f8babe Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+e0395638 Merge pull request #107 from A-L-L-A-H/dev
+831063e4 feat(roadmap): check K5-002 complete — mark checkbox open in ROADMAP.md
+4bb36634 feat(roadmap): mark K5-002 complete — privacy redaction, revocation and retention controls (K5-002)
+58b29530 fix(test): use exact URL line assertion in calo-engine.test.ts
+c4571b78 fix(security): resolve CodeQL ReDoS, TOCTOU, regex anchor, and unused symbol alerts
+2c28a4c7 fix(docs): build @moonwitness/orm-project before api in Pages workflow
+2264e0d6 feat(workgraph): unify roadmap v2 sharded manifest, types contract, and orm-project plan-sync
+c42f7f3c fix(docs): remove unused WIP generated-data.ts breaking portal build
+57d608e5 docs(roadmap): add ADRs 0009-0011, granular M18-M21 PaaS roadmap, tasks.json, and AI handoff protocol
+67344634 feat(paas): add pluggable PaaS ORM addon, Coolify v4 connector, API routes, Board UI, and fix dev CI gates
+e81a1e18 fix(ai-routing): fix BOM character in magpie-backup.ts regex
+156b12a2 chore(moonwitness): remove omniroute from compose - will be deployed separately on Coolify
+fdb12565 feat(K4-004): mark Semantic RUH/HIZAB concept scope and mappings complete
+959aee7d feat(K4-003): complete pure Asma source-derived POC with evidence
+0f7b908b chore: sync untracked configs, workflows, docs, and apps
+9f036b88 chore(K3-007): mark roadmap checkbox complete for evidence-aware duplicate scoring candidates
+8e319b8d chore(K3-007): mark evidence-aware duplicate scoring candidates complete (K3-007)
+4292b164 Agent host session 36e6c85c-13fa-44bf-a4e8-f4bf457a6f99 - baseline checkpoint
+6bd696b0 Agent host session fd771199-c499-4078-818a-889b262b9d21 - baseline checkpoint
+0a1ea2e7 feat(research): evidence-aware duplicate scoring candidates (K3-007)
+be89d513 chore(K3-007): update task status to in_progress awaiting CODEOWNER approval (K3-007)
+952ede3f fix(docs): build actual @avatar/ui package in Pages workflow
+c5cb2498 Merge pull request #106 from A-L-L-A-H/dev
+2b248099 fix(ci): unblock docs:gate + harden port contract drift guard
+5dc02aab fix(docs): restore the dev documentation guardrail gate
+27d46cf9 fix(docs): drop port-contract from the orphan allow list
+93be9d4f fix(docs): repoint broken links to deleted W4 packages
+c32e7e81 fix(docs): regenerate stale API reference output after W4 package removal
+8ead220b fix(release): ignore legacy M12.XX and chores subjects in classification
+c09e7fcb chore(ci): ignore generator-owned static asset outputs in Prettier
+8085f20a fix(docs): build actual @avatar/ui package in Pages workflow
+1ef67110 fix(docs): regenerate architecture diagrams after W4 package removal
+337d888c fix(docs): regenerate static assets from published 12.0.0 packages
+20afb105 fix(ci): remove deleted @moonwitness/ui workspace refs from Pages workflow and dev script
+043292a7 fix(ci): apply prettier formatting to satisfy format:check gate
+65020757 reconcile: move todo planners into roadmap M15-M17 cards
+f80985e4 Merge origin/dev: fix documentation guardrails
+c2d560ec fix(ci): restore UTF-8 encoding for scripts flagged as binary by lint
+c451e68e fix(ci): satisfy documentation guardrail gate
+194ab1b0 Merge origin/dev into feature/port-contract-reconciliation merge
+fa25c079 Merge feature/port-contract-reconciliation into dev
+a272dcff fix(ci): pin proto sources to LF and regenerate contracts deterministically
+4dd46336 fix: regenerate stale architecture diagrams and format docs/scripts
+047260dd chore(roadmap): mark K3-007 complete (duplicate scoring candidates)
+44e66c24 fix(ci): pin buf toolchain via contracts workspace and fix roadmap tasks.json link
+c4f8cf43 fix(ci): pin buf.lock to LF and relax CRLF guard until gitattributes applies
+d5ffd34d fix(ci): remove dead ISP imports, restore UTF-8 buf.lock, add buf.lock guard
+566a8403 fix(ci): restore pinned buf.lock, regenerate clean docs and contracts
+b5a87ab7 fix(ui-catalog): reconcile W4 npm @moonwitness/ui@11.0.0 contract drift
+f7ff9390 fix(docs): regenerate reference outputs and README fingerprint
+bf270dee chore(roadmap): add M13 RADAR integration milestone
+68185277 fix(ci): restore Pages build order - build AI gateway billing before jobs
+e19e13d4 fix(ci): repair Docker build, cloud-contract types, and Pages build order
+694ab190 fix(contracts): normalize line endings in contract clean-diff check
+5f0c717d fix(ci): remove orphan avatar workspace and refresh lockfile
+60ce5cbb docs(evidence): record M12.23 commit SHA
+648b6f8c feat(go): add M12.23 Go conformance runner for ISP fixtures
+a0039c36 fix(roadmap): restore schemaVersion 1 task index with M12 tasks
+8f685366 fix(release): align orm-ai package versions to 1.0.0-rc.1
+232d8c8a docs(roadmap): mark M12.22 complete (TS conformance runner)
+4f31b946 chore(ports): reconcile port contract across monorepo apps and services
+d26be4c8 chore(ports): reconcile port contract across monorepo apps and services
+c4e0e619 fix(W4): correct npm asset resolution and Board bundle budget gates
+85410b45 docs(roadmap): add M12 universal swarm execution packets (M12.24)
+228a58ff fix(contracts): restore radius attribute enums and unblock contract:check gate
+3ac51e0a chore(W4): regenerate docs assets from npm @moonwitness/assets@11.0.0
+28e0be9f fix(deps): unify React types for published UI 11.0.0
+d9e44875 fix(deps): pin react-markdown to resolvable 10.1.0
+b98e7df4 chore(W4): pin published 11.0.0 packages
+efe2c92a refactor(W4): remove duplicated workspace UI/assets packages
+3b8bd4be feat(deps): consume @moonwitness/ui and @moonwitness/assets 10.1.0 from npm (W4)
+edbc130e feat(contracts): M12 ISP protobuf contracts (RADIUS, ACS, CWMP, Telemetry)
+d0c59031 chores(docs): update M12 milestone status and add evidence references (M12.18, M12.19, M12.20, M12.21, M12.23)
+f2d6e392 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 6
+a27601f4 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 6 start
+368df925 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 5
+ecc01d61 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 5 start
+8134f0a0 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 4
+7f8aa75f Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 4 start
+dfbcbc8d style(docs): format K3-006 evidence
+4fc8a421 feat(research): complete K3-006 cross-domain explanation and alternative hypothesis API
+3c6fb6da Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 5
+403b09a9 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 5 start
+896882ef feat(research): complete K3-005 research review immutable decision event flow
+681061a5 fix(test): raise timeouts for slow architecture and addon conformance tests
+28ef8bcf Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 4
+89cd8070 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 4 start
+f21d9830 feat(radius): define control service (M12.08)
+8e8c8541 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 3
+166d982c Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 3 start
+7f1641aa Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 2
+568d9926 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 2 start
+0a906e22 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 1
+67246594 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - turn 1 start
+abb6caa5 feat(radius): define observed-state contract (M12.07)
+63a3b2a8 Agent host session a64df416-f103-46d8-a5ef-f4d4fbed511d - baseline checkpoint
+65813cd0 M12.06: Define RADIUS desired-state contract
+2de4e34b M12.05: Format evidence and milestone JSON
+906e7d2b M12.05: Define RADIUS protocol enum contract
+d072648a M12.04: Fix evidence formatting
+f9479226 M12.04: Define cloud service contract extension
+159c7c0c M12.03: Fix evidence formatting and mark task complete
+128ae353 M12.03: Define base identity and revision contract
+34611962 M12.02: Mark complete in M12.json, ROADMAP.md, and update evidence with CI results
+20759e5b M12.02: Fix Buf v2 workspace config, formatting, and M12.01 doc links
+0a492f08 M12.02: Create protobuf directory and Buf workspace files
+4c51ba6f M12.01: ISP contract manifest and milestone skeleton
+26e3ef60 Agent host session 7ca8c4d7-205f-49f8-9164-59f1687cea9b - baseline checkpoint
+7be3a017 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 3
+351c0740 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 3 start
+d3446c49 Agent host session 002b3653-cc96-4023-bbaf-9f4dad59975e - baseline checkpoint
+0e9508ad Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 2
+3440beec Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 2 start
+29dc41ad Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 1
+8c4eb960 Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - turn 1 start
+8e08115f Agent host session 1e87389f-f754-426b-a6b0-be48a62d07b2 - baseline checkpoint
+f3aa78fc t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/12
+848e5718 feat(ria): complete 18/19 AI Gateway P0 production readiness tasks
+69df323d t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/11
+70f58aec style: apply prettier formatting to RIA changes
+89a67faa fix(lint): add Bun global to ESLint config for .mjs files
+6502dd5e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/10
+c29edb4c feat(ria): complete 13/19 AI Gateway P0 production readiness tasks
+59b044a1 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/9
+3a2af74c t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/8
+5fe9f56f t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/7
+f18bb14f t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/6
+7030ae67 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/5
+c3da6fed t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/4
+fe61a471 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/3
+aee7f1a0 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzI0NmNlOTg2NDViMjUxNGE1NzkwNzc2YzY0Njc1NWE/ordinal/1
+d8664010 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NWJkNmMyYmJmOWIwZTZhNjMyM2Y5ZjUwYjNiNGEwODY/ordinal/1
+d83dd77c t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NjM4MjhhMTI1NmZlNDI2NWI1MmZlZmM3NWZjYjlhNTk/ordinal/1
+0ce2d325 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NGY1MjZiNDBlZWEyNDczY2Y5MjlmMGU5Nzg4MjFmNjM/ordinal/1
+26ffce59 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTNmODg0ZTI4MjRjNTYxOGMzZjE0MzJmZmM0NTE3YTI/ordinal/1
+80917e0e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MWY0Y2FhNGQwMGNjM2E4NDAyM2QyNTk5MzNjYzRiZmU/ordinal/1
+0ce97c98 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YjNkYWY1ZTU4MGQ0NmFiN2Y3NGNlMWEwN2U4ZDQyN2E/ordinal/1
+fb593aed t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NjAxYzFhMmIxZTU4Y2FkMzBlOGY4MTdkZWYzMTY0NDM/ordinal/1
+13d167cd t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YjhiY2VjMDczZGEyODY3YjFhZWU2Y2M0Y2I3ZTE1ZTU/ordinal/1
+4f41bae6 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MDhlNTUzYzAwMmUyYjRkZGIxN2UxY2MxNDE5MjI5OTQ/ordinal/1
+62f3777e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MzI0NmNlOTg2NDViMjUxNGE1NzkwNzc2YzY0Njc1NWE/ordinal/0
+6c6e5fdc t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NWJkNmMyYmJmOWIwZTZhNjMyM2Y5ZjUwYjNiNGEwODY/ordinal/0
+d942b9c1 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NjAxYzFhMmIxZTU4Y2FkMzBlOGY4MTdkZWYzMTY0NDM/ordinal/0
+8a1362e7 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MWY0Y2FhNGQwMGNjM2E4NDAyM2QyNTk5MzNjYzRiZmU/ordinal/0
+4ae06938 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YjhiY2VjMDczZGEyODY3YjFhZWU2Y2M0Y2I3ZTE1ZTU/ordinal/0
+77a19d04 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MDhlNTUzYzAwMmUyYjRkZGIxN2UxY2MxNDE5MjI5OTQ/ordinal/0
+d100fe75 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NGY1MjZiNDBlZWEyNDczY2Y5MjlmMGU5Nzg4MjFmNjM/ordinal/0
+cc0924e8 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTNmODg0ZTI4MjRjNTYxOGMzZjE0MzJmZmM0NTE3YTI/ordinal/0
+a801743b t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NjM4MjhhMTI1NmZlNDI2NWI1MmZlZmM3NWZjYjlhNTk/ordinal/0
+66677a96 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YjNkYWY1ZTU4MGQ0NmFiN2Y3NGNlMWEwN2U4ZDQyN2E/ordinal/0
+7abaeb87 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/2
+eb7d9038 fix(ci): drop untracked workspace from Docker and lockfile
+3d005c84 docs: regenerate reference metadata from tracked workspace only
+61d8122d feat(api): add metered AI gateway with usage ledger and budget controls
+a6981a7d t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/1
+ce2c4141 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDlmZDc2MGY1ZmY5NDk4NWU5OGZhODYzYjhjOTY4ZDE/ordinal/0
+eaad525a t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OWI4MGQ4MjcxYjhkZmUxZDE5YjM4Y2YxY2VhOTBkYzE/ordinal/1
+44224c61 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OWI4MGQ4MjcxYjhkZmUxZDE5YjM4Y2YxY2VhOTBkYzE/ordinal/0
+0f380df4 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/7
+2d59953a t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MjcyYzg0YWFlNWMzY2Y5NzdmYzU5ODUwOTI0NTQ3OWE/ordinal/1
+15a47bfd t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MjcyYzg0YWFlNWMzY2Y5NzdmYzU5ODUwOTI0NTQ3OWE/ordinal/0
+273c1213 docs: split generated-models.md per addon (Fase 3a)
+bcfb1c98 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/6
+65afafe3 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjJlMTY2MjU5MjU1N2ZlYjJmYTIxMDM2NWRmODBmMzk/ordinal/1
+3302a619 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YjYzNmQzYjU4MzlmODdkZWRkMDc5YTljNThjY2QzODY/ordinal/1
+7c0fb11a t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NGVlZTVhZTk0Njc5MTliM2Q3YzQzMzg3ODJmZjg5OWM/ordinal/1
+4b9bfee7 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YTUxNDAxNzgzYmFjM2QxMDM4MTY3OTdiOWM2NmZmNzI/ordinal/1
+26096b42 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OTRkMDE4NzM5NTA4ZDZhZGFiMDljNGMzMmVmZjc0Mzk/ordinal/1
+16a5bd9e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTQ0YmEwYTc3MjI0OGM3MmQ2OWI3YjdiODk0NzNhNzM/ordinal/1
+4d009d6f t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YTRmZTk4Zjk1MWQ4M2M3NzY2YjdlZTM1MmUwZmZlZmM/ordinal/1
+b32f3e36 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NGRlM2NmNThmYjEwODJhMWRhODdmNTdmNzc1NTRmZjA/ordinal/1
+a456a2c5 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDkxZTJhOTM0ZTBkNTExZjRmYTY4OTZiZjIwMTJmYTQ/ordinal/1
+74e620aa t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MGE3M2VjMmViZWFlMWU4YWU3OWNhOTg2MTYwMGY1MWI/ordinal/1
+b288a547 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZDkxZTJhOTM0ZTBkNTExZjRmYTY4OTZiZjIwMTJmYTQ/ordinal/0
+f4eabe2f t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YjYzNmQzYjU4MzlmODdkZWRkMDc5YTljNThjY2QzODY/ordinal/0
+27aed420 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YTUxNDAxNzgzYmFjM2QxMDM4MTY3OTdiOWM2NmZmNzI/ordinal/0
+2b6d52fe t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NGRlM2NmNThmYjEwODJhMWRhODdmNTdmNzc1NTRmZjA/ordinal/0
+ebc6d3c5 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/YTRmZTk4Zjk1MWQ4M2M3NzY2YjdlZTM1MmUwZmZlZmM/ordinal/0
+d3a20c5c t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/MGE3M2VjMmViZWFlMWU4YWU3OWNhOTg2MTYwMGY1MWI/ordinal/0
+510c68fb t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTQ0YmEwYTc3MjI0OGM3MmQ2OWI3YjdiODk0NzNhNzM/ordinal/0
+2d166603 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/NGVlZTVhZTk0Njc5MTliM2Q3YzQzMzg3ODJmZjg5OWM/ordinal/0
+a63fde8c t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjJlMTY2MjU5MjU1N2ZlYjJmYTIxMDM2NWRmODBmMzk/ordinal/0
+d5204071 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/OTRkMDE4NzM5NTA4ZDZhZGFiMDljNGMzMmVmZjc0Mzk/ordinal/0
+ece66279 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/5
+6e3c3aff t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjQ0MGMwODEyNzlkYWVkZmNhMjQ4NzRmNmMyOGMxMDk/ordinal/4
+4a92dda7 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjQ0MGMwODEyNzlkYWVkZmNhMjQ4NzRmNmMyOGMxMDk/ordinal/3
+91a6a91e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/Nzg0YmFkMmU0MGEzM2Q3ZGFmNjgyNWM2YjU5YjZmMzg/ordinal/1
+a2556f30 docs: fix Fase 2 orphan guardrails
+c7b46e86 docs: consolidate planners and archive roadmap history
+38d34ebc t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjQ0MGMwODEyNzlkYWVkZmNhMjQ4NzRmNmMyOGMxMDk/ordinal/2
+85551bda t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZjQ0MGMwODEyNzlkYWVkZmNhMjQ4NzRmNmMyOGMxMDk/ordinal/1
+70f9379a t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/4
+de445e4a t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/3
+b58b1743 fix(docs): build every package the reference generator imports
+d797349b docs: generate area indexes and fix wiki root links
+a4bdc892 style: format remaining documentation files
+552e6204 fix: revert unrelated workspace changes from docs commit
+49926294 Merge remote-tracking branch 'origin/dev' into dev
+00ab1068 fix: restore non-doc files from accidental broad commit
+fb6f214b style: format all Fase 1 documentation files
+952de4a2 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/2
+99cd241e t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/1
+798bbd6e style: format Fase 1 docs scripts
+1d6beea2 docs: add front matter, wiki root and area indexes (Fase 1)
+1e0d05a2 t3 checkpoint ref=refs/t3/orchestration-v2/checkpoints/ZTJiNzkwYTRhZWYyODc1YTkzYzlhN2MzOWMwNzI0ODM/ordinal/0
+887fc14a docs: scope portal navigation click to sidebar
+1fe45261 docs: align portal test with guide landing page
+750e092b docs: generate references from committed workspace metadata
+cb66e84d docs: refresh generated workspace references
+0b2c1d61 docs: align orphan gate with tracked operations index
+c56c807d docs: commit contract and operations index
+a8812d9a docs: retire legacy rebuild bundle references
+fae48cf4 docs: point remaining guide links at generated/ directory
+d42866cd docs: repair clean-checkout link failures and stage generated reference
+0fa62d1a style: prettier format new Fase 0 files
+6a90e6e9 docs: add PR-time guardrails (Fase 0)
+bf04ca5a Agent host session 9eae8d23-c7ad-4cab-bbc9-15090ef824a2 - baseline checkpoint
+e800d010 Agent host session 57e7c59d-1937-4176-aaa8-7db5d47b6678 - baseline checkpoint
+17dddb25 Agent host session 93d2d428-f576-4e80-bdda-365b7e7dd233 - baseline checkpoint
+1d918387 fix(audit): skip removed workflows in trust check
+d6f734b0 fix(audit): align schedule checks with current workflows
+66c42af0 test(research): pin duplicate term cap at 256
+25776974 docs(m11.15): re-measure drift at current dev head and fix runbook line refs
+1072b76d fix(ci): use bunx vite preview in docs portal Playwright config
+3b1b9a3b fix(ci): build UI and UI catalog before docs portal test in docs workflow
+cfa2f9f5 fix(ci): build local-ai, logger, client before api in docs workflow
+8573fd04 fix(ci): build @moonwitness/ai-routing before dependent orm-ai-routing in docs workflow
+fa4beb6f fix(ci): emit raw TypeScript output in build script for CI visibility
+fde2f8f8 fix(ci): give pages change-detection and docs builds their missing Bun setup
+52a6c9de fix(ci): replace dorny/paths-filter with inline git path detection
+7d0060f9 fix(ci): restore Gitleaks config guard and allowlist reviewed synthetic and hash fixtures
+a36214b5 docs(roadmap): mark the 2026-12-02 closed cards complete in the source roadmap
+5e0d03cc docs(roadmap): record measured main ruleset for M11.11 and the latest main CI run
+04a4f9f4 fix(roadmap): keep carried lifecycle lines when no snapshot projection exists
+99e6c38c docs(roadmap): commit M7.16 plan artifact and activation checklist
+d22ab626 docs(roadmap): refresh M11.13 verification commands and hosted dry-run proof
+319879b2 docs(roadmap): reconcile M10.01 CI-surface rows with the current workflow set
+ba484b4e docs(security): record private vulnerability reporting enabled for M8.11
+34da432a docs(roadmap): drop removed hosted schedules from runbook; record M3.11 matrix absence
+432bb774 docs(roadmap): record M8.10 monthly platform audit snapshot 2026-12-02
+5f2571c4 fix(release): allow in-repo dry-run output and verify preparation wrote only release paths
+c6893991 feat(roadmap): add offline GitHub Projects field-mapping projection for M11.09
+4a1fa3af docs(roadmap): rewrite M11.15 audit/recovery runbook for CLI-only operation
+a4bc0baa docs(roadmap): record M11.03 local apply and create-recovery proof
+419e06c4 test(roadmap): skip hosted workflow assertions when the workflows are disabled
+b474ba36 fix(roadmap): pin issue sync identity and validate GitHub inventories
+82b4e341 fix(ci): repair workflow startup and pin failures
+f41fdae1 docs(roadmap): close M8.03 security scanning
+f51bff95 docs(evidence): record M8.03 security scanning activation on 4e88e135
+4e88e135 fix(deps): add cross-spawn override to force 7.1.0 transitively
+3548daf9 fix(deps): upgrade cross-spawn to 7.1.0 to resolve CVE-2026-137199
+0313d9b5 fix(ci): install Bun in containers job for SARIF gate
+39b2f461 fix(ci): gate Gitleaks on SARIF error level after upload
+4979d2f4 fix(ci): replace Gitleaks action with direct CLI to avoid startup failure
+b5caa6ab fix(docker): copy missing workspace manifests in Dockerfile build stage
+28905024 fix(ci): update action SHAs for CodeQL, Gitleaks, and Trivy workflows
+1f57a3b6 feat(security): add CodeQL, Gitleaks, and Trivy container scanning workflows
+87167737 fix(docs): fix CRLF line endings in MASTER-ROADMAP.md
+0d182c26 docs(roadmap): update MASTER-ROADMAP.md - close #99 M9.07
+89cc5101 fix(test): add timeout to flaky tests in orm-workflow and api
+fa9bbca7 docs(memory): record P8 migration and the path-representation constraint
+5b5b32e6 feat(ai-provider-migration): local-only Magpie export with a no-leak guard
+d4be16ca docs(memory): record rule-tightening and Layer 2 decisions
+12dd24ca feat(ai-usage): append-only ledger for routed provider attempts
+5592e0f2 refactor(api): centralise query parsing and enforce route conventions
+c55e1543 docs(memory): record the detached-HEAD hazard and the Layer 1 design decisions
+47cd1c60 feat(api): carry dialect and per-provider secrets from the catalog to the wire
+ad9de2d0 feat(ai-routing): speak provider wire dialects and resolve per-provider secrets
+00bd917d feat(api): route AI prompts through a reviewed provider catalog
+f17e41c3 feat(orm-ai-routing): add a provider catalog that cannot hold a credential
+5b98b861 test(api): make the WhatsApp route-order guard actually observe ordering
+9d21d74e refactor(api): split the 6,100-line WhatsApp router into domain modules
+29267091 refactor: audit fixes, add-on registry, and WhatsApp route module extraction
+7a5fb46e docs: regenerate stale documentation references (second pass)
+2866ab18 test: update offline isolation tests for CI environment
+a08003fd ci: fix sudo configuration for network isolation tests
+b45cec1d ci: configure sudo for network isolation tests
+56d2b1a3 style: fix prettier formatting in offline-isolation.mjs
+2ed49642 test: fix network isolation test to check bun availability in sudo
+6b98f146 test: fix network isolation skip detection for CI
+6aa14a21 test: skip network isolation tests when CI lacks required capabilities
+45cf83a4 ci: fix duplicate bun-version in pages workflow
+082f5845 docs: regenerate stale documentation references
+2171eff0 test(storage): ignore filesystem directory order
+b89cb7f4 fix(runtime): enforce Bun-only subprocess execution
+6c893d43 fix(ci): complete Bun unit runner migration
+b421c7e7 fix(ci): build Bun workspaces in dependency order
+803909d4 fix(ci): make Bun workflow contracts pass lint
+17379537 chore(runtime): migrate workspace to Bun
+206a39c9 Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+fff3b0db docs(design): collect board reference mockups in docs/design/reference-mockups
+84ab511f fix(gates): repair knowledge-CLI, format, and architecture lanes and close the pending storage cleanup
+1a408a17 feat(knowledge): bind story episodes to one exact story version
+74b12cc7 Merge remote-tracking branch 'origin/dev' into kseries-local
+3c463e8f feat(knowledge): bind suggestion reviews to a stored digest
+d1a488aa docs(whatsapp): record public API ready probe, paging evidence, and branch sync
+b7e05993 test(whatsapp): prove hosted GoWA chats offset paging in the live contract
+bc3bb85b Merge branch 'dev' into codex/whatsapp-backlog-latest
+bae57885 Merge remote-tracking branch 'origin/dev' into kseries-local
+265a7f5b feat(knowledge): bind candidate reviews to a stored digest
+490f5850 docs(whatsapp): track public API rollout gap
+dfce075b fix(whatsapp): prevent caching account and QR data
+8fb4a666 docs(whatsapp): record linked phone runtime check
+948ce91e fix(whatsapp): recover linked phone from GoWA status
+2e281745 docs(whatsapp): clarify observable account states
+095854ea fix(whatsapp): clear the lane lint and formatting failures that block verify
+4e32bc57 test(whatsapp): cover gateway reconnect recovery
+0decccdd docs(whatsapp): record PostgreSQL and Board E2E results
+a1f435a2 fix(whatsapp): verify the published API origin before enabling callbacks
+ccd727b8 fix(whatsapp): avoid webhook alert before account pairing
+cfb1dc90 feat(whatsapp): alert when gateway webhooks are disabled
+95fda9f8 Merge remote-tracking branch 'origin/dev' into kseries-local
+cab3180e feat(knowledge): gate accepted concept profiles on a digest-bound review
+3189cdb1 docs(whatsapp): refresh hosted gateway verification
+2fd9c26e docs(whatsapp): record current gateway webhook state
+d6fafe70 fix(whatsapp): preserve gateway diagnostics in account polling
+89424ecb fix(whatsapp): surface safe pairing failure details
+9e5d4528 docs(whatsapp): refresh live gateway evidence
+07592a08 docs(whatsapp): record connect 502 investigation
+fc672d5e fix(corpus): preserve pinned manifest bytes on Windows
+37e72697 Merge remote-tracking branch 'origin/dev' into kseries-local
+d000c166 docs(roadmap): retroactive review of the four promoted production changes
+6fff9d69 fix(docs): regenerate references for the 6712aa27 dev tip
+6712aa27 test(whatsapp): run integration suite in release gate
+e56af50e docs(whatsapp): note public API route gap
+a2a655b8 docs(whatsapp): record live webhook and device contract
+a041f04e fix(whatsapp): recognize GoWA v9 device list IDs
+17a5a9e8 fix(whatsapp): redownload missing cached media
+c82d0a15 docs(whatsapp): record linked GoWA session evidence
+6ec950b7 Merge pull request #105 from bjo163/dev
+403e50ea docs(whatsapp): record postgres worker verification
+0bb861b8 fix(whatsapp): start scheduled attachment workers
+035f47ba Merge remote-tracking branch 'origin/dev' into kseries-local
+3427edec docs(roadmap): the ruleset never required a codeowner review, and a PR did exist
+b362c5f4 docs(whatsapp): verify live media limits
+8557ff1b docs(whatsapp): refresh attachment retention test evidence
+64ac33a8 docs(whatsapp): record postgres suite and gateway status
+41ca6b18 docs(roadmap): PR 105 exists, and it cannot carry a codeowner approval
+03bdd6bf Merge remote-tracking branch 'origin/dev' into kseries-local
+5f96fc23 docs(roadmap): record that this session's K-series work reached main unreviewed
+de74a926 docs(whatsapp): verify QR expiry recovery
+ed581a48 docs(whatsapp): refresh live gateway evidence
+e92b1ac8 fix(whatsapp): preserve expired QR state on polling
+fd8399fd fix(whatsapp): migrate expired QR account status
+393e03b9 Merge remote-tracking branch 'origin/dev' into kseries-local
+a27729d9 test(knowledge): pin research releases as canon-only, never tenant state
+7cc04816 fix(board): hide stale inbox errors while pairing
+a27a3272 fix(whatsapp): report expired QR during gateway outage
+85acb406 fix(whatsapp): keep pairing QR during status outage
+04f6c229 docs(whatsapp): record live QR verification
+c148658f fix(whatsapp): preserve pairing QR during account polling
+7b3cc343 fix(docs): publish the UI catalog under the active channel base path
+7e460cc9 test(whatsapp): restore knex binding after postgres job test
+dd0559b8 docs(whatsapp): clarify retention lifecycle decision
+184f0696 Merge pull request #104 from bjo163/dev
+6ff2151c docs(whatsapp): record postgres timeout diagnostics
+8a7b8834 docs(whatsapp): isolate postgres gate failures
+a72c704b docs(whatsapp): record postgres gate evidence
+dede6cf6 fix(docs): regenerate references for fe7f987 tip
+fe7f987c test(whatsapp): verify attachment cleanup on postgres
+6cf2da5e fix(deploy): drop compose project name so Coolify controls the network
+d93a2492 test(whatsapp): cover message history retry recovery
+5dc07646 Merge pull request #103 from bjo163/dev
+38f1395a Merge remote-tracking branch 'origin/dev' into kseries-local
+181383cf fix(docs): point restore-order reference at the existing backup/restore section anchor
+9e58f0c5 Merge remote-tracking branch 'origin/dev' into kseries-local
+6f907411 fix(repo): check generated docs out as LF so docs:check is platform-independent
+e6c1d1dc fix(jobs): contain a rejected cron payload instead of stalling the scheduler
+6d197fb0 fix(docs): regenerate references for current dev head
+43e136b7 docs(whatsapp): define coordinated restore order
+10ce4009 docs(whatsapp): set conservative media size policy
+cfc4b692 test(whatsapp): protect referenced media during cleanup
+7ca00b1c docs(whatsapp): narrow active backlog scope
+4a241c4a feat(whatsapp): schedule orphan attachment cleanup
+d35d1026 fix(whatsapp): resume bounded inbox history sync
+78b56982 docs(roadmap): record the K-series landing on dev and the retired CI premise
+41981a97 Merge remote-tracking branch 'origin/dev' into kseries-local
+6f8c16ba fix(whatsapp): document gateway rollback and stabilize group tests
+1b7d1b36 fix(docs): regenerate references after whatsapp route changes
+040d6145 Merge remote-tracking branch 'origin/dev' into kseries-local
+1f6f08eb docs(roadmap): decide K5-002 subject scoping and record the K5-005 brand work
+f649427c test(whatsapp): verify Prometheus alert firing rules
+afb0b26c feat(research): bind accepted identity decisions to the minting company and reviewer
+728ce18d docs(whatsapp): document safe credential rotation
+f97bb608 fix(whatsapp): scope gateway and webhook secrets
+d43ae6eb test(whatsapp): audit mention picker accessibility
+d44ca43b test(whatsapp): cover group mentions across media
+89a929da fix(docs): drop links to removed gate workflow files
+8c5362ad fix(whatsapp): audit label and assignment panels
+29bbc0fe fix(docs): regenerate stale reference outputs
+6b4ad2f3 Merge pull request #102 from bjo163/dev
+4f1c6e74 docs(roadmap): record the corpus eol rule landing and the realigned candidate
+1d0f44df Merge remote-tracking branch 'origin/dev' into kseries-local
+41960347 fix(repo): keep corpus bytes free of the git eol filter
+5c709316 fix(whatsapp): audit stale inbox contrast
+1605cf48 docs(roadmap): correct the K4-003 adapter claim and name its real remaining gap
+826e0eee docs(roadmap): record the corpus eol digest fault exposed by K7-005 checks
+1ad44489 test(whatsapp): audit internal notes accessibility
+d4276f33 Merge origin/main into dev to realign branches before promotion
+46a2e497 feat(deploy): add docker-compose.prd.yml for provider-hosted production stack
+d11c3401 docs(roadmap): record the identity-decision self-certification gap blocking K5-005
+6c117eaf test(api): cross local-AI output-shape cells at the suggestion route
+13aa3263 docs(whatsapp): close canonical icon audit
+666bf6e8 test(whatsapp): verify connect keyboard reachability
+2d8984e7 docs(roadmap): close K7-004 route-coverage bullet as already tested
+e412cc81 feat(research): require corpus-minted evidence references in Asma projection
+1c5c3589 test(whatsapp): audit connect state accessibility
+63fca3b7 docs: relocate mockup reference PNGs to design assets and clean up obsolete scratch files
+ae4d88d6 test(whatsapp): audit responsive inbox themes
+567195de docs(roadmap): record K3-007 tenant-scope blocker and owner decision
+786ba029 docs(roadmap): record K3-006 evidence-binding scope blocker
+6bdd39db docs(roadmap): record the subject-link decision that blocks K5-002 invalidation
+87deeee2 docs(roadmap): record in-progress status for K7-006, K8-001, K8-002
+4de1e960 feat(knowledge): require verified correction sources
+fe2c6fc2 fix(whatsapp): improve inbox color contrast
+43ddd05b test(whatsapp): cover stale inbox recovery
+7d37910a docs(whatsapp): record full browser regression
+221c7816 Merge pull request #51 from bjo163/dev
+c901fb62 test(whatsapp): verify message loading skeleton
+6a6cdb62 feat(whatsapp): confirm device disconnect
+87c970a7 test(whatsapp): cover disconnected empty state
+a0228bb5 feat(whatsapp): add message pane empty states
+620aeb67 docs(whatsapp): document unread sync limitations
+81b9e296 docs(whatsapp): clarify GoWA group webhook limits
+fdb1a15b fix(whatsapp): describe uncertain number checks
+99328a1c fix(whatsapp): close ambiguous group action dialog
+f9c90d27 feat(whatsapp): display cached group avatars
+9e68b9dc chore(ci): disable verification/gate workflows and strip CI gate from deploys
+a33c2649 docs(whatsapp): clarify group avatar contract
+48c43981 docs(whatsapp): close webhook evaluation item
+b65e1b53 docs(whatsapp): clarify unread count provider gap
+738b5322 docs(whatsapp): close group coverage test item
+5252a342 test(whatsapp): cover large and LID groups
+4a89d20f feat(whatsapp): add group settings controls
+c36ca63e feat(whatsapp): add group mention picker
+995e7846 test(whatsapp): cover group system event timeline
+8acba8d3 feat(whatsapp): show group participant events
+ef55d95c feat(whatsapp): join groups from invite links
+81822a39 feat(whatsapp): leave groups safely
+df33d4f5 feat(whatsapp): manage group invite links
+28a7604e feat(whatsapp): manage group participants safely
+77d78def docs(whatsapp): record live group test blocker
+7768be70 feat(board): create WhatsApp groups from inbox
+47e6a3b7 feat(whatsapp): add idempotent group creation API
+0dfd6906 docs(whatsapp): verify GoWA group capabilities
+5e5b4aed perf(whatsapp): batch conversation sync writes
+fb053c84 feat(whatsapp): add alert rules and storage readiness probe
+626384b4 feat(whatsapp): add operational Prometheus metrics
+0232f552 docs(whatsapp): add gateway troubleshooting runbook
+56dc6005 docs(whatsapp): clarify media storage drivers
+33037533 test(whatsapp): verify outbox shutdown drain
+52e67d5f feat(whatsapp): show webhook callback status
+bf50f30a fix(whatsapp): guard GoWA version readiness
+e8b30858 fix(whatsapp): retain referenced status media
+00df4160 feat(board): add WhatsApp Status composer
+335bf2df docs(whatsapp): qualify status test evidence
+9d7fcafe feat(whatsapp): queue Status publications via GoWA
+c0179318 docs(whatsapp): record PostgreSQL route evidence
+2811bf26 test(whatsapp): cover webhook rejection boundaries
+a20e8993 fix(whatsapp): pass webhook configuration through compose
+84b7226c test(whatsapp): fix inbox browser fixtures
+4c7e9c9d docs(whatsapp): refresh live GoWA audit
+5cc82cfe docs(whatsapp): scope status publishing backlog
+b6d1c3bf docs(whatsapp): clarify mocked media evidence
+18c06aaf test(whatsapp): verify captioned document delivery
+67744bd9 test(whatsapp): retry media after storage failure
+e2611b8b docs(whatsapp): refresh live GoWA evidence
+7f274fdf test(whatsapp): verify audio gateway payload
+32d1d32c test(whatsapp): cover audio preview and GoWA limits
+2a3104fa test(storage): verify attachment backup restore
+a7410b25 feat(whatsapp): persist media message drafts
+7df2a193 docs(whatsapp): refresh live GoWA device evidence
+b9023fae feat(whatsapp): add QR pairing guidance
+781db82d feat(whatsapp): add scoped direct media uploads
+5482787d feat(storage): cap presigned upload policies
+1eb222c0 feat(storage): add scoped S3 upload primitives
+0c654b48 docs(whatsapp): record authenticated GoWA verification
+d5a9d77d feat(whatsapp): refresh group cache on member events
+2c9142ca feat(whatsapp): sync group participant details
+cefa39fb docs(whatsapp): clarify live GoWA verification
+cc60db6f feat(whatsapp): cache contact profile avatars
+edacba49 feat(whatsapp): validate numbers before new chats
+86ff3174 feat(whatsapp): persist contact profile metadata
+8d42d5d3 feat(whatsapp): show GoWA contact profiles
+44bf3deb docs(audit): record the hosted verdict for the single CI gate
+746b8997 ci: reduce validation to one build-and-test gate
+1acf1b07 docs(audit): record the first full lane with green integration and ui
+55caac26 docs: regenerate reference for the new WhatsApp routes
+ab2e71d8 feat(whatsapp): show group sender names and captions
+c45e0aee docs(ci): record the first green ui lane verdict and the Dockerfile guard collision
+65908959 style(api): apply prettier to the three files CI flagged
+37c7dd0a docs(ci): record the Linux baseline capture run and why it was not committed
+69db3a98 feat(whatsapp): add cached media previews
+98ec0cdc fix(ui-catalog): follow the renamed Pages base path in contract tests
+ff30df14 feat(whatsapp): scan and quarantine media attachments
+f9d7f51a feat(whatsapp): safely preview document media
+b235f719 feat(whatsapp): add media download progress
+5a583eff feat(whatsapp): add upload progress and cancellation
+7284b5fa ci(ui-catalog): raise the stylesheet budget by owner decision
+070a9d3c docs(whatsapp): close verified readiness backlog
+1908be52 feat(whatsapp): improve mobile inbox layout
+dfbe6ca3 docs(roadmap): close the audit with the first full lane that ran to the end
+5fa358d4 feat(whatsapp): add inbox keyboard navigation
+ffe18359 feat(whatsapp): add agent queues and assignment
+20b2125d docs(roadmap): record which hosted steps the parity fix unmasked
+f69b68d0 docs(reference): publish the conversation label routes the last commit shipped
+61c159d9 feat(whatsapp): add conversation labels
+b8dd6d87 docs(reference): catch the generated pages up with the routes and seed that moved
+f572cc3e feat(whatsapp): add private conversation notes
+8379f8e6 test(board): point the login redirect audit at the link the screen actually renders
+9c4c6fa8 docs(coverage): record the fingerprint that only a Windows tree could reproduce
+c4eedc7b fix(assets): make the docs asset fingerprint survive an LF checkout
+1d476f73 docs(whatsapp): record live GoWA limits
+d67fd5d3 fix(whatsapp): keep text sends as JSON
+e78a3de5 docs(whatsapp): record multipart upload verification
+4f194aa2 feat(whatsapp): stream media uploads to gateway
+3e263556 chore(architecture): refresh the model fingerprint the WhatsApp commit left behind
+44ef7a16 docs(roadmap): count the open cards the checklist actually holds
+a3f0f80a fix(quality): accept the GitHub login shapes an owner can have
+8486f569 build: declare the validated Node line and gate every pin
+26034a8c test: make the workflow and docs gates readable on a Windows checkout
+402e972a feat(whatsapp): notify company members of inbound messages
+8f73015b docs: re-audit the WhatsApp and CI evidence rows
+0333d7fe fix(ci): stop a red visual baseline from hiding the docs-portal lane
+8ad47733 ci: run a thin validation lane on pushes to dev
+6ae7ce90 fix(ci): give the release compose check the variables it requires
+5ff7c6db ci: grade promotion risk by blast radius instead of one flat flag
+ed7637e3 ci: propose dependency and action refreshes on dev through Dependabot
+b2b08a0b fix(docs): read the tracked file set so the local link gate matches the runner
+52ffa373 fix(ci): run the egress-denied smoke stack on the local attachment driver
+6da75dd5 ci: keep the manifest error as the cause of an invalid workspace graph
+3abcfaa0 ci: make the affected-lane planner cover the files it actually gates
+2288fd61 docs(whatsapp): close inbox archive and pin task
+a37cc4b8 feat(whatsapp): handle unsupported GoWA message types
+38958282 docs: rebuild the derived references the gateway commits left behind
+ca3db367 fix(docs): keep the generated README block on the document line endings
+e886372c fix(whatsapp): clear the lint errors the gateway files carry
+3ca5b1bb ci: drop the Go toolchain from the shared setup action
+55642586 feat(whatsapp): edit and revoke messages
+f9eefb21 docs(readme): restructure the project overview
+e26665b4 fix(security): allowlist synthetic idempotency fixture
+26591492 feat(whatsapp): support message reactions
+a6cd2b17 fix(e2e): preserve hash-addressed corpus bytes
+b34c4c97 feat(whatsapp): search forward destinations
+aa225c18 feat(whatsapp): forward messages
+f4c44bf8 feat(whatsapp): support quoted replies
+c4dc6ccb feat(whatsapp): add accessible copy message action
+598cdc78 feat(whatsapp): show pending send state
+82eacba0 feat(whatsapp): add configurable Enter to send
+586eaf99 test(whatsapp): cover per-message delivery statuses
+b9672c7e feat(whatsapp): show local message timestamps
+b83a3370 test(whatsapp): verify polling pauses in background
+90e4ca0b feat(whatsapp): map LID aliases and merge conversations
+91632855 feat(whatsapp): mark unread boundary and follow latest
+02287156 docs(whatsapp): record normalized header e2e proof
+ef4dc558 feat(whatsapp): show normalized conversation address
+cb53ea63 feat(whatsapp): preserve inbox selection by company
+ce6329a8 test(whatsapp): cover media failure states
+aa22b4e9 fix(whatsapp): distinguish attachment load failures
+be55b915 feat(ui): migrate activity and cron icons
+c11cc690 fix(whatsapp): recover missing device mappings
+811f1b53 docs(whatsapp): document GoWA webhooks
+3e0b82a1 fix(whatsapp): reconcile outbound webhook echoes
+172f093d feat(whatsapp): ingest GoWA message webhooks
+c7329d15 feat(whatsapp): sync GoWA delivery receipts
+c98068fd feat(whatsapp): integrate Board with hosted GoWA
+0b582e6e test(board): follow the renamed login title and hero brand lockup
+f8a7741e test(assets): pin the eight icons added by the list and form migration
+5b146e66 style: format the additions merged in with the icon migration
+761b41f1 style: apply the Prettier baseline to files merged out of format
+d96c2189 test(assets): cover the icons migrated after the inventory was pinned
+3214d041 fix(local-ai): repin the Tanzil source manifest digest
+c80718c0 test(api): store the fixture WhatsApp session in the qr_code column
+b98f3e92 fix(e2e): stage Board public assets before the browser lane
+7070efee fix(ci): satisfy production Compose interpolation in the container lanes
+9f035006 feat(ui): migrate list and form icons
+17193f79 feat(ui): migrate profile and messaging icons
+e2d4b8a6 docs(narrative): deepen V10 legacy story and reconcile prior progress
+42639e6e feat(ui): migrate Board shell to canonical icons
+002a35b2 fix(storage): use the real Garage SigV4 region instead of us-east-1
+7ebd2499 docs(branding): rebrand active content to MoonWitness XIV
+66abc524 refactor(storage): rename RustFS tooling after the Garage cutover
+b88d73f6 feat(board): refine editorial navigation shell
+52c01da2 chore(storage): point attachment storage at hosted Garage
+f632779e feat(ui): add accessible editorial card hover feedback
+6e2618af feat(home): add reduced-motion hero reveal
+17105d35 docs(knowledge): freeze V10 research and source correlation candidates
+b20f8cdb feat(ui): pause shared animations offscreen
+a57cb87f test(ui): verify font fallback and layout stability
+5ecb71b0 test(ui): verify Indonesian typography wrapping
+6e99ef58 perf(ui): bring mobile hero within image budget
+57c469c8 test(whatsapp): fix login selector in board e2e
+7ab4e3be feat(whatsapp): switch company inbox to GoWA
+21415648 fix(board): tolerate Windows asset copy failures
+faef28f1 feat(ui): align toast styling and motion tokens
+352839b6 feat(ui): add shared motion tokens and visual checks
+2d21b76c docs(whatsapp): record live whatsmeow verification
+3efb7cef fix(whatsapp): encrypt session storage and retry sends
+366c8cf5 docs(ui): verify shadow auth motion and visual states
+0ef792bb feat(ui): add shadow login visual system and motion audit
+c6ee88da test(whatsapp): guard shared postgres integration
+2e855007 docs(whatsapp): record live QR readiness
+9ab5a68a fix(whatsapp): repair local dev startup
+f891ac34 feat(whatsapp): migrate worker to whatsmeow
+b1b17cc2 docs(ui): include login pattern in UI bible checklist
+a26d7acd docs(ui): link login visual reference
+27fc7529 docs(testing): inventory the CI surfaces that block hosted evidence
+484cf177 docs(roadmap): replace the estimated addon promotion cost with a full inventory
+344ccbc1 fix(whatsapp): declare the view that the event menu points at
+8f343baf docs(roadmap): correct the Dependabot reading to the branch the alerts scan
+3d7ae960 docs(roadmap): measure the growing visual-baseline and budget gaps on dev
+b5443267 refactor(ui): use shared auth loading and icon effects
+dcbb8691 docs(ui): add login visual reference checklist
+4177ef2c refactor(board): use canonical workbench icons
+87b0a9af docs(roadmap): record the first completed integration verdict on a dev head
+99f69443 docs(ui): inventory direct Board icon imports
+5715d6c4 test(board): add user and admin dashboard baselines
+b6a8fe50 test(ui): verify reduced-motion presentation
+c3b9b1dd feat(ui): prevent overlapping sound cues
+05ee32b4 docs(roadmap): measure the app-local addon reference scope and refresh the owner checklist
+96905590 fix(assets): validate complete inventory and package exports
+aabde9dd test(ui): compare canonical icons with React wrappers
+79f49127 test(ui): cover shared control states
+2cfce76c docs(roadmap): name the missing dev push trigger behind the cancelled lanes
+9e5d5ba6 feat(ui): add keyboard-accessible table overflow region
+c63cbb52 docs(roadmap): record the hosted closure of the icon alert and the Trivy inventory
+81a8f6b1 docs(roadmap): record the measured lane root causes and the restore-drill phase
+75b4d47d fix(ui): strip icon markup by slicing so no marker can be reassembled
+08191ead fix(whatsapp): type the worker test fixture so the quality lane runs
+b5ab2d2b fix(ui): honor disabled state for slotted links
+da03e7ef fix(ui): keep mobile dialogs in viewport
+d69f661b test(api): certify the model-outage contract on the local suggestion route
+96c21330 test(board): refresh visual baselines for WhatsApp nav
+2fd9efa8 fix(ui): fail the icon build when a comment marker survives sanitization
+9db96daf docs(whatsapp): record final published verification base
+acbed8d4 fix(whatsapp): harden sessions queues and verify inbox flows
+e712b046 test(board): guard dashboard KPI trend labels
+11b14558 docs(roadmap): correct five blocked verdicts and record the matrix unit
+42c3bda8 docs(roadmap): cite the post-rebase dev SHA the matrix was re-verified on
+5c47f780 test(local-ai): cross the suggestion boundary over kind, ceiling, output and tenant
+74c9ae16 feat(home): add shared orbit connection band
+03d3d4f2 feat(roadmap): judge issue state against the source status in the drift audit
+466c9e2c feat(home): add resilient hero artwork fallback
+c664125a feat(home): highlight active section navigation
+3fd2efb5 docs(coverage): inventory the WhatsApp inbox and worker surface
+4f291272 docs(roadmap): cite the post-rebase SHA of the secret-scanning commit
+02f61623 fix(docs): extract routes from plugins that name their instance app or server
+41ac84a8 fix(security): scan the WhatsApp runtime credentials as runtime secrets
+6146bec4 feat(home): add accessible mobile navigation
+29e805d6 docs(roadmap): record the WhatsApp follow-ups found while auditing dev
+54ba1673 fix(whatsapp): provide local development secret fallbacks
+0546f81b docs(workspace): regenerate the committed architecture and reference artifacts
+b9a7d87b fix(ci): give the container lanes the Compose variables the WhatsApp service made required
+0d24497f chore(dev): run WhatsApp with Board services
+1460036f feat(research): enforce the K4-003 method policy and pin a reproducible golden
+02cbf7cf feat(home): add accessible editorial filmstrip
+fddb343c feat(whatsapp): add Baileys inbox integration
+8bd9e6ce test(api): pin the scheduler boundary that turns hostile text into deferred code
+71bbfcce docs(roadmap): correct four stale audit rows against current source
+2d341b2d docs(roadmap): close the unmarked-issue question and trace the lane skips
+57507d4f docs(roadmap): state exactly which issue-sync proofs are still hosted-only
+3e31723d docs(roadmap): record the post-audit pushes and the widened catalog budget
+e6be76f4 feat(ui-catalog): add board dashboard visual proof
+b654c265 test(docs): accept the roadmap dashboard surface in the browser
+5277e31b docs(reference): regenerate the platform inventory after script changes
+6ba6dbf1 docs(roadmap): re-measure acceptance lanes against the Next.js head
+e697f1fa feat(ui-catalog): add visual brand and hero proof
+1ee1a9df feat(roadmap): resume oversized issue-sync selections as bounded batches
+777804d1 docs(roadmap): pin the M11 lane to measured issue-sync behaviour
+60363d1a test(board): assert the homepage CTA that replaced the removed link
+b8498e8d fix(assets): validate brand bounds and spelling
+4bc44263 test(ci): map release orchestration guards to asserting tests
+d0565ace feat(api): list staged local research candidates per tenant
+f647e7bf docs(inventory): cite the rebased audit base and refreshed bundle bytes
+b4d6f96f docs(inventory): re-audit the workspace and drop three phantom paths
+23f1d735 docs(reference): regenerate after the suggestion access seed
+4f1d29eb test(board): capture workbench empty and error states
+f9e41d63 test(board): verify workbench tablet layout
+f038262a feat(board): map story workbench to editorial layout
+c1b440fe docs(roadmap): link the eight orphaned evidence files and re-measure M7.14
+430c3b38 test(local-ai): name the adversarial corpus for the suggestion boundary
+d275e961 docs(roadmap): refresh release-plan parity at 451be53 and the K7-004 line
+9935547f fix(api): keep unreviewed AI suggestions off the generic API path
+7cdbede9 docs(roadmap): restate M8.05 and M8.07 lines on measured planner facts
+451be536 docs(roadmap): record the grounded planner run for M8.05 and M8.07
+fdfa4326 feat(deps): ground each candidate report in local evidence and cap the batch
+a8159dac feat(ui): style story workbench masthead
+1a3abd4e docs(roadmap): correct the default-branch schedule claims in maintenance evidence
+32ce352a fix(docs): restore the visual-direction deliverable the visual system deleted
+867600fd docs(roadmap): record the 44-issue cross-check and refresh the active plan
+296bd8be docs(reference): regenerate the inventory after the assets package scripts
+8c5c1fef style: format the board, assets and ui sources added by the visual system
+c758ba00 fix(ci): check out text as LF and scope lint to source trees
+dfe8a3a1 fix(ci): pin LF endings for workflow YAML and corpus manifests
+a6eb5464 fix(ui): preserve SVG styling and surface contrast
+19497516 feat(ui): add MoonWitness visual system foundation
+3882fc42 test(board): restore the verified profile visual baseline
+d9093dcb test(board): use runner-rendered Linux baselines and settle theme transitions
+f6273b58 test(board): capture visual baselines on the runner image
+73063dcf docs(roadmap): pin delivery SHAs for the corpus lookup and segmentation tasks
+c10989d4 fix(board): persist theme before first paint and restore dark-mode contrast
+d33147db test(board): disambiguate accessible-name assertions and refresh Linux baselines
+bdfc3e56 docs(roadmap): pin delivery SHAs for five accepted knowledge tasks
+8b2aa9ee fix(board): restore the scrollable records region and refresh e2e expectations
+8c34ccec fix(ci): resync generated references to committed workspace sources
+2ae0de83 docs(release): record baseline bootstrap and environment blockers
+c8ee8cc5 docs(release): align stable confirmation guidance with orchestration gate
+22be0fea docs(roadmap): record orchestrated release trust evidence
+0649bf17 feat(release): orchestrate exact-source rc promotion and gated stable publication
+39b9a7cc fix(ci): resync generated references and canonical asset hashes
+ce9e4fda feat(transform): ship standalone Board runtime and shared ink effects
+2daeb4c5 docs(roadmap): record delivery source SHAs for accepted tasks
+86478afb docs(reference): refresh generated workspace and API references
+0c892de0 fix(ci): name the recovery workflow frozen install step per policy
+0f7b740f fix(assets): keep hashed design assets LF on every platform
+5c7d33aa chore(docs): capture exact generated output for stale-doc recovery
+ee8b00bc fix(ci): declare Node globals for ESM maintenance scripts
+079b19a6 feat(transform): Next.js migration, homepage, UI system, SFX, and CI gate
+70840d6d test(board): refresh protected navigation visual baselines
+a2b6f211 fix(restore): avoid shell for Windows fixture runner
+8fc2dbaf fix(restore): supply isolated drill auth secret
+d4f2d8af fix(deps): patch vulnerable workspace dependencies
+a686aa2d docs(roadmap): record postgres privacy revocation run
+89829920 docs(roadmap): bind story workbench follow-up evidence
+e28a9242 fix(board): preserve drafts after story read errors
+2d3d7f46 fix(board): keep story preview clear of toolbar
+80a1875c feat(board): preview private story pages
+c09158b8 docs(roadmap): refresh active delivery checkpoint
+3bcb213b feat(board): inspect immutable story revisions
+84aeb988 test(board): verify live relation evidence
+fec1aebc test(research): cover inactive company explanation access
+880e0e9f fix(automation): refresh stable roadmap issue snapshots
+134c536a fix(board): preserve story drafts on read errors
+ec798540 feat(board): add private story workbench
+e87e0713 test(board): audit knowledge layouts across themes
+264e3f2a docs(roadmap): refresh hosted checkpoint evidence
+e750cab4 fix(research): recheck membership for duplicate candidates
+eecd89b7 feat(board): announce knowledge search results
+259f7c8a docs(roadmap): reconfirm WEBP one-verse scope
+304b653a feat(knowledge): discover readable research relations
+ede3dc4c test(knowledge): verify live search and passage flow
+85d440a0 fix(research): parse graph search limit query
+5ac9f86d fix(knowledge): honor active company and exact locators
+1b6b3ce9 docs(roadmap): record current restore rehearsal
+f633adac docs(reference): refresh generated platform docs
+c95b1cf4 docs(platform): record audit retry limits
+e7f5cb9b docs(platform): record current audit snapshot
+7f78fa56 docs(governance): refresh branch rule evidence
+14f79115 feat(knowledge): search active research records
+2ee5fba2 fix(board): preserve company-scoped access message contract
+b0ee6de1 docs(roadmap): record company-scoped explorer test
+048d3351 docs(roadmap): record company-scoped knowledge navigation
+e1c00ef1 fix(board): align research navigation with company scope
+a7b86ce9 feat(knowledge): harden research navigation and restore drill
+c03b2a0d docs(roadmap): record K3 explanation CI verification
+7e9382b0 fix(research): require active company membership for explanations
+7f863519 fix(review): reject public pilot review starts
+c07d621f docs(roadmap): record K4 profile read route
+1013be18 feat(knowledge): expose scoped profile reads
+e368ac05 docs(roadmap): record K7 candidate read route
+df5418fd feat(local-ai): expose scoped suggestion reads
+f0bf3e7e docs(ai): right-size local model proposal
+5d2bf29b docs(roadmap): clarify adversarial fixture fields
+c78ba8fb docs(roadmap): bind adversarial evidence to source
+725fab78 test(local-ai): bind hostile candidate to injected source
+8409afa5 docs(roadmap): refresh K7 pilot evidence
+3bf78a1f test(local-ai): combine injection and hostile output
+9cb049e9 docs(roadmap): record K7 read revalidation
+d337d1c3 fix(knowledge): revalidate stored suggestions on read
+8892207a docs(roadmap): bind auth log privacy evidence
+eb4b0f90 fix(privacy): redact auth failure identifiers
+2c492949 test(privacy): guard route log exposure
+1984fd77 test(local-ai): reject high-risk suggestion output
+2cf0f68e fix(smoke): import URL in smoke tests
+ad84d604 fix(research): keep profile review pending
+f0dcc568 test(smoke): enforce internal runtime network
+3ac6ee66 docs(ai): pin local model evaluation candidate
+1ccc320e docs(roadmap): record PostgreSQL witness test pass
+8186bf36 test(privacy): guard projection resurrection after withdrawal
+9c84a093 fix(api): require auth for local evidence resolution
+293a5c84 fix(api): validate research explanation release graph
+f6228f5b fix(research): verify review workflow event replay integrity
+f089c045 test(research): lock authorized Quran profile baseline
+6514fdb0 test(knowledge): guard concept profile review binding
+1717cf5d test(api): verify local AI suggestions on PostgreSQL
+7847958e docs(roadmap): record hosted issue sync evidence
+f9550982 test(research): keep explanation fixtures within one tradition
+153866b7 docs(roadmap): refresh read-only issue audit
+0663315e docs(roadmap): stabilize K7 pilot checkpoint
+95460430 docs(roadmap): record transaction store integration pass
+6f522708 docs(roadmap): record local AI pilot checkpoint
+4790edd2 feat(local-ai): add restricted suggestion API pilot
+425f5a52 feat(local-ai): isolate suggestion generation
+77b9c6a6 feat(research): persist local AI candidates in PostgreSQL
+b8743e5b feat(research): validate local AI suggestion envelopes
+61d3c72d fix(logger): redact request targets and host data
+c2a20b79 fix(logger): redact request URL secrets
+03a0f641 test(knowledge): persist approved observation in postgres
+309d2c53 feat(knowledge): resolve approved concept observations
+7636020f docs(evidence): format K7-003 verification
+bb145539 docs(roadmap): close K7-003 retrieval acceptance
+9c7eb4a7 test(api): deny child-sensitive retrieval content
+4d7e380c feat(knowledge): append synthetic corrections transactionally
+a478cc9d feat(research): add reviewed narrative persona contract
+bf98bc91 docs(evidence): record exact-source release checks
+14999ae6 test(release): cover Pages and dev-sync retries
+65e89deb feat(knowledge): add immutable story version storage
+68832f46 test(privacy): deny generic projection canary access
+041eab58 fix(api): guard generic attachment target access
+fbf01b9c test(privacy): verify revoked data stays off projection API
+3feb5e0a test(privacy): verify tenant-scoped multi-projection revocation
+5a40ee7b fix(knowledge): follow exact revision review consensus
+0f6ad7d3 docs(roadmap): record K4-005 PostgreSQL candidate storage
+c50057e2 feat(knowledge): persist internal alignment candidates
+d02195b9 docs(roadmap): record K4-005 candidate projection
+ded2f049 feat(research): project provenance-bound alignment candidates
+9de8c737 docs(roadmap): record concept profile persistence
+d1670a39 feat(knowledge): persist scoped concept profiles
+e34e9bb6 docs(roadmap): record retrieval postgres acceptance
+d7a63413 test(api): integrate local retrieval against postgres
+46d3e76f docs(roadmap): bind retrieval evidence to implementation sha
+e84f3e81 feat(api): add permission-scoped local retrieval
+04f45da1 test(privacy): cover cross-tenant revocation denial
+66d6ad23 feat(knowledge): resolve concept evidence from reviewed release
+387e7d78 docs(roadmap): record exact-source release dry-run
+a8cbe5ba docs(roadmap): refresh exact-sha ci evidence
+678d094d docs(research): document shared corpus boundary
+00289120 fix(knowledge): reject correction chains with gaps
+f0207b00 fix(research): allow active company duplicate reviewers
+29dbae95 fix(privacy): require active steward membership
+cb0aa95e feat(research): add scoped concept text observations and pilot review coverage
+ea115ca6 feat(knowledge): add scoped synthetic witness reader
+aa44022f feat(knowledge): add synthetic privacy revocation API
+92b67816 feat(knowledge): persist synthetic privacy revocations
+699ec5ad docs(architecture): align graph storage ownership
+99d40cb2 test(board): refresh hosted Settings dark snapshot
+6d7ca753 test(board): refresh hosted Profile text snapshot
+a046ff12 docs(roadmap): clarify synthetic overlap evidence
+9b61544b test(board): refresh hosted Linux text snapshot
+506c3a48 feat(assets): bundle reusable fonts across apps
+b6b315c8 fix(board): bundle deterministic brand fonts
+40a4af0a docs(roadmap): record nonblocking issue sync proof
+1ed06721 test(board): refresh protected visual baselines
+cd614331 docs(roadmap): refresh active CI checkpoint
+48e95943 perf(roadmap): avoid waiting on hosted lifecycle gate
+61337cd3 docs(roadmap): refresh active release checkpoint
+a2099dee docs(roadmap): align witness coverage evidence
+1c83459e fix(auth): deny generic access to witness records
+2b2accb4 docs: refresh request workflow E2E evidence
+13ed75a2 docs: record latest local container smoke
+bd0118c1 docs(roadmap): checkpoint K3-005 candidate
+718eb9d6 feat(research): add review API and event history (K3-005)
+7a356884 feat(board): add knowledge explorer pilot
+e9aa7cf7 docs(roadmap): align live issue drift checkpoint
+8d356255 docs(roadmap): refresh live issue audit evidence
+02990d28 docs(roadmap): refresh K3 candidate checkpoint
+fbc81b2a docs(roadmap): checkpoint K3-007 candidate
+aa11770b feat(research): add bounded duplicate candidate API
+41a5761f docs(roadmap): record release token recovery test
+8a726270 test(release): recover safely from expired publish token
+15ee9291 docs(roadmap): record published release reuse fix
+cc4ed076 fix(release): reuse published release without republishing
+a8df8ffa docs(roadmap): checkpoint K3 PostgreSQL API batch
+ef100147 feat(research): add postgres-backed explanation and actor identity APIs
+470eb35f docs(corpus): clarify WEBP trademark attribution
+e499870d fix(ci): verify PostgreSQL knowledge restore
+4ee11c41 feat(knowledge): persist validated research review releases
+892cd2ef docs(roadmap): refresh active release checkpoint
+46d32fff docs(roadmap): preserve attachment storage gaps
+0b0f10e2 docs(roadmap): consolidate feature coverage matrix
+d5917f8c docs(baseline): refresh hosted verification snapshot
+2d872862 docs(roadmap): record hosted issue sync results
+24ff6403 docs(roadmap): serialize issue sync writer
+af4a9188 fix(board): preserve filtered E2E wrapper args
+ead6cb76 test(board): serialize shared PostgreSQL E2E runs
+d68760cb docs(readme): regenerate references after roadmap tooling
+95c04169 docs(roadmap): record current Postgres Board E2E
+56bff972 docs(roadmap): document bounded stale sync recovery
+ef484054 fix(roadmap): resume bounded stale issue sync
+6331c699 docs(roadmap): record promotion and stale-sync evidence
+4c2a82c1 docs(roadmap): record latest M-series verification
+478a3b45 docs(roadmap): verify bounded lifecycle read retry
+0200d7b1 docs(roadmap): refresh active release checkpoint
+833defb9 docs(roadmap): refresh completed extraction baseline
+74b08043 docs(roadmap): record controlled UI bundle comparison
+897474bf fix(roadmap): retry transient GitHub reads
+ced46896 fix(knowledge): enforce append-only witness records
+5406116f fix(architecture): normalize source fingerprint newlines
+0e37ce57 fix(pages): build knowledge addon for docs
+d3e208bf test(corpus): make manifest failure fixture private
+0cd70eae docs(M7.09): record exact-source prebuilt smoke
+02aacc24 docs(M10.05): record container smoke on orm-knowledge
+79edec03 fix(containers): include orm-knowledge manifest
+7907d59b docs(roadmap): refresh release checkpoint
+558e00c3 fix(roadmap): reject duplicate JSON keys
+cfabf2f9 fix(roadmap): remove duplicate evidence key
+77dc330c docs(roadmap): refresh active checkpoint
+1c1e1bcd docs(M10.01): add witness domain coverage
+9278694d feat(K5-003): add restricted witness knowledge addon
+ce889158 feat(K5-002): add local privacy lifecycle guards
+0d4bde53 docs(K5-001): record atomic intake verification
+99feb85e fix(K5-001): publish private intake atomically
+93dfa7c1 fix(roadmap): block stale issue sync writes (M11.06)
+6cd1755f docs(K5-001): close local intake acceptance
+fb5897d5 docs(K5-001): record local archive import verification
+af059280 feat(K5-001): copy approved local archive intake
+551f0784 test(K5-001): cover archive intake path edge cases (K5-001)
+10411f7b docs(K5-001): record external intake root verification
+069fca9c fix(K5-001): keep archive intake outside workspace
+459f7928 docs: refresh local AI runtime evidence
+074a9d1d docs: refresh local archive intake evidence
+4245a7f2 docs: refresh local retrieval evidence
+38dab84a docs: refresh local model registry evidence
+f211e936 fix(local-ai): validate model registry metadata strictly
+38300b55 test(research): pilot snapshot and workflow storage (K3-005)
+31746def docs: refresh release preparation evidence
+ee598f9c fix(release): centralize artifact identity verification
+5178a13c fix(release): compare artifact IDs as strings
+c6b8eb72 fix(release): bind promotion to verified artifact identity
+082a04e7 docs(roadmap): record stale issue sync race fix
+276648d4 fix(roadmap): recheck stale PR source before failing
+922ec925 docs(roadmap): refresh verified PostgreSQL checkpoint
+74d8d2a5 docs(architecture): refresh ORM diagram after K3-005
+78f71c42 fix(roadmap): skip stale issue sync events
+fd586953 docs(roadmap): record latest container acceptance (M10.05)
+bedc9daf fix(research): snapshot explanation inputs (K3-006)
+75353707 feat(workflow): enforce append-only event history (K3-005)
+8ac7a4c7 feat(research): validate concept profile evidence
+71409d50 docs(roadmap): record current container acceptance
+b3c85207 feat(local-ai): add permission-scoped passage retrieval
+7f8f6aab docs(roadmap): record container smoke acceptance
+7b4bdc39 style(roadmap): format K3-005 evidence
+95415ad1 feat(ontology): define scoped concept profiles
+8e274a12 feat(research): add source-bound Asma candidate profile
+b879e99d docs(research): clarify explanation trust boundary
+31812400 feat(research): type and verify review event payloads
+d1e7e758 fix(containers): stage workspace runtime JSON assets
+ac809704 docs(roadmap): refresh current workspace inventory
+17bc4dae feat(research): validate semantic annotations and startup diagnostics
+5928b37a feat(research): add review and explanation primitives
+ac1896ff fix(ci): capture safe API startup diagnostics
+1ce5a596 test(knowledge): clear groups in offline isolation
+11d3b690 test(knowledge): preserve temp ownership in offline isolation
+59e82742 docs(roadmap): refresh active release checkpoint
+34c92939 feat(research): add reviewed relation graph projection
+f59fb1d8 docs(roadmap): align container acceptance status
+b8c8ce20 docs(ci): record container smoke regression and repair
+81122b01 fix(ci): isolate container smoke startup phases
+f7486ba4 docs(roadmap): inventory K-series feature coverage
+76e728bb docs(release): record current fault contract run
+3d52656b test(board): stabilize visual edge pixel audit
+47a1fcfd fix(ci): report safe container smoke status
+d4e255f2 style(docs): format K2-008 evidence table
+7a79c00a docs(research): record identity review contract
+3cc200b1 style(docs): format K3-002 evidence
+4655bfc4 fix(ci): include research workspace package manifest
+572160d8 fix(corpus): bind rebuild to validated manifest bytes
+b2150f79 feat(research): add scoped assertions and evidence resolution
+11643078 feat(corpus): publish rights-checked passage lookup
+24bd29cc fix(corpus): format passage source manifest
+ceef4c87 feat(corpus): complete replay and Quran passage slice
+8120d065 docs: refresh architecture and release plan evidence
+c45fea6d feat(corpus): verify snapshots before dataset activation
+484d2b52 feat(local-ai): add external model artifact registry
+596e2172 feat(local-ai): add disabled-by-default loopback runtime
+97fa5e70 feat(corpus): add immutable dataset release pointers
+78856f79 feat(corpus): add immutable dataset release pointers
+cdbc1f96 docs(knowledge): close local schema versioning scope
+c97919b9 feat(corpus): add local private archive intake manifest
+567837b9 fix(release): clear knowledge and docs checks
+54d4272c docs(knowledge): pin historical metadata revisions
+164c004e docs(roadmap): mark active release work in progress
+40ca1969 docs(knowledge): inventory historical schema metadata
+6be70610 docs: refresh feature coverage candidate snapshot
+db51dba1 docs(roadmap): record release lifecycle recovery evidence
+3d454f45 fix(release): make GitHub release retry lifecycle idempotent
+0ef49c95 docs(roadmap): record UTF-32 publication scan evidence
+deba0026 fix(docs): scan UTF-32 public text for secrets
+50dd2d64 docs(roadmap): record webhook mixed DNS rejection coverage
+cff47c7f test(orm-integration): reject mixed DNS answer sets
+3e4608ab docs: align local quickstart with combined dev command
+ff7d3c60 docs(roadmap): record local PostgreSQL availability blocker
+af0c6f66 docs: reconcile roadmap evidence and streamline dev startup
+ea24f808 docs(roadmap): record hosted access blockers accurately
+1066d05f docs(roadmap): narrow addon verification to changed paths
+eb8843dc docs(roadmap): classify M3.11 as GitHub access blocker
+a7f0acf0 docs(roadmap): narrow M8.09 to hosted acceptance
+7041a40d docs(roadmap): record maintenance incident verification
+1dcdbe15 feat(knowledge): model revelation and witness identities
+a5efeff1 feat(corpus): add content-addressed artifact store
+9dc1bb17 feat(corpus): add deterministic offline ingestion
+461645d0 docs(knowledge): pin legacy source inventory
+3715bb52 feat(knowledge): add canonical snapshots and schema versioning
+fd008b4e feat(knowledge): add offline dataset validator and unit gate coverage
+91f2281a feat(knowledge): accept source policies and artifact manifest contracts
+409caba3 docs(roadmap): reconcile K0-007 agent protocol evidence
+788faec4 docs(agents): finalize knowledge lifecycle trust contract
+13a9649d docs(roadmap): accept K0-002 local AI baseline
+4213128a fix(delivery): catch generated docs drift before candidate pushes
+502f1a1f chore(delivery): streamline candidate preflight and batch protocol
+8349c657 docs(architecture): refresh workspace dependency diagram
+d7088132 feat(knowledge): add provenance contracts (K1-004)
+e722b779 feat(knowledge): resolve canonical IDs and aliases
+46d52024 fix(knowledge): validate all core record kinds
+e6d65b4b feat(knowledge): add core record schema contracts
+2b4de58c docs(roadmap): reconcile K0 completion evidence
+413a9945 docs: add bounded roadmap fast path
+b3404d61 docs: retain XI knowledge planning source
+13b63746 feat(roadmap): add XI local AI rebuild track (K0-007)
+8e49e21c docs: streamline roadmap goal execution
+5585942d docs: clarify typescript 7 evidence
+713f9737 build: declare client platform types
+713e2bdd build: remove deprecated board tsconfig baseUrl
+60f06181 docs: refresh release preparation evidence
+0a431491 docs: close local board csv evidence gap
+ae212b6e docs(roadmap): align coverage gaps to policy families
+6bce7c7b docs(roadmap): correct issue intake acceptance status
+4a33d72a docs(roadmap): refocus goal execution fast path
+2cee8e98 docs(roadmap): record bounded issue intake dedup
+882d7d2c feat(automation): deduplicate issue intake deliveries
+1a517c25 docs(roadmap): record Board relation lifecycle coverage
+c56e6305 test(board): cover one-to-many address lifecycle
+e090c2f3 docs(roadmap): streamline goal execution
+7c23988f fix(ci): reuse verified builds in candidate gates
+8aa46cfb docs(roadmap): tighten fast-path execution rules
+a1229151 docs(roadmap): preserve full scope and record hosted findings
+11a21dae fix(ci): satisfy shellcheck output grouping
+77fe5329 docs(roadmap): streamline release goal execution
+a8418714 docs(roadmap): close promoted governance acceptances
+35ac5bb8 docs(roadmap): record affected CI scope limits
+89edaf88 ci: narrow automation matrix for roadmap-only edits
+c45f70bc ci: skip full quality lane for roadmap-only edits
+f022d204 docs(roadmap): bind CI issues to source SHAs
+c75935e6 docs(roadmap): record CI speedup evidence
+33a89639 chore(roadmap): remove stale lifecycle import
+36dc31b2 ci: split write locks by shared resource
+9e0fda5f ci: skip unused installs in roadmap sync
+78cd5b04 fix(ci): restore docs workflow contracts
+95d63aff ci: reuse exact-sha checks for approval reviews
+c97d0eda fix(docs): stabilize catalog check and incident jobs
+351e3da2 Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+9c9d5a32 Promote dev to main
+46785fd3 test(jobs): assert cron schedule across DST fallback
+933cfe37 ci: streamline integration and issue lifecycle waits
+990fd2de docs(security): record candidate dependency audit
+dfc62658 docs(roadmap): record jwt candidate verification
+0b7e8a0d chore(deps): update @fastify/jwt to 10.2.4
+84bda51a perf(roadmap): avoid waiting for CI during issue planning
+ce138a24 test(board): verify many-to-many tag lifecycle
+b42c8b0e docs(roadmap): record current workflow acceptance
+b3f055f1 docs(roadmap): record current promotion gate
+a6fc1452 docs: define faster release verification loop
+9cc1cfce docs: refresh generated references
+0cf0b2ad ci: avoid repeating docs asset check in UI lane
+7931f5ff ci: avoid duplicate docs portal build
+dbe47a70 ci: retain roadmap checks in affected plans
+8bf25207 ci: skip unrelated automation lanes in affected runs
+afebb04e docs(roadmap): defer duplicate and optional release work
+dd7319e7 fix(integration): honor configured webhook timeout
+c00261b9 docs(roadmap): record duplicate dev CI removal
+4bcdd37f perf(ci): remove duplicate dev push validation
+ae25eaf6 docs(roadmap): record technical lifecycle gate split
+10a2d41c perf(ci): separate technical gate from promotion approval
+ceaa6019 docs(roadmap): record lean ci gate validation
+1ae0523c perf(ci): skip unused workspace install in final gate
+61354d0e perf(ci): remove pnpm setup from planning job
+395b40e5 perf(ci): skip workspace install in planning job
+9c01b027 docs(roadmap): record verified dependency candidate
+79ebd6d4 chore(deps): update fastify-plugin to 6.0.1
+2685b522 test(board): scope CSV selection to imported row
+ff8d908c test(api): include partner addresses view section
+24fc6f08 fix(ci): satisfy lint in workflow regression test
+974ba6d1 fix(ci): keep dev lifecycle gate trigger
+6589696d ci: avoid duplicate dev push scans
+a8e65fa7 ci: parallelize automation policy suites
+3255d69b docs(release): record local image security acceptance
+a04af772 docs(roadmap): refresh release planner parity evidence
+45ccd70a docs(readme): link focused local testing guide
+6ea8cb58 docs(testing): document focused verification workflow
+6f368570 docs(roadmap): record workflow inbox delivery evidence
+5b4948be test(board): verify workflow notifications reach requester inbox
+8efecf52 docs(roadmap): record dependency candidate guard
+290fef59 fix(dependencies): reject stale candidate versions
+f4c08bdb docs(roadmap): record workflow worker expiry acceptance
+7ba1e8eb test(workflow): cover expiry through postgres job worker
+609ed80d test(release): verify built postgres runner reuse
+9da23cb2 perf(release): reuse workspace build for postgres checks
+d4c6bb30 docs(architecture): refresh current relation baseline
+39426a33 docs(roadmap): align execution protocol with active scope
+4e27e6b0 docs(roadmap): record current postgres acceptance
+203d29a0 docs(roadmap): narrow active release scope
+ce880a83 perf(ci): reuse build in runner candidate checks
+566d6d8f perf(ci): reuse built workspace across verification chains
+b2108020 docs(deps): refresh current candidate inventory
+d7e0f901 docs(roadmap): record docs build reuse
+76567c18 perf(docs): reuse workspace build in docs check
+cf279a8f docs(docs): refresh generated references and capability audit
+6c86bd77 docs(roadmap): record governance and issue plan audit
+becf6a7a docs(security): record current gitleaks checks
+48779a83 docs(roadmap): record local postgres board workflow pass
+5cff67de docs(roadmap): close grouped access family review
+62b140c1 docs(roadmap): record postgres audit guard evidence
+8b571dd5 test(api): verify postgres audit append-only contract
+3e616120 docs(roadmap): defer unselected dependency majors
+d04bbf5c docs(roadmap): record dependency major impact review
+efe75aa0 fix(deps): ignore non-package workspace directories
+07bf8b67 docs(roadmap): record lifecycle safety acceptance
+775b2c3b docs(roadmap): close local issue rendering acceptance
+de72c8ee docs(roadmap): refresh Board relation acceptance
+acea0d37 docs(roadmap): refresh active execution record
+5c8c4a8e docs(roadmap): record one-to-many Board verification
+708b3de9 fix(board): preserve parent context for one-to-many records
+1df56b3b docs(roadmap): cut redundant pre-release work
+dc19ddf4 test(api): isolate legacy postgres upgrade fixture
+9b14b3d3 docs(roadmap): group access acceptance by policy
+004be58a docs(platform): record retention policy audit
+52f1f0d0 feat(platform-audit): enforce bounded artifact retention
+b53e2394 docs(platform): record current partial audit
+64f40d2c docs(security): refresh production audit evidence
+ede4c198 docs(release): refresh current source plan evidence
+e95e0564 docs(roadmap): record tenant reassignment evidence
+63718893 test(api): reject cross-company partner reassignment
+d6ae62ba docs(roadmap): reduce redundant access matrix work
+0a2cb6a5 fix(security): omit partner tax ids from audit snapshots
+218e1da8 fix(security): redact account holder from audit snapshots
+3e700461 fix(security): redact bank accounts from audit snapshots
+8742a0ce docs: refresh access and dependency security evidence
+172e5e5d docs: reconcile access coverage inventory
+1d737559 docs: refresh organization access checkpoint
+a2fdc512 test: cover organization membership tenant boundary
+1fa285c3 docs: refresh active access coverage checkpoint
+e529f736 test: cover partner category link tenant lifecycle
+dac0989a docs: streamline roadmap verification loops
+d3fd0617 docs: record partner address tenant coverage
+17f2f5cd test: cover partner address tenant lifecycle
+e9036056 docs: record tenant-safe tag link coverage
+509678b0 test: cover tenant-safe tag link lifecycle
+79e50af0 docs: refresh outbox runtime coverage
+75eff3e6 docs: record outbox crash recovery evidence
+129f838b test: cover outbox recovery after worker crash
+af9c0c5c ci: reuse UI build in catalog budget check
+5920b705 docs(roadmap): record Board request rejection journey
+2db46af3 test(board): cover request rejection workflow
+6d578689 docs(roadmap): record PostgreSQL request rejection
+7a3192bb test(workflow): verify PostgreSQL request rejection
+6b7616ef docs(roadmap): record department access and current gates
+baced530 test(api): verify department archive tenant boundary
+7cc39299 docs(security): reconcile PostgreSQL session rehearsal
+a1c29c89 docs(roadmap): record safe multi-relation API evidence
+b40d3760 fix(api): allow safe multi-relation reads
+a9961732 ci: reuse workspace build in quality checks
+915f5b21 docs(roadmap): record direct Windows automation checks
+22ba1819 docs(roadmap): refresh read-only release evidence
+768357fa docs(roadmap): refresh checkpoint after CI optimization
+3482673d ci: reuse exact main gate for tag releases
+b80430b6 ci: avoid duplicate board budget checks
+c5284c62 docs(security): record clean dependency audit
+2e7124ff docs(roadmap): record hosted issue sync pilot
+c2fdeb69 docs(roadmap): record PostgreSQL JSON-RPC coverage
+d28ddaa4 test(api): cover PostgreSQL JSON-RPC tenant scope
+c20fb1e1 ci: cache pnpm store and refresh generated docs
+0977299e docs(roadmap): record PostgreSQL outbox retry proof
+a8355d92 test(api): cover PostgreSQL outbox ack retry
+2f2d9914 docs(roadmap): record CI check deduplication
+4376eb91 ci: skip shared checks already owned by dedicated jobs
+cf9a2b92 docs(roadmap): refresh current PostgreSQL and Board evidence
+ef23d433 docs(roadmap): record PostgreSQL privilege boundary
+cafc45b6 test(api): prevent persisted group grant escalation
+e791aa6f docs(coverage): refresh current PostgreSQL and Board evidence
+58330128 docs(roadmap): record full current Board PostgreSQL E2E
+e9e609f3 docs(roadmap): record company selection hardening
+d6466579 fix(api): reject zero company id selection
+6663f31f docs(roadmap): record company membership role boundary
+9e9e9795 test(api): deny user grants on company memberships
+2c2e3774 docs(roadmap): point access gate to latest evidence
+b6c3e123 docs(roadmap): align audit with current dev evidence
+6632eeec docs(roadmap): record PostgreSQL company access revocation
+17c6c572 test(api): verify revoked company access rejects active token
+1313c1f4 docs(roadmap): record latest local PostgreSQL and Board proof
+eb650b71 test(board): navigate approval through model list
+61a467d3 test(api): enforce partner unlink permission boundary
+6b3299d1 docs: refresh active roadmap and release evidence
+040cb520 docs: record local Board and PostgreSQL evidence
+4f02f58f test(api): verify PostgreSQL audit log immutability
+70d05228 fix(board): restore accessible overlay focus
+ea9c91d8 docs: refresh roadmap with current dependency candidate
+8731b83f chore(deps): update @fastify/cors to 11.3.1
+71555991 fix: fingerprint generated references by rendered metadata
+6c92ed91 fix: preserve exact dependency candidate versions
+8575d021 fix: resolve pnpm safely on Windows
+babbd7e6 fix: make dependency candidate smoke cross-platform
+fc84b3c7 docs: record current postgres board journey
+f6b6d48f docs: refresh active roadmap evidence pointers
+fc985fd8 docs: record full local verification
+f4dd33f0 docs: format active roadmap plan
+aa97e3ee docs: record postgres revocation and mobile axe evidence
+de8e389f test: cover mobile accessibility and postgres grant revocation
+ef8eb61b docs(roadmap): refresh release fault evidence
+121a8ef0 docs(security): record current secret scan
+25c156cd docs(roadmap): record repeat-apply proof
+279ba707 test(roadmap): verify repeat apply is a no-op
+e75e6507 docs(roadmap): refresh dependency plan evidence
+3ea8fbf0 docs(roadmap): record PostgreSQL reassignment coverage
+08d38c52 test(api): deny PostgreSQL tenant reassignment
+0b29cbbf docs(roadmap): record current PostgreSQL verification
+d33e7352 docs(roadmap): refresh current release plan evidence
+5f072cb3 docs(roadmap): refresh current feature coverage
+44815d3d test(release): cover mid-batch immutable asset race
+9405d541 docs(roadmap): record current security and docs checks
+3267dfc7 docs(roadmap): record current postgres acceptance
+faf8319f docs(roadmap): refresh exact-source release plan
+467429b1 docs(roadmap): record credential-safe docs build
+eb93e4a1 docs: keep postgres credentials out of public bundle
+d9e936ad docs(roadmap): refresh current release plan evidence
+957925c9 docs(roadmap): record postgres quickstart
+a9cbcf07 docs: clarify isolated postgres test setup
+b174c338 docs(roadmap): clarify browser schedule backlog
+f1d3a3a8 docs(roadmap): record workflow expiry acceptance
+8c68eb24 test(workflow): verify postgres expiry concurrency
+c1f182b9 docs(roadmap): record partner tenant create proof
+2bb07dd5 test(api): cover postgres partner tenant creates
+7e12e638 docs(roadmap): record postgres browser matrix
+8c74287a docs(roadmap): record attachment rollback coverage
+3a84fac0 test(api): cover attachment upload rollback
+067dd00b docs(roadmap): record postgres attachment proof
+96ea265f test(api): verify postgres attachment files
+b3327774 docs(roadmap): refresh exact-source release plan
+b5e4298a docs(roadmap): record postgres workflow acceptance
+0a547554 test(api): verify postgres request workflow lifecycle
+878d519e docs(roadmap): refresh local release execution plan
+95ff35c6 test(release): cover repeated inventory outages
+38122b6d test(api): cover postgres attachment lifecycle
+e48cc7b2 docs(roadmap): record release ancestry hardening
+36325d19 fix(roadmap): bind release lifecycle to tag ancestry
+193cb914 docs(roadmap): record postgres release rehearsals
+f3fa595c docs(release): refresh current-source dry run evidence
+515631cf docs(roadmap): record current authorization batch
+2f906d17 test(auth): verify granted tenant mutation boundary
+93a9fae5 docs(roadmap): refresh release audit and priorities
+c7dd0855 fix(docs): lint publication scanner buffer usage
+b6b98a54 fix(docs): scan UTF-16 publication output
+d1562afe test(maintenance): isolate deep regression recovery
+37b18dd8 docs(roadmap): record full postgres board e2e
+ad260ce7 docs(roadmap): record postgres board journey
+f8c0d38b docs(roadmap): refresh postgres and automation evidence
+d10b105f test(roadmap): reject ambiguous duplicate recovery
+5e22195b test(release): harden immutable asset recovery
+6b865123 test(api): fix postgres tenant export expectation
+fe0de677 docs(roadmap): record partner address boundary
+789c8309 test(api): cover scoped partner address access
+9d4d438e docs(roadmap): record scoped relation regressions
+1423164a test(api): cover scoped category link access
+4f3c28a9 test(api): cover scoped tag link persistence
+9a0885f7 docs(roadmap): record inactive parent regression
+72c35f7f test(api): reject inactive polymorphic parents
+caeaca08 docs(roadmap): record scoped resource access fix
+0ac732f7 fix(api): scope polymorphic resource references
+b24ed059 docs(coverage): refresh activity and exact-head evidence
+70b279a5 docs(roadmap): record full verification and hosted status
+1f711e28 docs(roadmap): refresh exact-source release plan evidence
+93de6c20 docs(roadmap): record activity access evidence
+54907a8f test(api): cover persisted activity grants
+fed6d049 docs(roadmap): refresh release audit and batch protocol
+485f1845 docs(roadmap): record out-of-order event coverage
+10c0bfbd test(roadmap): cover out-of-order CI events
+528e9595 docs(roadmap): record lifecycle provenance guard
+4b5520c2 fix(roadmap): bind release status to task source
+2736f76c docs(roadmap): record audit redaction hardening
+a1a95d12 fix(api): redact credential fields from audit snapshots
+7ffe7d58 docs(roadmap): record release retry recovery
+da8b930b test(release): retry after inventory outage
+9d503669 docs(roadmap): refresh current release dry run
+a04e01f9 docs(roadmap): record board accessibility batch
+bc5753aa fix(board): make wide tables keyboard accessible
+4129931a docs(roadmap): record Board CSV coverage
+f8b25737 feat(board): harden reusable CSV export
+41cbc730 docs(roadmap): refresh workflow trust evidence
+19ac34f4 docs(roadmap): refresh release audit and issue blocker
+e4b66d10 docs(roadmap): refresh exact-source release preview
+01b2615f docs(roadmap): refresh scanner and dependency evidence
+e316573d docs(roadmap): record archived attachment upload coverage
+f20c6786 test(api): reject attachments on archived parents
+c714a8e6 docs(roadmap): record current issue access blocker
+7db9b4ba docs(roadmap): refresh release plan after access tests
+94fa9958 docs(roadmap): align feature coverage audit
+d425b2d4 docs(roadmap): record archived attachment parent test
+57cccb79 test(api): reject downloads for archived parents
+f4d69d3a docs(roadmap): record board visual audit
+9accb0e0 docs(roadmap): record attestation verifier tests
+bbd8d07f docs(roadmap): record dependency inventory
+c78e81e1 docs(roadmap): mark security history access blocker
+93b8c9bd docs(roadmap): record workflow trust checks
+48d6ce35 docs(roadmap): record current release plan
+613d570f docs(roadmap): record attachment scope batch
+9ecf837f fix(api): recheck attachment parent access
+e4f2f645 docs: record latest hosted check states
+410a3745 docs: record published asset no-op evidence
+3ac77709 test: keep published release reconciliation read only
+5dbf11a7 docs: record roadmap issue pagination evidence
+93422991 test: exercise roadmap issue pagination at scale
+250a1ad4 docs: record release inventory fault coverage
+62985017 test: cover release inventory outages
+9890ce92 docs: record attachment symlink hardening evidence
+3cf14b41 fix: reject symlinked attachment objects
+eaf18be8 docs: refresh roadmap audit at current dev head
+e1d31311 docs: refresh generated workspace references
+a4b1b952 docs: refresh exact source release dry run
+5ce8997c docs: record attachment cleanup guard
+95effc1e fix: reject future attachment cleanup cutoffs
+c449d366 docs: refresh roadmap audit source
+7e970dd6 fix: bound incident issue pagination
+0512b66d docs: record current issue backfill blockers
+cf3442f0 docs: record full local verification boundary
+fb5ef335 docs: record department unlink boundary
+f44347db test: enforce department unlink grants
+79e47d61 test: cover partial release asset retry
+234d99aa docs: record tenant scoped create coverage
+e48af9ea test: cover tenant scoped department create
+307acf78 docs: refresh exact source release plan evidence
+fd7414c0 docs: record tenant write regression evidence
+c8a9c193 test(api): cover addon tenant write isolation
+1ac24b73 docs(roadmap): record PostgreSQL access regression
+1db483f0 test(api): assert persisted company-scoped writes
+aef73366 docs(roadmap): update release plan and dry-run
+34f5eae5 docs(maintenance): refresh dependency automation evidence
+f151db51 docs(security): refresh scanner evidence
+bdebdfdd docs(roadmap): refresh architecture and bundle review
+a3a8f5de docs(roadmap): refresh lifecycle verification
+08d43971 docs(ops): add maintenance handoff runbook
+c6c6d972 docs(roadmap): record public docs acceptance
+6e8af863 fix(docs): scan built public documentation
+1cc0fac3 docs(roadmap): refresh issue automation evidence
+f408f978 docs(roadmap): refresh release fault test evidence
+5e32f33d docs(roadmap): refresh M10 coverage evidence
+972486f4 docs(roadmap): prioritize release path and local batches
+177e9f3b docs(roadmap): record hosted runner verification
+9aae39a1 docs(roadmap): record Ubuntu runner candidate results
+18936249 chore(maintenance): review Ubuntu runner migration
+33dce936 docs(roadmap): record monthly audit refresh
+eaa04971 docs(roadmap): record exact hosted verification
+7de7cefa refactor(types): reuse shared record guard
+cef75915 docs(roadmap): record shared guard verification
+4ed1cb0f refactor(types): centralize JSON input guards
+f787e35c docs(storage): record exact-head hosted acceptance
+e0e74cc5 docs(storage): record exact-head linux follow-up
+209a60f5 test(storage): make stale candidate fixture deterministic
+bafd64b6 docs(storage): record batch fairness verification
+c2bc24a1 fix(storage): keep reconciliation batches progressing
+9feb0390 docs(architecture): refresh model relation metadata
+e7ee00ee docs(storage): record bounded scan evidence
+6d5c7726 fix(storage): bound attachment reconciliation scans
+aea5c45b docs(release): refresh exact-source dry-run evidence
+2271755c docs(audit): refresh GitHub capability baseline
+a18a2e61 docs(roadmap): refresh browser matrix evidence
+0ce724c7 docs(roadmap): refresh dashboard preview evidence
+535b0b96 docs(roadmap): sync browser acceptance evidence
+4b36aa5b docs(roadmap): record latest board browser CI evidence
+341408ab docs(roadmap): refresh issue drift inventory evidence
+f5639e19 docs(roadmap): record hosted lifecycle gate success (M11.07)
+6ff6072b docs(roadmap): specify exact CI lifecycle acceptance (M11.07)
+7f864494 fix(roadmap): wait for exact dev CI lifecycle gate (M11.07)
+1b95640c docs(roadmap): record lifecycle check collection evidence
+082b6786 fix(roadmap): collect checks for open task sources (M11.07)
+3fa1176a docs(roadmap): refresh issue sync audit evidence
+e1fac251 docs(roadmap): record hosted board budget evidence
+997406a4 docs: refresh generated references after API extraction
+a973096d refactor(api): isolate query graph policy
+abc2636d docs(roadmap): refresh browser matrix evidence
+a9e23f4d docs(release): refresh exact-source candidate evidence
+a7259da9 docs(roadmap): record issue sync reconciliation state
+34f1db5f docs(roadmap): refresh live issue sync evidence
+108fb107 docs(security): record exact-source scan results
+a158e7e8 docs(security): record runtime secret scanning evidence
+9b13b4ed feat(security): scan MoonWitness runtime secrets
+19aa5db0 docs(roadmap): record hosted cancellation proof
+c411bc44 docs(roadmap): record postgres cancellation coverage
+6742b4f4 test(jobs): cover cancellation race on postgres
+fc241b8c docs(roadmap): record atomic job cancellation evidence
+062dacf9 fix(jobs): make cancellation win before result commit
+53027cbc docs(coverage): sync scheduler evidence status
+e2f5d2cc docs(roadmap): record scheduler spring-forward evidence
+e055c017 test(jobs): cover DST spring-forward scheduling
+50001ef9 docs(security): triage historical container findings
+789f1f24 docs(roadmap): record exact security scan and tabletop evidence
+e4454c8a docs(roadmap): record full verification for security fix
+e7eef520 docs: refresh generated workspace references
+564385af docs(roadmap): record JWT dependency remediation
+c3f23198 fix(security): override vulnerable fast-jwt release
+fd54d9d2 docs(roadmap): refresh release preparation rehearsal (M7.05)
+768a0f96 docs(roadmap): record hosted Pages preview (M11.09)
+e39bcd7e docs(roadmap): record hosted issue update apply (M11.06)
+a3db00fe feat(roadmap): backfill issues in bounded daily batches (M11.06)
+e817af74 docs(roadmap): record hosted issue sync pilot (M11.03)
+37fc9ea3 feat(roadmap): sync changed issues on dev push (M11.06)
+484af64d docs(roadmap): refresh release and CI evidence
+d58550b9 docs(roadmap): record workflow writer coordination
+7b91b662 fix(ci): coordinate every repository writer
+2c3e6e88 docs(roadmap): record expected-ref race verification
+35cda71b test(delivery): make race hook executable on Linux
+dcef9ed5 test(delivery): cover a racing remote ref update
+7008ab0c docs(roadmap): record platform audit verification
+6a3bfc1a fix(platform-audit): reject truncated public inventories
+736ec8fb fix(platform-audit): preserve unknowns in partial reports
+ba49b90f docs(roadmap): refresh branch governance audit
+aa517fb7 docs(roadmap): record exact M8.10 hosted gates
+5a945470 feat(platform-audit): explain cleanup dry-run rows
+0079a9e9 docs(maintenance): explain report cleanup allowlist
+bd1f0369 docs(security): record exact Gitleaks rerun
+e3bfb37d fix(security): scope historical Gitleaks false positive
+4fb77f28 docs(roadmap): record artifact cleanup audit
+af594f84 fix(maintenance): classify aged roadmap artifacts safely
+e5c20556 docs(roadmap): record safe dependency target evidence
+5506d5f1 fix(automation): select safe dependency update targets
+e29f531f docs: record webhook hosted acceptance (M9.04)
+43e2108c docs: record webhook contract cleanup evidence (M9.04)
+9fe6bfa5 refactor(integration): separate webhook transport contract (M9.04)
+d96a3120 docs: refresh roadmap issue plan evidence
+d4a16f55 docs: record latest promotion report checks
+48f5ac40 docs: capture exact promotion report checks
+5e14b70c docs: record promotion report CI evidence
+976d0a5d feat(automation): refresh promotion report after checks
+dff1d7dc docs: record attachment provider verification
+ea5a9abe docs: refresh generated references and CI evidence
+9535ad90 refactor(api): accept attachment storage providers
+e5b54f23 docs(roadmap): verify public scanner CI
+c7007e9d docs(roadmap): record publication scanner hardening
+8c2a626b fix(docs): detect provider credentials in public output
+a49f928b docs(roadmap): record final audit CI results
+aea4c4e7 docs(roadmap): record current platform audit snapshot
+b2433a68 docs(roadmap): clarify platform audit endpoint gap
+909f9add test(platform-audit): cover unavailable workflow endpoint
+a3113b32 fix(platform-audit): tolerate workflows absent from main
+4779323e docs(roadmap): record audit quota diagnostics
+d02adbe1 fix(platform-audit): explain public rate limits
+d436a8e2 docs(roadmap): record platform audit limitation
+2bb31a6b feat(platform-audit): support public API fallback
+8214e764 docs(board): record current visual matrix audit
+455eb1f8 docs(roadmap): record organization access evidence
+fd30f79d test(auth): cover organization addon company scope
+cf1c7ab6 docs(roadmap): record exact catalog CI results
+e5cbdbb2 docs(roadmap): record hosted catalog portal checks
+b3591fe4 docs(roadmap): record catalog portal verification
+a171a0e3 docs: regenerate references after catalog integration
+a21f0a1c docs(architecture): refresh dependency graph provenance
+908169fc feat(docs): publish shared UI catalog in portal
+7ecafc28 test(board): restore settings route before password checks
+492305fe feat(board): format dates with account preferences
+8573b220 docs(roadmap): record authorization verification (M10.01)
+ab8ac6e9 test(auth): cover regional preference validation (M10.01)
+fed774d1 docs(roadmap): refresh issue sync dry-run evidence
+b730a168 test(api): assert comma-separated relation payloads (M10.01)
+6b5f0b04 docs(roadmap): record postgres upgrade rollback proof
+aad9d5e5 test(orm): verify postgres addon upgrade rollback (M10.01)
+cc1a0d81 docs(roadmap): record cross-addon seed preservation
+96e97914 test(orm): verify addon seed edit preservation (M9.07)
+51f53bf0 docs(roadmap): record postgres audit atomicity proof
+1ad8b51e test(api): verify postgres audit action atomicity (M10.01)
+39e18f7e docs(roadmap): refresh live branch governance audit
+ee5007d6 docs(roadmap): record M1.11 hosted validation
+85ca43a3 test(release): guard against application deploy workflows (M1.11)
+bae7e286 docs(roadmap): record postgres auth persistence proof
+54aa67b6 test(auth): verify postgres password survives api restart
+69341595 docs: regenerate refs after ORM metadata update
+60f50ebf docs(roadmap): record ORM metadata typing evidence
+3daed9f6 refactor(orm): centralize model field metadata typing
+4d0effdd docs(roadmap): record user addon access evidence
+03964999 test(auth): verify user addon mutation persistence
+27678d8b docs(coverage): close direct-route evidence gap
+3a4eecb8 docs(coverage): refresh exact-head status
+24789bdd docs(roadmap): record admin mutation evidence
+0a3e9319 test(auth): verify administrative mutation persistence
+a1710e59 docs(roadmap): record registry authorization evidence
+98065dcb test(auth): exercise granted routes across models
+fad6b03c docs: refresh hosted auth coverage evidence
+919bec1e docs(roadmap): record addon metadata regression evidence
+c5a69d08 fix(api): allow notifications without resource links
+5033b75c refactor(api): derive relation checks from addon metadata
+0ea4366d docs(roadmap): record addon reference guard evidence
+8145fb09 fix(api): discover addon references before delete
+438a67b9 docs(roadmap): record managed API fields evidence
+434ec04d fix(api): reject writes to server-managed fields
+b6e46d6d docs(roadmap): record issue evidence parity
+354f6aa5 fix(roadmap): index linked task evidence
+a7fb853a docs(roadmap): record exact-head access verification
+7ef7f411 docs(roadmap): record REST and RPC grant evidence
+b8d97e84 test(auth): verify granted JSON-RPC mutations
+3673c1d9 docs(roadmap): record registry-wide grant evidence
+d6683e25 test(auth): verify granted permissions across model registry
+c2379e2a docs(roadmap): add system access matrix evidence
+4bb92ed3 test(auth): include system role in registry access matrix
+da21eb15 docs(roadmap): record access grant isolation evidence
+61f126f8 test(auth): verify access grant isolation and revocation
+ca2d081a docs(roadmap): record access grant fix evidence
+16a1583f refactor(orm)!: avoid addon field and instance method collisions
+795b84cd docs(roadmap): expand access matrix evidence
+f790fec9 test(auth): verify denied model operations
+6bb6a852 docs(roadmap): record access matrix coverage
+2ba00ab3 test(auth): mirror active access group policy
+92cbc5dd test(auth): cover registry-wide role access
+1634ca27 docs(roadmap): record branch audit delivery
+1954b8b5 docs(roadmap): refresh live branch audit
+763f4a76 docs(roadmap): record Linux bundle audit
+c345709b docs(roadmap): record hosted addon verification
+b8583997 test(workflow): cover idempotency recovery paths
+a984b2e3 fix(integration): bound webhook DNS resolution
+9e5bcf84 docs(roadmap): record workflow idempotency hardening
+5d7b6bb1 fix(workflow): replay concurrent idempotent requests
+69a7d4d5 fix(release): reconcile immutable release assets safely
+60e7c549 docs(roadmap): refresh source inventory
+97eb3636 docs(roadmap): refresh branch and promotion audit
+4bdac6b4 docs(roadmap): refresh action pin verification
+83105060 docs(roadmap): record maintenance incident coverage
+c633d150 feat(automation): report scheduled regression incidents
+89a58239 docs(roadmap): refresh dependency plan evidence
+eef43338 fix(automation): report typed issue intake proposals
+69865555 docs(roadmap): record scheduler acceptance evidence
+0033a5c6 test(jobs): cover scheduler policies and pg claims
+3a690b8e docs(roadmap): refresh live GitHub capability audit
+b48e0286 docs(roadmap): record current issue sync plan
+27674fb8 docs(roadmap): refresh P0 runtime acceptance evidence
+c8e874cb docs(roadmap): record grouped-count CI evidence
+5cbf1c67 feat(orm): add scoped grouped-count queries
+f1da61d9 docs(roadmap): record hosted access regression
+bdcb4972 docs(roadmap): record scoped count regression
+e2581e08 test(api): guard scoped count and exports against OR leaks
+fc375d78 docs(roadmap): record latest hosted acceptance
+7abf7045 test(board): refresh linux settings snapshot
+84577363 test(board): refresh linux profile snapshot
+24ccfb19 test(jobs): handle earlier outbox events
+6ad2fa48 docs(roadmap): record hosted UI verifier diagnosis
+43c5c9ae fix(ui): allow package verifier cache fallback
+9c256170 fix(ui): expose safe package failure diagnostics
+46f7b161 docs(roadmap): refresh governance and gate evidence
+aaa30f3b docs(roadmap): refresh hosted sync evidence
+0118d3ea docs(roadmap): record auto-merge gate evidence
+ee41d720 docs(roadmap): record hosted issue plan evidence
+d2293d08 docs(roadmap): refresh local verification and branch refs
+8f2dfce3 docs(roadmap): record full workspace verification
+ffe6ac82 docs: refresh generated references and architecture fingerprint
+3be0c165 docs(roadmap): refresh current feature coverage head
+8a476369 test(api): verify worker shutdown signal idempotency
+514146bf docs(roadmap): record worker signal drain evidence
+8cd561d0 refactor(api): centralize worker signal shutdown
+85acba54 docs(roadmap): bind coverage to latest dev source
+6900c93d test(jobs): cover postgres lease recovery
+77267ebb test(api): deny audit log mutations across transports
+6e022b9d docs(roadmap): record postgres outbox coverage
+28f77b70 test(api): cover postgres transaction outbox delivery
+11a7b383 docs(roadmap): record audit log integrity boundary
+31aa3ae6 fix(orm-base): enforce append-only audit records
+4192f72e docs(roadmap): record profile authorization coverage
+911a57e2 fix(api): type authenticated profile model patches
+15173b84 docs(roadmap): refresh verification and branch evidence
+b167e2ff docs(roadmap): record auth persistence coverage
+03866a0c test(auth): verify password survives API restart
+d528b9b4 docs(roadmap): record UI consumer verifier evidence
+9c05259f fix(ui): pin consumer checks to workspace versions
+d66e7eac fix(ui): surface safe pnpm export errors
+c0f985c0 docs(roadmap): record exact progress artifact run
+8b9dc70a fix(roadmap): invoke report generator directly
+19c1936e fix(roadmap): split progress report generation checks
+cb91e89a fix(roadmap): verify progress report generation
+03944880 docs(roadmap): record PostgreSQL probe CI limits
+f0570652 test(api): cover PostgreSQL domain operators
+b1dbe435 docs(roadmap): record exact AST oracle source
+1ef39a48 test(orm): assert exact generated domain ASTs
+cf0c5ebb docs(roadmap): bind ORM fuzz evidence to dev commit
+2a5a6ad7 test(orm): add deterministic domain fuzz coverage
+2a905168 docs: record source-bound Pages dashboard scan
+6385ff95 docs: record current deployment removal checks
+10033ae3 docs: record roadmap dashboard delivery
+85e4ed42 feat(docs): add source-bound roadmap dashboard
+b5504f7f docs: record repeated visual matrix pass
+e41cae1a docs: record root verification on dev
+f519a9ec fix: satisfy roadmap workflow test lint
+a7d71e23 docs: update M11.09 roadmap progress
+22a5c0f6 docs: record read-only roadmap progress workflow
+0673267a feat: publish roadmap progress report artifact
+8ccb18bc docs: refresh M8.05 dependency plan evidence
+240c6e93 docs: refresh M8.03 security audit evidence
+16b9daf0 docs: record full unit suite on dev
+6d60c657 docs: refresh M11.09 progress dashboard evidence
+e061b083 fix: satisfy action tag verifier lint
+a06001e1 docs: refresh generated refs and M6.08 evidence
+6e54abf8 ci: verify action version pins against upstream tags
+3a62da3d ci(security): update verified GitHub App token action
+b4bcb3a9 docs(release): record current prerelease dry run
+f50123ad docs(security): record production dependency audit
+27af0004 docs(roadmap): record fresh workspace verification
+e3d24b86 test(ui): annotate package consumer verification phases
+80b46e5d ci(ui): split verification and upload safe junit diagnostics
+b14675d7 docs(security): refresh dependency audit evidence
+5e6b9eea docs(roadmap): record full verification on UI diagnostics
+1a911d21 test(ui): retain sanitized catalog retry diagnostics
+18d33664 docs(roadmap): record hosted UI diagnostic and scan hardening
+752fb987 fix(ci): skip report scan when tests emit no artifacts
+0443f3a0 docs(board): record exact-head visual matrix
+e58aacfd docs(roadmap): refresh M10.03 local status
+7b87b677 docs(roadmap): record current full verification
+6ae5743c docs(board): record manual visual review
+2330973f docs(security): record full workspace audit
+757e75c1 docs(roadmap): record M9.04 transport verification
+a4641342 fix(integration): exercise and bound webhook transport (M9.04)
+0d203357 docs(roadmap): record lifecycle pagination verification
+4fc3ef04 test(roadmap): cover lifecycle API pagination (M11.07)
+d550a2e5 docs(roadmap): record M11.07 lifecycle guard evidence
+a0c20a77 fix(automation): guard roadmap issue lifecycle apply
+eeb144e9 docs(roadmap): record shared controls extraction
+168b2e05 refactor(ui): centralize remaining board controls
+ece54451 docs(inventory): refresh current workflow and package audit
+53b28d3f test(roadmap): enforce issue intake trust policy
+714c875e docs(governance): remove stale app deployment guidance
+9df3205b fix(roadmap): use app token for permission lookup
+baad895c feat(roadmap): add read-only maintainer issue intake
+313e960b fix(roadmap): include scope proposal rationale (M11.08)
+01789f65 feat(roadmap): normalize trusted issue intake events (M11.08)
+6fb63b14 docs(governance): recheck two remote branches (M10.08)
+8f68dced docs(inventory): refresh workspace and runtime audit (M0.01)
+b9204af2 docs(roadmap): record full local verification (M10.03)
+12256f9f docs(roadmap): link M11.05 preservation evidence
+6fa837de fix(roadmap): preserve issue body outside managed block (M11.05)
+f7634036 test(roadmap): inject issue lifecycle failures (M11.14)
+035774bf test(release): prevent version and sync loops (M11.13)
+d2b1ee8b docs(roadmap): record hosted issue audit proof (M11.15)
+4249e5b7 feat(roadmap): audit issue projection drift (M11.15)
+32232ec0 feat(roadmap): add source-bound progress dashboard (M11.09)
+cc2d39e2 feat(roadmap): add trusted issue proposal intake (M11.08)
+2012eaa4 fix(roadmap): tolerate incomplete dependencies (M11.07)
+b4cc9e13 feat(roadmap): collect and project lifecycle facts (M11.07)
+f9b5591c feat(roadmap): import validated lifecycle snapshots (M11.07)
+02571b8a feat(roadmap): model evidence-bound issue lifecycle (M11.07)
+605f652b docs(roadmap): record hosted preview and issue plan
+6766f145 docs(roadmap): record current verification matrix
+fb4204d8 docs(coverage): record hosted tenant isolation run
+af15f1df docs(security): record default policy visibility gap
+0b6c846b docs(roadmap): verify latest webhook checks
+d1c97186 docs(roadmap): record exact-head webhook CI
+d2c0f857 docs: record webhook TLS security follow-up
+d3023fa4 fix: verify TLS chain in webhook test receiver
+2de8aafd test: enforce development mode access boundary
+ad6cfce1 fix: audit scheduled workflows beyond global run cap
+b4439bef docs: refresh monthly platform audit evidence
+9c35f1d7 docs(coverage): refresh latest hosted acceptance evidence
+c565e49a docs(roadmap): refresh exact-head security and CI status
+9815dd73 docs(security): record completed exact-head CI (M8.03)
+e59e6280 docs(security): record exact-head scanner status (M8.03)
+e87a6560 docs(security): record clean fixture scanner runs (M8.03)
+b87802a2 fix(security): scope historical fixture exceptions (M8.03)
+ab5d5ec2 docs: refresh generated references for promotion report (M11.10)
+1849a546 fix(security): avoid fixture scanner false positives (M8.03)
+134c1957 docs(roadmap): record promotion report evidence (M11.10)
+82bdb26f fix(ci): bound promotion report size (M11.10)
+b18f65bc feat(ci): harden stale promotion and PR report (M10.06 M11.10)
+0dc81bf5 fix(roadmap): allow read-only no-op issue apply (M11.03)
+43832177 docs: record idempotent promotion gate results
+b745334f test(ci): enforce idempotent promotion retries
+c4d4c90c docs: record promotion guard verification
+bc5af6fe test(ci): bind promotion guards to workflow steps
+89cbbda3 docs: record hosted promotion gate tests
+4f18e3d9 test(ci): harden promotion failure gates
+58069ca7 docs: record latest exact-head CI results
+9b0e2ecd docs: track latest hosted gate status
+d2e11db3 docs: record hosted workflow acceptance
+d01b06bf feat(board): retain completed workflow history
+209a2f5f docs: record hosted request workflow acceptance
+6da7e4c3 test(board): verify approval terminal state via api
+6e8b6245 test(board): assert reviewer login state
+210215a5 test(board): accept preserved workflow record url
+59361275 test(board): cover request approval workflow
+0f463709 docs: close hosted board acceptance
+884d196d docs: record hosted acceptance evidence
+94114518 test(board): refresh Linux settings snapshot
+f9fe8785 test(board): refresh Linux profile snapshot
+880d0a2f test(board): refresh Linux navigation snapshot
+8cf22fa1 fix: configure isolated restore drill secret
+dd00eda9 test: disambiguate activities tab locator
+54c90a46 fix: typecheck postgres access grant setup
+1e473bc0 fix: apply debian security updates in runtime image
+5d8c2b74 fix: isolate api deploy docker stage
+e1d7c05a fix(docker): deploy pnpm workspace in legacy mode
+678cec6e fix(ci): preserve smoke check failure status
+47ad3cad fix(docker): install native build dependencies
+ddfc1987 fix(ci): resolve pnpm on GitHub Linux runners
+109f4441 fix(ci): retain sanitized build failure diagnostics
+4dd2a20e docs(roadmap): record latest security and CI status
+f2ebd2dc docs(roadmap): record Node 22 M9.08 verification
+a4b36fc2 docs(roadmap): record hosted M9.08 verification
+04db8559 docs(roadmap): record M9.08 full verification
+7aff8367 docs(roadmap): remeasure M9.08 bundle evidence
+bed86d41 docs(security): record hosted gitleaks results
+980070a7 fix(security): restore default gitleaks detectors
+2942f3a6 docs(roadmap): record exact SHA container evidence
+ba5606df fix(ci): preserve container smoke failure status
+d4f3f366 fix(ci): use shellcheck-safe smoke phases
+ffe8d8c0 fix(ci): scope trap callback lint suppression
+a9156c09 fix(ci): annotate container smoke failure phase
+5e8762f9 docs(security): verify action pin trust gates
+f08404e5 docs(ci): record exact-sha hosted verification
+8633450a fix(ci): annotate sanitized workspace build failures
+09b2b77d fix(ci): diagnose workspace builds and seed Docker manifests
+147e2641 fix(docs): build workflow dependencies before requests
+ed5e7143 ci(docs): report safe TypeScript diagnostics
+53f3d2ce ci(pages): isolate documentation check failures
+58080281 ci(pages): split documentation build phases
+687c187b fix(ci): annotate docs portal test failures
+43868567 docs(roadmap): record latest hosted verification
+ac9c8c3b fix(ci): run each unit suite once
+e43c24f7 docs(roadmap): record exact-source hosted failures
+a31d4e1e docs(roadmap): record anonymous issue dry-run evidence
+6a40c708 feat(roadmap): allow anonymous public issue plans
+c89e80dc docs(automation): complete GitHub bootstrap runbook
+bd7fe79c docs(security): clarify current scan triage blockers
+4e68c732 docs(delivery): record issue-sync auth blocker
+bf5b8cc2 docs(governance): record roadmap audit checks
+851ad53b docs(governance): qualify disabled legacy deploy workflow
+b95816d0 docs(governance): record two-branch deployment audit
+f1bd732b docs(release): record current read-only rehearsal
+a888e027 docs(roadmap): record exact-sha verification evidence
+f29555ae test(security): document pinned tls fixture identity
+4ef7979a docs(security): record tls runtime compatibility evidence
+d7cc1167 docs(security): record strict TLS fixture diagnosis
+11488319 docs(security): triage latest certificate finding
+1c485614 docs(roadmap): record fresh board visual verification
+8c845108 docs(roadmap): record max password boundary evidence
+6cb1594b test(auth): verify maximum password length
+23b3682b ci(docs): move paths filter to Node 24
+0e289ca1 docs(roadmap): record current board visual audit
+6d4989ee fix(board): show full sidebar model labels
+a434193b docs(roadmap): record hosted CI visibility limit
+d7a86463 docs(roadmap): record exact password boundary
+74a72b61 test(auth): assert password minimum boundary
+1c7fc7a4 docs(roadmap): record auth hardening evidence
+088bc143 test(auth): cover password limits and session revocation
+c5238d2b docs(roadmap): record auth expiry acceptance
+53fade13 test(auth): cover access token expiry boundary
+4d3779f4 docs(ci): refresh architecture and verification evidence
+34d851bd docs(roadmap): record current domain and auth coverage
+d305aecd fix(api): reject unknown search domain fields
+e98a0258 fix(orm): validate untrusted search domains
+9a878cb7 test(api): cover rate limit route and IP boundaries
+4cdd44d7 docs(board): record three-engine visual acceptance
+7658dc31 test(board): add three-engine visual matrix
+6c33dc5d docs(board): record current visual audit evidence
+d14c5c10 test(board): add reproducible local visual runner
+d89b2c0a test(board): complete chromium visual audit
+1bdf98cd docs(board): clarify stale visual audit evidence
+5f2ba3a8 docs(ci): record pre-suite build failure evidence
+d541b380 fix(ci): report pre-suite failure phase
+6ee8655e fix(ci): annotate sanitized test failure names
+2b4135eb test(api): cover postgres tenant isolation
+5fb27573 docs(roadmap): record hosted build failure stage
+da1e4249 docs(board): record e2e preflight diagnostics
+ad343da2 fix(board): report browser harness preflight failures
+938fd744 fix(ci): allow verified ubuntu 26 runner label
+51c78855 fix(ci): isolate push and pull request concurrency
+c6c412cb docs(coverage): refresh audit for current workflow
+6940baf7 test(workflow): cover start replay conflicts
+250bc3a9 docs(roadmap): record workflow access follow-up
+a94e5ff9 fix(workflow): enforce resource access on every route
+2844b2a3 docs(roadmap): update post-extraction audit
+5d8a9501 docs(roadmap): verify request addon push
+d0542bb6 docs(roadmap): record request addon evidence
+acc1b9d9 feat(addons): add request approval reference addon
+142e1278 fix(security): scope vulnerability exceptions by scan target
+acfbfe8f docs: refresh generated references and verification evidence
+60d34e98 fix(security): validate real vulnerability expiry dates
+f1ad9309 docs: record Ubuntu candidate install failure
+9b7fd3d8 fix(ci): gate visual artifacts on secret scan
+499e1f66 ci: capture runner image before dependency install
+4abf63d4 ci: validate Ubuntu 26 runner candidate
+d7923df8 feat(maintenance): track runtime support review deadlines
+496845fd test(auth): cover refresh recovery after JWT key rotation
+b44e734e feat(ci): enforce route-aware Board bundle budgets
+218b1ef7 docs(architecture): refresh refactor candidate measurements
+6000f531 docs(M9.08): record package and bundle audit
+6787c708 fix(automation): make platform audit gaps actionable
+b8eb4f46 docs(M10.02): record mobile header follow-up
+f158658a fix(board): simplify and label mobile header
+3311ba91 docs(M10.03): record hosted gate results
+9afadd95 docs(M10.03): record full local verification
+1ddad180 docs(M9.04): refresh hosted install evidence
+9078667f ci: expose frozen install failures separately
+8a8411fd docs(M9.04): restore structured CI evidence
+6e97af5d ci: pin pnpm version across workspace workflows
+110d7e10 docs: refresh generated workspace reference
+1ca2d024 docs(M9.04): record IPv6 policy verification
+95e79475 fix(integration): normalize webhook IPv6 SSRF checks
+565a977b test(M9.04): verify signed HTTPS receiver retry
+93510a2b docs(M9.04): record latest hosted CI status
+54df2082 docs(M9.04): record hosted setup failure evidence
+6f6f712f fix(ci): expose frozen dependency install step
+e6943455 docs(M9.04): record CI repair and CodeQL status
+6c246a89 fix(ci): use standalone pinned pnpm setup
+fef6ef1f fix(ci): select Node before pnpm setup
+ca650b35 docs(M9.04): record keyed token security verification
+12c53664 fix(auth): key refresh token fingerprints
+c3332308 docs(M9.04): track hosted CI and receiver verification gaps
+0c33ed9b test(M9.04): verify webhook outbox delivery and retries
+3346d738 docs(M9.04): record webhook addon verification
+a61ff6c3 feat(M9.04): add company-scoped webhook integration addon
+1c64a5f6 docs(M8.03): record security triage verification
+45490faa security(M8.03): triage refresh token hash alert
+3ee06372 ci: run failure reporter tests in automation lane
+a508ab49 ci: annotate browser and vulnerability failures
+69489c31 docs(M10.01): refresh feature coverage evidence
+7cd6e852 docs(ci): record latest hosted lane results
+da46f85f fix(ci): resolve inline shell lint findings
+3637f775 docs(M2.04): record current full unit verification
+48835ab0 fix(ci): isolate automation validation stages
+75f4c470 chore(automation): upgrade actions to node 24
+c505d70d fix(ci): expose automation check failures
+ea6b5895 docs(roadmap): record visual and issue sync evidence
+1a8d2002 feat(automation): add bounded roadmap issue sync
+d2f55727 docs(roadmap): format M8.08 verification evidence
+6d576ada feat(automation): add scheduled deep regression
+2188bad0 feat(automation): add major dependency impact reports
+f2aea62b fix(board): initialize record forms without effect warnings
+c6888bc2 refactor(board): reduce lint debt and split component helpers
+013e33b4 docs(roadmap): record versioned docs implementation evidence
+04b97e99 feat(docs): publish immutable versioned documentation
+c822287f docs(roadmap): record Pages checkout correction
+411968f3 fix(docs): keep tag checkout in stable source step
+672dc511 docs(roadmap): record Pages retry implementation
+db7b5510 feat(docs): retry Pages from verified source SHA
+d39774f3 docs(roadmap): record release preparation rehearsal
+8e26bfe7 docs(roadmap): record current release dry run
+20961b60 fix(release): report hosted acceptance accurately
+42208fe1 docs(roadmap): record release verification commit
+7748f714 feat(release): add SBOM and provenance verification
+821386da docs(roadmap): record exact release plan readiness
+85de4984 docs(roadmap): update dry-run readiness evidence
+5794514c fix(release): make dry-run plan exact and expose readiness gaps
+28f84fb6 docs(roadmap): record dry-run artifact evidence
+1b16018a feat(release): generate reviewable dry-run plan artifacts
+26d7aeff docs(roadmap): record workflow trust evidence
+e0cf3749 test(automation): enforce trusted workflow dispatch contracts
+21cbadca docs(roadmap): record release fault recovery evidence
+e3c3af80 test(release): inject publication recovery failures
+8acc5d01 docs(roadmap): record release retry evidence
+63233be6 fix(release): reconcile retries without overwriting tags
+f7f2eb9c docs(roadmap): record latest version policy evidence
+47ca7faa fix(release): prevent stable latest version rollback
+13093f04 docs(roadmap): record release image verification evidence
+3abbbf7c feat(release): promote verified images without rebuilding
+6e5b89ae docs(roadmap): record maintenance incident automation evidence
+c82cb1f3 feat(automation): track monthly platform audit incidents
+152ec549 docs(roadmap): record Pages incident automation evidence
+2478a4a2 fix(automation): dedupe and resolve Pages incidents
+442e276d docs(roadmap): audit feature coverage and ownership
+1853fc1d fix(board): prevent mobile dashboard hero overlap
+19cf3781 docs(roadmap): record Board visual audit evidence
+2dfc5df2 docs(roadmap): record addon conformance acceptance
+56db533e test(addons): enforce workspace addon conformance
+82deb8f9 docs(roadmap): record organization addon acceptance
+2384872c feat(organization): add company-scoped organization addon
+69ba4b11 style(roadmap): format release prep evidence
+9aa638c8 docs(roadmap): record release preparation evidence
+4cc0d686 feat(release): add guarded candidate preparation
+f0045133 docs(board): bind country cell audit evidence
+7a548a70 test(board): verify partner country cell readability
+022d8bbb docs(roadmap): bind issue automation evidence
+3b8a8dce feat(roadmap): automate read-only issue planning
+7faac4f3 docs(roadmap): bind M11.05 evidence to source
+298dfdb4 fix(roadmap): reconcile concurrent issue edits safely
+2196959e docs(security): bind workflow scan evidence
+8366a530 fix(security): constrain workflow dispatch sources
+baafea3d docs(roadmap): bind M11.04 evidence to source
+196e9205 feat(roadmap): render complete issue metadata
+2c0f0814 fix(roadmap): make issue reconciliation idempotent
+7da3f265 feat(security): add incident response and session revocation
+4be3a579 docs(ops): refresh support and platform audit evidence
+7bfd259d docs(roadmap): clarify visual review promotion gate
+fe759913 docs(roadmap): record Board visual regression evidence
+336a19e5 test(board): add Linux visual snapshots
+8779c5fe test(board): target filtered row in visual audit
+06d3aa8f test(board): add visual regression baselines
+24dfc275 fix(ci): extract platform audit summary renderer
+56657bd3 ci: add monthly read-only platform audit
+91a2e3eb ci: pin Ubuntu runner and record platform audit
+1daa5315 docs(board): record responsive visual audit (M3.10)
+19fd5a23 docs(issues): refresh generated planner references (M11.03)
+06a4fac4 docs(issues): record delivery protocol evidence (M11.12)
+1ad1b03f feat(issues): add roadmap sync planner (M11.03)
+f3664e83 feat(issues): validate roadmap task index (M11.02)
+a64d4aaa docs(issues): attach hosted M11.01 verification
+06cdf316 docs(security): record credential remediation evidence
+b64ea40a docs(issues): define roadmap sync authority policy (M11.01)
+f826fcc6 fix(security): remove local credentials from scanner config
+d604f590 feat(security): scan repository history for secrets
+3ae0556f docs(security): record action pin verification
+61f8e27b ci(security): pin workflow actions to immutable SHAs
+90852c37 docs(security): record workflow token evidence
+fcda75ae fix(ci): scope write tokens to mutation jobs
+9d100eee docs(release): record changelog renderer evidence
+da562206 feat(release): render curated changelog candidates
+d736fe03 docs(release): record planner CI evidence
+bc4565e8 feat(release): add read-only version planner
+3d143d18 docs(ci): record workflow coverage gate evidence
+65c2661d test(ci): gate workflow runtime branch coverage
+aec40865 docs(roadmap): record final workflow CI evidence
+42a1c417 docs(roadmap): record workflow implementation evidence
+591c413b fix(docs): normalize feature matrix formatting
+a7d6650a feat(workflow): add versioned approval addon
+57f278c2 docs(roadmap): record storage CI evidence
+30d66aac feat(storage): add compatible attachment provider and reconciler
+effc7f33 docs(roadmap): close notification addon milestone
+5a16992c test(board): wait for inbox unread state update
+60c353be test(board): scope settings heading assertion
+ae0a8045 test(board): disambiguate inbox heading assertion
+aacd3e5d fix(board): proxy notification API routes
+ff7294c9 test(board): assert notification API inbox delivery
+5d0d1c38 test(board): cover notification inbox workflow
+6481abcf feat(notification): add inbox addon and board experience
+0797dabd docs(roadmap): record notification addon design
+b99bced2 docs(roadmap): record M2.11 closure SHA
+de843ec9 docs(roadmap): close M2.11 after generator verification
+4a8ce285 docs(roadmap): record hosted M7.08 sync run
+121291db docs(roadmap): record M8.06 hosted CI evidence
+0e773f20 fix(automation): bound promotion PR polling loop
+00d969eb feat(maintenance): test dependency candidates before dev updates
+b08390d0 docs(roadmap): record M7.08 hosted verification
+7f36e67f fix(automation): coordinate repository writers with expected refs
+86019c44 docs(maintenance): record dependency planner verification
+dec97eba feat(maintenance): add read-only dependency update planner
+2d4b48df docs(security): document GitHub automation bootstrap
+22df3f7e docs(security): record clean hosted scan results
+0c0fc923 fix(container): refresh board packages and workspace manifests
+fbc6b1db security: address CodeQL findings and record scan evidence
+873cc889 fix(board): update nginx image for critical openssl advisory
+768571a4 fix(ci): gate all-severity Trivy SARIF by policy
+899b149b security(ci): scan built API and Board images
+c3cac688 fix(ci): pin resolvable Trivy action release
+6b3810fa security(ci): add CodeQL and dependency scanning policy
+b3d1108c feat(docs): gate Pages on verified main and track docs-only changes
+c7f50b99 docs(roadmap): record Pages preview and safety evidence
+0ce59edc fix(docs): install Chromium in Pages validation
+a32d77c1 docs: refresh generated references for package scripts
+1baf5e8e fix(docs): build shared types before docs checks
+f072b3df feat(docs): publish verified portal through Pages artifacts
+d8b0ec89 docs(roadmap): record portal CI evidence
+9d4be33c feat(docs): build searchable static developer portal
+8ef5d215 docs(roadmap): record M6.05 verification
+44c76bdf feat(docs): verify examples and markdown anchors
+f8d3add4 docs(roadmap): record M6.04 verification
+ccabe3f0 test(docs): verify check mode is read only
+6cd0abbe feat(docs): standardize guide generation and build
+88ec6c23 docs(roadmap): close README generation milestone
+dcc0a3f3 docs: generate README workspace reference block
+3d4bb06d docs(roadmap): close deterministic reference milestone
+70ba2097 docs: generate deterministic platform references
+ba65af3c docs(roadmap): close developer guide milestone
+8eb12d26 docs: add structured developer guides
+9eb506d3 docs(roadmap): close UI verification milestone
+b79cf3d9 feat(ci): harden UI catalog verification
+ef4d7643 docs(roadmap): close UI catalog milestone
+123123f3 feat(ui): add interactive component catalog
+d27f879c docs(roadmap): close shared brand assets milestone
+481af965 feat(docs): share brand assets with Pages exports
+8b8c0489 docs(roadmap): close Board UI migration milestone
+362fe9f6 refactor(board): import shared controls from ui package
+0d82bf25 docs(roadmap): close architecture diagrams milestone
+6b5d36e2 feat(docs): generate architecture diagrams from metadata
+f58b29ea docs(roadmap): close verified chart milestone
+da93f09c fix(ui): keep hidden chart tables off canvas
+10aa4ed3 fix(ui): constrain hidden chart data tables
+c5be3cef fix(board): keep speed line geometry inside svg viewbox
+8d0c98f6 fix(board): contain dashboard content on mobile
+bf9f086b fix(board): clip decorative speed lines to canvas
+ce332f2c test(board): report responsive overflow elements
+b1b5a8b9 test(board): stabilize responsive dashboard overflow check
+d37efa4a fix(ui): fit dashboard bar chart on mobile
+e6bf81e6 feat(ui): add accessible dashboard charts
+230230f4 docs(roadmap): close verified UI compatibility task
+2901299a feat(ui): enforce public package compatibility contract
+96de9ba6 docs(roadmap): record verified UI composition task
+d457d212 feat(ui): add reusable composition primitives
+755b3abe feat(ui): centralize accessible interactive controls
+c8b2ce2a style(ui): format shared button re-export
+cbee7c62 feat(ui): extract foundational Board controls
+6cbb53c0 docs(roadmap): close verified icon and illustration tasks
+a0367a09 fix(e2e): build UI package before Board browser tests
+0beb7453 feat(ui): add typed icons and themed state illustrations
+ac458bfa docs(roadmap): close verified M5 design foundation tasks
+d92dfd31 feat(assets): add reusable UI icon inventory and SVG validation
+08e42330 feat(ui): centralize shared design tokens
+9207b452 docs(roadmap): close M5.02 asset package evidence
+c1769663 feat(assets): add reusable MoonWitness brand package
+331fa920 docs(roadmap): close board visual audit
+90d6b508 docs(design): establish board visual direction baseline
+dc6e41c9 docs(roadmap): close api addon compatibility contract
+e491b4de feat(api): define sdk and addon compatibility contract
+cc89d67c docs(roadmap): close postgres performance baseline
+9368bc43 fix(ci): require postgres performance report artifact
+3d25e0b7 test(perf): add postgres query and job budgets
+2b59e41a docs(roadmap): record M4.14 restore drill evidence
+0da94481 fix(ci): bind restored fixture models before verification
+36175216 fix(ci): add redacted restore drill diagnostics
+9efea306 test(ci): add isolated application restore drill
+ad4505a8 test(ci): align shutdown smoke assertion
+55a392fe feat(api): harden runtime lifecycle and health probes
+f58151f4 docs(roadmap): record M4.12 hosted checks
+2609b3fc docs(roadmap): record attachment lifecycle verification
+f5e9c2d4 feat(attachments): store and serve scoped file content
+88f31815 test(jobs): prove outbox retry idempotency contract
+0dd9d2fc test(jobs): verify worker leases retries and schedule recovery
+88391809 test(orm): verify transaction integrity and write conflicts
+1f577450 fix(security): keep credentials out of outputs and logs
+aa60bfef fix(api): bound generic query and payload costs
+5ee57661 test(auth): verify company scoped count and listing
+14ca87ad test(auth): document access token revocation contract
+00ddf45c test(orm-base): record reference data provenance
+8f381752 docs(roadmap): record backend acceptance evidence
+b60293a8 test(orm): assert idempotent concurrent addon startup
+89d0e820 test(orm-base): validate addon metadata integrity
+4acd11a8 docs(roadmap): record M3.11 browser matrix evidence
+623d0fde test(board): add scheduled browser matrix coverage
+3a1d9e12 test(board): retain failure traces and add visual review workflow
+5765a339 style(docs): format M3.09 roadmap evidence
+aa618738 feat(board): isolate query state across user and company
+3a149f29 docs(roadmap): record M3.08 evidence
+5b2ff931 test(board): cover imports exports and chatter lifecycle
+bafbd6df docs(roadmap): record M3.07 evidence
+e4a16a78 fix(test): build API workspace before E2E fixture reset
+4683e5ac test(board): cover record editing and relations
+3e962fa7 style(docs): format M3.06 evidence
+308cd2b7 docs(roadmap): record board data list evidence
+e5d4db82 test(board): cover data list PostgreSQL regressions
+10c561f0 docs(roadmap): record board account settings evidence
+df09200a test(board): cover account profile and preferences
+731b5d28 docs(roadmap): record board navigation evidence
+6e1a1007 test(board): cover navigation mode and access parity
+41e7a6d9 docs(roadmap): record board auth session evidence
+bb3388c4 test(board): cover authentication session lifecycle
+8fc67cd3 docs(roadmap): close M3.02 visual audit
+bd0d2669 test(board): audit responsive accessibility and visuals
+00cfac49 docs(roadmap): record M2.13 CI evidence
+ad942ff6 feat(ci): enforce critical branch coverage
+7ee288cf docs(roadmap): close M2.12 with remote evidence
+fee4ad70 feat(ci): report browser retries and enforce flake policy
+257d428d docs(roadmap): record M2.11 partial verification
+a661894f feat(ci): lint workflows and shell scripts
+b607fd30 docs(roadmap): format M2.10 evidence
+c78c9915 docs(roadmap): record M2.10 CI evidence
+c1aaae99 feat(ci): publish sanitized test reports and summaries
+7b073616 docs(governance): audit automated ref creation
+e879b479 test(ci): smoke test api and board containers
+c29187b1 feat(ci): remove deploy hooks and smoke test containers
+aefc0362 docs(governance): record protected release tags
+d3795315 fix(ci): close plan output shell quote
+61304ecb feat(ci): support manual validation and promotion recovery
+005b1e3c Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+7f7387c5 feat(ci): gate sensitive promotions on fresh codeowner approval
+6eba9976 Merge pull request #23 from bjo163/dev
+e22f9570 docs: verify release commit classification
+3fdc8b1f Merge pull request #22 from bjo163/dev
+59f57204 feat: classify conventional commits for releases
+28ad903c Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+ae1bdca3 Merge pull request #21 from bjo163/dev
+2ef755e9 docs: close measured CI support baseline
+c9f35623 Merge pull request #20 from bjo163/dev
+2be74701 chore: assign code owners to critical paths
+9055b7ed Merge pull request #19 from bjo163/dev
+7cf85f2e docs: refresh runtime and ci support evidence
+d0f03ff0 Merge pull request #18 from bjo163/dev
+400b13fe chore: audit workspace dependencies and cycles
+8506e0e7 Merge pull request #17 from bjo163/dev
+b466dd5e docs: verify main to dev synchronization
+95525ebb Merge remote-tracking branch 'refs/remotes/origin/main' into HEAD
+b781f3d1 Merge pull request #16 from bjo163/dev
+75d21d2c ci: sync promoted main back to dev
+9b3dd180 Merge pull request #15 from bjo163/dev
+60602085 docs: close CI concurrency milestone
+9d6daef9 Merge pull request #14 from bjo163/dev
+48a51a09 fix: normalize dry-run release versions
+4eff1420 Merge pull request #13 from bjo163/dev
+bf633097 ci: allow safe release verification dry runs
+11e69e66 docs: record stale CI cancellation proof
+2ee0d358 Merge pull request #12 from bjo163/dev
+b31c7b2a docs: record workflow concurrency policy
+f7f230c3 ci: harden cancellation and write concurrency
+5a7f92df Merge pull request #11 from bjo163/dev
+631047c1 docs: close affected CI selection milestone
+b52191a5 Merge pull request #10 from bjo163/dev
+fb38acd9 docs: document affected planner validation
+ed600e25 Merge pull request #9 from bjo163/dev
+0482662e fix: pass affected revision arguments to planner
+5ab75c39 Merge pull request #8 from bjo163/dev
+f6b02bb0 fix: compare affected CI tree revisions safely
+b934ad76 Merge pull request #7 from bjo163/dev
+54f56cae docs: verify affected CI selection (M2.08)
+acf48845 Merge pull request #6 from bjo163/dev
+2f368f21 ci: select affected workspace verification jobs
+8a9879cd Merge pull request #5 from bjo163/dev
+f10b2e8d docs: record browser CI milestone evidence
+832aa46f Merge pull request #4 from bjo163/dev
+0c4949f0 fix: import URL in E2E workspace builder
+62cc1c4c ci: build API dependencies before Board E2E
+a116a7b6 ci: build workspace before Board E2E
+9cc18499 ci: add isolated Board browser coverage
+fbc5afe3 Merge pull request #3 from bjo163/dev
+2e3f828c ci: standardize root verification commands (M2.02)
+1d9e304f Merge pull request #2 from bjo163/dev
+0da77d1d docs: verify automated main promotion (M1.05)
+1b333de9 Merge pull request #1 from bjo163/dev
+2a5b8f7f ci: permit promotion auto-merge
+69e771f9 ci: automate dev promotion and secure branches (M1)
+2c25dae3 docs: record gate decision CI proof (M2.05)
+26501bb8 ci: test required job gate outcomes (M2.05)
+9c4a7911 docs: verify parallel CI job graph (M2.04)
+87d72638 ci: split verification into required job graph (M2.04)
+1d255e0e docs: verify explicit Board checks (M2.03)
+9f55c2d6 ci: run Board checks explicitly (M2.03)
+9e362bd6 docs: record shared CI setup verification (M2.01)
+aea2d7e1 ci: centralize Node workspace setup (M2.01)
+ad8d9de8 docs: record required PostgreSQL CI proof (M2.06)
+e1aba102 ci: run development checks and require PostgreSQL integration
+1b474586 docs: record platform decisions and remaining baseline audits (M0,M1)
+280ba79a docs: record platform inventory and quality baseline (M0)
+dc264c78 fix(base): seed ten default partner records (M0.08)
+b682b6bb docs(roadmap): detail platform delivery and issue automation plan
+857bc4ba test(api): include country states in legacy upgrade fixture
+9a30646a fix: clear release lint errors
+3ba67185 feat(board): add development mode and account settings
+e165ceaf feat(auth): secure self-service profile and password changes
+18f5129e feat(base): expand reference data and addon navigation metadata
+1cd16e6a ci: skip staging auto-deploy until configured
+93c341cb release: prepare MoonWitness 1.0.0-rc.1
+a2018e85 feat: mature base addon and platform services
+98c3ea0e oke
+64e447ac Refactor API and enforce strict types

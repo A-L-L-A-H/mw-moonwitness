@@ -1,0 +1,43 @@
+{
+  "task": "w2a-contracts",
+  "status": "clean_no_commit_needed",
+  "head_sha": "00bf4572a7792f64c801d3f6b1e0922ee9297b42",
+  "committed_paths": [],
+  "previously_dirty_paths_inspected": [
+    "contracts/generated/ts/moonwitness/base/v1/base_pb.ts",
+    "contracts/generated/ts/moonwitness/cloud/v1/isp_extensions_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/acs/v1/control_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/acs/v1/cwmp_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/acs/v1/desired_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/acs/v1/observed_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/cwmp/v1/envelope_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/radius/v1/control_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/radius/v1/desired_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/radius/v1/observed_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/radius/v1/protocol_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/telemetry/v1/collector_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/telemetry/v1/envelope_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/telemetry/v1/payloads_pb.ts",
+    "contracts/generated/ts/moonwitness/isp/telemetry/v1/query_pb.ts",
+    "contracts/proto/moonwitness/base/v1/base.proto",
+    "contracts/proto/moonwitness/isp/acs/v1/control.proto",
+    "contracts/proto/moonwitness/isp/acs/v1/cwmp.proto",
+    "contracts/proto/moonwitness/isp/acs/v1/desired.proto",
+    "contracts/proto/moonwitness/isp/acs/v1/observed.proto",
+    "contracts/proto/moonwitness/isp/cwmp/v1/envelope.proto",
+    "contracts/proto/moonwitness/isp/cwmp/v1/messages.proto",
+    "contracts/proto/moonwitness/isp/radius/v1/desired.proto",
+    "contracts/proto/moonwitness/isp/telemetry/v1/collector.proto",
+    "contracts/proto/moonwitness/isp/telemetry/v1/envelope.proto",
+    "contracts/proto/moonwitness/isp/telemetry/v1/payloads.proto",
+    "contracts/proto/moonwitness/isp/telemetry/v1/query.proto"
+  ],
+  "verify": {
+    "git_status_porcelain_contracts_exit_code": 0,
+    "git_status_porcelain_contracts_output": "",
+    "typecheck_exit_code": 0,
+    "lint_exit_code": 1,
+    "lint_note": "3 pre-existing errors outside contracts/ (scripts/devendor-orchestrator.mjs, scripts/publish-manifest.mjs, scratch-timeout-probe.test.mjs); 0 errors in contracts/"
+  },
+  "note": "Explicit git add of the 27 contracts/ paths produced an empty staged diff and empty git status --porcelain contracts (stat-only / CRLF-normalized index entries). No commit was created."
+}

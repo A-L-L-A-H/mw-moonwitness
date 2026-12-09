@@ -20,6 +20,7 @@ engineering notes menjelaskan alasan serta batas sistem.
 
 - [Quickstart lokal](tutorials/quickstart.md) — jalankan PostgreSQL, API, dan Board dengan seed
   contoh.
+- [Quickstart 15 menit](tutorials/quickstart-15-minutes.md) — jalur cepat 15 menit ke lingkungan lokal.
 - [Arsitektur sistem](explanations/architecture.md) — pahami batas package dan alur request.
 - [Workflow dan approval](explanations/workflow-engine.md) — pahami status mesin workflow.
 
@@ -34,6 +35,7 @@ engineering notes menjelaskan alasan serta batas sistem.
 - [Mengamankan lingkungan lokal](how-to/security.md)
 - [Mendiagnosis masalah umum](how-to/troubleshooting.md)
 - [Mencadangkan dan memulihkan database](how-to/recovery.md)
+- [Packaging enterprise](how-to/enterprise-packaging.md) — bangun dan jalankan production dengan Docker Compose.
 - [Memutakhirkan kontrak dan addon](how-to/release-upgrade.md)
 - [Menjalankan portal dokumentasi](how-to/developer-portal.md)
 

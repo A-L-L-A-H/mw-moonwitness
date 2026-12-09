@@ -17,15 +17,23 @@ development lokal; jangan arahkan ke database bersama atau production.
 
 ## 1. Siapkan environment dan PostgreSQL
 
-Salin template environment, isi `SUPERADMIN_PASSWORD` untuk akun lokal, buat `JWT_SECRET` acak
-minimal 32 karakter, lalu pastikan `DATABASE_URL` menunjuk PostgreSQL lokal dari Compose. Jangan
-commit file `.env` atau menyalin nilai environment dari deployment.
+Salah satu cara:
+
+- **Secara otomatis:** `bun run setup:local` membuat `.env` dari `.env.example` bila belum ada,
+  mengisi `JWT_SECRET` dan `SUPERADMIN_PASSWORD` yang masih kosong, lalu build dan hidupkan PostgreSQL.
+  Nilai rahasia tidak dicetak dan tulisan `.env` hanya dilakukan saat file baru dibuat atau diubah.
+- **Langkah demi langkah:** salin template environment, isi `SUPERADMIN_PASSWORD` untuk akun lokal,
+  buat `JWT_SECRET` acak minimal 32 karakter, lalu pastikan `DATABASE_URL` menunjuk PostgreSQL lokal
+  dari Compose. Jangan commit file `.env` atau menyalin nilai environment dari deployment.
 
 ```bash
 cp .env.example .env
 docker compose up -d postgres
 bun install --frozen-lockfile
 ```
+
+Jika `.env` belum ada, `bun run setup:local` akan menyalin `.env.example` terlebih dahulu. Nilai
+`JWT_SECRET` dan `SUPERADMIN_PASSWORD` yang kosong akan diisi otomatis; nilai yang sudah ada dipertahankan.
 
 Di PowerShell, salin template dengan `Copy-Item .env.example .env`. Compose memakai port loopback
 `127.0.0.1:5432`; tunggu sampai `docker compose ps` menampilkan service `postgres` berjalan sebelum
@@ -49,7 +57,6 @@ Board tersedia di `http://localhost:5173` setelah `bun run dev` siap. Jika hanya
 salah satu proses, gunakan perintah ini dari root repository:
 
 ```bash
-bun run dev:api
 bun run dev:board
 ```
 

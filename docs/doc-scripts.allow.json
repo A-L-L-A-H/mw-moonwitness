@@ -5,7 +5,24 @@
     "ARCHITECTURE_BRAINSTORM.md#generate",
     "ARCHITECTURE_BRAINSTORM.md#generate:validate",
     "ARCHITECTURE_BRAINSTORM.md#generate:watch",
+    "README.md#jobs:outbox",
+    "README.md#jobs:scheduler",
+    "README.md#jobs:worker",
+    "README.md#reset:superadmin-password",
+    "README.md#revoke:auth-sessions",
     "docs/decisions/0007-magpie-backup-import.md#ai:import-magpie-backup",
+    "docs/engineering/attachments.md#attachments:reconcile",
+    "docs/guide/how-to/jobs-outbox.md#jobs:outbox",
+    "docs/guide/how-to/jobs-outbox.md#jobs:scheduler",
+    "docs/guide/how-to/jobs-outbox.md#jobs:worker",
+    "docs/guide/how-to/security.md#reset:superadmin-password",
+    "docs/operations/attachment-storage.md#attachments:migrate-to-s3",
+    "docs/operations/attachment-storage.md#attachments:production-preflight",
+    "docs/operations/attachment-storage.md#attachments:reconcile",
+    "docs/operations/security-incident-response.md#reset:superadmin-password",
+    "docs/operations/security-incident-response.md#revoke:auth-sessions",
+    "docs/operations/whatsapp.md#test:whatsapp",
+    "docs/operations/whatsapp.md#whatsapp:verify:deployment",
     "docs/roadmap/14-cloud-agent-runtime.md#conformance",
     "docs/roadmap/14-radar-integration.md#board:addon:install",
     "docs/roadmap/14-radar-integration.md#build:radar-desktop",
@@ -43,6 +60,6 @@
     "docs/roadmap/evidence/M14.11.md#--filter",
     "docs/roadmap/evidence/M14.13.md#ai:import-magpie-backup",
     "docs/roadmap/evidence/M14.14.md#--filter",
-    "packages/cloud-contract/README.md#conformance"
+    "docs/testing/whatsapp-verification.md#test:whatsapp"
   ]
 }

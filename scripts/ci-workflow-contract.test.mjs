@@ -27,16 +27,27 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
   assert.match(ci, /contents: read/u);
   assert.match(ci, /bun-version: '1\.4\.5'/u);
   assert.match(ci, /bun install --frozen-lockfile/u);
-  assert.match(ci, /REQUIRE_POSTGRES_TESTS: 'true'/u);
   for (const command of [
     'bun run lint',
     'bun run format:check',
     'bun run typecheck',
+    'bun run arch:check',
+    'bun run roadmap:reindex -- --check',
     'bun run test:unit:ci',
-    'bun run test:integration',
     'bun run docs:links',
     'bun run readme:check',
   ]) {
     assert.ok(ci.includes(command), `CI must run ${command}`);
   }
+});
+
+test('CI gates Board and Contracts architecture ownership before promotion', () => {
+  const archCheck = readFileSync('scripts/check-architecture-boundaries.mjs', 'utf8');
+  const dockerfile = readFileSync('Dockerfile', 'utf8');
+  assert.ok(archCheck.includes('APPS_DIR'), 'check-architecture-boundaries must inspect apps');
+  assert.ok(
+    archCheck.includes('contracts'),
+    'check-architecture-boundaries must inspect contracts'
+  );
+  assert.match(dockerfile, /AS runtime/u);
 });

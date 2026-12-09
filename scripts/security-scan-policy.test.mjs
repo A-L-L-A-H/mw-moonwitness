@@ -17,13 +17,13 @@ test('blocks CRITICAL dependency findings', () => {
 test('exceptions apply only to the exact SARIF rule ID and scan target', () => {
   const findings = [
     { id: 'CVE-2026-0001', severity: 'CRITICAL', target: 'workspace' },
-    { id: 'CVE-2026-0001', severity: 'CRITICAL', target: 'api-image' },
-    { id: 'CVE-2026-0002', severity: 'CRITICAL', target: 'api-image' },
+    { id: 'CVE-2026-0001', severity: 'CRITICAL', target: 'board-image' },
+    { id: 'CVE-2026-0002', severity: 'CRITICAL', target: 'board-image' },
   ];
   const result = evaluateScanResult({
     exitCode: 0,
     findings,
-    exceptions: [{ id: 'CVE-2026-0001', target: 'api-image' }],
+    exceptions: [{ id: 'CVE-2026-0001', target: 'board-image' }],
   });
   equal(result.passed, false);
   deepEqual(result.blockingFindings, [findings[0], findings[2]]);
@@ -91,15 +91,15 @@ test('exception policy rejects expired or ownerless suppressions', () => {
       [
         {
           id: 'expired',
-          target: 'api-image',
+          target: 'board-image',
           owner: 'security',
           reason: 'test',
           expiresOn: '2026-10-04',
         },
-        { id: 'incomplete', target: 'api-image', expiresOn: '2026-10-06' },
+        { id: 'incomplete', target: 'board-image', expiresOn: '2026-10-06' },
         {
           id: 'impossible',
-          target: 'api-image',
+          target: 'board-image',
           owner: 'security',
           reason: 'test',
           expiresOn: '2026-99-99',
@@ -122,7 +122,7 @@ test('exception policy rejects expired or ownerless suppressions', () => {
 test('exception policy rejects unknown targets and duplicate scoped identities', () => {
   const item = {
     id: 'CVE-2026-0001',
-    target: 'api-image',
+    target: 'board-image',
     owner: 'security',
     reason: 'upstream fix unavailable',
     expiresOn: '2026-10-06',
@@ -133,8 +133,8 @@ test('exception policy rejects unknown targets and duplicate scoped identities',
       '2026-10-05'
     ),
     [
-      'exception CVE-2026-0001 duplicates api-image:CVE-2026-0001',
-      'exception unknown requires a target from workspace, api-image, board-image',
+      'exception CVE-2026-0001 duplicates board-image:CVE-2026-0001',
+      'exception unknown requires a target from workspace, board-image',
     ]
   );
   deepEqual(

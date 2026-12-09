@@ -30,17 +30,26 @@ x-app-environment: &app-environment
   # Point WHATSAPP_GATEWAY_URL at the real GoWA gateway; credentials come from .env.prd.
   WHATSAPP_GATEWAY_URL: ${WHATSAPP_GATEWAY_URL:-https://wa.moonwitness.biz.id}
   ATTACHMENT_STORAGE_DIR: /var/lib/moonwitness/attachments
-  # Garage bucket endpoints are non-secret defaults; the key pair comes from .env.prd.
-  # Set ATTACHMENT_STORAGE_DRIVER=local to keep attachments on the local volume instead.
-  ATTACHMENT_STORAGE_DRIVER: ${ATTACHMENT_STORAGE_DRIVER:-s3}
+  # Default to the mounted local volume; set ATTACHMENT_STORAGE_DRIVER=s3 with a real
+  # key pair in .env.prd to use the Garage bucket instead.
+  ATTACHMENT_STORAGE_DRIVER: ${ATTACHMENT_STORAGE_DRIVER:-local}
   ATTACHMENT_S3_ENDPOINT: ${ATTACHMENT_S3_ENDPOINT:-https://s3.moonwitness.biz.id}
   ATTACHMENT_S3_REGION: ${ATTACHMENT_S3_REGION:-garage}
   ATTACHMENT_S3_BUCKET: ${ATTACHMENT_S3_BUCKET:-default}
-  ATTACHMENT_S3_ACCESS_KEY: ${ATTACHMENT_S3_ACCESS_KEY:?ATTACHMENT_S3_ACCESS_KEY missing - set it in .env.prd}
-  ATTACHMENT_S3_SECRET_KEY: ${ATTACHMENT_S3_SECRET_KEY:?ATTACHMENT_S3_SECRET_KEY missing - set it in .env.prd}
+  ATTACHMENT_S3_ACCESS_KEY: ${ATTACHMENT_S3_ACCESS_KEY:-}
+  ATTACHMENT_S3_SECRET_KEY: ${ATTACHMENT_S3_SECRET_KEY:-}
   ATTACHMENT_S3_FORCE_PATH_STYLE: ${ATTACHMENT_S3_FORCE_PATH_STYLE:-true}
   JOB_HANDLERS_MODULE: ${JOB_HANDLERS_MODULE:-}
   OUTBOX_HANDLERS_MODULE: ${OUTBOX_HANDLERS_MODULE:-}
+  # Worker probes (worker-health.ts): distinct ports per container; 0 disables the probe server.
+  JOBS_WORKER_HEALTH_PORT: ${JOBS_WORKER_HEALTH_PORT:-9091}
+  JOBS_SCHEDULER_HEALTH_PORT: ${JOBS_SCHEDULER_HEALTH_PORT:-9092}
+  OUTBOX_WORKER_HEALTH_PORT: ${OUTBOX_WORKER_HEALTH_PORT:-9093}
+  # mw-identity RS256. Empty JWKS URL keeps the built-in HS256 sessions as the only path.
+  IDENTITY_JWKS_URL: ${IDENTITY_JWKS_URL:-}
+  IDENTITY_ISSUER: ${IDENTITY_ISSUER:-}
+  IDENTITY_AUDIENCE: ${IDENTITY_AUDIENCE:-mw-identity}
+  IDENTITY_TENANT_CLAIM: ${IDENTITY_TENANT_CLAIM:-tid}
 
 x-whatsapp-gateway-credentials: &whatsapp-gateway-credentials
   WHATSAPP_GATEWAY_USERNAME: ${WHATSAPP_GATEWAY_USERNAME:?WHATSAPP_GATEWAY_USERNAME missing - set it in .env.prd}
@@ -80,7 +89,8 @@ services:
         - "fetch('http://127.0.0.1:3000/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
       interval: 30s
       timeout: 5s
-      start_period: 30s
+      # Migrations run on every boot; container hosts can be slow while siblings start.
+      start_period: 90s
       retries: 3
 
   board:
@@ -117,10 +127,21 @@ services:
 
   jobs-worker:
     image: moonwitness-api:prd
-    command: ['bun', 'dist/commands/jobs-worker.js']
+    command: ['bun', 'apps/api/dist/commands/jobs-worker.js']
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
+    # Worker probe from worker-health.ts (JOBS_WORKER_HEALTH_PORT); the image's api probe (:3000) does not apply here.
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:9091/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     read_only: true
     cap_drop:
       - ALL
@@ -134,10 +155,20 @@ services:
 
   jobs-scheduler:
     image: moonwitness-api:prd
-    command: ['bun', 'dist/commands/jobs-scheduler.js']
+    command: ['bun', 'apps/api/dist/commands/jobs-scheduler.js']
     restart: unless-stopped
     init: true
     stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:9092/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     read_only: true
     cap_drop:
       - ALL
@@ -151,10 +182,20 @@ services:
 
   outbox-worker:
     image: moonwitness-api:prd
-    command: ['bun', 'dist/commands/outbox-worker.js']
+    command: ['bun', 'apps/api/dist/commands/outbox-worker.js']
     restart: unless-stopped
     init: true
     stop_grace_period: 2m
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:9093/readyz').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
     read_only: true
     cap_drop:
       - ALL

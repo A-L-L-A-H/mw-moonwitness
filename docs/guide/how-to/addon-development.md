@@ -22,7 +22,7 @@ Tambahkan package di workspace, impor `defineModel`, `fields`, `defineAddon`, da
 public export package. Gunakan nama model stabil seperti `sales.order`, stable external seed IDs,
 relasi metadata, views dan menus sesuai kebutuhan. Manifest version harus `major.minor.patch` dan
 dependencies harus menyebut addon yang dipakai. Contoh executable yang sama dengan yang di-install
-oleh tes tersedia di [manifest addon contoh](../../../packages/orm/examples/sales/manifest.ts); verifikasi dengan
+oleh tes tersedia di manifest addon contoh (`packages/orm/examples/sales/manifest.ts`); verifikasi dengan
 `bun run docs:examples:check`.
 
 Contoh ini hanya deklarasi; addon baru belum terpasang di aplikasi. Untuk addon yang membutuhkan

@@ -1,0 +1,111 @@
+{
+  "captured_at": "2026-12-08T05:11:00+07:00",
+  "source": "gh api repos/A-L-L-A-H/<repo>/branches/dev/protection",
+  "protected": [
+    {
+      "repo": "mw-orm",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-taskos",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 404,
+      "note": "API returned 404 'Branch not protected'"
+    },
+    {
+      "repo": "mw-client",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-knowledge",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 404,
+      "note": "API returned 404 'Branch not protected'"
+    },
+    {
+      "repo": "mw-types",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-cloud-contract",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-ai-routing",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-research",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-local-ai",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-logger",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-eslint-config",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    },
+    {
+      "repo": "mw-design",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 404,
+      "note": "API returned 404 'Branch not protected'"
+    },
+    {
+      "repo": "mw-orchestrator-api",
+      "default_branch": "dev",
+      "protected": false,
+      "required_checks": [],
+      "api_status": 403,
+      "note": "API returned 403 'Upgrade to GitHub Pro or make this repository public to enable this feature.'; branches/dev response shows protected=false, protection.enabled=false"
+    }
+  ],
+  "mw_knowledge_policy": "mw-knowledge remains a separate public repo with main branch; content sync via GitHub Actions workflow that mirrors approved changes from mw-moonwitness/docs to mw-knowledge; no direct edits to mw-knowledge"
+}

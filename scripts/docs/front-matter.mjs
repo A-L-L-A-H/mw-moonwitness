@@ -83,7 +83,10 @@ export function parseFrontMatter(markdown) {
       block.push(lines[index].trim());
       index += 1;
     }
-    fields[key] = block.map((entry) => unquote(entry.replace(/^-\s*/u, '')));
+    const joined = block.join(' ');
+    fields[key] = joined.startsWith('[')
+      ? splitInlineSequence(joined.slice(0, joined.indexOf(']') + 1))
+      : block.map((entry) => unquote(entry.replace(/^-\s*/u, '')));
   }
 
   return fields;

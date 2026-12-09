@@ -1,0 +1,15 @@
+{
+  "harness": "antigravity",
+  "tool": "Write",
+  "file": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\scratch\\release-lease.cjs",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "170a3872e7b8c3d20f29765e2a0cfdcbeb46ae89cd6140f627670515a596a00e",
+    "length": 396
+  },
+  "timestamp": "2026-12-08T12:25:55.584Z",
+  "taskUrn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01"
+}

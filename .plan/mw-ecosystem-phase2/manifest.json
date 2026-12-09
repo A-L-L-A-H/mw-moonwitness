@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "title": "Ecosystem split phase 2: publish, de-duplicate, deploy",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "mw-ecosystem-phase2",
+    "orm_project_code": "mw-ecosystem-phase2"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W0.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W0.md",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Decisions and evidence gates",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W1.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W1.md",
+      "depends_on": []
+    },
+    {
+      "id": "W2",
+      "title": "Monorepo hygiene and dirty-tree triage",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W2.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W2.md",
+      "depends_on": ["W0"]
+    },
+    {
+      "id": "W3",
+      "title": "Publish readiness verification",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W3.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W3.md",
+      "depends_on": ["W1", "W2"]
+    },
+    {
+      "id": "W4",
+      "title": "CI parity across split repos",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W4.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W4.md",
+      "depends_on": ["W3"]
+    },
+    {
+      "id": "W5",
+      "title": "De-vendor orchestrator API onto npm packages and deploy",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W5.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W5.md",
+      "depends_on": ["W4"]
+    },
+    {
+      "id": "W6",
+      "title": "Git-driven npm publishing",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W6.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W6.md",
+      "depends_on": ["W5"]
+    },
+    {
+      "id": "W7",
+      "title": "Unified Coolify deploy, shared Postgres/Redis consolidation, and webhook/SDK wiring",
+      "wave_file": ".plan/mw-ecosystem-phase2/waves/W7.json",
+      "spec_file": ".plan/mw-ecosystem-phase2/specs/W7.md",
+      "depends_on": ["W6"]
+    }
+  ],
+  "documents": []
+}

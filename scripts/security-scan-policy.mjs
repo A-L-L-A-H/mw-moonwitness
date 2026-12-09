@@ -1,5 +1,5 @@
 const blockingSeverity = 'CRITICAL';
-export const vulnerabilityScanTargets = ['workspace', 'api-image', 'board-image'];
+export const vulnerabilityScanTargets = ['workspace', 'board-image'];
 
 export function evaluateScanResult({ exitCode, findings, scannerError = null, exceptions = [] }) {
   if (scannerError) {

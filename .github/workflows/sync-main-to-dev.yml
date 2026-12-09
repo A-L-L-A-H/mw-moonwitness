@@ -15,7 +15,7 @@ concurrency:
 jobs:
   sync:
     name: merge-main-into-dev
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     permissions:
       contents: write

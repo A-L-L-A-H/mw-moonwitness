@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W4/W4_03",
+  "code": "W4_03",
+  "parent_proof_hashes": [
+    "4ccd6ad302e2dbf35dcfe66c21b193f29da202d8d355c0d04bec4dcf6b78b649",
+    "b25606af5b0d6b549d6c4529cae93d53b39a5e05d356417f9d3764bfe32ec4f9"
+  ],
+  "commands": [
+    {
+      "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/branch-protection.json','utf8'));process.exit(Array.isArray(d.protected)&&d.protected.length>=10?0:1)\"",
+      "exit_code": 0,
+      "duration_ms": 352,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-01-mw-orm.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-02-mw-taskos.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-03-mw-client.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-04-mw-knowledge.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-05-mw-types.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-06-mw-cloud-contract.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-07-mw-ai-routing.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-08-mw-research.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-09-mw-local-ai.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-10-mw-logger.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-11-mw-eslint-config.md",
+    ".plan/mw-ecosystem-phase2/briefs/orchestrator-devendor-01.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_04.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W4_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W4_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W5_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/branch-protection.json",
+    ".plan/mw-ecosystem-phase2/evidence/contracts-commit.json",
+    ".plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md",
+    ".plan/mw-ecosystem-phase2/evidence/docs-commit.json",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/evidence/scratch-removal.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "at least ten repositories are recorded",
+      "satisfied": true
+    },
+    {
+      "criterion": "each entry records the required check name",
+      "satisfied": true
+    },
+    {
+      "criterion": "mw-knowledge policy is recorded",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "human",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T22:24:21.099Z",
+  "envelope_sha256": "747a92908cbb1baf9e161841ba3ee1d7bdab2b3aacc553c4eb46b5d5cdc9be23"
+}

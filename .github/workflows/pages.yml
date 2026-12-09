@@ -6,7 +6,6 @@ on:
     paths:
       - 'apps/docs/**'
       - 'apps/api/**'
-      - 'packages/**'
       - 'docs/**'
       - 'README.md'
       - 'ROADMAP.md'
@@ -18,8 +17,6 @@ on:
       - 'scripts/maintenance-incident.mjs'
       - 'scripts/maintenance-incident.test.mjs'
       - 'scripts/write-docs-metadata.mjs'
-      - 'packages/assets/**'
-      - 'packages/ui/**'
       - '.github/workflows/pages.yml'
       - 'package.json'
       - 'bun.lock'
@@ -47,7 +44,7 @@ jobs:
   change-detection:
     name: Detect documentation changes
     if: github.event_name == 'push' && github.ref_type == 'branch'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     outputs:
       docs: ${{ steps.filter.outputs.docs }}
       docs_only: ${{ steps.classification.outputs.docs_only }}
@@ -77,7 +74,6 @@ jobs:
           docs_patterns=(
             'apps/docs/**'
             'apps/api/**'
-            'packages/**'
             'docs/**'
             'README.md'
             'ROADMAP.md'
@@ -135,7 +131,7 @@ jobs:
       selected_ref: ${{ steps.site.outputs.source_ref }}
     needs: change-detection
     if: always() && (needs.change-detection.result == 'skipped' || needs.change-detection.outputs.docs == 'true')
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -307,8 +303,6 @@ jobs:
         run: bun --filter @moonwitness/client build
       - name: Build documentation API WhatsApp module
         run: bun --filter @moonwitness/api build
-      - name: Build documentation package UI
-        run: bun --filter @avatar/ui build
       - name: Build documentation package UI catalog
         run: bun --filter @moonwitness/ui-catalog build
       - name: Test documentation generators
@@ -319,8 +313,6 @@ jobs:
         run: bun scripts/docs/update-readme.mjs --check
       - name: Check documentation links
         run: bun run docs:links
-      - name: Check documentation example types
-        run: bunx tsc --noEmit -p packages/orm/examples/tsconfig.json
       - name: Test documented addon examples
         run: bun --filter @moonwitness/orm test -- tests/addon.test.ts
       - name: Test documentation portal
@@ -422,7 +414,7 @@ jobs:
     name: Store immutable docs release asset
     needs: build
     if: needs.build.result == 'success' && needs.build.outputs.site_kind == 'stable'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     concurrency:
       group: release-asset-updates
@@ -461,7 +453,7 @@ jobs:
     name: Compose versioned Pages site
     needs: [build, store-versioned-docs]
     if: always() && needs.build.result == 'success' && (needs.store-versioned-docs.result == 'success' || needs.store-versioned-docs.result == 'skipped') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     concurrency:
       group: pages-site-compose
@@ -520,7 +512,7 @@ jobs:
     name: Publish trusted documentation
     needs: [change-detection, build, store-versioned-docs, compose-site]
     if: always() && needs.build.result == 'success' && needs.compose-site.result == 'success' && (needs.store-versioned-docs.result == 'success' || needs.store-versioned-docs.result == 'skipped') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     concurrency:
       group: pages-site-deployment
@@ -541,7 +533,7 @@ jobs:
     name: Report documentation publication failure
     if: always() && needs.build.outputs.source_sha != '' && (needs.build.result == 'failure' || needs.store-versioned-docs.result == 'failure' || needs.compose-site.result == 'failure' || needs.deploy.result == 'failure') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
     needs: [change-detection, build, store-versioned-docs, compose-site, deploy]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-documentation
@@ -574,7 +566,7 @@ jobs:
     name: Resolve recovered documentation publication incident
     if: always() && needs.build.result == 'success' && needs.compose-site.result == 'success' && needs.deploy.result == 'success' && (needs.store-versioned-docs.result == 'success' || needs.store-versioned-docs.result == 'skipped') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
     needs: [change-detection, build, store-versioned-docs, compose-site, deploy]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-documentation

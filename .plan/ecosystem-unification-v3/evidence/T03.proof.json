@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W2/T03",
+  "code": "T03",
+  "parent_proof_hashes": [
+    "45755d3fce3fb2e4e3e0ac1864a0e475411ff2e1ebcef25a432fa27e5d59d294",
+    "a84a48b78eb10d428d8a79ef5200c5461c3699d4aca3ee769e21999f45a080b2"
+  ],
+  "commands": [
+    {
+      "cmd": "bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/consolidate-shared-infra.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H --json",
+      "exit_code": 0,
+      "duration_ms": 552,
+      "stdout_sha256": "0104a2d8cc542af390f7f123beacbfc0884263b1b2be98170b78b63465bf6e82",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "{\n  \"tool\": \"consolidate-shared-infra\",\n  \"mode\": \"dry-run\",\n  \"contractPath\": \"z:\\\\RZ\\\\repository\\\\ecosystem\\\\A-L-L-A-H\\\\contracts\\\\ecosystem\\\\v1\\\\ecosystem.contract.json\",\n  \"security\": {\n    \"dryRun\": true,\n    \"executesCommands\": false,\n    \"destructiveCommandsGenerated\": false,\n    \"writesFiles\": false,\n    \"reads\": [\n      \"z:\\\\RZ\\\\repository\\\\ecosystem\\\\A-L-L-A-H\\\\contracts\\\\ecosystem\\\\v1\\\\"
+    }
+  ],
+  "diff_files": [
+    ".plan/ecosystem-unification-v3/waves/W1.json",
+    ".plan/ecosystem-unification-v3/.leases.local.json",
+    ".plan/ecosystem-unification-v3/evidence/T01.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T02.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T07.proof.json",
+    ".plan/memory/episodes.jsonl"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "Shared moonwitness-db cutover runbook documented and tested",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-08T18:28:53.209Z",
+  "envelope_sha256": "11fbba945dd779ab235db56272a7fb261fdc116462a3e6e5b73c16fb9065a923"
+}

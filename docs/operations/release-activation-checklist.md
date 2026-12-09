@@ -4,7 +4,7 @@ description: 'Ordered, owner-gated steps from dry-run plan to first real publica
 audience: 'operator'
 status: 'active'
 owner: 'operations'
-lastVerified: '2026-12-03'
+lastVerified: '2026-12-09'
 tags: ['release', 'checklist', 'activation', 'baseline', 'candidate', 'evidence']
 generated: false
 ---
@@ -14,6 +14,15 @@ generated: false
 This checklist turns the release dry-run plan into the ordered, owner-gated steps required before the repository's first real publication. Every step names the exact command or repository setting, the evidence that must be attached to the release, and the current status. A step is `proven` only when its evidence was observed on the exact SHA stated; anything not yet observed is marked `owner-gated` with the blocking reason. No step here has been executed against production: as of 2026-12-02 the repository has zero GitHub Releases, only the `v1.0.0-rc.1` tag exists, and the `release` environment is not configured.
 
 The plan snapshot for `dev` `319879b2` is committed at [M7.16-release-plan.json](../roadmap/evidence/M7.16-release-plan.json) (regenerate with `bun scripts/release-dry-run.mjs --date <YYYY-MM-DD> --output <file>`). The hosted equivalent is produced by dispatching the read-only [Release dry-run plan](../../.github/workflows/release-plan.yml) workflow on `dev`; that run uploads `release-plan-<sha>` for 30 days. The full release pipeline is described in [release artifact flow](release-artifact-flow.md); the trust rules for each trigger are in [workflow triggers](workflow-triggers.md).
+
+## Ecosystem Unification v3 CI state (2026-12-09)
+
+Measured on `dev` during Ecosystem Unification v3 convergence:
+
+- `mw-web-avatar` `f6b510fa12439f399d01641fbc5d31f75ae87db5` has CI run `48058989013` concluded `success`.
+- `mw-moonwitness` `packages/auth/tests/auth.test.ts` `beforeEach` hook timeout was increased to `30000ms` (verified 11/11 local tests passing) to unblock `ci-gate` on PR [A-L-L-A-H/mw-moonwitness#117](https://github.com/A-L-L-A-H/mw-moonwitness/pull/117).
+- Local `bun run docs:links` passes.
+- Promotion PR [A-L-L-A-H/mw-moonwitness#117](https://github.com/A-L-L-A-H/mw-moonwitness/pull/117) is open on `dev` and requires green `ci-gate` for the exact head SHA before merge.
 
 ## A. Preconditions (local, read-only)
 

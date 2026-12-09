@@ -1,0 +1,14 @@
+{
+  "task": "W2_04",
+  "status": "removed",
+  "removed_paths": ["asanct.bin", "scratch-timeout-probe.test.mjs", "temp_ci.yml"],
+  "existence_after": {
+    "asanct.bin": false,
+    "scratch-timeout-probe.test.mjs": false,
+    "temp_ci.yml": false
+  },
+  "git_tracked_entries": [],
+  "command": "Remove-Item -Force asanct.bin, scratch-timeout-probe.test.mjs, temp_ci.yml",
+  "exit_code": 0,
+  "note": "All three were untracked scratch artifacts classified under the Discard bucket of .plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md. git ls-files reports no tracked entry for any of them."
+}

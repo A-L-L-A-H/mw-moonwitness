@@ -14,10 +14,10 @@
     "preview": "bun ../../scripts/prepare-board-standalone.mjs && bun .next/standalone/apps/board/server.js"
   },
   "dependencies": {
-    "@moonwitness/assets": "12.0.0",
-    "@moonwitness/client": "workspace:*",
-    "@moonwitness/types": "workspace:*",
-    "@moonwitness/ui": "12.0.0",
+    "@moonwitness/assets": "15.1.1",
+    "@moonwitness/client": "2.1.0-rc.2",
+    "@moonwitness/types": "2.1.0-rc.2",
+    "@moonwitness/ui": "15.1.1",
     "@tanstack/react-query": "^5.104.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -25,7 +25,7 @@
     "motion": "^13.5.0",
     "qrcode": "^1.5.4",
     "next": "^16.4.6",
-    "radix-ui": "^1.6.7",
+    "radix-ui": "^1.8.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "sonner": "^2.0.8",

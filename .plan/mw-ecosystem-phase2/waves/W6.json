@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W6",
+  "title": "Git-driven npm publishing",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W6/W6_01",
+      "code": "W6_01",
+      "kind": "task",
+      "title": "Add the git-triggered publish workflow that uses the org NPM_TOKEN secret",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
+        "risk_tier": "R3",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": ["mw-orm/.github/workflows/publish.yml", "mw-orm/.gitignore"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never write the token value into a tracked file",
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": ["W4_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W6.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const t=require('fs').readFileSync('../mw-orm/.github/workflows/publish.yml','utf8');process.exit(/secrets\\.NPM_TOKEN/.test(t)\u0026\u0026/rm -f \\.npmrc/.test(t)?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "the workflow triggers on a v* tag push and on manual dispatch",
+          "npm auth comes from secrets.NPM_TOKEN, never a literal token",
+          "the credential file is removed in an always() step"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W6_01",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W6/W6_02",
+      "code": "W6_02",
+      "kind": "task",
+      "title": "Run mw-orm workflows on the existing org self-hosted runner",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": [
+          "mw-orm/.github/workflows/ci.yml",
+          "mw-orm/.github/workflows/publish.yml",
+          "mw-orm/packages/orm-project/tests/upgrade.test.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never register or modify a runner",
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": ["W6_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W6.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const fs=require('fs');const t=['ci','publish'].map(w=>fs.readFileSync('../mw-orm/.github/workflows/'+w+'.yml','utf8'));process.exit(t.every(x=>/self-hosted/.test(x))?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "both workflows select the self-hosted linux X64 default runner",
+          "the gate suite completes on that runner",
+          "no GitHub-hosted runner is required"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W6_02",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W6/W6_03",
+      "code": "W6_03",
+      "kind": "task",
+      "title": "Prove a publish run reaches npm from git without a local publish",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 1,
+        "blocked_reason": null
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never record a run that did not happen",
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": ["W6_02"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W6.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/publish-pipeline.json','utf8'));process.exit(d.publish_run&&d.publish_run.conclusion==='success'?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "a Publish run concluded success on the recorded commit sha",
+          "the run configured npm auth from the org secret",
+          "the credential file is absent after the run"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W6_03",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W6/W6_04",
+      "code": "W6_04",
+      "kind": "task",
+      "title": "Get the de-vendored orchestrator API CI green on the self-hosted runner",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 2
+      },
+      "governance": {
+        "owner_files": ["mw-orchestrator-api/.gitleaks.toml"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never weaken a security job to make CI pass",
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": ["W5_03"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W6.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/publish-pipeline.json','utf8'));process.exit(d.orchestrator_ci&&d.orchestrator_ci.conclusion==='success'?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "the orchestrator CI run concludes success on the recorded sha",
+          "the security job loads its gitleaks config",
+          "the secret scan reports no leaks"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W6_04",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W6/W6_05",
+      "code": "W6_05",
+      "kind": "task",
+      "title": "Verify all 21 packages resolve from the public registry",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never record a version that the registry does not serve",
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": ["W3_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W6.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun scripts/check-registry.mjs",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "each recorded package version resolves on registry.npmjs.org",
+          "the recorded dist-tags match the registry response"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W6_05",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/publish-pipeline.json"
+      }
+    }
+  ]
+}

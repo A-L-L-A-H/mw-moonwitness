@@ -18,7 +18,7 @@ generated: true
 |------|-------|--------|----------|------|
 | `roadmap/EXECUTION-BACKLOG.md` | Backlog eksekusi yang ditunda | ✅ active | developer | roadmap, execution, backlog, workflow, release, security, addon, api |
 | `roadmap/SELF-EVOLUTION-CONTRACT.md` | Contract evolusi mandiri yang terkendali | ✅ active | developer | roadmap, automation, self-evolution, scope, delivery |
-| `roadmap/PAAS-AI-HANDOFF.md` | Cross-AI Continuation & Handoff Protocol (M18-M21) | ✅ active | developer | roadmap, paas, handoff, ai-agents, protocol |
+| `roadmap/PAAS-AI-HANDOFF.md` | Cross-AI Continuation & Handoff Protocol (M18-M21 + Wave 6) | ✅ active | developer | roadmap, paas, handoff, ai-agents, protocol |
 | `roadmap/M12_WORKER_PROMPT.md` | Global autonomous worker dan release prompt | ✅ active | developer | roadmap, worker, automation, release, ci, bugfix, feature |
 | `roadmap/ACTIVE-PLAN.md` | Jalur rilis aktif | ✅ active | developer | roadmap, active, plan, workflow, release, security, addon, api |
 | `roadmap/AUTOMATION-CONTRACTS.md` | Kontrak automation yang harus diimplementasikan | ✅ active | developer | roadmap, automation, contracts, workflow, release, security, api, model |
@@ -50,5 +50,5 @@ generated: true
 | `roadmap/09-addons.md` | M9 — Kartu kerja terperinci | ✅ active | developer | roadmap, addons, workflow, addon, api, model, storage, test |
 | `roadmap/TEST-SCENARIOS.md` | Matriks skenario minimum | ✅ active | developer | roadmap, test, scenarios, release, api |
 | `roadmap/README.md` | Panduan Roadmap MoonWitness | ✅ active | developer | roadmap, readme, workflow, release, security, addon, api, storage |
-| `roadmap/EXECUTION.md` | Protokol eksekusi untuk agen | ✅ active | developer | roadmap, execution, workflow, release, security, addon, api, test |
+| `roadmap/EXECUTION.md` | Protokol eksekusi untuk agen | ✅ active | developer | roadmap, execution, workflow, release, security, addon, api, test, workgraph, observatory |
 | `roadmap/DESIGN-SPEC.md` | Spesifikasi minimum design system | ✅ active | developer | roadmap, design, spec, api, test |

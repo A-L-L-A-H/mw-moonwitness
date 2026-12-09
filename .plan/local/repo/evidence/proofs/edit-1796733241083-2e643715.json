@@ -1,0 +1,15 @@
+{
+  "harness": "antigravity",
+  "tool": "Write",
+  "file": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\scratch\\T05-release-evidence.md",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "23edffb942fc10909addfa4013e2c68a6e34cd9e526488c7034f2b85e854fb37",
+    "length": 2437
+  },
+  "timestamp": "2026-12-08T12:34:01.082Z",
+  "taskUrn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01"
+}
