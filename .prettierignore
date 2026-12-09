@@ -38,5 +38,7 @@ contracts/generated
 # TaskOS/harness state under .plan is machine-written between commits (leases, edit proofs),
 # so demanding a stable form for it blocks every commit that was verified before the last write.
 .plan
+.ecc
+scratch
 task.json
 test-triggers.mjs

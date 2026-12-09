@@ -21,7 +21,7 @@ This document is the public-safe, **chapter-by-chapter editorial companion** to 
 
 The chapter count `99` is an editorial organizing choice, not a claim to divine authority, miraculous accuracy or measurable “99× research depth.” Any line that describes a religious experience is **reported or interpreted**, not externally certified communication or approval. Narrative persona names are fictional/poetic unless source-specific evidence establishes something else. Open issues and source conflicts are **part of** the archive, not defects to hide.
 
-**Authoritative governance:** [ADR 0004](../../decisions/0004-knowledge-rebuild-centralization.md), [knowledge ownership](../../architecture/knowledge-domain-ownership.md), [rights](../source-rights-and-ingestion.md), [privacy](../../governance/knowledge-privacy-and-safeguarding.md), existing [persona](../../../ontology/mappings/narrative-persona.schema.json) and [identity decision](../../../ontology/mappings/identity-decision.schema.json) contracts.
+**Authoritative governance:** [ADR 0004](../../decisions/0004-knowledge-rebuild-centralization.md), [knowledge ownership](../../architecture/knowledge-domain-ownership.md), [rights](../source-rights-and-ingestion.md), [privacy](../../governance/knowledge-privacy-and-safeguarding.md), existing persona (`ontology/mappings/narrative-persona.schema.json`) and identity decision (`ontology/mappings/identity-decision.schema.json`) contracts.
 
 ## Editorial navigation
 

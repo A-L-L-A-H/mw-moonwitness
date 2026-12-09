@@ -84,7 +84,7 @@ Every proposed edge must be reconciled to approved contract fields **without cla
 5. Rights/privacy/consent and original-vs-derivative distinction; private source bodies must never leak into the public review.
 6. Review state and conflicts: `candidate`, `needs_source`, `conflict`, `rejected`, or reviewed acceptance **only via the approved XIV workflow**.
 7. Reviewer ID, decision evidence, correction/retraction path, source-rights revocation impact, and immutable revision.
-8. Negative test: similar labels **must not** create an identity equivalence unless an actual approved [identity decision](../../../ontology/mappings/identity-decision.schema.json) exists.
+8. Negative test: similar labels **must not** create an identity equivalence unless an actual approved identity decision (`ontology/mappings/identity-decision.schema.json`) exists.
 
 ## Negative controls
 

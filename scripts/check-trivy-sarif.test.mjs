@@ -14,11 +14,11 @@ function runGate(reports, outcomes = reports.map(() => 'success')) {
   const directory = mkdtempSync(path.join(tmpdir(), 'moonwitness-trivy-'));
   try {
     const completeReports = [...reports];
-    while (completeReports.length < 3) {
+    while (completeReports.length < 2) {
       completeReports.push({ runs: [{ tool: { driver: { rules: [] } }, results: [] }] });
     }
     const completeOutcomes = [...outcomes];
-    while (completeOutcomes.length < 3) completeOutcomes.push('success');
+    while (completeOutcomes.length < 2) completeOutcomes.push('success');
     const files = completeReports.map((report, index) => {
       const file = path.join(directory, `scan-${index}.sarif`);
       writeFileSync(file, JSON.stringify(report));

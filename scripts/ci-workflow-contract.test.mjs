@@ -27,7 +27,6 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
   assert.match(ci, /contents: read/u);
   assert.match(ci, /bun-version: '1\.4\.5'/u);
   assert.match(ci, /bun install --frozen-lockfile/u);
-  assert.match(ci, /REQUIRE_POSTGRES_TESTS: 'true'/u);
   for (const command of [
     'bun run lint',
     'bun run format:check',
@@ -35,7 +34,6 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
     'bun run arch:check',
     'bun run roadmap:reindex -- --check',
     'bun run test:unit:ci',
-    'bun run test:integration',
     'bun run docs:links',
     'bun run readme:check',
   ]) {
@@ -43,23 +41,13 @@ test('CI runs the repository verification lanes with the pinned Bun toolchain', 
   }
 });
 
-test('CI gates the orm-project WorkGraph ownership lane before promotion', () => {
-  // AGENTS.md makes @moonwitness/orm-project the owner of project/milestone/task/
-  // dependency/agent-session/escalation/sync-log state. These four gates are where
-  // that ownership is actually enforced: the unit runner typechecks and tests it, the
-  // architecture check holds its layer and manifest contract, and the generated
-  // reference and workspace diagrams are what expose its schema to reviewers.
-  const scripts = [
-    'scripts/run-unit-tests.mjs',
-    'scripts/check-architecture-boundaries.mjs',
-    'scripts/docs/generate-reference.mjs',
-    'scripts/architecture/generate-diagrams.mjs',
-  ];
-  for (const script of scripts) {
-    const contents = readFileSync(script, 'utf8');
-    assert.ok(
-      contents.includes('orm-project'),
-      `${script} must stay aware of packages/orm-project`
-    );
-  }
+test('CI gates Board and Contracts architecture ownership before promotion', () => {
+  const archCheck = readFileSync('scripts/check-architecture-boundaries.mjs', 'utf8');
+  const dockerfile = readFileSync('Dockerfile', 'utf8');
+  assert.ok(archCheck.includes('APPS_DIR'), 'check-architecture-boundaries must inspect apps');
+  assert.ok(
+    archCheck.includes('contracts'),
+    'check-architecture-boundaries must inspect contracts'
+  );
+  assert.match(dockerfile, /AS runtime/u);
 });

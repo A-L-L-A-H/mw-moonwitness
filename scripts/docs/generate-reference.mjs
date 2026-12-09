@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -206,7 +207,9 @@ function inferEnvironmentType(name, exampleValue) {
 }
 
 async function filesUnder(directory, extension) {
-  const entries = await readdir(path.join(root, directory), { withFileTypes: true });
+  const fullDir = path.join(root, directory);
+  if (!existsSync(fullDir)) return [];
+  const entries = await readdir(fullDir, { withFileTypes: true });
   const files = [];
   for (const entry of entries.sort((left, right) => compare(left.name, right.name))) {
     const relativePath = `${directory}/${entry.name}`;
@@ -224,7 +227,9 @@ export function fingerprintReferenceMetadata(metadata) {
 export async function collectReferenceMetadata() {
   const packageDirs = [];
   for (const group of ['apps', 'packages']) {
-    for (const entry of await readdir(path.join(root, group), { withFileTypes: true })) {
+    const groupDir = path.join(root, group);
+    if (!existsSync(groupDir)) continue;
+    for (const entry of await readdir(groupDir, { withFileTypes: true })) {
       if (entry.isDirectory()) packageDirs.push(`${group}/${entry.name}`);
     }
   }
@@ -251,79 +256,33 @@ export async function collectReferenceMetadata() {
     if (Object.keys(localScripts).length) scripts[manifest.name] = localScripts;
   }
 
-  const basePath = path.join(root, 'packages/orm-base/dist/manifest.js');
-  const authPath = path.join(root, 'packages/auth/dist/manifest.js');
-  const jobsPath = path.join(root, 'packages/jobs/dist/models.js');
-  const notificationPath = path.join(root, 'packages/orm-notification/dist/manifest.js');
-  const storagePath = path.join(root, 'packages/orm-storage/dist/index.js');
-  const workflowPath = path.join(root, 'packages/orm-workflow/dist/manifest.js');
-  const requestPath = path.join(root, 'packages/orm-request/dist/manifest.js');
-  const organizationPath = path.join(root, 'packages/orm-organization/dist/manifest.js');
-  const paasPath = path.join(root, 'packages/orm-paas/dist/manifest.js');
-  const projectPath = path.join(root, 'packages/orm-project/dist/manifest.js');
-  const integrationPath = path.join(root, 'packages/orm-integration/dist/manifest.js');
-  const rainmakerPath = path.join(root, 'packages/orm-rainmaker/dist/manifest.js');
-  const aiRoutingPath = path.join(root, 'packages/orm-ai-routing/dist/manifest.js');
-  const aiGatewayPath = path.join(root, 'packages/orm-ai-gateway/dist/manifest.js');
-  const aiUsagePath = path.join(root, 'packages/orm-ai-usage/dist/manifest.js');
-  const witnessPath = path.join(root, 'packages/orm-knowledge/dist/manifest.js');
-  const whatsappPath = path.join(root, 'apps/api/dist/whatsapp/manifest.js');
-  const [
-    { manifest: base },
-    { manifest: auth },
-    { jobsManifest: jobs },
-    { manifest: notification },
-    { storageManifest },
-    { manifest: workflow },
-    { manifest: request },
-    { manifest: organization },
-    { manifest: paas },
-    { manifest: project },
-    { manifest: integration },
-    { manifest: rainmaker },
-    { manifest: aiRouting },
-    { manifest: aiGateway },
-    { manifest: aiUsage },
-    { manifest: witness },
-    { whatsappManifest },
-  ] = await Promise.all([
-    import(pathToFileURL(basePath).href),
-    import(pathToFileURL(authPath).href),
-    import(pathToFileURL(jobsPath).href),
-    import(pathToFileURL(notificationPath).href),
-    import(pathToFileURL(storagePath).href),
-    import(pathToFileURL(workflowPath).href),
-    import(pathToFileURL(requestPath).href),
-    import(pathToFileURL(organizationPath).href),
-    import(pathToFileURL(paasPath).href),
-    import(pathToFileURL(projectPath).href),
-    import(pathToFileURL(integrationPath).href),
-    import(pathToFileURL(rainmakerPath).href),
-    import(pathToFileURL(aiRoutingPath).href),
-    import(pathToFileURL(aiGatewayPath).href),
-    import(pathToFileURL(aiUsagePath).href),
-    import(pathToFileURL(witnessPath).href),
-    import(pathToFileURL(whatsappPath).href),
-  ]);
-  const addons = [
-    base,
-    auth,
-    jobs,
-    notification,
-    storageManifest,
-    workflow,
-    request,
-    organization,
-    paas,
-    project,
-    integration,
-    rainmaker,
-    aiRouting,
-    aiGateway,
-    aiUsage,
-    witness,
-    whatsappManifest,
-  ]
+  const addonManifestSpecs = [
+    ['packages/orm-base/dist/manifest.js', 'manifest'],
+    ['packages/auth/dist/manifest.js', 'manifest'],
+    ['packages/jobs/dist/models.js', 'jobsManifest'],
+    ['packages/orm-notification/dist/manifest.js', 'manifest'],
+    ['packages/orm-storage/dist/index.js', 'storageManifest'],
+    ['packages/orm-workflow/dist/manifest.js', 'manifest'],
+    ['packages/orm-request/dist/manifest.js', 'manifest'],
+    ['packages/orm-organization/dist/manifest.js', 'manifest'],
+    ['packages/orm-paas/dist/manifest.js', 'manifest'],
+    ['packages/orm-project/dist/manifest.js', 'manifest'],
+    ['packages/orm-integration/dist/manifest.js', 'manifest'],
+    ['packages/orm-rainmaker/dist/manifest.js', 'manifest'],
+    ['packages/orm-ai-routing/dist/manifest.js', 'manifest'],
+    ['packages/orm-ai-gateway/dist/manifest.js', 'manifest'],
+    ['packages/orm-ai-usage/dist/manifest.js', 'manifest'],
+    ['packages/orm-knowledge/dist/manifest.js', 'manifest'],
+    ['apps/api/dist/whatsapp/manifest.js', 'whatsappManifest'],
+  ];
+  const rawAddons = [];
+  for (const [relPath, exportKey] of addonManifestSpecs) {
+    const absPath = path.join(root, relPath);
+    if (!existsSync(absPath)) continue;
+    const mod = await import(pathToFileURL(absPath).href);
+    if (mod[exportKey]) rawAddons.push(mod[exportKey]);
+  }
+  const addons = rawAddons
     .sort((left, right) => compare(left.name, right.name))
     .map((addon) => {
       const models = addon.models
