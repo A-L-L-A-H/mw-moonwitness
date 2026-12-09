@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "policy-push-unlock",
+  "wave_id": "W1",
+  "title": "Unlock push",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:policy-push-unlock:W1/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Allow live worktrees and push dev",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [".repo-policy.json", ".plan/policy-push-unlock/manifest.json"],
+        "owner_globs": [".plan/policy-push-unlock/**"],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": { "depends_on": [] },
+      "knowledge": {
+        "spec_files": [".plan/policy-push-unlock/specs/W1.md"],
+        "adr_files": [".plan/policy-push-unlock/ADR-001-policy-push-unlock.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "git diff --quiet origin/dev HEAD -- .repo-policy.json",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": ["git push origin dev exits 0"]
+      },
+      "projections": { "taskos_code": "T01" }
+    }
+  ]
+}

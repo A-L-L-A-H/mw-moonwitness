@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "policy-push-unlock",
+  "title": "Allow live worktrees for push",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "dev"
+  },
+  "adr_file": ".plan/policy-push-unlock/ADR-001-policy-push-unlock.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "policy-push-unlock",
+    "orm_project_code": "policy-push-unlock"
+  },
+  "waves": [
+    {
+      "id": "W1",
+      "title": "Unlock push",
+      "wave_file": ".plan/policy-push-unlock/waves/W1.json",
+      "spec_file": ".plan/policy-push-unlock/specs/W1.md",
+      "depends_on": []
+    }
+  ],
+  "documents": []
+}
