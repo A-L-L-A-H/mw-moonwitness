@@ -1,0 +1,15 @@
+{
+  "harness": "antigravity",
+  "tool": "Write",
+  "file": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\docker-compose.board.yml",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "d558d7bdbe62fd3ee88cf47cb40ef2c64a87a7fadeda3b4d81d66fe98dee7268",
+    "length": 1010
+  },
+  "timestamp": "2026-12-08T18:54:39.078Z",
+  "taskUrn": "urn:mw:work:local/repo:mw-board-decouple-api:W1/T01"
+}

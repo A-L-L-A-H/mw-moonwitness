@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W2/T10",
+  "code": "T10",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t10.py\"",
+      "exit_code": 0,
+      "duration_ms": 409,
+      "stdout_sha256": "a360733f6f9a5d4845bc31b0c363c57544ebaf848fd407b88b8ca13322688648",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "plan-canvas: mentions_other=True, discriminator=True, verdict=True, do_not_use=True\r\nui-canvas: mentions_other=True, discriminator=True, verdict=True, do_not_use=True\r\nT10 verification PASS\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T03.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T04.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T06.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T07.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T09.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "each skill cross-references the other with a distinct trigger",
+      "satisfied": true
+    },
+    {
+      "criterion": "routing rules state which skill owns plan review versus UI mockup editing",
+      "satisfied": true
+    },
+    {
+      "criterion": "no overlapping trigger phrases that would cause ambiguity",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T23:27:43.411Z",
+  "envelope_sha256": "0eca569212dfcc790e812ae471ea6b86b23d663a470934ee1c4c2de098a96db5"
+}

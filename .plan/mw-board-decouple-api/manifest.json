@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-board-decouple-api",
+  "title": "Decouple mw-moonwitness Board from bundled API",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/mw-board-decouple-api/ADR-001-mw-board-decouple-api.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "mw-board-decouple-api",
+    "orm_project_code": "mw-board-decouple-api"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/mw-board-decouple-api/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "External API target and slim board compose",
+      "wave_file": ".plan/mw-board-decouple-api/waves/W1.json",
+      "spec_file": ".plan/mw-board-decouple-api/specs/W1.md",
+      "depends_on": []
+    }
+  ],
+  "documents": []
+}

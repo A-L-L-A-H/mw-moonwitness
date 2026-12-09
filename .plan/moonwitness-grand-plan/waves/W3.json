@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "moonwitness-grand-plan",
+  "wave_id": "W3",
+  "title": "P2 - Settlement",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:moonwitness-grand-plan:W3/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "P2: Endpoint settlement intents",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R4",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "mw-orchestrator-api/"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/moonwitness-grand-plan/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/moonwitness-grand-plan/ADR-001-moonwitness-grand-plan.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "OpenAPI endpoint POST /v1/settlement/intents",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "OpenAPI spec + 1 test integrasi"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    }
+  ]
+}

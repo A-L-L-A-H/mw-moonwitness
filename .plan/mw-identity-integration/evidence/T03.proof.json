@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-identity-integration:W1/T03",
+  "code": "T03",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bunx prettier --check apps/api/tests/identity-auth.test.ts",
+      "exit_code": 0,
+      "duration_ms": 1830,
+      "stdout_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "Checking formatting...\nAll matched files use Prettier code style!\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-identity-integration/.leases.local.json",
+    ".plan/mw-identity-integration/ADR-001-mw-identity-integration.md",
+    ".plan/mw-identity-integration/evidence/T02.proof.json",
+    ".plan/mw-identity-integration/manifest.json",
+    ".plan/mw-identity-integration/specs/W0.md",
+    ".plan/mw-identity-integration/specs/W1.md",
+    ".plan/mw-identity-integration/waves/W0.json",
+    ".plan/mw-identity-integration/waves/W1.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "prettier check passes on committed blob",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T18:36:09.302Z",
+  "envelope_sha256": "acb03afb2a2e2b5f127e2d086565e164144c2539a07ab128ef049e272c21fd5c"
+}

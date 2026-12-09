@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W3/T13",
+  "code": "T13",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t13.py\"",
+      "exit_code": 0,
+      "duration_ms": 333,
+      "stdout_sha256": "f08e86523aa956c0218bc46bcf6e3a3e1118a9a9f092f1c866a751036e0d1f07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "OK   lists canonical source root\r\nOK   lists destination roots\r\nOK   reports hash before copy\r\nOK   reports hash after copy\r\nOK   verifies hash equality\r\nOK   no hidden background process\r\nOK   SKILL.md documents sync-skills.ps1\r\nT13 verification PASS\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T03.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T04.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T06.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T07.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T09.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T10.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T11.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T12.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "script lists every source and destination root",
+      "satisfied": true
+    },
+    {
+      "criterion": "script reports per-file hash before and after copy",
+      "satisfied": true
+    },
+    {
+      "criterion": "script runs from a documented trigger rather than a hidden background process",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "deep",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T23:31:14.624Z",
+  "envelope_sha256": "bd97a0ad4cb08fda7ecf9a9f0764a370228360b83c6a2d06ca2288446683719b"
+}

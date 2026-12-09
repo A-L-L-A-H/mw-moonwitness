@@ -10,11 +10,11 @@
       "kind": "task",
       "title": "Monitor and verify in-flight CI runs",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
-        "model_tier": "fast",
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "deep",
         "risk_tier": "R1",
-        "attempts": 0
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -51,7 +51,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "T01"
+        "taskos_code": "T01",
+        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T01.proof.json"
       }
     },
     {
@@ -111,8 +112,8 @@
       "kind": "task",
       "title": "Fix mw-web-avatar Docker healthcheck polling in CI",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R1",
         "attempts": 1
@@ -152,7 +153,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "T07"
+        "taskos_code": "T07",
+        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T07.proof.json"
       }
     }
   ]

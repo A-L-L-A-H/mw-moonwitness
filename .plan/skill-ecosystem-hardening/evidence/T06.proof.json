@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W1/T06",
+  "code": "T06",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t06.py\"",
+      "exit_code": 0,
+      "duration_ms": 628,
+      "stdout_sha256": "dc88fe6faacbc279321b1403c6bf1f8acd88842cd8818a39cfa6f7a7803794ce",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "total_skill_files: 202\r\nbroken-local-ref: 9\r\n - C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\agy-customizations\\SKILL.md : referenced local path does not exist: `scripts/commands`.\r\n - C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\plugin\\SKILL.md : referenced local path does not exist: `assets/logo.svg`.\r\n - C:\\Users\\bjo16\\.gemini\\antigravity\\builtin\\skills\\plugin\\SKILL.md : referenced lo"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T03.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T04.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "broken-local-ref findings drop below 10 from 45",
+      "satisfied": true
+    },
+    {
+      "criterion": "scanner still reports a planted missing local link",
+      "satisfied": true
+    },
+    {
+      "criterion": "URL references are no longer falsely flagged as broken local paths",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T23:27:25.639Z",
+  "envelope_sha256": "eacd930cd81c4d10fcf61c364252b5e576ec86d150bc49566c4937a2169fa545"
+}

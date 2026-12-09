@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-rainmaker-ops",
+  "wave_id": "W1",
+  "title": "Ops models",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01",
+      "code": "T01",
+      "kind": "task",
+      "title": "Add rainmaker ops addon",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R1",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [
+          "packages/orm-rainmaker/src/index.ts",
+          "packages/orm-rainmaker/tests/addon.test.ts",
+          "apps/api/src/plugins/rainmaker.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-rainmaker-ops/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run test:unit:ci",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "addon declares Signal Opportunity Campaign RenderJob PublishJob OpsEvent"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T01"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T02",
+      "code": "T02",
+      "kind": "task",
+      "title": "Wire rainmaker addon registry",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "apps/api/src/addon-registry.ts"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-rainmaker-ops/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run build",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "addon registry imports rainmaker manifest"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T02"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T03",
+      "code": "T03",
+      "kind": "task",
+      "title": "Register rainmaker unit suite",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R1",
+        "attempts": 1
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/run-unit-tests.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-rainmaker-ops/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run test:unit:ci",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "orm-rainmaker suite included"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T03"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T04",
+      "code": "T04",
+      "kind": "task",
+      "title": "Wire rainmaker conformance and docs",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/roadmap/addon-conformance.test.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-rainmaker-ops/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run build",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "rainmaker addon in conformance list"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T04"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T05",
+      "code": "T05",
+      "kind": "task",
+      "title": "Wire rainmaker generated docs",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/docs/generate-reference.mjs",
+          "package.json"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-rainmaker-ops/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run build",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "generated model reference includes rainmaker"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T05"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T06",
+      "code": "T06",
+      "kind": "task",
+      "title": "Wire rainmaker architecture diagrams",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "scripts/architecture/generate-diagrams.mjs"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [
+          ".plan/mw-rainmaker-ops/specs/W1.md"
+        ],
+        "adr_files": [
+          ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md"
+        ],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun run architecture:check",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "workspace graph includes rainmaker"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T06"
+      }
+    }
+  ]
+}

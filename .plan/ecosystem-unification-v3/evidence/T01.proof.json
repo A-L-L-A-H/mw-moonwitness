@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W1/T01",
+  "code": "T01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/check-ecosystem-contract.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H",
+      "exit_code": 0,
+      "duration_ms": 1443,
+      "stdout_sha256": "a0bad83c874c96f637dab8e44ee09d69c8cc2d178ff0a5af6d0bfb948d854a4d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "REPO                | COMPOSE | INFRA  | IDENTITY | CI | SDK | STATUS\n--------------------+---------+--------+----------+----+-----+-------\nmw-orchestrator-api | OK      | OK     | OK       | OK | OK  | OK    \nmw-webhook          | OK      | OK     | OK       | OK | OK  | OK    \nmw-identity         | WARN:1  | WARN:2 | OK       | OK | OK  | WARN  \nmw-pay              | OK      | WARN:1 | OK       "
+    }
+  ],
+  "diff_files": [
+    ".plan/ecosystem-unification-v3/waves/W1.json",
+    ".plan/ecosystem-unification-v3/.leases.local.json",
+    ".plan/ecosystem-unification-v3/evidence/T02.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T07.proof.json",
+    ".plan/memory/episodes.jsonl"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "All repo contracts pass",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "deep",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-08T18:26:41.606Z",
+  "envelope_sha256": "a84a48b78eb10d428d8a79ef5200c5461c3699d4aca3ee769e21999f45a080b2"
+}

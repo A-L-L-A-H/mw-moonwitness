@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W1",
+  "title": "Decisions and evidence gates",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W1/W1_01",
+      "code": "W1_01",
+      "kind": "task",
+      "title": "Record the phase-2 single-source-of-truth decision as an ADR",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W1.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const t=require('fs').readFileSync('.plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md','utf8');const d=t.slice(t.indexOf('## Decision'));process.exit(d.includes('single source of truth')&&d.includes('explicit owner authorization')?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "ADR contains a Decision section",
+          "ADR names npm packages as the single source of truth",
+          "ADR records explicit owner authorization before npm publish"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W1_01",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W1/W1_02",
+      "code": "W1_02",
+      "kind": "task",
+      "title": "Capture owner decisions for corpus naming, mw-knowledge policy, and execution order",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "human",
+        "risk_tier": "R3",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/decisions.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W1.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/decisions.json','utf8'));const k=['corpus_strategy','knowledge_policy','execution_order'];process.exit(k.every(x=>typeof d[x]==='string'&&d[x].length>0)?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "decisions.json has non-empty corpus_strategy",
+          "decisions.json has non-empty knowledge_policy",
+          "decisions.json has non-empty execution_order"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W1_02",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W1/W1_03",
+      "code": "W1_03",
+      "kind": "task",
+      "title": "Restore GitHub Actions billing so required checks can execute",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "human",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/billing-unblock.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W1.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "gh run list -R A-L-L-A-H/mw-orm --limit 1 --json status,conclusion,databaseId",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "a mw-orm run id is recorded",
+          "the recorded run id matches gh run list output",
+          "the run did not fail at startup"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W1_03",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W1_03.proof.json"
+      }
+    }
+  ]
+}

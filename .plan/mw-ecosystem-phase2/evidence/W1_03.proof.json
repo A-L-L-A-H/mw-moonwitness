@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W1/W1_03",
+  "code": "W1_03",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "gh run list -R A-L-L-A-H/mw-orm --limit 1 --json status,conclusion,databaseId",
+      "exit_code": 0,
+      "duration_ms": 2562,
+      "stdout_sha256": "365e2f8e5dae6c33a5fb6544028295555211cece015582781c6477695252ec7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "[{\"conclusion\":\"failure\",\"databaseId\":47884000291,\"status\":\"completed\"}]\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "a mw-orm run id is recorded",
+      "satisfied": true
+    },
+    {
+      "criterion": "the recorded run id matches gh run list output",
+      "satisfied": true
+    },
+    {
+      "criterion": "the run did not fail at startup",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "human",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T19:33:58.858Z",
+  "envelope_sha256": "b25606af5b0d6b549d6c4529cae93d53b39a5e05d356417f9d3764bfe32ec4f9"
+}

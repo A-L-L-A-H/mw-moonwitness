@@ -1,0 +1,15 @@
+{
+  "harness": "claude",
+  "tool": "Edit",
+  "file": "Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\scripts\\run-unit-tests.mjs",
+  "before": {
+    "hash": "5025ea8b1b51ca27b1f9c68a94397811c2d416b2dac05047c5fc5498654572bb",
+    "length": 168
+  },
+  "after": {
+    "hash": "2de8ca93060f8e8ccd2301e7b142d638af77a6ef821b5c6700cc92be10e0c2bd",
+    "length": 257
+  },
+  "timestamp": "2026-12-08T19:47:35.677Z",
+  "taskUrn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01"
+}

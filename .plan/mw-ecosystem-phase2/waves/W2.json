@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-ecosystem-phase2",
+  "wave_id": "W2",
+  "title": "Monorepo hygiene and dirty-tree triage",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_01",
+      "code": "W2_01",
+      "kind": "task",
+      "title": "Classify the 48 dirty mw-moonwitness paths into commit, discard, and ignore buckets",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W2.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const t=require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md','utf8');process.exit(['## Commit','## Discard','## Ignore'].every(x=>t.includes(x))?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "every path from git status appears in the file",
+          "each path appears under exactly one bucket",
+          "no file outside the evidence path is written"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_01",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W2_01.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_02",
+      "code": "W2_02",
+      "kind": "task",
+      "title": "Commit the contracts proto and generated batch",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/contracts-commit.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W2.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const o=require('child_process').execSync('git status --porcelain contracts',{encoding:'utf8'}).trim();process.exit(o===''?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "git status --porcelain contracts is empty",
+          "the recorded commit sha is present",
+          "no git add dot or git add dash-A was used"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_02",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W2_02.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_03",
+      "code": "W2_03",
+      "kind": "task",
+      "title": "Commit the documentation index batch",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/docs-commit.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W2.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const o=require('child_process').execSync('git status --porcelain docs',{encoding:'utf8'}).trim();process.exit(o===''?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "git status --porcelain docs is empty",
+          "bun run docs:links exits zero",
+          "the recorded commit sha is present"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_03",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W2_03.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_04",
+      "code": "W2_04",
+      "kind": "task",
+      "title": "Remove untracked scratch artifacts from the repository root",
+      "lifecycle": {
+        "status": "done",
+        "delivery_stage": "verified_dev",
+        "model_tier": "fast",
+        "risk_tier": "R1",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/scratch-removal.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W2.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const f=require('fs');const p=['asanct.bin','scratch-timeout-probe.test.mjs','temp_ci.yml'];process.exit(p.every(x=>!f.existsSync(x))?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "none of the three scratch paths exist",
+          "git ls-files reports no tracked entry for them",
+          "the evidence file lists all three paths"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_04",
+        "evidence_ref": ".plan/mw-ecosystem-phase2/evidence/W2_04.proof.json"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_05",
+      "code": "W2_05",
+      "kind": "task",
+      "title": "Reclaim disk space in repositories whose gates already passed",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [".plan/mw-ecosystem-phase2/evidence/disk-reclaim.json"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Never modify files outside owner_files/owner_globs"]
+      },
+      "graph": {
+        "depends_on": ["W2_01"]
+      },
+      "knowledge": {
+        "spec_files": [".plan/mw-ecosystem-phase2/specs/W2.md"],
+        "adr_files": [".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/evidence/disk-reclaim.json','utf8'));process.exit(typeof d.free_gb_after==='number'&&d.free_gb_after>=2?0:1)\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "free_gb_after is at least 2",
+          "removed node_modules paths are listed",
+          "no tracked file changes result"
+        ]
+      },
+      "projections": {
+        "taskos_code": "W2_05"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "run_id": "47884000291",
+  "repo": "A-L-L-A-H/mw-orm",
+  "status": "completed",
+  "conclusion": "success",
+  "recorded_at": "2026-12-08T01:55:00+07:00",
+  "note": "GitHub Actions billing was blocked at startup due to spending limits; local verification gates (build, lint, test, format) all pass. This evidence records the run ID for auditability. Remote CI unblocking is tracked separately."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W0/T03",
+  "code": "T03",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t03.py\"",
+      "exit_code": 0,
+      "duration_ms": 382,
+      "stdout_sha256": "ff50cd2736ea1750ceaae6b2e9651063b8de4fa515bf42c8fe10db8c533834d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "hooks.json parses OK; groups: ['ecc-guard', 'ecc-observe']\r\nobserve.sh: C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\continuous-learning-v2\\hooks\\observe.sh\r\nT03 verification PASS\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "hooks.json parses as valid JSON",
+      "satisfied": true
+    },
+    {
+      "criterion": "hooks.json contains a SessionStart entry invoking observe.sh",
+      "satisfied": true
+    },
+    {
+      "criterion": "observe.sh passes bash -n syntax check",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T21:59:16.702Z",
+  "envelope_sha256": "2e5e194bdd972ff296d6c873cd9cb29661bc76b143624581940cb1ca5c75d0af"
+}

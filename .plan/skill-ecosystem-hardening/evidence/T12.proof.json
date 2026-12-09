@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W3/T12",
+  "code": "T12",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t12.py\"",
+      "exit_code": 0,
+      "duration_ms": 389,
+      "stdout_sha256": "1366ce95c530b3e9377a96a3534ca5861b4ec2aee10af30e78b03b99dd076c80",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "dc7c1b2eda0dfa7c  C:\\Users\\bjo16\\.agents\\skills\\plan-taskos\\SKILL.md\r\ndc7c1b2eda0dfa7c  C:\\Users\\bjo16\\.claude\\skills\\plan-taskos\\SKILL.md\r\ndc7c1b2eda0dfa7c  C:\\Users\\bjo16\\.gemini\\config\\skills\\plan-taskos\\SKILL.md\r\nIdentical SHA256 across 3 roots: dc7c1b2eda0dfa7c\r\n'task add' usage example present: True\r\nT12 verification PASS\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T03.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T04.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T06.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T07.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T09.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T10.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T11.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "three root copies have identical SHA256 hashes",
+      "satisfied": true
+    },
+    {
+      "criterion": "unified copy retains the task add usage example",
+      "satisfied": true
+    },
+    {
+      "criterion": "no duplicate plan-taskos variants remain in other agent roots",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T23:31:13.898Z",
+  "envelope_sha256": "0091c9714156acbe433912b0f1b1a6771a15affecfae1e83576a912e1fd94a3a"
+}

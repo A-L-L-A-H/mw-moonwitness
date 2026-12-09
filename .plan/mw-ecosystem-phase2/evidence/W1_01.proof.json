@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W1/W1_01",
+  "code": "W1_01",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun -e \"const t=require('fs').readFileSync('.plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md','utf8');const d=t.slice(t.indexOf('## Decision'));process.exit(d.includes('single source of truth')&&d.includes('explicit owner authorization')?0:1)\"",
+      "exit_code": 0,
+      "duration_ms": 775,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "ADR contains a Decision section",
+      "satisfied": true
+    },
+    {
+      "criterion": "ADR names npm packages as the single source of truth",
+      "satisfied": true
+    },
+    {
+      "criterion": "ADR records explicit owner authorization before npm publish",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T19:32:05.703Z",
+  "envelope_sha256": "9ae35c2219cc641575bacc2a878170ed3fa3ba11187d8fef53f03e9561654d0d"
+}

@@ -262,6 +262,7 @@ export async function collectReferenceMetadata() {
   const paasPath = path.join(root, 'packages/orm-paas/dist/manifest.js');
   const projectPath = path.join(root, 'packages/orm-project/dist/manifest.js');
   const integrationPath = path.join(root, 'packages/orm-integration/dist/manifest.js');
+  const rainmakerPath = path.join(root, 'packages/orm-rainmaker/dist/manifest.js');
   const aiRoutingPath = path.join(root, 'packages/orm-ai-routing/dist/manifest.js');
   const aiGatewayPath = path.join(root, 'packages/orm-ai-gateway/dist/manifest.js');
   const aiUsagePath = path.join(root, 'packages/orm-ai-usage/dist/manifest.js');
@@ -279,6 +280,7 @@ export async function collectReferenceMetadata() {
     { manifest: paas },
     { manifest: project },
     { manifest: integration },
+    { manifest: rainmaker },
     { manifest: aiRouting },
     { manifest: aiGateway },
     { manifest: aiUsage },
@@ -296,6 +298,7 @@ export async function collectReferenceMetadata() {
     import(pathToFileURL(paasPath).href),
     import(pathToFileURL(projectPath).href),
     import(pathToFileURL(integrationPath).href),
+    import(pathToFileURL(rainmakerPath).href),
     import(pathToFileURL(aiRoutingPath).href),
     import(pathToFileURL(aiGatewayPath).href),
     import(pathToFileURL(aiUsagePath).href),
@@ -314,6 +317,7 @@ export async function collectReferenceMetadata() {
     paas,
     project,
     integration,
+    rainmaker,
     aiRouting,
     aiGateway,
     aiUsage,
@@ -410,6 +414,7 @@ export async function collectReferenceMetadata() {
     ...(await filesUnder('packages/orm-organization/src', '.ts')),
     ...(await filesUnder('packages/orm-project/src', '.ts')),
     ...(await filesUnder('packages/orm-integration/src', '.ts')),
+    ...(await filesUnder('packages/orm-rainmaker/src', '.ts')),
     ...(await filesUnder('packages/orm-ai-routing/src', '.ts')),
     ...(await filesUnder('packages/orm-ai-gateway/src', '.ts')),
     ...(await filesUnder('packages/orm-ai-usage/src', '.ts')),

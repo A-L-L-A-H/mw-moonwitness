@@ -1,0 +1,332 @@
+commit a4befab729b591f001f0d00853d41c373a845a8f
+Author: The-Batteries <bjo163@users.noreply.github.com>
+Date:   Tue Dec 8 19:15:06 2026 +0700
+
+    feat(ops): document shared infra cutover and Forgejo blueprint [T01]
+
+diff --git a/.prettierignore b/.prettierignore
+index f6b99691..98e82ca3 100644
+--- a/.prettierignore
++++ b/.prettierignore
+@@ -35,5 +35,8 @@ docs/assets/moonwitness/**
+ # `bun run contract:check` compares the generated tree byte-for-byte, so Prettier must not
+ # rewrite them or the two gates would contradict each other permanently.
+ contracts/generated
++# TaskOS/harness state under .plan is machine-written between commits (leases, edit proofs),
++# so demanding a stable form for it blocks every commit that was verified before the last write.
++.plan
+ task.json
+ test-triggers.mjs
+diff --git a/docs/operations/INDEX.md b/docs/operations/INDEX.md
+index b7201e67..d9794f65 100644
+--- a/docs/operations/INDEX.md
++++ b/docs/operations/INDEX.md
+@@ -4,7 +4,7 @@ description: "Generated index of every document in docs/operations, built from e
+ audience: "developer"
+ status: "active"
+ owner: "operations"
+-lastVerified: "2026-12-07"
++lastVerified: "2026-12-08"
+ tags: ["index", "operations"]
+ generated: true
+ ---
+@@ -17,6 +17,7 @@ generated: true
+ | Path | Title | Status | Audience | Tags |
+ |------|-------|--------|----------|------|
+ | `operations/coolify-onboarding.md` | Coolify v4 operator onboarding | ✅ active | operator | operations, paas, coolify, onboarding, egress, vault, protected-self |
++| `operations/forgejo-coolify-blueprint.md` | Forgejo on Coolify deployment blueprint | 📝 draft | operator | operations, forgejo, coolify, git, ci, webhook, migration |
+ | `operations/github-bootstrap.md` | GitHub automation bootstrap | ✅ active | operator | github, workflow, permissions, app, pages, bootstrap |
+ | `operations/local-ai-evaluation.md` | Local AI evaluation status | ✅ active | operator | local-ai, evaluation, baseline, disabled, container-smoke |
+ | `operations/local-ai-hardware-survey.md` | Local AI hardware survey | ✅ active | operator | local-ai, hardware, survey, inventory, gpu |
+@@ -28,6 +29,8 @@ generated: true
+ | `operations/release-artifact-flow.md` | Release artifact flow | ✅ active | operator | release, artifact, verify, publish, attestation, sbom, orchestration |
+ | `operations/roadmap-sync.md` | Roadmap issue sync audit and recovery | ✅ active | operator | roadmap, issue-sync, audit, recovery, cli, drift |
+ | `operations/security-incident-response.md` | Security incident response and credential rotation | ✅ active | operator | security, incident, response, rotation, jwt, database, release |
++| `operations/shared-postgres-cutover.md` | Shared PostgreSQL cutover runbook | ✅ active | operator | operations, postgres, cutover, shared-infra, coolify |
++| `operations/shared-redis-cutover.md` | Shared Redis cutover runbook | ✅ active | operator | operations, redis, cutover, shared-infra, coolify |
+ | `operations/whatsapp.md` | WhatsApp gateway | ✅ active | operator | whatsapp, gateway, gowa, api, outbox, media |
+ | `operations/whatsapp-whatsmeow-migration-plan.md` | WhatsApp service migration: Baileys to whatsmeow | ✅ active | operator | whatsapp, migration, whatsmeow, go, baileys, postgresql |
+ | `operations/workflow-triggers.md` | Workflow trigger and trust map | ✅ active | operator | workflow, triggers, trust, github-actions, release, pages |
+diff --git a/docs/operations/forgejo-coolify-blueprint.md b/docs/operations/forgejo-coolify-blueprint.md
+new file mode 100644
+index 00000000..fec9867b
+--- /dev/null
++++ b/docs/operations/forgejo-coolify-blueprint.md
+@@ -0,0 +1,118 @@
++---
++title: 'Forgejo on Coolify deployment blueprint'
++description: 'Blueprint for self-hosted Forgejo with act_runner and webhook wiring; migration from GitHub not executed.'
++audience: 'operator'
++status: 'draft'
++owner: 'operations'
++lastVerified: '2026-12-08'
++tags: ['operations', 'forgejo', 'coolify', 'git', 'ci', 'webhook', 'migration']
++generated: false
++---
++
++# Forgejo on Coolify deployment blueprint
++
++Dokumen ini adalah **blueprint** untuk migrasi hosting Git dari GitHub-only ke Forgejo self-hosted di Coolify. Migrasi belum dieksekusi; gunakan sebagai panduan pra-cutover.
++
++## 1. Keputusan migrasi
++
++Ekosistem memutuskan pindah dari GitHub-only hosting ke Forgejo self-hosted untuk kontrol penuh atas data, CI runner, dan kebijakan retensi. Dokumen ini hanya mencatat arsitektur target; tidak ada deployment, pindah data, atau perubahan DNS yang sudah dilakukan.
++
++## 2. Coolify service definition
++
++**Add Service → Docker Compose** di Coolify dengan komposisi berikut:
++
++```yaml
++services:
++  forgejo:
++    image: codeberg.org/forgejo/forgejo:1.21
++    restart: unless-stopped
++    environment:
++      FORGEJO_DOMAIN: ${FORGEJO_DOMAIN}
++      FORGEJO_ADMIN_USER: ${FORGEJO_ADMIN_USER}
++      FORGEJO_ADMIN_PASSWORD: ${FORGEJO_ADMIN_PASSWORD}
++      SSH_PORT: ${SSH_PORT}
++      HTTP_PORT: 3000
++      ROOT_URL: https://${FORGEJO_DOMAIN}
++      SSH_DOMAIN: ${FORGEJO_DOMAIN}
++      SSH_PORT: ${SSH_PORT}
++      DB_TYPE: sqlite3
++    volumes:
++      - forgejo-data:/data
++      - forgejo-config:/etc/forgejo
++      - forgejo-repos:/var/lib/forgejo/repositories
++      - forgejo-lfs:/var/lib/forgejo/lfs
++    ports:
++      - '3000:3000'
++      - '${SSH_PORT}:${SSH_PORT}'
++    healthcheck:
++      test: ['CMD', 'curl', '-f', 'http://localhost:3000/api/healthz']
++      interval: 30s
++      timeout: 10s
++      retries: 3
++      start_period: 40s
++
++  act_runner:
++    image: gitea/act_runner:0.2
++    restart: unless-stopped
++    environment:
++      FORGEJO_URL: https://${FORGEJO_DOMAIN}
++      REGISTRATION_TOKEN: ${ACT_RUNNER_REGISTRATION_TOKEN}
++      LABELS: 'linux,docker'
++    volumes:
++      - /var/run/docker.sock:/var/run/docker.sock
++      - act-runner-data:/data
++    depends_on:
++      - forgejo
++```
++
++**Volume layout persistensi**:
++
++- `forgejo-data` — database SQLite, session, attachment
++- `forgejo-config` — `app.ini` custom
++- `forgejo-repos` — bare repositories
++- `forgejo-lfs` — LFS objects
++- `act-runner-data` — runner cache, tool cache
++
++**Catatan runner**: container `act_runner` hanya memerlukan Docker socket (`/var/run/docker.sock`) jika job CI membangun image. Jika hanya menjalankan test/lint, socket bisa dihilangkan.
++
++## 3. act_runner per trust boundary
++
++Satu runner per trust boundary (mis. `infra`, `apps`, `data`). Registrasi via `REGISTRATION_TOKEN` yang dihasilkan di Forgejo **Admin → Actions → Runners**. Label `linux,docker` memastikan runner memenuhi `runtime.ci_runner_labels` kontrak ekosistem.
++
++## 4. Webhook wiring
++
++**Endpoint target**: `https://webhook.e-isp.id/api/paas/webhooks/forgejo` (layanan kontrak `mw-webhook`).
++
++**Konfigurasi Forgejo**:
++
++- **Settings → Webhooks → Add webhook**
++- **URL**: `https://webhook.e-isp.id/api/paas/webhooks/forgejo`
++- **Secret**: `${FORGEJO_WEBHOOK_SECRET}` (HMAC SHA256, placeholder env)
++- **Events**: `push`, `pull_request`, `ping`
++- **Timeout**: 10s (default Forgejo), **Retry**: 3× dengan backoff eksponensial (dokumentasikan di runbook ops)
++
++**Verifikasi**: kirim `ping` dari UI Forgejo → pastikan `200 OK` di log `mw-webhook`. Lakukan satu `push` ke repo tes → pastikan payload diterima dan `connector_code=forgejo` tercatat.
++
++## 5. Mirroring/backup path
++
++- **One-shot import**: gunakan `forgejo admin repo migrate` atau UI "Migrate Repository" dari GitHub (butuh PAT GitHub dengan scope `repo`).
++- **Push mirror (ongoing)**: di repo Forgejo → Settings → Mirrors → Add Push Mirror ke GitHub (untuk fase transisi dua-ara) atau Pull Mirror dari GitHub (untuk sinkron ke Forgejo).
++- **Volume backup**: tata kelola backup volume (`forgejo-data`, `forgejo-repos`, `forgejo-lfs`) mengacu ke `paas-backup-restore.md` — backup terenkripsi ke S3/Garage, verifikasi restore rutin ke database tes.
++
++## 6. Pre-cutover checklist
++
++| Item                  | Verifikasi                                                                                                                                                    |
++| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| DNS                   | `forgejo.example.com` → A/AAAA ke Coolify host; `ssh.forgejo.example.com` (opsional) ke host yang sama                                                        |
++| TLS                   | Sertifikat valid (Let's Encrypt/ACME via Coolify) untuk domain Forgejo                                                                                        |
++| SSH port              | `${SSH_PORT}` (mis. 2222) terbuka di firewall host dan Coolify; tidak bentrok dengan SSH host (port 22)                                                       |
++| Runner registration   | `act_runner` terdaftar di Forgejo, status `Online`, label `linux,docker` terlihat                                                                             |
++| Webhook delivery test | `ping` → 200; satu `push` ke repo tes → payload diterima `mw-webhook` dengan `connector_code=forgejo`                                                         |
++| Rollback plan         | GitHub tetap _authoritative remote_; `origin` di lokal developer belum diganti; dokumentasi rollback: `git remote set-url origin git@github.com:org/repo.git` |
++
++## 7. Risiko
++
++- **Single-node failure**: Forgejo, DB, dan runner berada di satu host Coolify — tidak ada HA. Rencana: backup volume harian + restore drill mingguan.
++- **SSH port conflict**: `${SSH_PORT}` harus berbeda dari SSH host (22). Jika host sudah pakai 2222, pilih port lain dan update `SSH_PORT` di Compose.
++- **Migrasi PR & Actions**: PR terbuka, review, dan GitHub Actions workflow **tidak** terbawa ke Forgejo. Butuh triase manual: daftarkan PR kritis, tulis ulang workflow ke Forgejo Actions (sintaks mirip tapi tidak identik).
++- **Secret leakage**: jangan pernah commit nilai literal `${FORGEJO_ADMIN_PASSWORD}`, `${ACT_RUNNER_REGISTRATION_TOKEN}`, `${FORGEJO_WEBHOOK_SECRET}` — gunakan Coolify environment variables atau vault.
+diff --git a/docs/operations/shared-postgres-cutover.md b/docs/operations/shared-postgres-cutover.md
+new file mode 100644
+index 00000000..1ad72b44
+--- /dev/null
++++ b/docs/operations/shared-postgres-cutover.md
+@@ -0,0 +1,91 @@
++---
++title: 'Shared PostgreSQL cutover runbook'
++description: 'Operator procedure to migrate 4 legacy repos from embedded Postgres to the shared moonwitness-db host with logical databases.'
++audience: 'operator'
++status: 'active'
++owner: 'operations'
++lastVerified: '2026-12-08'
++tags: ['operations', 'postgres', 'cutover', 'shared-infra', 'coolify']
++generated: false
++---
++
++# Shared PostgreSQL cutover runbook
++
++Target: **moonwitness-db** (Coolify UUID `zh9fvnuzruemhfwa3zlzdbzv`), contract policy `single-shared-host-logical-dbs`.
++
++## 1. Legacy repos and their target logical database/role
++
++| Repo                | Logical database | Role          |
++| ------------------- | ---------------- | ------------- |
++| mw-identity         | mw_identity      | mw_identity   |
++| mw-pay              | mw_pay           | mw_pay        |
++| mw-ai-gateway-stack | mw_ai_gateway    | mw_ai_gateway |
++| mw-moonwitness      | moonwitness      | moonwitness   |
++
++## 2. Ordered procedure (6 steps per repo)
++
++All commands use parameterized env vars. **Never write a literal password.**
++
++### Step 1 — backup-pg-dump
++
++```bash
++pg_dump --format=custom --no-owner --file="${BACKUP_DIR}/${REPO}-$(date -u +%Y%m%dT%H%M%SZ).dump" "$LEGACY_DATABASE_URL"
++```
++
++Back up the legacy embedded Postgres first. Verify the dump file before continuing.
++
++### Step 2 — provision-shared-database
++
++```sql
++DO $$
++BEGIN
++  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${ROLE}') THEN
++    CREATE ROLE "${ROLE}" LOGIN PASSWORD '${MW_SHARED_DB_PASSWORD}';
++  END IF;
++END
++$$;
++SELECT 'CREATE DATABASE "${DATABASE}" OWNER "${ROLE}"'
++WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = '${DATABASE}')\gexec
++```
++
++Idempotent role/database creation. Password is expanded from `${MW_SHARED_DB_PASSWORD}` at run time; never commit or hardcode it.
++
++### Step 3 — restore-pg-dump
++
++```bash
++pg_restore --exit-on-error --no-owner --dbname="${SHARED_DATABASE_URL}" "${BACKUP_FILE}"
++```
++
++Restore into the newly provisioned logical database on moonwitness-db.
++
++### Step 4 — update-coolify-env
++
++Set `DATABASE_URL=${SHARED_DATABASE_URL}` via Coolify environment variables for the application (Coolify UUID per repo). **This step requires explicit operator authorization** per AGENTS.md. Deploys only through Coolify, never manual SSH.
++
++### Step 5 — verify-health
++
++```bash
++curl --fail --silent --show-error "https://${DOMAIN}/health"
++```
++
++Confirm `/health` returns 2xx after cutover. Do not proceed to teardown on failure.
++
++### Step 6 — manual-legacy-teardown
++
++**MANUAL ONLY:** After `/health` passes, an operator removes the legacy DB compose services by hand. This tool emits no teardown command and executes nothing.
++
++## 3. Authorization gate
++
++Live cutover, env mutation, and legacy teardown require **explicit operator authorization** per AGENTS.md. Deploys only through Coolify, never manual SSH.
++
++## 4. Rollback
++
++Revert the Coolify `DATABASE_URL` env var to the legacy `DATABASE_URL` and restart via Coolify. Legacy DB stays until `verify-health` passes.
++
++## 5. Verification
++
++```bash
++bun z:/RZ/repository/ecosystem/A-L-L-A-H/tools/consolidate-shared-infra.mjs --root z:/RZ/repository/ecosystem/A-L-L-A-H --json
++```
++
++Must exit 0 with `summary.repos == 4`.
+diff --git a/docs/operations/shared-redis-cutover.md b/docs/operations/shared-redis-cutover.md
+new file mode 100644
+index 00000000..20c95280
+--- /dev/null
++++ b/docs/operations/shared-redis-cutover.md
+@@ -0,0 +1,56 @@
++---
++title: 'Shared Redis cutover runbook'
++description: 'Operator procedure to migrate legacy repos from embedded Redis to the shared ecosystem-redis host with namespace isolation.'
++audience: 'operator'
++status: 'active'
++owner: 'operations'
++lastVerified: '2026-12-08'
++tags: ['operations', 'redis', 'cutover', 'shared-infra', 'coolify']
++generated: false
++---
++
++# Shared Redis cutover runbook
++
++Target: **ecosystem-redis** (contract image `redis:8-alpine`; Coolify UUID is `null`), contract policy `single-shared-host-prefix-isolation`.
++
++## 1. Declared namespaces (from contract)
++
++| Repo                | Redis DB |
++| ------------------- | -------- |
++| mw-webhook          | db0      |
++| mw-identity         | db1      |
++| mw-ai-gateway-stack | db2      |
++| mw-orchestrator-api | db3      |
++
++## 2. Allocated namespaces (gap)
++
++The tool allocates the following namespaces because they are **absent from** `shared_infra.redis.namespaces` in the contract:
++
++| Repo           | Allocated DB | NamespaceSource |
++| -------------- | ------------ | --------------- |
++| mw-pay         | db4          | allocated       |
++| mw-moonwitness | db5          | allocated       |
++
++**Gap:** `mw-pay` (db4) and `mw-moonwitness` (db5) are allocated by the tool but missing from the contract. A change in repo order can reassign them. The follow-up fix is adding `db4`/`db5` to `shared_infra.redis.namespaces` in the contract. **This document does not change the contract.**
++
++## 3. Cutover step
++
++Set `REDIS_URL=redis://ecosystem-redis:6379/<dbN>` via Coolify environment variables only, then `verify-health`, then `manual-legacy-teardown`.
++
++Example for mw-pay:
++
++```bash
++REDIS_URL=redis://ecosystem-redis:6379/db4
++```
++
++## 4. Authorization gate
++
++Live cutover, env mutation, and legacy teardown require **explicit operator authorization** per AGENTS.md. Deploys only through Coolify, never manual SSH.
++
++## 5. Rollback
++
++Revert the Coolify `REDIS_URL` env var to the legacy `REDIS_URL` and restart via Coolify. Legacy Redis stays until `verify-health` passes.
++
++## 6. Security note
++
++Redis DB indexes (`db0`–`db5`) are **not a security boundary**. Isolation is per-namespace convention, not ACL.

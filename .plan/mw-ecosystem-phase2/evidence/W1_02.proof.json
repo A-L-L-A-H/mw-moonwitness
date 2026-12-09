@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W1/W1_02",
+  "code": "W1_02",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "bun -e \"const d=JSON.parse(require('fs').readFileSync('.plan/mw-ecosystem-phase2/decisions.json','utf8'));const k=['corpus_strategy','knowledge_policy','execution_order'];process.exit(k.every(x=>typeof d[x]==='string'&&d[x].length>0)?0:1)\"",
+      "exit_code": 0,
+      "duration_ms": 1681,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "decisions.json has non-empty corpus_strategy",
+      "satisfied": true
+    },
+    {
+      "criterion": "decisions.json has non-empty knowledge_policy",
+      "satisfied": true
+    },
+    {
+      "criterion": "decisions.json has non-empty execution_order",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "human",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T19:27:20.659Z",
+  "envelope_sha256": "5e5e5b6df95eec70ffe9a7e9d29b2bb1d5235f90e9d755e0c68f823543f31f59"
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "wave_id": "W6",
+  "title": "Portability & Script Hygiene",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W6/T26",
+      "code": "T26",
+      "kind": "task",
+      "title": "Convert turnstile-spin POSIX scripts to PowerShell 5.1",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": ["C:\\Users\\bjo16\\.gemini\\config\\plugins\\turnstile-spin\\SKILL.md"],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Keep Windows cmdlet equivalents; remove hardcoded localhost:5387"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W6.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t26.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "No .sh or bash-only syntax remaining in skill scripts",
+          "PowerShell 5.1 compatible; uses Start-Process, Get-FileHash, Test-Path",
+          "PreToolUse gate still passes on SKILL.md"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T26"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W6/T27",
+      "code": "T27",
+      "kind": "task",
+      "title": "Fix hardcoded localhost ports across skills",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\plugin\\SKILL.md",
+          "C:\\Users\\bjo16\\.config\\magpie\\library\\skills\\mcp-app-development\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Replace localhost:5387 with dynamic port discovery; document actual port"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W6.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t27.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "No hardcoded localhost port 5387 in SKILL.md examples",
+          "Port documented as dynamic/env-configured",
+          "lint passes on modified files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T27"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W6/T28",
+      "code": "T28",
+      "kind": "task",
+      "title": "Add Windows pre-reqs docs: jq, rg, bash in relevant skills",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "fast",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ecc\\skills\\skill-stocktake\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\cloudflare\\skills\\web-perf\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Document winget install paths; reference C:\\Users\\bjo16\\AppData\\Local\\Microsoft\\WinGet\\Packages\\"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W6.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t28.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "jq availability documented in skill-stocktake with Windows PATH note",
+          "web-perf notes rg requirement for Windows",
+          "PreToolUse gate passes on modified files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T28"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W6/T29",
+      "code": "T29",
+      "kind": "task",
+      "title": "Oversized skill audit: split 5 skills exceeding 500 lines",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\windows-desktop-e2e\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\git-workflow\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\tdd-workflow\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\firestore_rules_creation\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\accessibility\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Extract reference material to docs/ or separate skill; keep core <400 lines"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W6.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t29.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Each of 5 skills <= 400 lines after split",
+          "Reference material moved to docs/ with cross-refs",
+          "PreToolUse gate passes; lint unchanged"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T29"
+      }
+    }
+  ]
+}

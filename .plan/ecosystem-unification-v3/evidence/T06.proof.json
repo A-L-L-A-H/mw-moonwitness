@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:ecosystem-unification-v3:W3/T06",
+  "code": "T06",
+  "parent_proof_hashes": [
+    "11fbba945dd779ab235db56272a7fb261fdc116462a3e6e5b73c16fb9065a923",
+    "8eb77f9b07359e1ac613ae9d8a740bc3301e5c754d7dfb6647f83f1698112da0"
+  ],
+  "commands": [
+    {
+      "cmd": "bun run docs:gate",
+      "exit_code": 0,
+      "duration_ms": 1065,
+      "stdout_sha256": "5706ab3ddb0d5c513ef19f312f6d0f56248d534afb9f637b9b11593b9c5925d0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "Checked 552 Markdown files; no unlisted orphan documents (15 allowlisted).\nChecked 552 Markdown files; every bun run target exists (42 allowlisted).\nGuide pages: 313.2 KiB across 38 pages (baseline, target 300.0 KiB).\nLargest pages (per-page target 40.0 KiB):\n- 80.8 KiB  docs/guide/reference/generated/models/project.md\n- 40.4 KiB  docs/guide/reference/generated/models/knowledge.md\n- 25.8 KiB  docs"
+    }
+  ],
+  "diff_files": [
+    ".plan/ecosystem-unification-v3/waves/W1.json",
+    ".plan/ecosystem-unification-v3/waves/W2.json",
+    ".plan/ecosystem-unification-v3/.leases.local.json",
+    ".plan/ecosystem-unification-v3/evidence/T01.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T02.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T03.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T04.proof.json",
+    ".plan/ecosystem-unification-v3/evidence/T07.proof.json",
+    ".plan/memory/episodes.jsonl"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "Forgejo Coolify compose and mw-webhook blueprint validated",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "standard",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-08T18:28:59.732Z",
+  "envelope_sha256": "3fbeb1e39ce3d2770b6c5f9dadb079f2372c8e0f58f01b9d96eae364e1d171a5"
+}

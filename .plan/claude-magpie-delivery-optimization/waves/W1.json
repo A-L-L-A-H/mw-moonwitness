@@ -10,23 +10,30 @@
       "kind": "task",
       "title": "Repoint plan-taskos MCP --repo to real workspace root",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
-        "model_tier": "fast",
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "standard",
         "risk_tier": "R2",
-        "attempts": 0
+        "attempts": 3,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
       },
       "governance": {
-        "owner_files": ["~/.claude.json"],
+        "owner_files": [
+          "~/.claude.json"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["Never modify files outside owner_files"]
+        "do_not": [
+          "Never modify files outside owner_files"
+        ]
       },
       "graph": {
         "depends_on": []
       },
       "knowledge": {
-        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W1.md"],
+        "spec_files": [
+          ".plan/claude-magpie-delivery-optimization/specs/W1.md"
+        ],
         "adr_files": [
           ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
         ],
@@ -63,16 +70,22 @@
         "attempts": 0
       },
       "governance": {
-        "owner_files": ["CLAUDE_PROCESS_RESTART"],
+        "owner_files": [
+          "CLAUDE_PROCESS_RESTART"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["No file edits; process restart only"]
+        "do_not": [
+          "No file edits; process restart only"
+        ]
       },
       "graph": {
         "depends_on": []
       },
       "knowledge": {
-        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W1.md"],
+        "spec_files": [
+          ".plan/claude-magpie-delivery-optimization/specs/W1.md"
+        ],
         "adr_files": [
           ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
         ],
@@ -103,21 +116,27 @@
       "lifecycle": {
         "status": "todo",
         "delivery_stage": "local",
-        "model_tier": "fast",
+        "model_tier": "standard",
         "risk_tier": "R1",
-        "attempts": 0
+        "attempts": 1
       },
       "governance": {
-        "owner_files": ["SESSION_STATE"],
+        "owner_files": [
+          "SESSION_STATE"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["No file edits"]
+        "do_not": [
+          "No file edits"
+        ]
       },
       "graph": {
         "depends_on": []
       },
       "knowledge": {
-        "spec_files": [".plan/claude-magpie-delivery-optimization/specs/W1.md"],
+        "spec_files": [
+          ".plan/claude-magpie-delivery-optimization/specs/W1.md"
+        ],
         "adr_files": [
           ".plan/claude-magpie-delivery-optimization/ADR-001-claude-magpie-delivery-optimization.md"
         ],

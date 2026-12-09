@@ -1,0 +1,15 @@
+{
+  "harness": "claude",
+  "tool": "Write",
+  "file": "Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\packages\\orm-rainmaker\\src\\models.ts",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "3f8649f0a8e1e245de95aa610a211415b96eac189eba228fe25a15ac2f468ab8",
+    "length": 4598
+  },
+  "timestamp": "2026-12-08T19:42:51.972Z",
+  "taskUrn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01"
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W2/T09",
+  "code": "T09",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t09.py\"",
+      "exit_code": 0,
+      "duration_ms": 459,
+      "stdout_sha256": "1f436d4fd478f3bca4e2117849c827fbdccd536fce88f867044686e151c88f1e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "Has preflight section: True\r\nEnv vars found: 4/4\r\nHas PS siteverify example: True\r\nFence count (even=True): 14\r\nT09 verification PASS\r\n\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/skill-ecosystem-hardening/.leases.local.json",
+    ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+    ".plan/skill-ecosystem-hardening/evidence/T01.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T02.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T03.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T04.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T06.proof.json",
+    ".plan/skill-ecosystem-hardening/evidence/T07.proof.json",
+    ".plan/skill-ecosystem-hardening/manifest.json",
+    ".plan/skill-ecosystem-hardening/specs/W0.md",
+    ".plan/skill-ecosystem-hardening/specs/W1.md",
+    ".plan/skill-ecosystem-hardening/specs/W2.md",
+    ".plan/skill-ecosystem-hardening/specs/W3.md",
+    ".plan/skill-ecosystem-hardening/specs/W4.md",
+    ".plan/skill-ecosystem-hardening/waves/W0.json",
+    ".plan/skill-ecosystem-hardening/waves/W1.json",
+    ".plan/skill-ecosystem-hardening/waves/W2.json",
+    ".plan/skill-ecosystem-hardening/waves/W3.json",
+    ".plan/skill-ecosystem-hardening/waves/W4.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "skill documents PowerShell 5.1 preflight checks",
+      "satisfied": true
+    },
+    {
+      "criterion": "skill lists required environment variables for Turnstile",
+      "satisfied": true
+    },
+    {
+      "criterion": "examples use PowerShell syntax for server-side verification",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T23:27:37.824Z",
+  "envelope_sha256": "e72f4dcfdbae9de792483012a0367f73e644616c6e869c14e2aee8ec532c5dca"
+}

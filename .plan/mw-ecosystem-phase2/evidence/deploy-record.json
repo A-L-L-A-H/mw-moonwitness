@@ -1,0 +1,23 @@
+{
+  "task": "W5_04",
+  "status": "blocked",
+  "reason": "Human-gated deployment: no mw-orchestrator-api deployment target or public health endpoint exists.",
+  "deployed_commit_sha": null,
+  "health_url": null,
+  "health_status": null,
+  "checked": [
+    {
+      "source": "Coolify application list",
+      "result": "No application associated with A-L-L-A-H/mw-orchestrator-api.git was found. The moonwitness application deploys A-L-L-A-H/mw-moonwitness.git and binds its public entry point to the board service."
+    },
+    {
+      "source": "mw-orchestrator-api repository",
+      "result": "No Dockerfile, docker-compose file, or deployment configuration exists in the repository; only the GitHub Actions CI workflow is present."
+    },
+    {
+      "source": "Environment",
+      "result": "No deployment URL or deployment credential variables are set."
+    }
+  ],
+  "required_owner_action": "Create a deployment target for mw-orchestrator-api, deploy the recorded commit, expose a health endpoint, then replace this file with a real health_url, health_status=200, and deployed_commit_sha."
+}

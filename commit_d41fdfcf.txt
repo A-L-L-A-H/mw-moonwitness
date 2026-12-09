@@ -1,0 +1,60 @@
+commit d41fdfcf9978eed0a0d96e7b1b9d61af67450fcf
+Author: The-Batteries <bjo163@users.noreply.github.com>
+Date:   Tue Dec 8 19:39:10 2026 +0700
+
+    fix(ci): unblock documentation pages workflow and record release evidence [T01]
+
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index 1f35d0a0..54985666 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -307,7 +307,6 @@ jobs:
+         run: bun --filter @moonwitness/client build
+       - name: Build documentation API WhatsApp module
+         run: bun --filter @moonwitness/api build
+-      - name: Build documentation package UI
+       - name: Build documentation package UI catalog
+         run: bun --filter @moonwitness/ui-catalog build
+       - name: Test documentation generators
+diff --git a/docs/operations/README.md b/docs/operations/README.md
+index c41ae90d..27546ad7 100644
+--- a/docs/operations/README.md
++++ b/docs/operations/README.md
+@@ -21,6 +21,7 @@ Operational runbooks and evidence for MoonWitness.
+ 
+ - [Attachment storage](attachment-storage.md)
+ - [Coolify v4 operator onboarding](coolify-onboarding.md)
++- [Forgejo on Coolify blueprint](forgejo-coolify-blueprint.md)
+ - [GitHub bootstrap](github-bootstrap.md)
+ - [Local AI evaluation](local-ai-evaluation.md)
+ - [Local AI hardware survey](local-ai-hardware-survey.md)
+@@ -30,6 +31,8 @@ Operational runbooks and evidence for MoonWitness.
+ - [Release artifact flow](release-artifact-flow.md)
+ - [Roadmap sync](roadmap-sync.md)
+ - [Security incident response](security-incident-response.md)
++- [Shared PostgreSQL cutover](shared-postgres-cutover.md)
++- [Shared Redis cutover](shared-redis-cutover.md)
+ - [WhatsApp operations](whatsapp.md)
+ - [WhatsApp WhatsMeow migration plan](whatsapp-whatsmeow-migration-plan.md)
+ - [Workflow triggers](workflow-triggers.md)
+diff --git a/docs/operations/release-activation-checklist.md b/docs/operations/release-activation-checklist.md
+index bdb8621f..02a05f8f 100644
+--- a/docs/operations/release-activation-checklist.md
++++ b/docs/operations/release-activation-checklist.md
+@@ -15,6 +15,16 @@ This checklist turns the release dry-run plan into the ordered, owner-gated step
+ 
+ The plan snapshot for `dev` `319879b2` is committed at [M7.16-release-plan.json](../roadmap/evidence/M7.16-release-plan.json) (regenerate with `bun scripts/release-dry-run.mjs --date <YYYY-MM-DD> --output <file>`). The hosted equivalent is produced by dispatching the read-only [Release dry-run plan](../../.github/workflows/release-plan.yml) workflow on `dev`; that run uploads `release-plan-<sha>` for 30 days. The full release pipeline is described in [release artifact flow](release-artifact-flow.md); the trust rules for each trigger are in [workflow triggers](workflow-triggers.md).
+ 
++## Ecosystem Unification v3 CI state (2026-12-08)
++
++Measured on `dev` after the shared-infra/Forgejo documentation and plan-metadata commits:
++
++- `mw-web-avatar` `f6b510fa12439f399d01641fbc5d31f75ae87db5` has CI run `48058989013` concluded `success`. The earlier `1952a6e` run `48056845520` failed at the host-port healthcheck and is superseded.
++- `mw-moonwitness` `d4d07a91e63fa7bdd80887f183c14cb7d816d16c` had CI runs `48060044088` and `48060054032` still queued/in progress at the last observation, so no `ci-gate` result can be quoted yet. Gitleaks run `48060044100` concluded `success`.
++- Documentation Pages run `48060041834` failed with `This run likely failed because of a workflow file issue`. `actionlint .github/workflows/pages.yml` isolated the syntax blocker as `.github/workflows/pages.yml:310`: a step named `Build documentation package UI` had no `run` or `uses`. That no-op step was removed; the remaining actionlint findings are custom `default` runner labels.
++- Local `bun run docs:links` passes: 552 Markdown files, 8 tests, 0 failures.
++- Promotion PR [A-L-L-A-H/mw-moonwitness#117](https://github.com/A-L-L-A-H/mw-moonwitness/pull/117) is open on `dev` and must not be merged until `ci-gate` is green for the exact head SHA.
++
+ ## A. Preconditions (local, read-only)
+ 
+ | #   | Step                                                               | Command / evidence                                                                                                                                                                                               | Status                                                                                                                                                                            |

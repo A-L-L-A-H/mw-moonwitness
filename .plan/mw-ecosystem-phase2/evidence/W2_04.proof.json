@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:local/repo:mw-ecosystem-phase2:W2/W2_04",
+  "code": "W2_04",
+  "parent_proof_hashes": ["07fb091609822f665daae0632319a68a9bbb6dc044c42a36328dbe61e6564994"],
+  "commands": [
+    {
+      "cmd": "bun -e \"const f=require('fs');const p=['asanct.bin','scratch-timeout-probe.test.mjs','temp_ci.yml'];process.exit(p.every(x=>!f.existsSync(x))?0:1)\"",
+      "exit_code": 0,
+      "duration_ms": 316,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [
+    ".plan/memory/episodes.jsonl",
+    ".plan/mw-ecosystem-phase2/.leases.local.json",
+    ".plan/mw-ecosystem-phase2/ADR-001-mw-ecosystem-phase2.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-01-mw-orm.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-02-mw-taskos.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-03-mw-client.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-04-mw-knowledge.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-05-mw-types.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-06-mw-cloud-contract.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-07-mw-ai-routing.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-08-mw-research.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-09-mw-local-ai.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-10-mw-logger.md",
+    ".plan/mw-ecosystem-phase2/briefs/ci/ci-11-mw-eslint-config.md",
+    ".plan/mw-ecosystem-phase2/decisions.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W1_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W2_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_02.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W3_03.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W4_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/W5_01.proof.json",
+    ".plan/mw-ecosystem-phase2/evidence/billing-unblock.json",
+    ".plan/mw-ecosystem-phase2/evidence/contracts-commit.json",
+    ".plan/mw-ecosystem-phase2/evidence/dirty-tree-classification.md",
+    ".plan/mw-ecosystem-phase2/evidence/publish-readiness.json",
+    ".plan/mw-ecosystem-phase2/evidence/scratch-removal.json",
+    ".plan/mw-ecosystem-phase2/manifest.json",
+    ".plan/mw-ecosystem-phase2/specs/W0.md",
+    ".plan/mw-ecosystem-phase2/specs/W1.md",
+    ".plan/mw-ecosystem-phase2/specs/W2.md",
+    ".plan/mw-ecosystem-phase2/specs/W3.md",
+    ".plan/mw-ecosystem-phase2/specs/W4.md",
+    ".plan/mw-ecosystem-phase2/specs/W5.md",
+    ".plan/mw-ecosystem-phase2/waves/W0.json",
+    ".plan/mw-ecosystem-phase2/waves/W1.json",
+    ".plan/mw-ecosystem-phase2/waves/W2.json",
+    ".plan/mw-ecosystem-phase2/waves/W3.json",
+    ".plan/mw-ecosystem-phase2/waves/W4.json",
+    ".plan/mw-ecosystem-phase2/waves/W5.json"
+  ],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "none of the three scratch paths exist",
+      "satisfied": true
+    },
+    {
+      "criterion": "git ls-files reports no tracked entry for them",
+      "satisfied": true
+    },
+    {
+      "criterion": "the evidence file lists all three paths",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "fast",
+  "agent_runtime": "cli",
+  "verified_at": "2026-12-07T22:10:00.734Z",
+  "envelope_sha256": "54f7e981cdb43fe5a24b147481e8779998868e11d642855cd1a868065e72b4d6"
+}

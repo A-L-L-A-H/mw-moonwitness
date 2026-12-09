@@ -1,0 +1,15 @@
+{
+  "harness": "claude",
+  "tool": "Edit",
+  "file": "Z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\packages\\orm-rainmaker\\src\\manifest.ts",
+  "before": {
+    "hash": "7f42e9d01304dcf2e8c5b0d589e5e32f2188810dea1cc58b1cb6eef887fd7d1c",
+    "length": 189
+  },
+  "after": {
+    "hash": "a1e0d430bc31e046abe5ee4666d45dd7ee95d26ccc6c9961bfcac22e39210873",
+    "length": 291
+  },
+  "timestamp": "2026-12-08T19:43:18.557Z",
+  "taskUrn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01"
+}

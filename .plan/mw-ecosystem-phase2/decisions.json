@@ -1,0 +1,5 @@
+{
+  "corpus_strategy": "npm-dependency",
+  "knowledge_policy": "mw-knowledge remains a separate public repo with main branch; content sync via GitHub Actions workflow that mirrors approved changes from mw-moonwitness/docs to mw-knowledge; no direct edits to mw-knowledge",
+  "execution_order": "W1_decisions_gates -> W2_monorepo_hygiene -> W3_publish_readiness -> W4_ci_parity -> W5_devendor_orchestrator"
+}

@@ -1,0 +1,15 @@
+{
+  "harness": "antigravity",
+  "tool": "Write",
+  "file": "z:\\RZ\\repository\\ecosystem\\A-L-L-A-H\\mw-moonwitness\\Dockerfile",
+  "before": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0
+  },
+  "after": {
+    "hash": "f761526d7949c489459007bc5d82ca7b5b738fc482b23a3d9ee61e3dacae51f2",
+    "length": 993
+  },
+  "timestamp": "2026-12-08T21:55:42.316Z",
+  "taskUrn": "urn:mw:work:local/repo:ecosystem-dedup-v1:W2/W2T02"
+}

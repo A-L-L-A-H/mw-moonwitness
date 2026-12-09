@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "mw-rainmaker-ops",
+  "title": "MoonWitness rainmaker and jizz ops addon",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "dev"
+  },
+  "adr_file": ".plan/mw-rainmaker-ops/ADR-001-mw-rainmaker-ops.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": [
+      "fast",
+      "standard",
+      "deep",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "mw-rainmaker-ops",
+    "orm_project_code": "mw-rainmaker-ops"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/mw-rainmaker-ops/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Ops models",
+      "wave_file": ".plan/mw-rainmaker-ops/waves/W1.json",
+      "spec_file": ".plan/mw-rainmaker-ops/specs/W1.md",
+      "depends_on": [
+        "W0"
+      ]
+    }
+  ],
+  "documents": []
+}

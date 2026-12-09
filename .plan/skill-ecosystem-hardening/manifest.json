@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "title": "Skill Ecosystem Hardening — audit gap fixes, hidden infra, structural hygiene, prevention, dedupe, portability, consolidation",
+  "repo": {
+    "org": "local",
+    "name": "repo",
+    "target_branch": "main"
+  },
+  "adr_file": ".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "fast",
+    "escalation_chain": ["fast", "standard", "deep", "human"],
+    "require_clean_scope": false,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "skill-ecosystem-hardening",
+    "orm_project_code": "skill-ecosystem-hardening"
+  },
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Wave 0",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W0.json",
+      "depends_on": []
+    },
+    {
+      "id": "W1",
+      "title": "Quick fix backlog (audit leftovers)",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W1.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W1.md",
+      "depends_on": ["W0"]
+    },
+    {
+      "id": "W2",
+      "title": "Hidden infra gaps (hooks, triggers, overlap)",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W2.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W2.md",
+      "depends_on": ["W1"]
+    },
+    {
+      "id": "W3",
+      "title": "Structural hygiene & dedupe",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W3.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W3.md",
+      "depends_on": ["W2"]
+    },
+    {
+      "id": "W4",
+      "title": "Prevention (cron audit, gates)",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W4.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W4.md",
+      "depends_on": ["W3"]
+    },
+    {
+      "id": "W5",
+      "title": "De-duplication & Vendor Hardening",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W5.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W5.md",
+      "depends_on": ["W4"]
+    },
+    {
+      "id": "W6",
+      "title": "Portability & Script Hygiene",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W6.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W6.md",
+      "depends_on": ["W5"]
+    },
+    {
+      "id": "W7",
+      "title": "Skill Consolidation",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W7.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W7.md",
+      "depends_on": ["W6"]
+    },
+    {
+      "id": "W8",
+      "title": "Living Docs & Automation",
+      "wave_file": ".plan/skill-ecosystem-hardening/waves/W8.json",
+      "spec_file": ".plan/skill-ecosystem-hardening/specs/W8.md",
+      "depends_on": ["W7"]
+    }
+  ],
+  "documents": []
+}

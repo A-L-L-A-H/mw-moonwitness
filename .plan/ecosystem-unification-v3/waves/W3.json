@@ -10,24 +10,35 @@
       "kind": "task",
       "title": "Verify ecosystem dev CI and promote green PRs to main",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
       },
       "governance": {
-        "owner_files": ["docs/operations/release-activation-checklist.md"],
+        "owner_files": [
+          "docs/operations/release-activation-checklist.md"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["Never modify files outside owner_files/owner_globs"]
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
       },
       "graph": {
-        "depends_on": ["T03", "T04"]
+        "depends_on": [
+          "T03",
+          "T04"
+        ]
       },
       "knowledge": {
-        "spec_files": [".plan/ecosystem-unification-v3/specs/W3.md"],
-        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
+        "spec_files": [
+          ".plan/ecosystem-unification-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
+        ],
         "invariant_urns": [],
         "doc_urns": []
       },
@@ -38,10 +49,13 @@
             "expected_exit_code": 0
           }
         ],
-        "acceptance_criteria": ["All repo dev CI green and promotion state recorded"]
+        "acceptance_criteria": [
+          "All repo dev CI green and promotion state recorded"
+        ]
       },
       "projections": {
-        "taskos_code": "T05"
+        "taskos_code": "T05",
+        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T05.proof.json"
       }
     },
     {
@@ -50,24 +64,36 @@
       "kind": "task",
       "title": "Create Forgejo Coolify deployment and webhook blueprint",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R1",
         "attempts": 0
       },
       "governance": {
-        "owner_files": ["docs/operations/forgejo-coolify-blueprint.md", "docs/operations/INDEX.md"],
+        "owner_files": [
+          "docs/operations/forgejo-coolify-blueprint.md",
+          "docs/operations/INDEX.md"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["Never modify files outside owner_files/owner_globs"]
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
       },
       "graph": {
-        "depends_on": ["T03", "T04"]
+        "depends_on": [
+          "T03",
+          "T04"
+        ]
       },
       "knowledge": {
-        "spec_files": [".plan/ecosystem-unification-v3/specs/W3.md"],
-        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
+        "spec_files": [
+          ".plan/ecosystem-unification-v3/specs/W3.md"
+        ],
+        "adr_files": [
+          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
+        ],
         "invariant_urns": [],
         "doc_urns": []
       },
@@ -78,10 +104,13 @@
             "expected_exit_code": 0
           }
         ],
-        "acceptance_criteria": ["Forgejo Coolify compose and mw-webhook blueprint validated"]
+        "acceptance_criteria": [
+          "Forgejo Coolify compose and mw-webhook blueprint validated"
+        ]
       },
       "projections": {
-        "taskos_code": "T06"
+        "taskos_code": "T06",
+        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T06.proof.json"
       }
     }
   ]

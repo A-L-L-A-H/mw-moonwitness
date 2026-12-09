@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "skill-ecosystem-hardening",
+  "wave_id": "W7",
+  "title": "Skill Consolidation",
+  "tasks": [
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W7/T30",
+      "code": "T30",
+      "kind": "task",
+      "title": "Merge plan-canvas ↔ ui-canvas into single canvas skill",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\plan-canvas\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\ui-canvas\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Merge to new skill: C:\\Users\\bjo16\\.gemini\\config\\plugins\\canvas\\SKILL.md; add cross-ref in both old files"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W7.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t30.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Single canvas skill at canonical path",
+          "Both plan-canvas and ui-canvas have cross-ref to new skill",
+          "No duplicate routing in umbrella skill"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T30"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W7/T31",
+      "code": "T31",
+      "kind": "task",
+      "title": "Merge agent-self-evaluation ↔ verification-loop with scope delineation",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "deep",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\agent-self-evaluation\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\verification-loop\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "agent-self-evaluation → 5-axis rubric only; verification-loop → 6-phase CI; add 'scope' header to each"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W7.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t31.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Distinct scopes documented: rubric vs CI pipeline",
+          "No overlapping acceptance criteria",
+          "Both pass PreToolUse gate"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T31"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W7/T32",
+      "code": "T32",
+      "kind": "task",
+      "title": "Unify sandbox-* skills into one with version parameter",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\sandbox-stable\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\sandbox-next\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\sandbox-migrate-to-next\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "Consolidate to: C:\\Users\\bjo16\\.gemini\\config\\plugins\\sandbox\\SKILL.md with --version stable|next|migrate param"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W7.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t32.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Single sandbox skill at canonical path",
+          "Old three skills have cross-ref only",
+          "All routing goes through new skill with param"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T32"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W7/T33",
+      "code": "T33",
+      "kind": "task",
+      "title": "Make cloudflare sole CLI router; deprecate duplicate logic",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\cloudflare\\skills\\cloudflare\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\cloudflare\\skills\\wrangler\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\cloudflare\\skills\\cf-cli\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": [
+          "cloudflare umbrella becomes single CLI router; wrangler/cf-cli note 'use cloudflare umbrella instead'"
+        ]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W7.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t33.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Cloudflare umbrella skill lists all 3 CLIs with routing guidance",
+          "wrangler and cf-cli note umbrella as preferred router",
+          "lint passes; no routing ambiguity"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T33"
+      }
+    },
+    {
+      "urn": "urn:mw:work:local/repo:skill-ecosystem-hardening:W7/T34",
+      "code": "T34",
+      "kind": "task",
+      "title": "Split oversized skills into core + advanced",
+      "lifecycle": {
+        "status": "todo",
+        "delivery_stage": "local",
+        "model_tier": "standard",
+        "risk_tier": "R2",
+        "attempts": 0
+      },
+      "governance": {
+        "owner_files": [
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\windows-desktop-e2e\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\git-workflow\\SKILL.md",
+          "C:\\Users\\bjo16\\.gemini\\config\\plugins\\tdd-workflow\\SKILL.md"
+        ],
+        "owner_globs": [],
+        "invariants": [],
+        "do_not": ["Extract reference material to docs/ or separate skill; keep core <400 lines"]
+      },
+      "graph": {
+        "depends_on": []
+      },
+      "knowledge": {
+        "spec_files": [".plan/skill-ecosystem-hardening/specs/W7.md"],
+        "adr_files": [".plan/skill-ecosystem-hardening/ADR-001-skill-ecosystem-hardening.md"],
+        "invariant_urns": [],
+        "doc_urns": []
+      },
+      "verification": {
+        "commands": [
+          {
+            "cmd": "python \"C:\\Users\\bjo16\\.gemini\\antigravity\\brain\\09aeaf4d-cfd5-4395-a259-f9df13affb4e\\scratch\\verify_t34.py\"",
+            "expected_exit_code": 0
+          }
+        ],
+        "acceptance_criteria": [
+          "Each skill core <= 400 lines after split",
+          "Reference material moved to docs/ with cross-refs",
+          "PreToolUse gate and lint pass on all modified files"
+        ]
+      },
+      "projections": {
+        "taskos_code": "T34"
+      }
+    }
+  ]
+}

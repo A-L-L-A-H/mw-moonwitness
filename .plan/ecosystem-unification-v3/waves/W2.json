@@ -10,24 +10,35 @@
       "kind": "task",
       "title": "Prepare shared Postgres cutover runbook and verification",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
       },
       "governance": {
-        "owner_files": ["docs/operations/shared-postgres-cutover.md"],
+        "owner_files": [
+          "docs/operations/shared-postgres-cutover.md"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["Never modify files outside owner_files/owner_globs"]
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
       },
       "graph": {
-        "depends_on": ["T01", "T07"]
+        "depends_on": [
+          "T01",
+          "T07"
+        ]
       },
       "knowledge": {
-        "spec_files": [".plan/ecosystem-unification-v3/specs/W2.md"],
-        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
+        "spec_files": [
+          ".plan/ecosystem-unification-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
+        ],
         "invariant_urns": [],
         "doc_urns": []
       },
@@ -38,10 +49,13 @@
             "expected_exit_code": 0
           }
         ],
-        "acceptance_criteria": ["Shared moonwitness-db cutover runbook documented and tested"]
+        "acceptance_criteria": [
+          "Shared moonwitness-db cutover runbook documented and tested"
+        ]
       },
       "projections": {
-        "taskos_code": "T03"
+        "taskos_code": "T03",
+        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T03.proof.json"
       }
     },
     {
@@ -50,24 +64,35 @@
       "kind": "task",
       "title": "Align shared Redis namespace plan and compose check",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 0
       },
       "governance": {
-        "owner_files": ["docs/operations/shared-redis-cutover.md"],
+        "owner_files": [
+          "docs/operations/shared-redis-cutover.md"
+        ],
         "owner_globs": [],
         "invariants": [],
-        "do_not": ["Never modify files outside owner_files/owner_globs"]
+        "do_not": [
+          "Never modify files outside owner_files/owner_globs"
+        ]
       },
       "graph": {
-        "depends_on": ["T01", "T07"]
+        "depends_on": [
+          "T01",
+          "T07"
+        ]
       },
       "knowledge": {
-        "spec_files": [".plan/ecosystem-unification-v3/specs/W2.md"],
-        "adr_files": [".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"],
+        "spec_files": [
+          ".plan/ecosystem-unification-v3/specs/W2.md"
+        ],
+        "adr_files": [
+          ".plan/ecosystem-unification-v3/ADR-001-ecosystem-unification-v3.md"
+        ],
         "invariant_urns": [],
         "doc_urns": []
       },
@@ -78,10 +103,13 @@
             "expected_exit_code": 0
           }
         ],
-        "acceptance_criteria": ["Redis db0-db5 namespace allocation verified"]
+        "acceptance_criteria": [
+          "Redis db0-db5 namespace allocation verified"
+        ]
       },
       "projections": {
-        "taskos_code": "T04"
+        "taskos_code": "T04",
+        "evidence_ref": ".plan/ecosystem-unification-v3/evidence/T04.proof.json"
       }
     }
   ]

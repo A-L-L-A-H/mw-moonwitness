@@ -1,0 +1,14 @@
+{
+  "leases": [
+    {
+      "taskUrn": "urn:mw:work:local/repo:mw-rainmaker-ops:W1/T01",
+      "agentRuntime": "claude",
+      "sessionId": "s-20261209",
+      "modelTier": "standard",
+      "acquiredAt": "2026-12-08T19:39:43.979Z",
+      "expiresAt": "2026-12-08T19:56:22.869Z",
+      "renewedAt": "2026-12-08T19:41:22.869Z"
+    }
+  ],
+  "updatedAt": "2026-12-08T19:41:22.878Z"
+}
