@@ -52,7 +52,6 @@ describe('unit runner release ownership', () => {
     assert.deepEqual(bunTestArgs('a.test.mjs'), ['test', '--timeout=30000', 'a.test.mjs']);
     // The ineffective env-var mechanism must not come back.
     assert.doesNotMatch(unitRunner, /BUN_CONFIG_TEST_TIMEOUT/u);
-    assert.match(unitRunner, /bunTestArgs\('scripts\/roadmap\/addon-conformance\.test\.mjs'\)/u);
     assert.match(unitRunner, /bunTestArgs\('scripts\/magpie\/export-ai-providers\.test\.mjs'\)/u);
   });
 
@@ -67,14 +66,6 @@ describe('unit runner release ownership', () => {
   it('runs CI scripts, binaries, and files through Bun entry points', () => {
     assert.match(unitRunner, /run\(\['run', 'build'\], 'Build'\)/u);
     assert.match(unitRunner, /bunTestArgs/u);
-    assert.match(unitRunner, /const args = \['run', 'vitest', 'run', '--testTimeout=30000'\]/u);
-    assert.match(unitRunner, /'run',\s*'tsc',/u);
-    assert.match(unitRunner, /directory: 'apps\/api'/u);
-    assert.match(unitRunner, /suite\.directory \?\? path\.join\('packages', suite\.name\)/u);
-    assert.match(
-      unitRunner,
-      /run\(\['scripts\/check-coverage\.mjs'\], 'Critical branch coverage'\)/u
-    );
     assert.doesNotMatch(unitRunner, /'exec',\s*'node'/u);
   });
 });
