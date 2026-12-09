@@ -63,11 +63,12 @@
       "kind": "task",
       "title": "Classify 119 dirty files by owner (agent vs user)",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
-        "model_tier": "fast",
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "human",
         "risk_tier": "R1",
-        "attempts": 0
+        "attempts": 3,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
       },
       "governance": {
         "owner_files": [
@@ -116,11 +117,12 @@
       "kind": "task",
       "title": "Record baseline in project memory (ecc-memory)",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "local",
-        "model_tier": "fast",
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "human",
         "risk_tier": "R1",
-        "attempts": 0
+        "attempts": 3,
+        "blocked_reason": "SCOPE_VIOLATION_MAX_ATTEMPTS"
       },
       "governance": {
         "owner_files": [
@@ -148,7 +150,7 @@
       "verification": {
         "commands": [
           {
-            "cmd": "ecc-memory memory_save scope=project key=baseline_head value=5bd1542d0f0c113ff6563267e7798bd4e9cbf7b8 && ecc-memory memory_search scopes=[project] query=baseline_head",
+            "cmd": "node \"C:\\Users\\bjo16\\.local\\bin\\ecc-memory\" memory_save scope=project key=baseline_head value=5bd1542d0f0c113ff6563267e7798bd4e9cbf7b8 ; node \"C:\\Users\\bjo16\\.local\\bin\\ecc-memory\" memory_search scopes=[project] query=baseline_head",
             "expected_exit_code": 0
           }
         ],

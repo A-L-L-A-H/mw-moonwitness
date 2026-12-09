@@ -10,8 +10,8 @@
       "kind": "task",
       "title": "Repoint plan-taskos MCP --repo to real workspace root",
       "lifecycle": {
-        "status": "blocked",
-        "delivery_stage": "na",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "standard",
         "risk_tier": "R2",
         "attempts": 3,
@@ -54,7 +54,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "T01"
+        "taskos_code": "T01",
+        "evidence_ref": ".plan/claude-magpie-delivery-optimization/evidence/T01.proof.json"
       }
     },
     {

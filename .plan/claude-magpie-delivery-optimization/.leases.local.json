@@ -1,14 +1,4 @@
 {
-  "leases": [
-    {
-      "taskUrn": "urn:mw:work:local/A-L-L-A-H:claude-magpie-delivery-optimization:W1/T03",
-      "agentRuntime": "cli",
-      "sessionId": "cli-1796740824109",
-      "modelTier": "standard",
-      "acquiredAt": "2026-12-08T14:40:24.109Z",
-      "expiresAt": "2026-12-08T14:55:24.109Z",
-      "renewedAt": "2026-12-08T14:40:24.109Z"
-    }
-  ],
-  "updatedAt": "2026-12-08T14:40:24.122Z"
+  "leases": [],
+  "updatedAt": "2026-12-09T12:50:13.696Z"
 }
