@@ -63,8 +63,8 @@
       "kind": "task",
       "title": "Classify 119 dirty files by owner (agent vs user)",
       "lifecycle": {
-        "status": "blocked",
-        "delivery_stage": "na",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "human",
         "risk_tier": "R1",
         "attempts": 3,
@@ -108,7 +108,8 @@
         ]
       },
       "projections": {
-        "taskos_code": "T02"
+        "taskos_code": "T02",
+        "evidence_ref": ".plan/moonwitness-grand-plan-v2/evidence/T02.proof.json"
       }
     },
     {

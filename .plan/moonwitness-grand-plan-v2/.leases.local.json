@@ -3,12 +3,12 @@
     {
       "taskUrn": "urn:mw:work:local/repo:moonwitness-grand-plan-v2:W1/T01",
       "agentRuntime": "cli",
-      "sessionId": "cli-1796820277458",
+      "sessionId": "cli-1796821382217",
       "modelTier": "fast",
-      "acquiredAt": "2026-12-09T12:44:37.458Z",
-      "expiresAt": "2026-12-09T12:59:37.458Z",
-      "renewedAt": "2026-12-09T12:44:37.458Z"
+      "acquiredAt": "2026-12-09T13:03:02.217Z",
+      "expiresAt": "2026-12-09T13:18:02.217Z",
+      "renewedAt": "2026-12-09T13:03:02.217Z"
     }
   ],
-  "updatedAt": "2026-12-09T12:44:37.478Z"
+  "updatedAt": "2026-12-09T13:04:52.536Z"
 }
